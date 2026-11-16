@@ -316,23 +316,80 @@ An array already maps keys to values when the keys are the integers `0` to `n �
 
 ### How hashing works
 
-A `HashMap` is an array of **buckets**. To store a key, it turns the key into an integer with the key's `hashCode()` method, mixes the bits a little, and reduces the result to a bucket index (in OpenJDK, `(capacity − 1) & (h ^ (h >>> 16))`, which works because the capacity is always a power of two). The entry goes into that bucket. To look a key up, the map computes the same bucket index and only examines that bucket.
+Picture a row of numbered boxes, called **buckets**. A `HashMap` is exactly that: an array of buckets. Every key has one bucket it belongs in, and the map can compute which one directly from the key. That is the whole trick — instead of searching every box, the map *calculates* the right box and looks only there.
 
-Two different keys can produce the same bucket index. This is a **collision**, and it is normal. Entries that share a bucket are kept in a short linked chain, and the map uses the key's **`equals`** method to find the exact entry within the chain. So two methods cooperate: `hashCode` chooses the bucket, `equals` picks the match inside it.
+#### Step 1: `put` — deciding where a key lives
 
-```mermaid title="A lookup touches one bucket, not the whole map"
-flowchart LR
-    K["key"] --> H["hashCode, then spread bits"]
-    H --> B["bucket index"]
-    B --> E{"equals the key?"}
-    E -- yes --> V(["return its value"])
-    E -- no --> N["next entry in this bucket"]
-    N --> E
+Take `map.put("Rahul", 90)`. The map does three things:
+
+1. **Hash the key.** It calls `"Rahul".hashCode()`, which turns the key into an int — say `h`. This is not yet a bucket number; it can be any int, even negative.
+2. **Turn the hash into a bucket index.** OpenJDK mixes the high bits into the low bits and keeps only as many low bits as the table needs: `index = (capacity − 1) & (h ^ (h >>> 16))`. Because the capacity is always a power of two (16, 32, 64, …), `capacity − 1` is all ones in binary, so the `&` acts like a fast `% capacity` and always gives a number from `0` to `capacity − 1`. The mixing step stops keys that differ only in their high bits from all piling into the same bucket.
+3. **Store the entry** in that bucket. If the key is already there, its value is replaced instead.
+
+```text
+index 0   1   2   3   4   5               ...  15
+      [ ] [ ] [ ] [ ] [ ] [ "Rahul"→90 ]  ...  [ ]
 ```
 
-The map keeps buckets short by growing. Its **load factor** (0.75 by default) is the maximum ratio of entries to buckets; when the map exceeds it, the bucket array doubles (default initial capacity is 16) and every entry is redistributed. Like `ArrayList` growth, this costs O(n) occasionally and O(1) amortized per insertion. Since Java 8, a single bucket that grows past eight entries (once the table has at least 64 buckets) is converted into a small balanced tree, so even a badly colliding bucket costs O(log n) per lookup when the keys are `Comparable`, instead of O(n). The internals are covered in depth in [[c1-hashmap-internals]].
+#### Step 2: collisions — two keys, one bucket
 
-This design gives the map its one strict rule, the **`equals`/`hashCode` contract**: if `a.equals(b)`, then `a.hashCode() == b.hashCode()`. Break it and two equal keys can land in different buckets, so `get` looks in the wrong place and misses. `Integer`, `Long`, `String` and Java records already obey the contract. Your own classes must override both methods together — see [[a1-custom-classes]].
+There are far more possible keys than buckets, so two different keys will sometimes get the same index. This is a **collision**, and it is normal. A bucket simply holds a short chain of entries:
+
+```text
+bucket 5:  "Rahul"→90  →  "Rohit"→80
+```
+
+#### Step 3: `get` — finding the exact key
+
+`map.get("Rohit")` repeats the same calculation, so it lands on bucket 5 again. It then walks the chain and compares keys with **`equals`**: `"Rahul"` is not `"Rohit"`, move on; `"Rohit"` matches, return `80`. Only one bucket is examined, never the whole map.
+
+So two methods cooperate, and each has one job:
+
+- **`hashCode`** chooses *which bucket* to look in.
+- **`equals`** picks *the exact key* inside that bucket.
+
+```mermaid title="put and get follow the same path: hash, pick a bucket, compare with equals"
+flowchart TD
+    K["key, e.g. &quot;Rohit&quot;"] --> H["h = key.hashCode()"]
+    H --> S["spread bits: h ^ (h >>> 16)"]
+    S --> I["index = (capacity - 1) & spread"]
+    I --> B["go to bucket[index] only"]
+    B --> C{"bucket empty?"}
+    C -- yes --> M(["get: return null / put: add new entry"])
+    C -- no --> E{"entry.key.equals(key)?"}
+    E -- yes --> V(["get: return value / put: replace value"])
+    E -- no --> N{"another entry in this bucket?"}
+    N -- yes --> E
+    N -- no --> M
+```
+
+#### Step 4: resizing — keeping buckets short
+
+Chains stay short only if there are enough buckets for the entries. The **load factor** (default `0.75`) sets the limit: with the default capacity of 16, the threshold is `16 × 0.75 = 12`. When a 13th entry arrives, the bucket array **doubles** to 32 and every entry is placed again using the new capacity (some keep their index, others move to `index + 16`). This **rehash** costs O(n), but it happens rarely — each doubling pays for many cheap inserts — so `put` is O(1) amortized, just like `ArrayList` growth.
+
+If you know roughly how many entries you will store, `new HashMap<>(expected * 4 / 3 + 1)` avoids the repeated resizes.
+
+#### Step 5: treeification — a safety net for bad collisions
+
+If many keys still collide into one bucket (a poor `hashCode`, or adversarial input), a chain could grow long and lookups would degrade to O(n). Since Java 8, when one bucket holds **more than 8 entries** and the table has **at least 64 buckets**, that chain is turned into a small **red-black tree**, so the bucket costs O(log n) when the keys are `Comparable`. With fewer than 64 buckets the map resizes instead, because more buckets usually spreads the keys out. You rarely hit this in practice; the internals are covered in depth in [[c1-hashmap-internals]].
+
+#### The one strict rule: the `equals`/`hashCode` contract
+
+> If `a.equals(b)`, then `a.hashCode() == b.hashCode()` must hold.
+
+The reason follows straight from Step 3: `get` searches only the bucket chosen by `hashCode`. If two equal keys had different hash codes, they could land in different buckets, and `get` would look in the wrong one and return `null` even though an equal key is in the map. (The reverse is not required: unequal keys may share a hash code — that is just a collision.) `Integer`, `Long`, `String` and Java records already obey the contract. Your own classes must override **both** methods together — see [[a1-custom-classes]].
+
+| Piece | Its job |
+|---|---|
+| Bucket array | Holds entries; capacity is a power of two |
+| `hashCode()` | Turns the key into an int |
+| Spread + mask | Turns that int into a bucket index |
+| Collision chain | Lets several keys share one bucket |
+| `equals()` | Finds the exact key inside the bucket |
+| Load factor 0.75 | Decides when to double the array |
+| Red-black tree | Caps the cost of a badly crowded bucket |
+
+In one sentence: **`hashCode` finds the bucket, `equals` finds the key, and resizing keeps every bucket short enough that both steps are O(1) on average.**
 
 ### The methods you will type
 
