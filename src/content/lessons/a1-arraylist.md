@@ -741,15 +741,19 @@ Each fix either finishes with at most two rotations or recolours and moves two l
 
 ### Navigation methods
 
-| Method | Returns | Example on keys {10, 20, 30} |
+| Method | Returns | Example on the map {10=a, 20=b, 30=c} (each row starts fresh) |
 |---|---|---|
 | `floorKey(x)` | Largest key ≤ `x`, or `null` | `floorKey(25)` → 20, `floorKey(20)` → 20 |
 | `ceilingKey(x)` | Smallest key ≥ `x`, or `null` | `ceilingKey(25)` → 30 |
 | `lowerKey(x)` | Largest key strictly < `x` | `lowerKey(20)` → 10 |
 | `higherKey(x)` | Smallest key strictly > `x` | `higherKey(20)` → 30 |
-| `firstKey()`, `lastKey()` | Smallest and largest key | 10, 30 |
-| `pollFirstEntry()`, `pollLastEntry()` | Remove and return an end | removes 10 |
-| `headMap(x)`, `tailMap(x)`, `subMap(a, b)` | Live views of a key range | `headMap(30)` → {10, 20} |
+| `firstKey()` | Smallest key | `firstKey()` → 10 |
+| `lastKey()` | Largest key | `lastKey()` → 30 |
+| `pollFirstEntry()` | Removes and returns the smallest entry, or `null` if empty | `pollFirstEntry()` → 10=a; map is now {20, 30} |
+| `pollLastEntry()` | Removes and returns the largest entry, or `null` if empty | `pollLastEntry()` → 30=c; map is now {10, 20} |
+| `headMap(x)` | View of keys strictly < `x` | `headMap(30)` → {10, 20}; `headMap(30, true)` → {10, 20, 30} |
+| `tailMap(x)` | View of keys ≥ `x` | `tailMap(20)` → {20, 30}; `tailMap(20, false)` → {30} |
+| `subMap(a, b)` | View of keys from `a` (included) to `b` (excluded) | `subMap(10, 30)` → {10, 20}; `subMap(10, false, 30, true)` → {20, 30} |
 
 Each method has an `…Entry` twin (`floorEntry`, `ceilingEntry`, …) that returns the key and value together. All of the single-key queries are O(log n). The range methods return **views**, not copies: changes to the view write through to the map. By default `headMap(x)` excludes `x`, `tailMap(x)` includes it, and `subMap(a, b)` includes `a` and excludes `b`.
 
