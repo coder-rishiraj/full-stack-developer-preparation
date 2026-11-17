@@ -626,7 +626,17 @@ Every number is the start of at most one walk, and every number is stepped over 
 
 ### Visited sets and what to put in them
 
-In a graph or grid search, a `HashSet` of visited states prevents processing a state twice: `if (!visited.add(state)) continue;`. Two details matter. First, store the right thing. To detect a cycle in a linked list, store the **node objects**, not their values — two different nodes can hold the same number. Second, the element must have value-based equality. An `int[]` uses identity for `equals` and `hashCode`, so two arrays `{1, 2}` are *different* elements:
+In a graph or grid search, a `HashSet` of visited states stops you processing the same state twice: `if (!visited.add(state)) continue;` (`add` returns `false` when the element is already there). Two details decide whether this works.
+
+**1. Store the thing that identifies the state — for a linked list, the node, not its value.** A cycle means you reached the *same node* again, not the *same number* again. Store values and you get false alarms:
+
+```text
+10 → 20 → 10 → 30 → null      (two different nodes both hold 10; no cycle)
+```
+
+With a `Set<Integer>` of values, the second `10` is "already seen", so the code reports a cycle that does not exist. With a `Set<ListNode>`, the two `10`s are separate objects, so both are added; `add` returns `false` only if the walk comes back to the *exact same node*, which is a real cycle. (This relies on `ListNode` keeping the default `equals`/`hashCode`, which compare identity — exactly what you want here.)
+
+**2. The element's `equals`/`hashCode` must compare what you mean by "same".** A `HashSet` has no idea what "equal" means for your data; it just asks the element's `equals` and `hashCode`. Arrays don't override them, so they compare *identity* (is it the very same object?), not contents. Two separately created `{1, 2}` arrays are therefore *different* elements, and `contains` on a fresh `{1, 2}` misses. Use a type that compares by contents instead — a `record`, a `List`, or an encoded number:
 
 ```java title="ArrayKeys.java"
 import java.util.*;
