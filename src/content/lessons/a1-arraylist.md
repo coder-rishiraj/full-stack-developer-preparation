@@ -687,6 +687,58 @@ A **binary search tree** stores each key in a node, with every key in the left s
 
 Keys must be comparable: either the key type implements `Comparable` (as `Integer` and `String` do), or you pass a `Comparator` to the constructor. The tree uses `compareTo`/`compare` for *everything*, including deciding whether two keys are the same — `equals` is not consulted. With natural ordering, a `null` key throws `NullPointerException`, because there is nothing to compare it with.
 
+#### Optional deep dive: how a red-black tree stays O(log n)
+
+You never write a red-black tree in an interview, and you can use `TreeMap` without knowing any of this. Read it if you want to know *why* the O(log n) guarantee holds.
+
+**The rules.** Every node is coloured red or black, and the tree keeps these rules after every change (missing children count as black "NIL" leaves):
+
+1. The root is black.
+2. A red node never has a red child — no two reds in a row.
+3. Every path from a node down to a NIL leaf passes through the same number of black nodes (the **black height**).
+
+**Why the rules force a short tree.** Take the shortest path from the root to a leaf: at best it is all black, say `b` nodes. Rule 3 says every other path also has exactly `b` black nodes, and rule 2 says reds can only sit *between* blacks, so the longest path is at most `b` blacks with a red between each: about `2b` nodes. **No path is more than twice as long as any other**, so the tree can never become a lopsided chain. A tree whose every path has at least `b` black nodes contains at least `2^b − 1` nodes, so `b ≤ log₂(n + 1)` and the height is at most `2 log₂(n + 1)`. With a million keys, that is at most about 40 levels.
+
+**How insertion keeps the rules.** A new key goes where a plain BST would put it and is coloured **red**, which never breaks rule 3 (no black count changes). The only thing that can break is rule 2, when the new node's parent is also red. The fix depends on the **uncle** (the parent's sibling):
+
+| Situation | Fix |
+|---|---|
+| Parent is black | Nothing to do |
+| Parent red, **uncle red** | **Recolour**: parent and uncle become black, grandparent becomes red. The grandparent may now clash with *its* parent, so repeat the check higher up. If the root turned red, make it black. |
+| Parent red, **uncle black**, straight line (left-left or right-right) | **One rotation** at the grandparent (right rotation for left-left, left for right-right), then the new subtree top becomes black and its two children red |
+| Parent red, **uncle black**, zig-zag (left-right or right-left) | Rotate at the parent to straighten it into a line, then handle it as the straight-line case |
+
+A **rotation** is a local rewiring of three nodes that keeps the left-smaller / right-larger order but lifts the middle key up one level:
+
+```text
+right rotation at 20:          20               10
+                              /       →        /  \
+                            10                5    20
+                           /
+                          5
+```
+
+**A short worked example.** Insert 10, 20, 30, 15, 12 (B = black, R = red):
+
+```text
+insert 10        insert 20         insert 30: parent 20 red, uncle NIL black,
+10(B)            10(B)             right-right line → left-rotate at 10, recolour
+                    \                    20(B)
+                    20(R)               /    \
+                                     10(R)  30(R)
+
+insert 15: parent 10 red, uncle 30 red     insert 12: parent 15 red, uncle NIL black,
+→ recolour 10 and 30 black,                zig-zag (10 → right → 15 → left → 12)
+  root 20 stays black                      → right-rotate at 15, left-rotate at 10, recolour
+       20(B)                                       20(B)
+      /    \                                      /    \
+   10(B)  30(B)                                12(B)  30(B)
+      \                                        /  \
+      15(R)                                 10(R) 15(R)
+```
+
+Each fix either finishes with at most two rotations or recolours and moves two levels up, and the tree has O(log n) levels, so **insert costs O(log n)**, including the repair. Deletion uses similar but more numerous cases with the same bound. That is the whole reason `TreeMap`'s `get`, `put`, `remove`, `floorKey` and friends are O(log n) even in the worst case.
+
 ### Navigation methods
 
 | Method | Returns | Example on keys {10, 20, 30} |
