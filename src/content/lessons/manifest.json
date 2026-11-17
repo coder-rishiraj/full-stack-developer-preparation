@@ -3,7 +3,7 @@
   "summary": "Java's Collections Framework gives you ready-made lists, sets, maps, queues and heaps. You will learn how each one works inside, what every common operation costs, and how to choose the right one from the question your algorithm keeps asking — the skill behind almost every efficient interview solution.",
   "difficulty": "beginner",
   "minutes": 120,
-  "words": 10191,
+  "words": 10256,
   "concepts": [
    "a1-hashmap",
    "a1-hashset",

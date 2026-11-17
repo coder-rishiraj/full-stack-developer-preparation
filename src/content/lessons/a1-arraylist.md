@@ -827,12 +827,41 @@ In the second case a meeting ends at 10 exactly when another starts. Both events
 
 A calendar stores booked intervals as `start → end`. To test a new booking `[s, e)`, only two existing bookings can conflict: the one starting at or before `s` (`floorEntry(s)`), which conflicts if it ends after `s`, and the one starting after `s` (`ceilingEntry(s)` — or `higherEntry`), which conflicts if it starts before `e`. Two O(log n) queries replace a scan of every booking:
 
-```java
-Map.Entry<Integer, Integer> prev = booked.floorEntry(s);
-Map.Entry<Integer, Integer> next = booked.ceilingEntry(s);
-boolean ok = (prev == null || prev.getValue() <= s) && (next == null || next.getKey() >= e);
-if (ok) booked.put(s, e);
+```java title="MyCalendar.java"
+import java.util.*;
+
+public class MyCalendar {
+    private final TreeMap<Integer, Integer> booked = new TreeMap<>();   // start -> end
+
+    boolean book(int s, int e) {
+        Map.Entry<Integer, Integer> prev = booked.floorEntry(s);     // starts at or before s
+        Map.Entry<Integer, Integer> next = booked.ceilingEntry(s);   // starts at or after s
+        boolean ok = (prev == null || prev.getValue() <= s)          // prev ends before we start
+                  && (next == null || next.getKey() >= e);           // next starts after we end
+        if (ok) booked.put(s, e);
+        return ok;
+    }
+
+    public static void main(String[] args) {
+        MyCalendar cal = new MyCalendar();
+        System.out.println(cal.book(10, 20));   // empty calendar
+        System.out.println(cal.book(15, 25));   // overlaps [10, 20)
+        System.out.println(cal.book(20, 30));   // touches 20 but does not overlap
+        System.out.println(cal.book(5, 12));    // runs into [10, 20)
+        System.out.println(cal.booked);
+    }
+}
 ```
+
+```output
+true
+false
+true
+false
+{10=20, 20=30}
+```
+
+`[15, 25)` is rejected by `prev` (`[10, 20)` ends after 15); `[5, 12)` is rejected by `next` (`[10, 20)` starts before 12). Because intervals are half-open, `[20, 30)` may start exactly where `[10, 20)` ends.
 
 ### Pitfalls
 
