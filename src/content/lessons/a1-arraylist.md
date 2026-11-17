@@ -405,7 +405,11 @@ In one sentence: **`hashCode` finds the bucket, `equals` finds the key, and resi
 | `remove(k)` | Delete the entry |
 | `entrySet()`, `keySet()`, `values()` | Views for iteration |
 
-The three "smart" methods each replace a clumsy `get` / null check / `put` sequence. `freq.merge(x, 1, Integer::sum)` is the counting idiom: start at 1, or add 1 to what is there. `graph.computeIfAbsent(u, key -> new ArrayList<>()).add(v)` creates a neighbour list the first time a node is seen and then appends to it. `first.putIfAbsent(x, i)` records only the first index at which `x` appears.
+Three of these methods — `merge`, `computeIfAbsent` and `putIfAbsent` — are "smart": each replaces a clumsy `get` → null check → `put` sequence with one call.
+
+- **`merge`** — counting. `freq.merge(x, 1, Integer::sum)` stores `1` if `x` is new, otherwise adds `1` to the existing count.
+- **`computeIfAbsent`** — creating a container on first use. `graph.computeIfAbsent(u, key -> new ArrayList<>()).add(v)` creates `u`'s neighbour list the first time `u` is seen, returns the list, and appends `v` to it.
+- **`putIfAbsent`** — keeping the first value. `first.putIfAbsent(x, i)` records `i` only if `x` has no entry yet, so the map remembers the first index where `x` appears.
 
 ```java title="MapBasics.java"
 import java.util.*;
