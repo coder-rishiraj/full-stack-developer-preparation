@@ -787,6 +787,69 @@ null
 
 Navigation methods return `null` when no such key exists, so check before unboxing: `int f = m.floorKey(5);` would throw `NullPointerException`.
 
+### Range views versus copies
+
+`headMap`, `tailMap`, `subMap` and `descendingMap` do **not** build a new map. They return a **live view**: a window onto a slice of the same tree. Nothing is copied, so creating one is O(1) work, and the view and the map stay connected:
+
+- **Write through the view → the map changes.** `view.put(25, "x")` adds 25 to the original map.
+- **Write to the map → the view changes**, if the key falls inside the view's range.
+- **A view refuses keys outside its range.** Putting 50 into `subMap(20, 40)` throws `IllegalArgumentException`.
+
+When you want a snapshot that stays independent, pass the view to a **copy constructor**: `new TreeMap<>(view)`. The copy has its own tree, so later changes on either side do not affect the other.
+
+```java title="ViewsAndCopies.java"
+import java.util.*;
+
+public class ViewsAndCopies {
+    public static void main(String[] args) {
+        TreeMap<Integer, String> map = new TreeMap<>(Map.of(10, "a", 20, "b", 30, "c", 40, "d"));
+
+        NavigableMap<Integer, String> view = map.subMap(20, true, 40, false);   // keys in [20, 40)
+        System.out.println("view:      " + view);
+
+        view.put(25, "x");                     // write through the view...
+        System.out.println("map:       " + map);   // ...and the map has 25
+
+        map.put(35, "y");                      // write to the map...
+        System.out.println("view:      " + view);  // ...and the view sees 35 (inside its range)
+
+        TreeMap<Integer, String> copy = new TreeMap<>(view);   // independent snapshot
+        copy.put(36, "z");
+        map.remove(20);
+        System.out.println("copy:      " + copy);  // still has 20, has 36
+        System.out.println("map:       " + map);   // no 36
+
+        try {
+            view.put(50, "out");               // outside [20, 40)
+        } catch (IllegalArgumentException e) {
+            System.out.println("put(50) on the view: " + e.getMessage());
+        }
+    }
+}
+```
+
+```output
+view:      {20=b, 30=c}
+map:       {10=a, 20=b, 25=x, 30=c, 40=d}
+view:      {20=b, 25=x, 30=c, 35=y}
+copy:      {20=b, 25=x, 30=c, 35=y, 36=z}
+map:       {10=a, 25=x, 30=c, 35=y, 40=d}
+put(50) on the view: key out of range
+```
+
+| | Live view (`subMap`, `headMap`, `tailMap`, `descendingMap`) | Copy (`new TreeMap<>(...)`) |
+|---|---|---|
+| Cost to create | O(1), nothing copied | O(k) for k entries |
+| Changes through it reach the original | Yes | No |
+| Sees later changes to the original | Yes, inside its range | No |
+| Accepts any key | No, only keys in its range | Yes |
+
+Three small points that trip people up:
+
+- **The variable type is `NavigableMap`**, because the view is not a `TreeMap` object — it is some internal class that implements the `NavigableMap` interface. Whether you get a view or a copy depends on the method or constructor you call, not on the type you declare.
+- **A copy is shallow.** `new TreeMap<>(map)` copies the entries, but if the values are objects such as `List<String>`, both maps point to the *same* lists. Changing a list through one map shows up in the other.
+- **`TreeSet` has the same pairs:** `headSet`, `tailSet`, `subSet`, `descendingSet` return views, and `new TreeSet<>(set)` makes a copy. The default boundaries match the map versions: head excludes, tail includes, sub includes the start and excludes the end; the `(from, true/false, to, true/false)` overloads let you choose.
+
 ### Worked example: the sweep line
 
 *Given meetings as `[start, end)` intervals, find the minimum number of rooms needed.* Think of time as a line. A meeting adds one to the number of occupied rooms at its start and subtracts one at its end. If you record those +1 and −1 events keyed by time and walk them in time order, the running total is the number of meetings in progress, and its maximum is the answer. A `TreeMap` keeps the events sorted as you add them.
