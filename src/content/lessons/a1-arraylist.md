@@ -802,39 +802,38 @@ import java.util.*;
 
 public class ViewsAndCopies {
     public static void main(String[] args) {
-        TreeMap<Integer, String> map = new TreeMap<>(Map.of(10, "a", 20, "b", 30, "c", 40, "d"));
+        TreeMap<Integer, String> map = new TreeMap<>();
+        map.put(10, "a");
+        map.put(20, "b");
+        map.put(30, "c");
+        map.put(40, "d");
 
         NavigableMap<Integer, String> view = map.subMap(20, true, 40, false);   // keys in [20, 40)
-        System.out.println("view:      " + view);
+        System.out.println("view: " + view);
 
-        view.put(25, "x");                     // write through the view...
-        System.out.println("map:       " + map);   // ...and the map has 25
+        view.put(25, "x");                       // write through the view...
+        System.out.println("map:  " + map);      // ...and the map has 25
 
-        map.put(35, "y");                      // write to the map...
-        System.out.println("view:      " + view);  // ...and the view sees 35 (inside its range)
+        map.put(35, "y");                        // write to the map...
+        System.out.println("view: " + view);     // ...and the view sees 35 (inside its range)
 
         TreeMap<Integer, String> copy = new TreeMap<>(view);   // independent snapshot
         copy.put(36, "z");
         map.remove(20);
-        System.out.println("copy:      " + copy);  // still has 20, has 36
-        System.out.println("map:       " + map);   // no 36
+        System.out.println("copy: " + copy);     // still has 20, has 36
+        System.out.println("map:  " + map);      // no 36
 
-        try {
-            view.put(50, "out");               // outside [20, 40)
-        } catch (IllegalArgumentException e) {
-            System.out.println("put(50) on the view: " + e.getMessage());
-        }
+        // view.put(50, "out");  // would throw IllegalArgumentException: key out of range
     }
 }
 ```
 
 ```output
-view:      {20=b, 30=c}
-map:       {10=a, 20=b, 25=x, 30=c, 40=d}
-view:      {20=b, 25=x, 30=c, 35=y}
-copy:      {20=b, 25=x, 30=c, 35=y, 36=z}
-map:       {10=a, 25=x, 30=c, 35=y, 40=d}
-put(50) on the view: key out of range
+view: {20=b, 30=c}
+map:  {10=a, 20=b, 25=x, 30=c, 40=d}
+view: {20=b, 25=x, 30=c, 35=y}
+copy: {20=b, 25=x, 30=c, 35=y, 36=z}
+map:  {10=a, 25=x, 30=c, 35=y, 40=d}
 ```
 
 | | Live view (`subMap`, `headMap`, `tailMap`, `descendingMap`) | Copy (`new TreeMap<>(...)`) |
