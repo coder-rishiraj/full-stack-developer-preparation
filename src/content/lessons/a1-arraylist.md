@@ -845,7 +845,12 @@ map:  {10=a, 25=x, 30=c, 35=y, 40=d}
 
 Three small points that trip people up:
 
-- **The variable type is `NavigableMap`**, because the view is not a `TreeMap` object — it is some internal class that implements the `NavigableMap` interface. Whether you get a view or a copy depends on the method or constructor you call, not on the type you declare.
+- **Why is the view declared as `NavigableMap`, not `TreeMap`?** Separate two things: the *object* Java gives you, and the *variable type* you hold it in.
+  - `new TreeMap<>()` gives you a real `TreeMap` object.
+  - `map.subMap(...)` gives you a *different* kind of object — a small "window" object that Java creates internally. It is **not** a `TreeMap`, so `TreeMap<Integer, String> view = map.subMap(10, 30);` does not compile.
+  - What the two objects share is the **`NavigableMap` interface** — a list of methods (`get`, `put`, `floorKey`, `headMap`, …) that both promise to support. So `NavigableMap` is the type that fits both, and it is the return type `subMap` declares.
+
+  Think of `NavigableMap` as a job description and `TreeMap` and the window object as two people who can both do that job. The variable type only says *which methods you may call*. It does **not** decide view versus copy — the call on the right-hand side does: `map.subMap(...)` always gives a connected view, and `new TreeMap<>(...)` always gives a separate copy.
 - **A copy is shallow.** `new TreeMap<>(map)` copies the entries, but if the values are objects such as `List<String>`, both maps point to the *same* lists. Changing a list through one map shows up in the other.
 - **`TreeSet` has the same pairs:** `headSet`, `tailSet`, `subSet`, `descendingSet` return views, and `new TreeSet<>(set)` makes a copy. The default boundaries match the map versions: head excludes, tail includes, sub includes the start and excludes the end; the `(from, true/false, to, true/false)` overloads let you choose.
 
