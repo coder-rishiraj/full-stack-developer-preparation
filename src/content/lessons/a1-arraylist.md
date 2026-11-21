@@ -1042,7 +1042,84 @@ A **queue** adds at the back and removes from the front, like a line at a shop. 
 
 ### How ArrayDeque works
 
-`ArrayDeque` stores elements in a **circular array**: an array plus a `head` index and a `tail` index. Adding at the back writes at `tail` and advances it; adding at the front moves `head` one step back. When an index runs off one end of the array it wraps around to the other end, so neither operation ever shifts elements. When the array fills up, it is replaced with a larger one and the elements are copied, giving amortized O(1) per operation, as with `ArrayList`. There is no efficient `get(i)`; if you need indexing, you need a list.
+`ArrayDeque` stores elements in a **circular array**. The array is still an ordinary row of slots; "circular" means that moving past its last index takes you back to index `0`. Two indexes track the ends:
+
+- **`head`** points to the first element, when the deque is nonempty.
+- **`tail`** points to the next insertion slot at the back, **not** the last element.
+
+#### Move the indexes, not the elements
+
+Imagine six slots, initially empty with `head = tail = 0`. After `addLast(10)`, `addLast(20)` and `addLast(30)`:
+
+```text
+index       0    1    2    3    4    5
+array     [10] [20] [30] [ .] [ .] [ .]
+head = 0, tail = 3
+front -> 10, 20, 30 <- back
+```
+
+Here `.` means an empty slot. Calling `removeFirst()` twice removes `10` and `20`, clears their slots, and advances `head`:
+
+```text
+index       0    1    2    3    4    5
+array     [ .] [ .] [30] [ .] [ .] [ .]
+head = 2, tail = 3
+front -> 30 <- back
+```
+
+`30` stays at index `2`. Unlike `ArrayList.remove(0)`, removing the front does **not shift the remaining elements**.
+
+#### Wrap around to reuse empty slots
+
+Continue by adding `40`, `50`, `60` and `70` at the back:
+
+| Operation | Slot written | `head` after | `tail` after |
+|---|---|---|---|
+| `addLast(40)` | 3 | 2 | 4 |
+| `addLast(50)` | 4 | 2 | 5 |
+| `addLast(60)` | 5 | 2 | 0 |
+| `addLast(70)` | 0 | 2 | 1 |
+
+```text
+index       0    1    2    3    4    5
+array     [70] [ .] [30] [40] [50] [60]
+head = 2, tail = 1
+front -> 30, 40, 50, 60, 70 <- back
+```
+
+The logical order starts at `head` and wraps: indexes `2, 3, 4, 5, 0`. The freed slot at index `0` is reused without moving the other elements. **`tail < head` does not mean the deque is empty.**
+
+#### What each end operation changes
+
+For an array of length `L`, think of moving forward as `(i + 1) % L` and backward as `(i - 1 + L) % L`. For example, moving backward from index `0` in six slots lands at index `5`.
+
+| Operation | Steps, excluding any resize |
+|---|---|
+| `addLast(x)` | Write `x` at `tail`, then move `tail` forward. |
+| `addFirst(x)` | Move `head` backward, then write `x` there. |
+| `removeFirst()` | Read and clear the slot at `head`, then move `head` forward. |
+| `removeLast()` | Move `tail` backward, then read and clear that slot. |
+
+Removal here assumes a nonempty deque. Clearing a removed slot releases the array's reference to the object so it is not kept alive unnecessarily.
+
+> [!NOTE] A model, not a fixed Java layout
+> The six-slot array and modulo formulas illustrate circular indexing; they are not a promised capacity or a copy of JDK source. OpenJDK 21 normally leaves an empty slot at `tail` and grows immediately if an insertion makes `tail` meet `head`. Outside that temporary growth state, `head == tail` means empty. See the [OpenJDK implementation](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/java.base/share/classes/java/util/ArrayDeque.java).
+
+#### Resizing and the cost of operations
+
+When more space is needed, a larger array is allocated and elements are copied while preserving deque order. One growing insertion costs **O(n)**, but growth is occasional, so insertion at **either** end is **O(1) amortized**. Removing or peeking at either end is O(1).
+
+| Operation | `ArrayDeque` | `ArrayList` |
+|---|---|---|
+| Add at back | O(1) amortized | O(1) amortized |
+| Add at front | O(1) amortized | O(n) |
+| Remove at front | O(1) | O(n) |
+| Remove at back | O(1) | O(1) |
+| Access by index | No `get(i)` API | O(1) |
+
+The missing `get(i)` is an **API choice**, not a limitation of circular arrays: a ring can calculate an element's physical index, but Java's `ArrayDeque` exposes end operations rather than indexed access. Use `ArrayList` when you need indexing. Searching with `contains` or removing by value still takes O(n), as noted in the [Java API documentation](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayDeque.html).
+
+**Remember:** `head` marks the front, `tail` marks the next back insertion, indexes wrap, and ordinary end operations move indexes instead of shifting elements.
 
 ### The method names
 
