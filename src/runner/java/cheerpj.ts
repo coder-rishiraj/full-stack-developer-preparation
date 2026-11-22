@@ -78,6 +78,14 @@ export function jvmIsWarm(): boolean {
 }
 
 /**
+ * Starts the worker, and with it the JVM, in the background. The site calls this as it opens
+ * (src/main.tsx), so the first Run is instant. Safe to call more than once.
+ */
+export function warmJvm(): void {
+  ensureFrame().catch(() => {})
+}
+
+/**
  * Compiles `files` with javac and runs `mainClass` with `input` as standard input.
  * `onPhase('starting')` is reported while the JVM starts for the first time.
  */

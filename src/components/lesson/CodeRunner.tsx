@@ -122,7 +122,7 @@ export function CodeRunner({ runnable, mode = { kind: 'precompiled' } }: { runna
       <p className="cd-run-note">
         {runnable.hint} Edit it and run again (⌘/Ctrl + Enter).{' '}
         {mode.kind === 'compile'
-          ? 'Your edited code is compiled with javac and run on Java 21 (the first run starts Java, which can take a minute).'
+          ? 'Your edited code is compiled with javac and run on Java 21 (Java starts in the background when the site opens).'
           : 'This exact code runs in your browser, compiled to JavaScript ahead of time.'}
         {mode.kind === 'compile' && <JvmCredit />}
       </p>
@@ -238,7 +238,7 @@ export function LessonRun({
         </button>
         <span className="cd-run-note">
           {mode.kind === 'compile'
-            ? 'Compiles this code with javac and runs it on Java 21 (the first run starts Java, which can take a minute).'
+            ? 'Compiles this code with javac and runs it on Java 21 (Java starts in the background when the site opens).'
             : 'Runs this program in your browser and shows what it prints.'}
           {mode.kind === 'compile' && <JvmCredit />}
         </span>
