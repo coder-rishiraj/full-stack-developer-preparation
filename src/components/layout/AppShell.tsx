@@ -7,6 +7,7 @@ import { VerifyEmailBanner } from './VerifyEmailBanner'
 import { useAuthStore } from '@/stores/auth-store'
 import { useUserStore } from '@/stores/user-store'
 import { applyAppearance } from '@/lib/appearance'
+import { useLastLocation } from '@/hooks/useLastLocation'
 import { THEMES } from '@/lib/import-export'
 import type { ThemeName } from '@/domain/types'
 
@@ -25,6 +26,7 @@ export function AppShell() {
   )
 
   const initAuth = useAuthStore((s) => s.init)
+  useLastLocation(hydrated)
 
   useEffect(() => {
     initAuth()

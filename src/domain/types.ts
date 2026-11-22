@@ -329,6 +329,18 @@ export type UserState = {
     learning?: string
     upNext?: string
   }
+  /** Where the reader last was; reopened when the site is opened again. */
+  lastLocation?: LastLocation
+}
+
+export type LastLocation = {
+  /** Route path with any query, e.g. `/topics/a1-arraylist/study`. */
+  path: string
+  /** Id of the heading the reader was at, when the page has headings. */
+  section?: string
+  /** Scroll offset of the main content, for pages without headings. */
+  scrollTop?: number
+  at: string
 }
 
 export type TrackInfo = {

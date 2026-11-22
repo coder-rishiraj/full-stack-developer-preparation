@@ -1,5 +1,6 @@
 import type {
   CustomTopic,
+  LastLocation,
   LearningPrefs,
   ReadingPrefs,
   RevisionSlot,
@@ -224,5 +225,17 @@ export function importUserState(json: string): UserState {
     topicOverlays,
     customTopics,
     currentFocus: state.currentFocus ?? {},
+    lastLocation: sanitizeLastLocation(state.lastLocation),
+  }
+}
+
+export function sanitizeLastLocation(raw: unknown): LastLocation | undefined {
+  const r = raw as Partial<LastLocation> | null | undefined
+  if (!r || typeof r.path !== 'string' || !r.path.startsWith('/') || r.path.startsWith('//')) return undefined
+  return {
+    path: r.path,
+    section: typeof r.section === 'string' && r.section ? r.section : undefined,
+    scrollTop: typeof r.scrollTop === 'number' && r.scrollTop > 0 ? Math.round(r.scrollTop) : undefined,
+    at: typeof r.at === 'string' ? r.at : new Date(0).toISOString(),
   }
 }

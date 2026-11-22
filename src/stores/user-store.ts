@@ -5,6 +5,7 @@ import {
   EMPTY_USER_STATE,
   exportUserState,
   importUserState,
+  sanitizeLastLocation,
   sanitizeLearning,
   sanitizeReading,
   sanitizeTheme,
@@ -23,6 +24,7 @@ import type {
   Confidence,
   CustomTopic,
   DsaStatus,
+  LastLocation,
   OverlayListField,
   StudyStatus,
   TopicOverlay,
@@ -37,6 +39,8 @@ type UserStore = UserState & {
   setLearning: (patch: Partial<UserState['learning']>) => void
   /** Records a lesson visit for "Continue learning" and recently visited lists. */
   recordVisit: (topicId: string) => void
+  /** Remembers the page and section the reader is on, to reopen it next time. */
+  setLastLocation: (location: Omit<LastLocation, 'at'>) => void
   toggleCapstoneTask: (key: string) => void
   /** Marks an untouched topic as "learning" without creating a revision schedule. */
   startLearning: (topicId: string) => void
@@ -81,6 +85,7 @@ const ACTION_KEYS = new Set([
   'setReading',
   'setLearning',
   'recordVisit',
+  'setLastLocation',
   'startLearning',
   'toggleCapstoneTask',
   'setInterviewDate',
@@ -155,6 +160,7 @@ export function normalizeUserState(loaded: Partial<UserState> | null | undefined
     topicOverlays: loaded.topicOverlays ?? {},
     customTopics,
     currentFocus: loaded.currentFocus ?? {},
+    lastLocation: sanitizeLastLocation(loaded.lastLocation),
   }
 }
 
@@ -271,6 +277,13 @@ export const useUserStore = create<UserStore>((set, get) => ({
     const prev = get().recentTopics
     if (prev[0] === topicId) return
     set({ recentTopics: [topicId, ...prev.filter((id) => id !== topicId)].slice(0, 20) })
+    schedulePersist(get)
+  },
+
+  setLastLocation: ({ path, section, scrollTop }) => {
+    const prev = get().lastLocation
+    if (prev && prev.path === path && prev.section === section && prev.scrollTop === scrollTop) return
+    set({ lastLocation: { path, section, scrollTop, at: new Date().toISOString() } })
     schedulePersist(get)
   },
 
