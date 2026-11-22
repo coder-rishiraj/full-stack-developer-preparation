@@ -1278,13 +1278,16 @@ An `ArrayDeque` returns elements in the order they arrived. A `PriorityQueue` re
 
 ### How a binary heap works
 
-A **binary heap** is a complete binary tree — every level full except possibly the last, which fills from the left — that satisfies the **heap property**: every parent is ≤ its children (for a min-heap). The root is therefore the minimum. Because the tree is complete, it is stored in a plain array with no pointers: the children of index `i` are at `2i + 1` and `2i + 2`, and its parent is at `(i − 1) / 2`.
+There are **two views of the same structure**: a tree that makes the ordering easy to understand, and an array that stores the elements. Java does not need to maintain a separate tree of nodes alongside the array.
 
-- **`offer(x)`** places `x` in the next free slot at the bottom and **sifts it up**: while it is smaller than its parent, swap them. At most one swap per level.
-- **`poll()`** removes the root, moves the last element into the root's place and **sifts it down**: while it is larger than its smaller child, swap them.
-- **`peek()`** reads index 0.
+#### Two rules: complete shape and heap order
 
-A complete tree with `n` nodes has height about log₂ n, so sifting costs O(log n).
+A **binary tree** gives each node at most two children. A **binary heap** adds two requirements:
+
+1. **Complete shape:** every level is full except possibly the last, and the last fills from left to right, with no gaps.
+2. **Heap order:** in a **min-heap**, every parent is less than or equal to each of its children. Equal values are allowed.
+
+Consider `[1, 2, 4, 5, 3]`. Reading the array level by level gives this tree:
 
 ```mermaid title="A min-heap and the array that stores it: [1, 2, 4, 5, 3]"
 flowchart TB
@@ -1293,6 +1296,109 @@ flowchart TB
     B --> D["index 3: 5"]
     B --> E["index 4: 3"]
 ```
+
+This is a valid min-heap: `1 <= 2`, `1 <= 4`, `2 <= 5` and `2 <= 3`. The root must be the minimum because following any path down the tree never decreases the value.
+
+**A heap is not a sorted array or a binary search tree.** Siblings have no required order: `5` can be to the left of `3`. Nor must everything in the left subtree be smaller than everything on the right. The heap only compares ancestors with descendants.
+
+The shape rule is separate from the ordering rule. In the diagram, the next node must go at index `5`, the left child of `4`. Putting it at index `6` while leaving `5` empty would break completeness, even if all parent-child comparisons were correct. Filling without gaps lets the array represent the tree without left/right child pointers.
+
+#### From array indexes to tree positions
+
+Only the first `n` slots contain heap elements; the backing array may have extra unused capacity. With **zero-based indexes**, these formulas locate relatives:
+
+| Relationship to index `i` | Formula | When it exists |
+|---|---|---|
+| Left child | `2 * i + 1` | Result is less than `n` |
+| Right child | `2 * i + 2` | Result is less than `n` |
+| Parent | `(i - 1) / 2`, using integer division | `i > 0`; the root has no parent |
+
+For index `1` (value `2`), the left child is index `3` (value `5`), the right child is index `4` (value `3`), and the parent is index `0` (value `1`). For index `2` (value `4`), both child indexes are outside our five-element heap, so it is a **leaf**.
+
+#### Insertion: append, then sift up
+
+Start with `[1, 2, 4, 5, 3]` and call `offer(0)`. Appending at index `5` preserves the complete shape, but `0` is smaller than its parent `4`, so the heap order needs repair.
+
+| Step | Comparison or action | Array after the step |
+|---|---|---|
+| Append | Put `0` in the next slot, index `5`. | `[1, 2, 4, 5, 3, 0]` |
+| Move up once | Parent of `5` is `(5 - 1) / 2 = 2`. Since `0 < 4`, swap indexes `5` and `2`. | `[1, 2, 0, 5, 3, 4]` |
+| Move up again | Parent of `2` is `(2 - 1) / 2 = 0`. Since `0 < 1`, swap indexes `2` and `0`. | `[0, 2, 1, 5, 3, 4]` |
+| Stop | `0` has reached the root. | `[0, 2, 1, 5, 3, 4]` |
+
+```text
+After appending 0       After the first swap     After the second swap
+        1                       1                        0
+       / \                     / \                      / \
+      2   4                   2   0                    2   1
+     / \ /                   / \ /                    / \ /
+    5  3 0                  5  3 4                   5  3 4
+```
+
+This is **sift up**, also called bubble up. Continue only while the inserted value is smaller than its parent; stop at the root or when the parent is smaller than or equal to it. If we had inserted `6` instead, its parent `4` would already be smaller, so no swaps would be needed.
+
+Only the new element's path to the root needs checking. Everything outside that path was already a valid heap, and swapping with a larger parent repairs one level at a time.
+
+#### Removal: replace the root, then sift down
+
+Now call `poll()` on `[0, 2, 1, 5, 3, 4]`. The answer is `0`, but simply deleting index `0` would leave a gap. Shifting every element left would take O(n) and would not necessarily restore heap order.
+
+Instead, save the root to return, take the **last element** (`4`), shorten the heap by one slot, and put `4` at the root. Removing the last slot preserves the complete shape; moving its value to the root leaves just one downward path to repair.
+
+| Step | Comparison or action | Array after the step |
+|---|---|---|
+| Replace root | Save `0`; move the last value `4` to index `0` and remove its old slot. | `[4, 2, 1, 5, 3]` |
+| Choose a child | Root's children are `2` and `1`. The smaller child is `1` at index `2`. | `[4, 2, 1, 5, 3]` |
+| Move down | Since `4 > 1`, swap indexes `0` and `2`. | `[1, 2, 4, 5, 3]` |
+| Stop | Index `2` has no children in this five-element heap. Return the saved `0`. | `[1, 2, 4, 5, 3]` |
+
+```text
+After replacing the root       After sifting down
+           4                            1
+          / \                          / \
+         2   1                        2   4
+        / \                          / \
+       5   3                        5   3
+```
+
+**Why choose the smaller child?** Swapping `4` with `2` instead would leave `2` above `1`, still breaking the min-heap rule. Promoting the smaller child makes it no larger than either the displaced value or its sibling. If the children are equal, either can be chosen.
+
+This is **sift down**. In a larger heap, repeat at the displaced value's new position. Stop at a leaf, or when the value is no larger than its smaller child (and therefore no larger than either child). If there is only a left child, compare against that child alone.
+
+#### Peek and empty heaps
+
+`peek()` reads the root without changing anything. For `[1, 2, 4, 5, 3]`, it returns `1`. `poll()` would return the same `1`, but remove it and repair the heap.
+
+On an empty Java `PriorityQueue`, both methods return `null`. With one element, `poll()` removes it and leaves an empty heap; there is nothing to sift. These are the public [PriorityQueue API contracts](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html).
+
+#### Why the work is logarithmic
+
+A complete tree with `n > 0` nodes has `floor(log2(n))` edges on its longest root-to-leaf path. A heap of 1,000 elements has 10 levels, so a sift travels at most 9 edges, not through all 1,000 elements. Each step makes only a constant number of comparisons.
+
+| Operation | Work required | Time |
+|---|---|---|
+| `offer(x)` | Follow one upward path. | O(log n) for sifting |
+| `poll()` | Follow one downward path. | O(log n) |
+| `peek()` | Read the root. | O(1) |
+
+> [!NOTE] Sifting versus array growth
+> The walkthrough uses swaps to explain the algorithm. OpenJDK 21 saves the moving value, shifts parents or children along the path, then writes that value into its final slot. An insertion that grows the backing array also copies O(n) elements; including occasional growth, insertion is O(log n) amortized, with an O(n) worst-case resizing call. See the [OpenJDK implementation](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/java.base/share/classes/java/util/PriorityQueue.java).
+
+```quiz
+Q: Start with the min-heap [2, 5, 3, 8, 7]. After offer(1), which array results from appending and sifting up?
+- [ ] [1, 2, 3, 8, 7, 5]
+- [ ] [2, 1, 3, 8, 7, 5]
+- [x] [1, 5, 2, 8, 7, 3]
+> Append 1 at index 5: [2, 5, 3, 8, 7, 1]. Swap with its parent 3 at index 2: [2, 5, 1, 8, 7, 3]. Then swap with 2 at index 0: [1, 5, 2, 8, 7, 3]. The first option is a valid heap, but is not the result of this insertion path; the second violates heap order because 2 is above 1.
+
+Q: When sifting a value down in a min-heap, which child should it be compared with?
+- [ ] Always the left child
+- [x] The smaller existing child
+- [ ] The larger existing child
+> Promoting the smaller child preserves the order with its sibling. If the current value is already no larger than that smaller child, it is no larger than either child and sifting can stop.
+```
+
+**Remember:** the complete shape determines where elements go; heap order determines whether they move. `offer` appends and sifts up, `poll` replaces the root with the last element and sifts down, and `peek` reads the root.
 
 ### Using it
 
@@ -1335,6 +1441,159 @@ Printing the heap shows its internal array, `[1, 2, 4, 5, 3]` — the root is th
 
 `null` elements are not allowed. Elements that compare equal come out in an unspecified order, so add a tie-breaker to the comparator if the problem cares.
 
+### Heapify: why building a heap takes O(n) {#heapify-why-building-a-heap-takes-on}
+
+The O(n) constructor row describes **bottom-up heap construction**, often called **heapify**: take all the values at once and rearrange them into a valid heap. It does **not** insert each value with `offer`. Some explanations also use "heapify" for a single sift-down; here it means building the entire heap.
+
+The key distinction is **how far each node can move**. A single sift-down can cost O(log n), but only nodes near the root have that much room below them. Most nodes are near the bottom and need little or no work.
+
+#### Start at the last parent and work backwards
+
+An unordered array already has the complete-tree **shape**. Only the parent-child **order** needs fixing. Leaves are already valid one-element heaps, so skip them and process the parents from right to left:
+
+```text
+last parent = n / 2 - 1       (integer division)
+process indexes: last parent, ..., 2, 1, 0
+at each index: sift down until that subtree is a heap
+```
+
+A node has a child only if `2 * i + 1 < n`, which gives the last parent index `n / 2 - 1`. For `n = 5`, this is `1`; indexes `2`, `3` and `4` are leaves. Empty and single-element arrays have no parents to process.
+
+**Why bottom-up?** Sift-down assumes that the child subtrees are already heaps. Processing larger indexes first guarantees this: leaves need no repair, then their parents become heap roots, then their parents, until the whole tree is a heap. Later operations may move values through these subtrees, but sift-down preserves their heap order. Starting at the root would not give this guarantee.
+
+#### Trace: build a min-heap from [9, 5, 6, 2, 3]
+
+```text
+Before heapify             After heapify
+       9                         2
+      / \                       / \
+     5   6                     3   6
+    / \                       / \
+   2   3                     5   9
+```
+
+| Current operation | Reason | Array after the step |
+|---|---|---|
+| Sift down index `1` (value `5`) | Children are `2` and `3`; swap with `2`. The displaced `5` reaches a leaf. | `[9, 2, 6, 5, 3]` |
+| Sift down index `0` (value `9`) | Children are `2` and `6`; swap with `2`. | `[2, 9, 6, 5, 3]` |
+| Continue that same sift-down at index `1` | `9` now has children `5` and `3`; swap with `3`. | `[2, 3, 6, 5, 9]` |
+| Stop | `9` is at a leaf, and every parent is no larger than its children. | `[2, 3, 6, 5, 9]` |
+
+There were **two sift-down calls**, not five, and only **three swaps**. The final array is a heap, not a sorted array: `6` appearing before `5` is fine.
+
+#### Why multiplying n by log n overestimates the work
+
+The tempting argument is "there are O(n) calls and each costs at most O(log n), so total O(n log n)." This is a **valid but loose upper bound**, not the tight bound. It charges every parent for a full-height journey even when that parent is only one level above a leaf.
+
+A node's **height** is the maximum number of edges below it, not its depth from the root. Sift-down costs O(height + 1), including its final check. For an intuitive count, consider a full tree with **15 nodes**:
+
+| Position | Nodes | Maximum downward steps per node | Total possible downward steps |
+|---|---|---|---|
+| Leaves, height `0` | 8 | 0 | 0 |
+| Height `1` | 4 | 1 | 4 |
+| Height `2` | 2 | 2 | 4 |
+| Root, height `3` | 1 | 3 | 3 |
+| **Total** | **15** | | **11** |
+
+Only the root can travel three steps. Charging each of the seven parents three steps would count 21 steps, but their actual combined allowance is only 11. Each step uses a constant number of comparisons and assignments; steps are not the same as individual machine instructions.
+
+#### The geometric-series argument
+
+For larger complete trees, roughly half the nodes are leaves, a quarter have height one, an eighth have height two, and so on. Ignoring rounding just to see the pattern, the work from downward movement looks like:
+
+```text
+(n / 4) * 1 + (n / 8) * 2 + (n / 16) * 3 + ...
+= n * (1/4 + 2/8 + 3/16 + ...)
+```
+
+The parenthesized series sums to a constant (1), not to log n. The number of nodes halves each time we allow one more level of movement, so the many short paths dominate the few long ones.
+
+**A bound that also handles an incomplete last level:** count the first downward step of every call, then the second, then the third. At most `floor(n / 2)` nodes have height at least one, at most `floor(n / 4)` have height at least two, and at most `floor(n / 8)` have height at least three. In one-based indexing, a node at position `j` has a descendant `h` levels below only if its leftmost such descendant, at `j * 2^h`, fits within `n`; that is where these counts come from.
+
+```text
+Total possible downward steps
+<= floor(n / 2) + floor(n / 4) + floor(n / 8) + ...
+<  n * (1/2 + 1/4 + 1/8 + ...)
+=  n
+```
+
+Add O(n) constant overhead for visiting the parents, and the whole build is **O(n)**. The standard bottom-up loop visits `floor(n / 2)` parents even when no swaps are needed, so its running time is more precisely **Theta(n)**, assuming comparisons take O(1).
+
+#### Runnable Java: in-place bottom-up heapify
+
+This version uses swaps to make the movement explicit. It changes the supplied array; it does not allocate a second array or recurse.
+
+```java title="HeapifyDemo.java"
+import java.util.Arrays;
+
+public class HeapifyDemo {
+    static void heapify(int[] arr) {
+        for (int i = arr.length / 2 - 1; i >= 0; i--) {
+            siftDown(arr, i, arr.length);
+        }
+    }
+
+    static void siftDown(int[] arr, int i, int n) {
+        // Compute child indexes only for non-leaf nodes.
+        while (i < n / 2) {
+            int left = 2 * i + 1;
+            int right = left + 1;
+            int smaller = left;
+            if (right < n && arr[right] < arr[left]) {
+                smaller = right;
+            }
+            if (arr[i] <= arr[smaller]) break;
+
+            int temp = arr[i];
+            arr[i] = arr[smaller];
+            arr[smaller] = temp;
+            i = smaller;
+        }
+    }
+
+    public static void main(String[] args) {
+        int[] arr = {9, 5, 6, 2, 3};
+        heapify(arr);
+        System.out.println(Arrays.toString(arr));
+    }
+}
+```
+
+```output
+[2, 3, 6, 5, 9]
+```
+
+Empty arrays, singletons, duplicates and negative values need no special branches. This iterative implementation uses **O(1) auxiliary space** beyond the existing array. To build a max-heap, choose the larger child and stop when the parent is greater than or equal to it; the time analysis is unchanged.
+
+#### Constructor versus repeated insertion
+
+| Build method | How it works | Total build time |
+|---|---|---|
+| Repeated `offer(x)` into an empty queue | Each new leaf may sift up to the root. | O(n log n) worst case |
+| Bottom-up heapify | Existing parents sift down; most have short paths. | O(n) |
+
+For a min-heap, inserting values in descending order makes every new value rise to the root, giving the repeated-insertion worst case. Bottom-up construction starts with all values already in the array and repairs short subtrees first. **Having a loop inside a loop does not automatically make this O(n log n); the inner-loop limits vary by node.**
+
+For an ordinary collection such as `List.of(9, 5, 6, 2, 3)`, `new PriorityQueue<>(collection)` copies the values into its own storage and performs this bottom-up construction. Copying O(n) plus heapifying O(n) is still O(n). OpenJDK can skip the repair when copying certain already-ordered inputs, such as another standard `PriorityQueue`; it still copies their elements. See the [OpenJDK constructor and heapify implementation](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/java.base/share/classes/java/util/PriorityQueue.java).
+
+The Java constructor needs **O(n) storage for the new queue**, unlike the O(1) extra space of our in-place array algorithm. Building in O(n) also does not make sorting O(n): polling all `n` values afterwards costs O(n log n) overall.
+
+```quiz
+Q: Why does bottom-up heap construction take O(n), even though one sift-down can take O(log n)?
+- [ ] Every sift-down is always O(1)
+- [x] Most nodes have small heights, so the total length of all sift-down paths is O(n)
+- [ ] Heapify sorts the array before building the heap
+> The root may travel O(log n) levels, but roughly half the nodes are leaves and roughly a quarter can travel only one level. Summing the actual height limits gives linear work. Heapify restores parent-child order, not full sorted order.
+
+Q: Why start at n / 2 - 1 and process indexes backwards?
+- [x] Leaves are already heaps, and each parent's child subtrees must be heaps before it is sifted down
+- [ ] This visits only the root
+- [ ] Array indexes must always be processed backwards
+> n / 2 - 1 is the last parent. Larger indexes represent leaves or already-processed descendant subtrees. Sifting down the parent then makes the entire subtree rooted there a heap.
+```
+
+**Interview summary:** start at `n / 2 - 1`, sift each parent down, and move backwards to the root. Most nodes are near the bottom, so the combined downward travel is linear. Bottom-up heapify is O(n) time and, when iterative and in place, O(1) auxiliary space. For the full heap implementation, see [[a7-min-heap]].
+
 ### Worked example: top `k` frequent elements
 
 *Return the `k` most frequent values.* Sorting all distinct values by frequency is O(m log m) for `m` distinct values. When `k` is small there is a better idea: keep a **min-heap of size `k`** ordered by frequency. Its root is the *weakest* of the current top `k`. Offer each candidate; whenever the heap grows to `k + 1`, poll the root, discarding the weakest. What survives is the top `k`.
@@ -1376,19 +1635,73 @@ Counting is O(n). Each of the `m` heap operations costs O(log k) because the hea
 
 Dijkstra's algorithm repeatedly takes the unvisited node with the smallest known distance. When it finds a shorter path to a node already in the heap, a textbook heap would *decrease* that entry's key. `PriorityQueue` has no efficient way to do that — `remove(x)` is O(n). The standard workaround is **lazy deletion**: push a new `{node, distance}` pair and leave the old one in place. When a pair is polled, skip it if its distance no longer matches the best known distance.
 
-```java
-PriorityQueue<long[]> pq = new PriorityQueue<>(Comparator.comparingLong(p -> p[1]));
-pq.offer(new long[]{src, 0});
-while (!pq.isEmpty()) {
-    long[] cur = pq.poll();
-    int u = (int) cur[0];
-    if (cur[1] != dist[u]) continue;   // stale entry: a shorter path was found later
-    // relax each edge u -> v with weight w:
-    //   if (dist[u] + w < dist[v]) { dist[v] = dist[u] + w; pq.offer(new long[]{v, dist[v]}); }
+This complete example uses a **directed graph with non-negative edge weights**. Each input edge is `{from, to, weight}`; vertex IDs run from `0` to `n - 1`. Distances use `long`, and an unreachable vertex keeps `Long.MAX_VALUE`.
+
+```java title="DijkstraDemo.java"
+import java.util.*;
+
+public class DijkstraDemo {
+    static long[] shortestPaths(int n, int[][] edges, int src) {
+        List<List<int[]>> graph = new ArrayList<>();
+        for (int i = 0; i < n; i++) graph.add(new ArrayList<>());
+        for (int[] edge : edges) {
+            if (edge[2] < 0) {
+                throw new IllegalArgumentException("Dijkstra requires non-negative weights");
+            }
+            graph.get(edge[0]).add(new int[]{edge[1], edge[2]});
+        }
+
+        long[] dist = new long[n];
+        Arrays.fill(dist, Long.MAX_VALUE);
+        dist[src] = 0;
+
+        // Each heap entry is a snapshot: {vertex, distance when offered}.
+        PriorityQueue<long[]> pq = new PriorityQueue<>(Comparator.comparingLong(p -> p[1]));
+        pq.offer(new long[]{src, 0});
+        while (!pq.isEmpty()) {
+            long[] cur = pq.poll();
+            int u = (int) cur[0];
+            if (cur[1] != dist[u]) continue;   // a shorter path replaced this entry
+
+            for (int[] edge : graph.get(u)) {
+                int v = edge[0];
+                long candidate = cur[1] + edge[1];
+                if (candidate < dist[v]) {
+                    dist[v] = candidate;
+                    pq.offer(new long[]{v, candidate});
+                }
+            }
+        }
+        return dist;
+    }
+
+    public static void main(String[] args) {
+        int[][] edges = {
+            {0, 1, 10}, {0, 2, 1}, {2, 1, 2},
+            {1, 3, 1}, {2, 3, 8}, {3, 4, 3}
+        };
+        int src = 0;
+        long[] dist = shortestPaths(6, edges, src);   // vertex 5 is unreachable
+        for (int v = 0; v < dist.length; v++) {
+            String distance = dist[v] == Long.MAX_VALUE ? "unreachable" : Long.toString(dist[v]);
+            System.out.println(src + " -> " + v + ": " + distance);
+        }
+    }
 }
 ```
 
-The heap can hold up to one entry per edge, so the running time is O(E log E), which is O(E log V). The full algorithm is in [[a8-dijkstra-priority-queue]]. The same heap merges `k` sorted lists: hold the current head of each list, poll the smallest, and offer that list's next element, for O(N log k) over `N` total elements — see [[a7-k-way-merge]]. Two heaps — a max-heap for the lower half and a min-heap for the upper half — maintain a running median ([[a7-running-median]]).
+```output
+0 -> 0: 0
+0 -> 1: 3
+0 -> 2: 1
+0 -> 3: 4
+0 -> 4: 7
+0 -> 5: unreachable
+```
+
+Vertex `1` first enters the heap with distance `10`. Processing vertex `2` discovers the shorter path `0 -> 2 -> 1`, with distance `3`, so a new `{1, 3}` entry is added. The old `{1, 10}` stays in the heap until it is polled and skipped because `10 != dist[1]`. Never change the distance inside an already-enqueued entry: the heap would not automatically reorder it. The strict `candidate < dist[v]` check also prevents equal-distance paths and zero-weight cycles from repeatedly adding entries.
+
+There are at most O(E) successful relaxations, plus the initial source entry. Including graph construction and distance initialization, the time is O(V + E log(E + 1)) and space is O(V + E). For a simple graph, `E <= V * V`, giving the familiar O((V + E) log V) bound. The full algorithm is in [[a8-dijkstra-priority-queue]]. The same heap merges `k` sorted lists: hold the current head of each list, poll the smallest, and offer that list's next element, for O(N log k) over `N` total elements — see [[a7-k-way-merge]]. Two heaps — a max-heap for the lower half and a min-heap for the upper half — maintain a running median ([[a7-running-median]]).
 
 ## Choosing the right collection
 

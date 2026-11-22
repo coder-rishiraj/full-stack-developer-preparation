@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest'
 import { TOPICS, getTopicMeta } from '@/content/taxonomy'
 import { checkLesson } from '@/content/lessons/validate'
 import { extractSection, parseLesson } from '@/lib/lesson-markdown'
+import { mainClassOf } from '@/runner/java/prepare'
 
 const sources = import.meta.glob<string>('../content/lessons/*.md', { query: '?raw', import: 'default', eager: true })
 const SOURCE_BY_FILE = Object.fromEntries(
@@ -76,6 +77,16 @@ Q: Pick one
 })
 
 describe('lessons', () => {
+  test('the PriorityQueue Dijkstra example is a complete runnable program with expected output', () => {
+    const lesson = parseLesson(SOURCE_BY_FILE['a1-arraylist.md'])
+    const section = extractSection(lesson.blocks, 'dijkstra-without-decrease-key')
+    const code = section?.find((block) => block.type === 'code' && block.language === 'java')
+    expect(code?.type).toBe('code')
+    if (code?.type !== 'code') throw new Error('Missing Dijkstra Java example')
+    expect(mainClassOf(code.code)).toBe('DijkstraDemo')
+    expect(code.output).toBe('0 -> 0: 0\n0 -> 1: 3\n0 -> 2: 1\n0 -> 3: 4\n0 -> 4: 7\n0 -> 5: unreachable')
+  })
+
   test('lesson directory is readable', () => {
     expect(Array.isArray(files)).toBe(true)
   })
