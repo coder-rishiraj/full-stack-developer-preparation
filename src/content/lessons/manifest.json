@@ -24,7 +24,7 @@
   "summary": "Sorting, TreeMap, TreeSet and PriorityQueue all depend on one question — which of two objects comes first? You will learn how Java's Comparable and Comparator answer it, how to write comparisons that are correct for every input, and why a wrong comparator silently breaks sorts, trees and heaps.",
   "difficulty": "beginner",
   "minutes": 40,
-  "words": 3378,
+  "words": 3396,
   "concepts": []
  },
  "a1-custom-classes": {

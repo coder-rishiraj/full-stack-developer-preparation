@@ -152,10 +152,32 @@ Read the first comparator as a sentence: "compare by `a[0]`, then by `a[1]`". Th
 When the logic is easier to say in code than in a chain, write the lambda directly. This sorts points by `x` descending, then `y` ascending:
 
 ```java
-points.sort((p, q) -> {
-    if (p[0] != q[0]) return Integer.compare(q[0], p[0]);   // swapped: descending x
-    return Integer.compare(p[1], q[1]);                     // ascending y
-});
+import java.util.ArrayList;
+import java.util.List;
+
+public class PointOrder {
+    public static void main(String[] args) {
+        List<int[]> points = new ArrayList<>();
+        points.add(new int[] {1, 5});
+        points.add(new int[] {3, 2});
+        points.add(new int[] {1, 1});
+        points.add(new int[] {3, 7});
+        points.add(new int[] {2, 4});
+
+        points.sort((p, q) -> {
+            if (p[0] != q[0]) return Integer.compare(q[0], p[0]);   // swapped: descending x
+            return Integer.compare(p[1], q[1]);                     // ascending y
+        });
+
+        StringBuilder sb = new StringBuilder();
+        for (int[] p : points) sb.append('(').append(p[0]).append(',').append(p[1]).append(") ");
+        System.out.println(sb.toString().trim());
+    }
+}
+```
+
+```output
+(3,2) (3,7) (2,4) (1,1) (1,5)
 ```
 
 Swapping the arguments, `Integer.compare(q, p)` instead of `Integer.compare(p, q)`, is the general way to reverse one key.

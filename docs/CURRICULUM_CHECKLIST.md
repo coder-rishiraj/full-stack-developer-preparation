@@ -24,7 +24,7 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 
 - [x] `a1-java-syntax-competitive` Java Syntax for Competitive Coding — ✅ lesson (8969 words)
 - [x] `a1-arraylist` Collections Framework — ✅ lesson (13424 words) · nested 6/6
-- [x] `a1-comparable-comparator` Comparable / Comparator — ✅ lesson (3378 words)
+- [x] `a1-comparable-comparator` Comparable / Comparator — ✅ lesson (3396 words)
 - [x] `a1-strings-stringbuilder` Strings / StringBuilder — ✅ lesson (3166 words)
 - [x] `a1-custom-classes` Custom Classes — ✅ lesson (3046 words)
 - [x] `a1-recursion` Recursion — ✅ lesson (3842 words)
