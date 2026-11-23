@@ -10,11 +10,11 @@ them under an anchored heading.
 | Track | Name | Lessons | Done |
 |---|---|---|---|
 | A | DSA & Problem Solving | 125 / 125 | 100% |
-| B | Frontend Engineering | 397 / 647 | 61% |
+| B | Frontend Engineering | 401 / 647 | 62% |
 | C | Java & Backend Engineering | 18 / 329 | 5% |
 | D | LLD, System Design & Distributed Systems | 25 / 111 | 23% |
 | E | Applied AI Engineering | 15 / 77 | 19% |
-| | **All tracks** | **580 / 1289** | **45%** |
+| | **All tracks** | **584 / 1289** | **45%** |
 
 Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template only · ✗ no content
 
@@ -931,12 +931,12 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 - [x] `b3-ws-security` WebSocket Security (wss://) — ✅ lesson (1913 words)
 - [x] `b3-ws-use-cases` WebSocket Use Cases — ✅ lesson (1571 words)
 
-#### B3.24 · Server-Sent Events — 0/4
+#### B3.24 · Server-Sent Events — 4/4
 
-- [ ] `b3-sse` Server-Sent Events (SSE) — ◐ condensed notes · nested 0/3
-- [ ] `b3-sse-vs-websockets` SSE vs WebSockets — ◐ condensed notes
-- [ ] `b3-sse-vs-polling` SSE vs Long Polling — ◐ condensed notes
-- [ ] `b3-sse-use-cases` SSE Use Cases — ◐ condensed notes
+- [x] `b3-sse` Server-Sent Events (SSE) — ✅ lesson (4437 words) · nested 3/3
+- [x] `b3-sse-vs-websockets` SSE vs WebSockets — ✅ lesson (1620 words)
+- [x] `b3-sse-vs-polling` SSE vs Long Polling — ✅ lesson (1412 words)
+- [x] `b3-sse-use-cases` SSE Use Cases — ✅ lesson (1396 words)
 
 #### B3.25 · Observer APIs — 0/4
 

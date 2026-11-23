@@ -4181,6 +4181,38 @@
    "b3-cross-site-iframes"
   ]
  },
+ "b3-sse-use-cases": {
+  "summary": "SSE fits any feature where the server has news and the browser only needs to listen. You will walk through the classic use cases, from notifications and build logs to streamed AI responses, see the design each one needs, and learn to spot the features where SSE is the wrong tool.",
+  "difficulty": "intermediate",
+  "minutes": 30,
+  "words": 1396,
+  "concepts": []
+ },
+ "b3-sse-vs-polling": {
+  "summary": "Long polling and SSE both let a server deliver news as soon as it happens, but long polling does it with a chain of separate requests while SSE keeps one response open. You will learn how each works, what each costs in requests, latency and server resources, and when long polling is still the right tool.",
+  "difficulty": "intermediate",
+  "minutes": 30,
+  "words": 1412,
+  "concepts": []
+ },
+ "b3-sse-vs-websockets": {
+  "summary": "SSE and WebSockets both keep a connection open so the server can push data the moment it exists, but they make very different trade-offs. You will learn how each one works on the wire, what each costs in infrastructure and code, and how to choose between them for a given feature.",
+  "difficulty": "intermediate",
+  "minutes": 30,
+  "words": 1620,
+  "concepts": []
+ },
+ "b3-sse": {
+  "summary": "Server-Sent Events let a server push a stream of text messages to the browser over one ordinary, long-lived HTTP response. You will learn the wire format, the EventSource API that reads it, how automatic reconnection and resumption work, and what it takes to run SSE behind real proxies and load balancers.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 4437,
+  "concepts": [
+   "b3-sse-event-format",
+   "b3-event-source",
+   "b3-sse-reconnection"
+  ]
+ },
  "b3-stale-requests": {
   "summary": "A stale request is one whose answer is no longer wanted by the time it arrives, or one that duplicates a request already in flight. You will learn how to detect and ignore stale responses, how to share one in-flight request between many callers, and how these techniques fit with cancellation.",
   "difficulty": "intermediate",
