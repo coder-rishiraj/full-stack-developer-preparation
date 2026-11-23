@@ -73,6 +73,8 @@ function runProcess(cmd, args, { input = '', cwd, timeout = NODE_TIMEOUT_MS } = 
       clearTimeout(timer)
       resolve({ status, stdout, stderr, timedOut })
     })
+    // A child that exits before reading all its input would otherwise crash the build with EPIPE.
+    child.stdin.on('error', () => {})
     child.stdin.end(input)
   })
 }
