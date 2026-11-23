@@ -3188,6 +3188,74 @@
   "words": 2193,
   "concepts": []
  },
+ "b3-abort-controller": {
+  "summary": "AbortController is the web platform's standard way to cancel asynchronous work. You will learn how a controller and its AbortSignal fit together, how to cancel fetch requests, how to put a timeout on any operation, and the mistakes that make cancellation silently fail.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 3168,
+  "concepts": [
+   "b3-abort-signal",
+   "b3-abort-fetch",
+   "b3-abort-timeout"
+  ]
+ },
+ "b3-abort-other-apis": {
+  "summary": "AbortSignal is not only for fetch. Event listeners, streams, Web Locks and many Node.js APIs accept a signal, and you can make your own functions accept one too. You will learn how to use one signal to tear down everything a feature started.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 1159,
+  "concepts": []
+ },
+ "b3-above-fold-rendering": {
+  "summary": "Above-the-fold rendering is the strategy of making the first screen of a page appear as early as possible by giving its HTML, CSS, images and fonts priority and pushing everything else later. You will learn how to identify what the first viewport needs, which browser features prioritise it, and how to defer the rest without causing layout shift.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 1592,
+  "concepts": []
+ },
+ "b3-alert-prompt-confirm": {
+  "summary": "alert, confirm and prompt open the browser's built-in modal dialogs and pause the page's script until the user answers. You will learn what each returns, why they block, where browsers suppress them, and how to build a non-blocking replacement with the native dialog element.",
+  "difficulty": "beginner",
+  "minutes": 25,
+  "words": 1595,
+  "concepts": []
+ },
+ "b3-blocking-vs-nonblocking": {
+  "summary": "Some resources stop the browser from painting or from parsing HTML until they arrive; others load in the background. You will learn exactly which resources are render-blocking or parser-blocking, why the browser treats them that way, and the attributes that move a resource from one group to the other.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 1926,
+  "concepts": []
+ },
+ "b3-bom": {
+  "summary": "The Browser Object Model (BOM) is the family of objects a browser gives your script beyond the page's document tree — window, location, history, navigator, screen, timers and dialogs. You will learn what each one is for, how they hang together under window, and why they behave less uniformly than the DOM.",
+  "difficulty": "beginner",
+  "minutes": 30,
+  "words": 1837,
+  "concepts": []
+ },
+ "b3-browser-event-loop": {
+  "summary": "The browser event loop decides when your JavaScript runs, when promise callbacks run, and when the page is actually redrawn. You will learn the exact order of tasks, microtasks and rendering steps so you can predict output, avoid frozen pages and place work where it belongs.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 3252,
+  "concepts": [
+   "b3-task-queue-microtask",
+   "b3-render-steps",
+   "b3-style-layout-paint-order"
+  ]
+ },
+ "b3-browser-http": {
+  "summary": "Every page load, image, script and fetch call is an HTTP exchange — a text-shaped request from the browser and a response from a server. You will learn what those two messages contain, what each HTTP method promises, and how the browser decides what to send on your behalf, so you can read the Network panel and design requests that behave correctly.",
+  "difficulty": "beginner",
+  "minutes": 45,
+  "words": 3452,
+  "concepts": [
+   "b3-http-request-structure",
+   "b3-http-response-structure",
+   "b3-http-methods"
+  ]
+ },
  "b3-browser-overview": {
   "summary": "A modern browser is not one program but a small operating system of cooperating processes and threads. This lesson gives you the map — the major components, why they are split apart, and how they cooperate to turn a URL into pixels — so every later browser lesson has somewhere to attach.",
   "difficulty": "beginner",
@@ -3208,6 +3276,13 @@
    "b3-utility-process"
   ]
  },
+ "b3-browser-security-sandbox": {
+  "summary": "Browsers assume that some web page will eventually find a bug that lets it run arbitrary code inside the renderer, so they lock that process in an operating-system sandbox with almost no privileges. You will learn the threat model behind the sandbox, how the privileged browser process brokers every sensitive request, how each operating system enforces the restrictions, and how the sandbox relates to the same-origin policy, site isolation and the iframe sandbox attribute.",
+  "difficulty": "advanced",
+  "minutes": 45,
+  "words": 2764,
+  "concepts": []
+ },
  "b3-browser-threads": {
   "summary": "Inside each renderer process, several threads share the work of running a page — the main thread runs your JavaScript, style and layout; the compositor thread scrolls and animates; raster threads produce pixels; and Web Workers run your own background code. You will learn what each thread does and how to keep the one that matters most free.",
   "difficulty": "intermediate",
@@ -3220,12 +3295,726 @@
    "b3-worker-threads-browser"
   ]
  },
+ "b3-compositing": {
+  "summary": "Compositing is the final rendering stage, where the browser combines separately rasterized layers into the frame you see, applying each layer's transform, clip and opacity. You will learn how compositor layers are created, why the compositor thread and the GPU make transform and opacity animations smooth, and what layers cost.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2537,
+  "concepts": [
+   "b3-compositor-layers",
+   "b3-gpu-acceleration",
+   "b3-transform-opacity-compositing"
+  ]
+ },
+ "b3-console-browser": {
+  "summary": "The browser console is more than `console.log`: it has log levels, format specifiers, tables, groups, counters, timers, stack traces and DevTools-only helpers. You will learn what each method does, why logged objects can show values that are newer than the moment you logged them, and how to keep logging useful and safe in production.",
+  "difficulty": "beginner",
+  "minutes": 35,
+  "words": 1944,
+  "concepts": []
+ },
+ "b3-contain-property": {
+  "summary": "The CSS `contain` property lets you promise the browser that an element's subtree is independent of the rest of the page, so layout, paint and style work can stay inside that box. You will learn what each containment type promises, what it changes visually, and when it actually saves rendering time.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 2269,
+  "concepts": []
+ },
+ "b3-content-visibility": {
+  "summary": "The CSS content-visibility property lets the browser skip style, layout and paint for parts of the page the user cannot currently see, while keeping them in the DOM, the accessibility tree and find-in-page. You will learn how it works, how to give skipped content a size so the page does not jump, and where it helps and hurts.",
+  "difficulty": "intermediate",
+  "minutes": 30,
+  "words": 1770,
+  "concepts": []
+ },
+ "b3-cookie-security-model": {
+  "summary": "Cookies follow a security model older and looser than the same-origin policy — they ignore ports and schemes, flow between subdomains, and are sent automatically. You will learn the attacker types cookies face, why each attribute exists, the integrity weaknesses (cookie tossing), and how to design a session cookie scheme that holds up.",
+  "difficulty": "advanced",
+  "minutes": 40,
+  "words": 989,
+  "concepts": []
+ },
+ "b3-cookie-size-limits": {
+  "summary": "Cookies are small by design and are copied onto every matching request. You will learn the per-cookie, per-domain and header-size limits that apply, how to measure a cookie's real size in bytes, and why oversized cookies cause silent data loss and hard-to-diagnose server errors.",
+  "difficulty": "intermediate",
+  "minutes": 25,
+  "words": 924,
+  "concepts": []
+ },
+ "b3-cookie-storage-api": {
+  "summary": "The Cookie Store API is the modern, promise-based way to read and write cookies from JavaScript, with structured results, change events and service worker support. You will learn its methods, defaults and limits, and when to use it instead of document.cookie.",
+  "difficulty": "intermediate",
+  "minutes": 25,
+  "words": 981,
+  "concepts": []
+ },
+ "b3-cookies-http": {
+  "summary": "Cookies are how a stateless protocol remembers who you are — small values a server asks the browser to store and the browser sends back automatically. You will learn the full cookie lifecycle, what every Set-Cookie attribute controls, how the browser decides which cookies go with each request, and how to configure session cookies that resist theft and cross-site attacks.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 2978,
+  "concepts": []
+ },
+ "b3-cookies": {
+  "summary": "A cookie is a small named value the browser stores for a site and sends back automatically on matching requests. This lesson teaches how the browser stores and selects cookies, and what each attribute — HttpOnly, Secure, SameSite, Domain, Path, Max-Age and Expires — controls and why it exists.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 3958,
+  "concepts": [
+   "b3-cookie-attributes",
+   "b3-cookie-httponly",
+   "b3-cookie-secure",
+   "b3-cookie-samesite",
+   "b3-cookie-domain-path",
+   "b3-cookie-max-age-expires"
+  ]
+ },
+ "b3-cors-proxy": {
+  "summary": "A development proxy makes the browser think your app and API share one origin, so CORS never comes up while you code. You will learn how the dev-server proxy in Vite and webpack works, how to configure it, how it differs from production setups, and why public \"CORS proxies\" are risky.",
+  "difficulty": "intermediate",
+  "minutes": 30,
+  "words": 1414,
+  "concepts": []
+ },
+ "b3-cors-server-config": {
+  "summary": "CORS is configured on the server, and small mistakes there either block your own frontend or let every website read your users' data. You will learn how to build an origin allowlist, answer preflights correctly, and configure CORS in plain Node, Express, Spring Boot and nginx.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 1565,
+  "concepts": []
+ },
+ "b3-cors": {
+  "summary": "Cross-Origin Resource Sharing (CORS) is how a server tells the browser that JavaScript from another origin may read its responses. You will learn which requests go straight through and which need a preflight, what every Access-Control-* header does, how cookies change the rules, and how to read and fix a CORS error.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 4260,
+  "concepts": [
+   "b3-cors-simple-requests",
+   "b3-cors-preflight",
+   "b3-cors-headers",
+   "b3-cors-credentials",
+   "b3-cors-errors"
+  ]
+ },
+ "b3-critical-css": {
+  "summary": "Critical CSS extraction finds the small set of styles needed to render the first screen of a page, inlines them in the HTML, and loads the rest of the stylesheet without blocking. You will learn why it speeds up first paint, how to do it by hand and with tools, and the costs that make it the wrong choice for some sites.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 1763,
+  "concepts": []
+ },
+ "b3-critical-rendering-path": {
+  "summary": "The critical rendering path is the sequence of work a browser must finish before it can show the first pixels of a page — building the DOM, building the CSSOM, merging them into a render tree, then layout and paint. You will learn what each stage needs, what makes it wait, and how to shorten the path so pages appear sooner.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3996,
+  "concepts": [
+   "b3-cssom",
+   "b3-render-tree",
+   "b3-dom-cssom-merge"
+  ]
+ },
+ "b3-cross-origin-isolation": {
+  "summary": "Cross-origin isolation is an opt-in state in which a page promises that nothing cross-origin shares its process unless that content agreed to it. You will learn why Spectre made it necessary, how the COOP and COEP headers turn it on, and what it unlocks, such as SharedArrayBuffer and precise timers.",
+  "difficulty": "advanced",
+  "minutes": 45,
+  "words": 1919,
+  "concepts": [
+   "b3-coop-coep"
+  ]
+ },
+ "b3-custom-events": {
+  "summary": "Custom events let your own code announce things — \"item added to cart\", \"editor about to close\" — through the same dispatch system the browser uses for clicks. You will learn to create them with the CustomEvent constructor, fire them with dispatchEvent, choose bubbles, cancelable and composed correctly, and decide when they are a better fit than callbacks or a state store.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 2026,
+  "concepts": [
+   "b3-customevent-constructor",
+   "b3-dispatch-event"
+  ]
+ },
+ "b3-display-none-visibility": {
+  "summary": "`display: none`, `visibility: hidden` and `opacity: 0` all make an element invisible, but they differ in whether it takes up space, whether it can be clicked or focused, whether screen readers announce it, and how much rendering work it costs. You will learn exactly what each one does to the rendering pipeline so you can pick the right one.",
+  "difficulty": "beginner",
+  "minutes": 30,
+  "words": 2087,
+  "concepts": []
+ },
+ "b3-document-cookie": {
+  "summary": "`document.cookie` is the original JavaScript interface to cookies: a string property whose getter returns every visible cookie and whose setter writes one cookie at a time. You will learn its odd semantics, how to read, write and delete cookies safely with it, and where its limits push you to other tools.",
+  "difficulty": "beginner",
+  "minutes": 30,
+  "words": 999,
+  "concepts": []
+ },
+ "b3-document-domain-legacy": {
+  "summary": "document.domain was the old way for pages on sibling subdomains to relax the same-origin policy and script each other. You will learn how it worked, why it weakened security, how browsers have disabled it, and how to replace it with postMessage.",
+  "difficulty": "intermediate",
+  "minutes": 25,
+  "words": 1188,
+  "concepts": []
+ },
+ "b3-document-object": {
+  "summary": "The document object is your script's handle on the loaded page — the root of the DOM tree plus page-level facts such as the title, URL, cookies, focus and loading state. You will learn its most useful properties and methods, which collections are live, and how document.readyState tells you when it is safe to touch the page.",
+  "difficulty": "beginner",
+  "minutes": 40,
+  "words": 2177,
+  "concepts": [
+   "b3-document-properties",
+   "b3-document-methods",
+   "b3-document-ready-states"
+  ]
+ },
+ "b3-dom-attributes": {
+  "summary": "Elements carry state in two places, HTML attributes written in the markup and JavaScript properties on the element object, and they are linked by rules that are easy to get wrong. You will learn the attribute methods, how attributes and properties reflect each other, and the specialised APIs for custom data, classes and inline styles.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3127,
+  "concepts": [
+   "b3-getset-attribute",
+   "b3-attribute-vs-property",
+   "b3-dataset",
+   "b3-classlist",
+   "b3-style-property"
+  ]
+ },
+ "b3-dom-content": {
+  "summary": "Elements hold content, and the DOM gives you several ways to read and write it, as raw text, as rendered text, or as HTML markup. You will learn exactly what textContent, innerText, innerHTML, outerHTML and insertAdjacentHTML each do, what they cost, and why the HTML-parsing ones are the most common source of cross-site scripting bugs.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2758,
+  "concepts": [
+   "b3-textcontent-innertext",
+   "b3-innerhtml-outerhtml",
+   "b3-insertadjacenthtml"
+  ]
+ },
+ "b3-dom-events": {
+  "summary": "DOM events are how the browser tells your code that something happened — a click, a key press, a finished image load. You will learn how listeners are registered and removed, what the listener options do, and how event dispatch fits into the event loop, so you can wire up interfaces that respond correctly and clean up after themselves.",
+  "difficulty": "beginner",
+  "minutes": 45,
+  "words": 3420,
+  "concepts": [
+   "b3-add-event-listener",
+   "b3-remove-event-listener",
+   "b3-event-listener-options"
+  ]
+ },
+ "b3-dom-live-collections": {
+  "summary": "Some DOM methods return live collections that change as the page changes, while others return static snapshots frozen at the moment of the call. You will learn which APIs return which, why a loop over a live collection skips items, and how to choose the right kind for reading, iterating and modifying.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 1728,
+  "concepts": []
+ },
+ "b3-dom-manipulation": {
+  "summary": "DOM manipulation means changing the page's structure from JavaScript, by creating nodes, inserting them in the right place, removing or replacing them, and copying them. You will learn the old and the modern methods for each job, what they return, how they differ on edge cases, and how to apply them without slow or broken pages.",
+  "difficulty": "beginner",
+  "minutes": 50,
+  "words": 3058,
+  "concepts": [
+   "b3-createelement",
+   "b3-append-prepend",
+   "b3-insertbefore-after",
+   "b3-remove-replace",
+   "b3-clonenode"
+  ]
+ },
+ "b3-dom-selecting": {
+  "summary": "Before a script can change an element it has to find it. You will learn the DOM's selection methods, from querySelector and getElementById to the older getElementsBy* family and the matches/closest pair, and how to choose between them based on what they return, whether the result stays live, and how they fail.",
+  "difficulty": "beginner",
+  "minutes": 45,
+  "words": 2827,
+  "concepts": [
+   "b3-queryselector",
+   "b3-getelementbyid",
+   "b3-getelementsbyclassname",
+   "b3-getelementsbytagname",
+   "b3-matches-closest"
+  ]
+ },
+ "b3-dom-shadow-dom-intro": {
+  "summary": "Shadow DOM lets an element own a private DOM subtree whose markup and styles are isolated from the rest of the page. You will learn what a shadow root is, how encapsulation of selectors, styles and events really works, how slots project the page's content into a component, and where the isolation stops.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2216,
+  "concepts": []
+ },
+ "b3-dom-traversal": {
+  "summary": "DOM traversal is moving from one node of the page's tree to its parent, children and siblings without searching the whole document again. You will learn the node-level and element-level navigation properties, why whitespace text nodes surprise beginners, and when the TreeWalker and NodeIterator objects are the better tool.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 3188,
+  "concepts": [
+   "b3-parentelement-children",
+   "b3-first-last-child",
+   "b3-traverser-apis"
+  ]
+ },
+ "b3-dom-tree-model": {
+  "summary": "The DOM is a tree of typed nodes linked by parent, child and sibling pointers. You will learn the node types the browser creates, how to move around the tree without tripping over whitespace text nodes, and how DocumentFragment lets you build a subtree off-page and insert it in one step.",
+  "difficulty": "beginner",
+  "minutes": 45,
+  "words": 2607,
+  "concepts": [
+   "b3-node-types",
+   "b3-parent-child-sibling",
+   "b3-document-fragment"
+  ]
+ },
+ "b3-dom": {
+  "summary": "The Document Object Model (DOM) is the live tree of objects the browser builds from your HTML, and the only way JavaScript can read or change what is on the page. You will learn what that tree is, how it differs from the HTML source, what an element object really is, and why careless DOM work causes slow pages and security holes.",
+  "difficulty": "beginner",
+  "minutes": 40,
+  "words": 2789,
+  "concepts": [
+   "b3-dom-elements"
+  ]
+ },
+ "b3-event-bubbling": {
+  "summary": "An event on a nested element is not delivered to that element alone — it travels down the DOM tree to its target and then back up. You will learn the capture, target and bubble phases, the exact order in which listeners run, which events skip bubbling, and how to use each phase on purpose.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2419,
+  "concepts": [
+   "b3-event-capturing"
+  ]
+ },
+ "b3-event-categories": {
+  "summary": "Browsers fire dozens of event types, but they fall into a handful of families — mouse, keyboard, focus, form and input, touch and pointer, scroll, clipboard and drag. You will learn what each family is for, the order its events fire in, the properties that matter, and the accessibility and performance traps of each.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 4437,
+  "concepts": [
+   "b3-mouse-events",
+   "b3-keyboard-events",
+   "b3-focus-events",
+   "b3-form-events",
+   "b3-touch-events",
+   "b3-scroll-events",
+   "b3-clipboard-events",
+   "b3-drag-events"
+  ]
+ },
+ "b3-event-delegation": {
+  "summary": "Event delegation handles events for many child elements with a single listener on a shared ancestor, using bubbling and event.target to work out which child was involved. You will learn how to write a correct delegated handler, why it suits dynamic lists, and where it breaks.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 1688,
+  "concepts": []
+ },
+ "b3-event-loop-rendering-sync": {
+  "summary": "JavaScript and rendering share the main thread and meet at a few well-defined points: between tasks, just before style and layout in requestAnimationFrame, when your code forces a synchronous layout, and after layout in ResizeObserver. You will learn each sync point, what it guarantees, and how to use it to make DOM updates correct and fast.",
+  "difficulty": "advanced",
+  "minutes": 40,
+  "words": 1567,
+  "concepts": []
+ },
+ "b3-event-object": {
+  "summary": "Every listener receives an Event object that says what happened, where, and at which stage of its journey. You will learn the properties and methods that matter — target and currentTarget, preventDefault, stopPropagation, eventPhase, bubbles and cancelable — and when to use each without breaking other code.",
+  "difficulty": "beginner",
+  "minutes": 45,
+  "words": 2790,
+  "concepts": [
+   "b3-event-target-currenttarget",
+   "b3-event-preventdefault",
+   "b3-event-stoppropagation",
+   "b3-event-type-phase"
+  ]
+ },
+ "b3-event-timing": {
+  "summary": "When a user clicks, a whole sequence of events is queued, dispatched through the DOM and followed by default actions, with microtasks and rendering fitted in between. You will learn exactly when listeners run, in what order, how that differs for events fired from script, and how to measure the delay users feel.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4496,
+  "concepts": []
+ },
+ "b3-fetch-error-handling": {
+  "summary": "A fetch call can fail in several different ways, and only some of them reject the promise. You will learn to tell network failures from HTTP errors, check status correctly, read error bodies, and build one error-handling layer that retries only what is safe to retry.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2348,
+  "concepts": [
+   "b3-fetch-network-errors",
+   "b3-fetch-ok-status"
+  ]
+ },
+ "b3-fetch-streaming": {
+  "summary": "A fetch response body is a stream of bytes that you can process while it is still downloading. You will learn to read response.body chunk by chunk, decode text and line-based formats safely, show download progress, cancel early, and know when streaming is worth the extra code.",
+  "difficulty": "advanced",
+  "minutes": 45,
+  "words": 2142,
+  "concepts": [
+   "b3-readablestream-body"
+  ]
+ },
+ "b3-fetch-vs-xhr": {
+  "summary": "XMLHttpRequest was the browser's original API for HTTP from JavaScript; fetch replaced it with promises and streams. You will learn how each works, the real differences in errors, credentials, progress and environments, and when XHR is still the better tool.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 1733,
+  "concepts": []
+ },
+ "b3-fetch": {
+  "summary": "fetch() is the browser's promise-based way to make HTTP requests. You will learn the objects it is built from (Request, Response, Headers), how to send each kind of request, how to read the body, and what the credentials, mode and cache options really change.",
+  "difficulty": "intermediate",
+  "minutes": 70,
+  "words": 5343,
+  "concepts": [
+   "b3-fetch-request",
+   "b3-fetch-response",
+   "b3-fetch-headers",
+   "b3-fetch-methods",
+   "b3-fetch-json-text",
+   "b3-fetch-credentials",
+   "b3-fetch-mode",
+   "b3-fetch-cache"
+  ]
+ },
+ "b3-first-paint-timing": {
+  "summary": "First Paint and First Contentful Paint mark the moments a user first sees something change and first sees real content. You will learn exactly what each metric measures, how the browser reports them, what delays them, and how to measure and improve them in the lab and in the field.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 1890,
+  "concepts": []
+ },
+ "b3-font-loading-render": {
+  "summary": "Web fonts are discovered late, downloaded separately, and can leave text invisible (FOIT) or make it change appearance when they arrive (FOUT). You will learn how the browser decides when to fetch a font and what to draw meanwhile, how font-display controls that decision, and how to load fonts quickly without hiding text or shifting the layout.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2149,
+  "concepts": [
+   "b3-font-display"
+  ]
+ },
+ "b3-formdata-fetch": {
+  "summary": "FormData collects form fields and files into a body that fetch sends as multipart/form-data. You will learn how to build FormData from a form or by hand, how the browser encodes it, why you must not set Content-Type yourself, and when JSON or URLSearchParams is the better body.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 1861,
+  "concepts": []
+ },
+ "b3-frame-budget": {
+  "summary": "At 60 frames per second the browser has about 16.67 ms to produce each frame, and your JavaScript shares that time with style, layout, paint and the browser's own work. You will learn where the number comes from, how the budget is spent, what happens when a frame misses it, and how to keep animations and scrolling smooth.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 1373,
+  "concepts": []
+ },
+ "b3-globalthis": {
+  "summary": "globalThis is the standard, environment-independent name for JavaScript's global object, added in ES2020. You will learn why it was needed, what it points to in a page, a worker and Node, how it relates to window and modules, and when using it is — and is not — a good idea.",
+  "difficulty": "beginner",
+  "minutes": 25,
+  "words": 1541,
+  "concepts": []
+ },
+ "b3-history-api": {
+  "summary": "The History API lets a page change its URL and add Back-button entries without loading a new document, and tells the page when the user moves between those entries. You will learn pushState and replaceState, the popstate and hashchange events, and how they combine into a working client-side router.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2601,
+  "concepts": [
+   "b3-pushstate-replacestate",
+   "b3-popstate-event",
+   "b3-hashchange-event"
+  ]
+ },
+ "b3-history": {
+  "summary": "Every browser tab keeps a list of the pages it has visited, and `window.history` is the page's limited window onto that list. You will learn how the list behaves as you navigate and go back, what `history.length` and `history.state` really tell you, and why `back()`, `forward()` and `go()` do not take effect immediately.",
+  "difficulty": "beginner",
+  "minutes": 35,
+  "words": 2724,
+  "concepts": [
+   "b3-history-stack",
+   "b3-history-back-forward"
+  ]
+ },
+ "b3-html-parsing": {
+  "summary": "HTML parsing is how the browser turns a stream of bytes into the DOM tree your JavaScript works with. You will learn how the tokenizer and tree builder cooperate, why a plain script tag can freeze that process, and how the preload scanner keeps the network busy while the parser waits.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 4058,
+  "concepts": [
+   "b3-tokenization",
+   "b3-parser-blocking",
+   "b3-preload-scanner"
+  ]
+ },
+ "b3-http-headers": {
+  "summary": "Headers are the labelled metadata on every HTTP request and response — they negotiate formats, describe bodies, control caching, carry cookies and switch on security policies. You will learn how headers work as a mechanism and what the most common request and response headers do, so you can read any exchange in the Network panel and fix the bugs that live in headers.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 3756,
+  "concepts": [
+   "b3-request-headers",
+   "b3-response-headers",
+   "b3-content-type-charset",
+   "b3-cache-control-headers",
+   "b3-cookie-headers"
+  ]
+ },
+ "b3-http-status-codes": {
+  "summary": "The three-digit status code at the top of every HTTP response is the server's verdict on the request. You will learn the five classes, the codes a frontend engineer meets every week, how the browser itself reacts to them, and how to turn them into correct error handling and retry decisions in your own code.",
+  "difficulty": "beginner",
+  "minutes": 45,
+  "words": 2987,
+  "concepts": [
+   "b3-status-2xx",
+   "b3-status-3xx",
+   "b3-status-4xx",
+   "b3-status-5xx"
+  ]
+ },
+ "b3-http-versions": {
+  "summary": "The meaning of HTTP — methods, headers, status codes — has barely changed in thirty years, but the way messages travel over the network has been rebuilt twice. You will learn what problem HTTP/1.1, HTTP/2 and HTTP/3 each solved, how head-of-line blocking shaped all three, and which frontend optimisations each version made necessary or obsolete.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3079,
+  "concepts": [
+   "b3-http1-1",
+   "b3-http2",
+   "b3-http3-quic"
+  ]
+ },
+ "b3-https-browser": {
+  "summary": "HTTPS is HTTP carried inside a TLS connection, and it is what lets a browser promise the user that a page really came from the site in the address bar and was not read or changed on the way. You will learn what TLS protects, how certificates and the chain of trust prove a server's identity, how browsers handle insecure resources on secure pages, and the platform features that only work on HTTPS.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3124,
+  "concepts": [
+   "b3-tls-certificates",
+   "b3-mixed-content"
+  ]
+ },
+ "b3-idle-callback": {
+  "summary": "requestIdleCallback lets you run low-priority work only when the browser has nothing more important to do. You will learn when idle periods occur, how to use the deadline correctly, why the timeout option exists, and what not to do inside an idle callback.",
+  "difficulty": "intermediate",
+  "minutes": 30,
+  "words": 1518,
+  "concepts": []
+ },
+ "b3-inline-handlers": {
+  "summary": "Event handlers can be written as HTML attributes (onclick=\"...\") or assigned as properties (el.onclick = fn). You will learn what the browser really builds from that attribute text, why its scope and return value behave strangely, how it interacts with addEventListener, and why modern code and Content Security Policy avoid it.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 3026,
+  "concepts": []
+ },
+ "b3-input-delay": {
+  "summary": "Input delay is the time between a user's click, tap or key press and the moment your event handler starts running. You will learn where it comes from, how it fits into Interaction to Next Paint, how to measure it with the Event Timing API, and how to reduce it.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 1436,
+  "concepts": []
+ },
+ "b3-javascript-engine-browser": {
+  "summary": "A browser does not \"run JavaScript\" by itself — it embeds a JavaScript engine such as V8, SpiderMonkey or JavaScriptCore inside each renderer process and connects it to the DOM, the event loop and the network. You will learn where the engine lives, what it owns and what the browser owns, how code goes from source text to optimised machine code, and why all of this shares one main thread with rendering.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 3271,
+  "concepts": []
+ },
+ "b3-jsonp-legacy": {
+  "summary": "JSONP (JSON with Padding) loaded cross-origin data before CORS existed by running the other server's response as a script. You will learn how it works, why it is a security risk, and how to recognise and replace it in legacy code.",
+  "difficulty": "intermediate",
+  "minutes": 25,
+  "words": 1189,
+  "concepts": []
+ },
+ "b3-layer-promotion": {
+  "summary": "Layer promotion is the browser's decision to paint part of the page into its own compositor layer so it can be moved, faded or scrolled on the GPU without repainting. You will learn what triggers promotion and demotion, why layers make animations smooth, and why too many layers make pages slower and memory-hungry.",
+  "difficulty": "advanced",
+  "minutes": 35,
+  "words": 1972,
+  "concepts": []
+ },
+ "b3-layout-thrashing": {
+  "summary": "Layout thrashing happens when JavaScript alternates between changing the page and reading its geometry, forcing the browser to recompute layout over and over inside one frame. You will learn why the browser has to do this, how to recognise the pattern in real code, and how to restructure it into one batch of reads followed by one batch of writes.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2255,
+  "concepts": [
+   "b3-read-write-interleaving",
+   "b3-batch-dom-reads-writes"
+  ]
+ },
+ "b3-layout": {
+  "summary": "Layout (also called reflow) is the rendering stage where the browser turns CSS rules into exact positions and sizes for every box on the page. You will learn how the box model, normal flow, positioning, flexbox and grid feed that calculation, what makes layout expensive, and how to keep it cheap.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3376,
+  "concepts": [
+   "b3-layout-box-model",
+   "b3-layout-flow",
+   "b3-layout-flex-grid"
+  ]
+ },
+ "b3-location": {
+  "summary": "The location object is the live, writable view of the current page's URL. You will learn how a URL breaks into href, origin, pathname, search and hash, which changes reload the page and which do not, and when to use assign, replace or reload — including how to redirect safely.",
+  "difficulty": "beginner",
+  "minutes": 35,
+  "words": 2201,
+  "concepts": [
+   "b3-location-properties",
+   "b3-location-assign-replace"
+  ]
+ },
+ "b3-long-tasks-browser": {
+  "summary": "A long task is any piece of main-thread work that runs for more than 50 ms without a break. You will learn why that threshold exists, how to detect long tasks with the Long Task API, which symptoms they cause, and how to break them up.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2011,
+  "concepts": [
+   "b3-long-task-api",
+   "b3-main-thread-blocking"
+  ]
+ },
+ "b3-multi-tab-architecture": {
+  "summary": "Users open your app in several tabs and windows at once, and the browser decides which of them share a process, a thread, storage and a JavaScript heap. You will learn how tabs map to processes and browsing context groups, what is shared and what is not, how tabs talk to each other, and how background tabs are throttled, frozen and discarded.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 3007,
+  "concepts": []
+ },
+ "b3-navigator": {
+  "summary": "The navigator object describes the browser and device a page runs in, and is also the doorway to many capabilities — clipboard, service workers, geolocation, permissions. You will learn which navigator properties are trustworthy, how User-Agent Client Hints are replacing the user-agent string, how to use language and online status correctly, and the basics of the async Clipboard API.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2588,
+  "concepts": [
+   "b3-navigator-user-agent",
+   "b3-navigator-language",
+   "b3-navigator-online",
+   "b3-navigator-clipboard"
+  ]
+ },
+ "b3-page-load-events": {
+  "summary": "A page goes through a fixed sequence of lifecycle events from the first byte to the moment the user leaves. You will learn what DOMContentLoaded, load, beforeunload, unload and their modern replacements actually wait for, the exact order they fire in, and which one to use for each job.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2120,
+  "concepts": [
+   "b3-domcontentloaded",
+   "b3-load-event",
+   "b3-beforeunload-unload"
+  ]
+ },
+ "b3-paint": {
+  "summary": "Paint is the rendering stage that turns laid-out boxes into a recorded list of drawing commands, which are later rasterized into pixels. You will learn what paint records, in what order, how browsers limit repainting to the parts that changed, and how to keep expensive effects from slowing your pages down.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2579,
+  "concepts": [
+   "b3-paint-layers",
+   "b3-paint-optimization"
+  ]
+ },
+ "b3-race-conditions-fetch": {
+  "summary": "When several requests are in flight at once, their responses can arrive in any order, and the UI can end up showing the answer to an old question. You will learn why this happens, how to reproduce it, and how the latest-request-wins pattern fixes it with request ids or AbortController.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 1596,
+  "concepts": [
+   "b3-latest-request-wins"
+  ]
+ },
+ "b3-raf-double-buffer": {
+  "summary": "Nesting one requestAnimationFrame inside another delays code until the browser has rendered a frame. You will learn why a single rAF is not enough to start a CSS transition from a fresh state, what the double rAF actually guarantees, and the cheaper or more precise alternatives.",
+  "difficulty": "intermediate",
+  "minutes": 25,
+  "words": 1324,
+  "concepts": []
+ },
+ "b3-raf-measure-layout": {
+  "summary": "Reading sizes and positions from the DOM can force the browser to compute layout immediately, and doing that between writes is one of the most common causes of jank. You will learn when a layout read is cheap or expensive, how requestAnimationFrame fits into a read-then-write discipline, and which tools measure without forcing layout at all.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 1838,
+  "concepts": []
+ },
+ "b3-raf-patterns": {
+  "summary": "Most real requestAnimationFrame code follows a handful of patterns. You will learn the single shared loop, the \"schedule once per frame\" flag, the game loop with delta time and fixed timesteps, and scroll-linked animation that stays smooth without blocking scrolling.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2740,
+  "concepts": [
+   "b3-raf-game-loop",
+   "b3-raf-scroll-sync"
+  ]
+ },
+ "b3-raf": {
+  "summary": "requestAnimationFrame asks the browser to call your function once, just before it draws the next frame. You will learn where that call sits in the event loop, what the timestamp argument means, how to stop a pending frame with cancelAnimationFrame, and why rAF replaced setTimeout for animation.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 3800,
+  "concepts": [
+   "b3-raf-callback-timing",
+   "b3-cancel-animation-frame",
+   "b3-raf-vs-settimeout"
+  ]
+ },
+ "b3-reflow-repaint": {
+  "summary": "Reflow (re-running layout) and repaint (re-drawing pixels) are the two kinds of rendering work a page pays for every time something changes after load. You will learn the three cost tiers of a change, which CSS properties and DOM operations land in each, how the browser batches the work, and how to keep updates in the cheapest tier.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2197,
+  "concepts": [
+   "b3-reflow-triggers",
+   "b3-repaint-triggers"
+  ]
+ },
  "b3-rendering-engine": {
   "summary": "The rendering engine — Blink in Chromium, WebKit in Safari, Gecko in Firefox — is the part of the browser that understands HTML and CSS, owns the DOM, and turns documents into drawable output. You will learn what it does stage by stage, how it connects to the JavaScript engine, where today's engines came from, and how engine differences affect the code you ship.",
   "difficulty": "intermediate",
   "minutes": 40,
   "words": 2926,
   "concepts": []
+ },
+ "b3-resource-priority": {
+  "summary": "Browsers do not fetch a page's resources in the order they appear; they assign each request a priority based on its type and position, and schedule bandwidth accordingly. You will learn how those priorities are chosen, how to read them in DevTools, and how to adjust them with fetchpriority, preload and loading attributes.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 1605,
+  "concepts": []
+ },
+ "b3-same-origin": {
+  "summary": "The same-origin policy is the browser rule that keeps one website's scripts from reading another website's pages, responses and storage. You will learn exactly what an origin is, how it differs from a \"site\", and what the policy allows and blocks for the DOM, the network and storage.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 4037,
+  "concepts": [
+   "b3-origin-definition",
+   "b3-same-site-vs-same-origin",
+   "b3-sop-dom-access",
+   "b3-sop-network-access",
+   "b3-sop-storage-access"
+  ]
+ },
+ "b3-scheduler-posttask": {
+  "summary": "The Prioritized Task Scheduling API, `scheduler.postTask` and `scheduler.yield`, lets you queue main-thread work with an explicit priority, cancel it, change its priority later, and break long work into pieces without losing your place. You will learn how it works, how it differs from setTimeout and requestIdleCallback, and how to use it safely given its browser support.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 1377,
+  "concepts": []
+ },
+ "b3-screen": {
+  "summary": "The `screen` object describes the display the browser window is on — its size, the space left after taskbars, its colour depth and its orientation. You will learn what each property measures, how it differs from the window and viewport sizes, and why responsive layouts should rarely read it.",
+  "difficulty": "beginner",
+  "minutes": 25,
+  "words": 1467,
+  "concepts": []
+ },
+ "b3-script-loading": {
+  "summary": "The way a script is included in a page decides when it downloads, when it runs, and whether the page waits for it. You will learn the exact behaviour of classic, async, defer and module scripts and of dynamic import(), and how to choose between them for real pages.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 2877,
+  "concepts": [
+   "b3-script-async",
+   "b3-script-defer",
+   "b3-script-module",
+   "b3-script-dynamic-import"
+  ]
  },
  "b3-site-isolation": {
   "summary": "Site isolation puts documents from different sites into different renderer processes — even when one site embeds another in an iframe — so that a compromised or Spectre-exploiting page cannot read another site's data. You will learn why it was needed, how sites are defined, how origin-keyed processes go further, and how cross-site iframes work across process boundaries.",
@@ -3237,6 +4026,42 @@
    "b3-cross-site-iframes"
   ]
  },
+ "b3-stale-requests": {
+  "summary": "A stale request is one whose answer is no longer wanted by the time it arrives, or one that duplicates a request already in flight. You will learn how to detect and ignore stale responses, how to share one in-flight request between many callers, and how these techniques fit with cancellation.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 1604,
+  "concepts": [
+   "b3-ignore-stale-responses",
+   "b3-request-deduplication"
+  ]
+ },
+ "b3-stylesheet-loading": {
+  "summary": "Stylesheets decide when a page can first appear, because browsers will not paint until the CSS that applies to the page has arrived. You will learn why CSS is render-blocking, how it also delays scripts, and how the media attribute and loading patterns let you ship only the CSS a page needs up front.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2202,
+  "concepts": [
+   "b3-render-blocking-css",
+   "b3-css-media-queries-loading"
+  ]
+ },
+ "b3-third-party-cookies": {
+  "summary": "A third-party cookie belongs to a site other than the one in the address bar, typically set by an embedded iframe, script or image. You will learn how they enable cross-site tracking and embedded logins, how each major browser restricts them today, and the replacements — partitioned cookies (CHIPS) and the Storage Access API.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 1311,
+  "concepts": [
+   "b3-cookie-deprecation"
+  ]
+ },
+ "b3-timers-browser": {
+  "summary": "setTimeout and setInterval schedule code to run later as tasks on the browser's event loop. You will learn why a delay is only a minimum, how browsers clamp and throttle timers, how setInterval differs from a chain of setTimeout calls, and which alternative to use for animation and precise timing.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 1978,
+  "concepts": []
+ },
  "b3-url-navigation": {
   "summary": "Pressing Enter in the address bar sets off a precise sequence — URL handling, DNS lookup, TCP and TLS handshakes, an HTTP exchange, choosing a renderer process, and streaming the document into the HTML parser. You will learn each step, who performs it, what it costs in round trips, and how to measure it.",
   "difficulty": "intermediate",
@@ -3247,6 +4072,24 @@
    "b3-tcp-tls-handshake",
    "b3-http-request-response",
    "b3-document-download"
+  ]
+ },
+ "b3-will-change": {
+  "summary": "The CSS `will-change` property tells the browser in advance which properties of an element are about to change, so it can prepare, usually by promoting the element to its own compositor layer. You will learn what it actually does in today's browsers, its side effects, and how to apply it only where and when it helps.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 1985,
+  "concepts": []
+ },
+ "b3-window-object": {
+  "summary": "In a browser, window is two things at once — the object that represents a tab or frame, and JavaScript's global object. You will learn how global variables become (or do not become) window properties, which window properties and methods you actually use, and how window.open, close and focus behave under popup blockers and security rules.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2722,
+  "concepts": [
+   "b3-window-global-scope",
+   "b3-window-properties",
+   "b3-window-open-close"
   ]
  },
  "b4-fiber": {

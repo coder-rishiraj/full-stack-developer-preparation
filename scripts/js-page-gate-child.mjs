@@ -48,6 +48,6 @@ script.textContent = runtime
 window.document.body.appendChild(script)
 await Promise.race([finished, new Promise((r) => setTimeout(r, 8000))])
 const html = window.document.getElementById('root')?.innerHTML ?? ''
-process.stdout.write(JSON.stringify({ events, errors, rendered: html.length }))
 window.close()
-process.exit(0)
+// Exit only once the write has flushed: exiting straight away cuts piped output off at 64 KB.
+process.stdout.write(JSON.stringify({ events, errors, rendered: html.length }), () => process.exit(0))

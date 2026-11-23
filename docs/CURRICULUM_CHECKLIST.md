@@ -10,11 +10,11 @@ them under an anchored heading.
 | Track | Name | Lessons | Done |
 |---|---|---|---|
 | A | DSA & Problem Solving | 125 / 125 | 100% |
-| B | Frontend Engineering | 272 / 647 | 42% |
+| B | Frontend Engineering | 364 / 647 | 56% |
 | C | Java & Backend Engineering | 18 / 329 | 5% |
 | D | LLD, System Design & Distributed Systems | 25 / 111 | 23% |
 | E | Applied AI Engineering | 15 / 77 | 19% |
-| | **All tracks** | **455 / 1289** | **35%** |
+| | **All tracks** | **547 / 1289** | **42%** |
 
 Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template only · ✗ no content
 
@@ -731,7 +731,7 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 - [x] `b2-impl-change-handlers` Implement ChangeHandlers<T> — ✅ lesson (2277 words)
 - [x] `b2-impl-type-guard` Implement isPreferences Guard — ✅ lesson (2682 words)
 
-#### B3.1 · Browser Architecture — 6/9
+#### B3.1 · Browser Architecture — 9/9
 
 - [x] `b3-browser-overview` Browser Architecture Overview — ✅ lesson (3216 words)
 - [x] `b3-browser-processes` Browser Processes — ✅ lesson (4448 words) · nested 5/5
@@ -739,140 +739,140 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 - [x] `b3-url-navigation` URL Navigation Lifecycle — ✅ lesson (5023 words) · nested 4/4
 - [x] `b3-site-isolation` Site Isolation & Process Model — ✅ lesson (3926 words) · nested 2/2
 - [x] `b3-rendering-engine` Rendering Engine (Blink / WebKit) — ✅ lesson (2926 words)
-- [ ] `b3-javascript-engine-browser` JavaScript Engine in the Browser — ◐ condensed notes
-- [ ] `b3-browser-security-sandbox` Browser Security Sandbox — ◐ condensed notes
-- [ ] `b3-multi-tab-architecture` Multi-Tab & Multi-Window Architecture — ◐ condensed notes
+- [x] `b3-javascript-engine-browser` JavaScript Engine in the Browser — ✅ lesson (3271 words)
+- [x] `b3-browser-security-sandbox` Browser Security Sandbox — ✅ lesson (2764 words)
+- [x] `b3-multi-tab-architecture` Multi-Tab & Multi-Window Architecture — ✅ lesson (3007 words)
 
-#### B3.2 · Window, Document & BOM — 0/12
+#### B3.2 · Window, Document & BOM — 12/12
 
-- [ ] `b3-bom` Browser Object Model (BOM) — ◐ condensed notes
-- [ ] `b3-window-object` window Object — ◐ condensed notes · nested 0/3
-- [ ] `b3-document-object` document Object — ◐ condensed notes · nested 0/3
-- [ ] `b3-globalthis` globalThis in the Browser — ◐ condensed notes
-- [ ] `b3-navigator` navigator Object — ◐ condensed notes · nested 0/4
-- [ ] `b3-location` location Object — ◐ condensed notes · nested 0/2
-- [ ] `b3-history` history Object — ◐ condensed notes · nested 0/2
-- [ ] `b3-history-api` History API — ◐ condensed notes · nested 0/3
-- [ ] `b3-screen` screen Object — ◐ condensed notes
-- [ ] `b3-console-browser` console in the Browser — ◐ condensed notes
-- [ ] `b3-timers-browser` setTimeout / setInterval in Browser — ◐ condensed notes
-- [ ] `b3-alert-prompt-confirm` alert / prompt / confirm — ◐ condensed notes
+- [x] `b3-bom` Browser Object Model (BOM) — ✅ lesson (1837 words)
+- [x] `b3-window-object` window Object — ✅ lesson (2722 words) · nested 3/3
+- [x] `b3-document-object` document Object — ✅ lesson (2177 words) · nested 3/3
+- [x] `b3-globalthis` globalThis in the Browser — ✅ lesson (1541 words)
+- [x] `b3-navigator` navigator Object — ✅ lesson (2588 words) · nested 4/4
+- [x] `b3-location` location Object — ✅ lesson (2201 words) · nested 2/2
+- [x] `b3-history` history Object — ✅ lesson (2724 words) · nested 2/2
+- [x] `b3-history-api` History API — ✅ lesson (2601 words) · nested 3/3
+- [x] `b3-screen` screen Object — ✅ lesson (1467 words)
+- [x] `b3-console-browser` console in the Browser — ✅ lesson (1944 words)
+- [x] `b3-timers-browser` setTimeout / setInterval in Browser — ✅ lesson (1978 words)
+- [x] `b3-alert-prompt-confirm` alert / prompt / confirm — ✅ lesson (1595 words)
 
-#### B3.3 · DOM Fundamentals — 0/9
+#### B3.3 · DOM Fundamentals — 9/9
 
-- [ ] `b3-dom` DOM — ◐ condensed notes · nested 0/1
-- [ ] `b3-dom-tree-model` DOM Tree Model — ◐ condensed notes · nested 0/3
-- [ ] `b3-dom-selecting` Selecting Elements — ◐ condensed notes · nested 0/5
-- [ ] `b3-dom-manipulation` DOM Manipulation — ◐ condensed notes · nested 0/5
-- [ ] `b3-dom-content` DOM Content & Text — ◐ condensed notes · nested 0/3
-- [ ] `b3-dom-attributes` Attributes & Properties — ◐ condensed notes · nested 0/5
-- [ ] `b3-dom-traversal` DOM Traversal — ◐ condensed notes · nested 0/3
-- [ ] `b3-dom-live-collections` Live vs Static Collections — ◐ condensed notes
-- [ ] `b3-dom-shadow-dom-intro` Shadow DOM (Overview) — ◐ condensed notes
+- [x] `b3-dom` DOM — ✅ lesson (2789 words) · nested 1/1
+- [x] `b3-dom-tree-model` DOM Tree Model — ✅ lesson (2607 words) · nested 3/3
+- [x] `b3-dom-selecting` Selecting Elements — ✅ lesson (2827 words) · nested 5/5
+- [x] `b3-dom-manipulation` DOM Manipulation — ✅ lesson (3058 words) · nested 5/5
+- [x] `b3-dom-content` DOM Content & Text — ✅ lesson (2758 words) · nested 3/3
+- [x] `b3-dom-attributes` Attributes & Properties — ✅ lesson (3127 words) · nested 5/5
+- [x] `b3-dom-traversal` DOM Traversal — ✅ lesson (3188 words) · nested 3/3
+- [x] `b3-dom-live-collections` Live vs Static Collections — ✅ lesson (1728 words)
+- [x] `b3-dom-shadow-dom-intro` Shadow DOM (Overview) — ✅ lesson (2216 words)
 
-#### B3.4 · DOM Events — 0/8
+#### B3.4 · DOM Events — 8/8
 
-- [ ] `b3-dom-events` DOM Events — ◐ condensed notes · nested 0/3
-- [ ] `b3-event-object` Event Object — ◐ condensed notes · nested 0/4
-- [ ] `b3-event-bubbling` Event Bubbling & Capturing — ◐ condensed notes · nested 0/1
-- [ ] `b3-event-delegation` Event Delegation — ◐ condensed notes
-- [ ] `b3-custom-events` Custom Events — ◐ condensed notes · nested 0/2
-- [ ] `b3-event-categories` Event Categories — ◐ condensed notes · nested 0/8
-- [ ] `b3-inline-handlers` Inline Event Handlers — ◐ condensed notes
-- [ ] `b3-event-timing` Event Timing & Order — ◐ condensed notes
+- [x] `b3-dom-events` DOM Events — ✅ lesson (3420 words) · nested 3/3
+- [x] `b3-event-object` Event Object — ✅ lesson (2790 words) · nested 4/4
+- [x] `b3-event-bubbling` Event Bubbling & Capturing — ✅ lesson (2419 words) · nested 1/1
+- [x] `b3-event-delegation` Event Delegation — ✅ lesson (1688 words)
+- [x] `b3-custom-events` Custom Events — ✅ lesson (2026 words) · nested 2/2
+- [x] `b3-event-categories` Event Categories — ✅ lesson (4437 words) · nested 8/8
+- [x] `b3-inline-handlers` Inline Event Handlers — ✅ lesson (3026 words)
+- [x] `b3-event-timing` Event Timing & Order — ✅ lesson (4496 words)
 
-#### B3.5 · HTML Parsing & Page Loading — 0/6
+#### B3.5 · HTML Parsing & Page Loading — 6/6
 
-- [ ] `b3-html-parsing` HTML Parsing — ◐ condensed notes · nested 0/3
-- [ ] `b3-script-loading` Script Loading — ◐ condensed notes · nested 0/4
-- [ ] `b3-stylesheet-loading` Stylesheet Loading — ◐ condensed notes · nested 0/2
-- [ ] `b3-page-load-events` Page Load Lifecycle Events — ◐ condensed notes · nested 0/3
-- [ ] `b3-resource-priority` Resource Load Priority — ◐ condensed notes
-- [ ] `b3-first-paint-timing` First Paint & First Contentful Paint — ◐ condensed notes
+- [x] `b3-html-parsing` HTML Parsing — ✅ lesson (4058 words) · nested 3/3
+- [x] `b3-script-loading` Script Loading — ✅ lesson (2877 words) · nested 4/4
+- [x] `b3-stylesheet-loading` Stylesheet Loading — ✅ lesson (2202 words) · nested 2/2
+- [x] `b3-page-load-events` Page Load Lifecycle Events — ✅ lesson (2120 words) · nested 3/3
+- [x] `b3-resource-priority` Resource Load Priority — ✅ lesson (1605 words)
+- [x] `b3-first-paint-timing` First Paint & First Contentful Paint — ✅ lesson (1890 words)
 
-#### B3.6 · Critical Rendering Path — 0/7
+#### B3.6 · Critical Rendering Path — 7/7
 
-- [ ] `b3-critical-rendering-path` Critical Rendering Path — ◐ condensed notes · nested 0/3
-- [ ] `b3-display-none-visibility` display:none vs visibility:hidden — ◐ condensed notes
-- [ ] `b3-blocking-vs-nonblocking` Blocking vs Non-Blocking Resources — ◐ condensed notes
-- [ ] `b3-critical-css` Critical CSS Extraction — ◐ condensed notes
-- [ ] `b3-above-fold-rendering` Above-the-Fold Rendering Strategy — ◐ condensed notes
-- [ ] `b3-font-loading-render` Font Loading & FOIT/FOUT — ◐ condensed notes · nested 0/1
-- [ ] `b3-content-visibility` content-visibility — ◐ condensed notes
+- [x] `b3-critical-rendering-path` Critical Rendering Path — ✅ lesson (3996 words) · nested 3/3
+- [x] `b3-display-none-visibility` display:none vs visibility:hidden — ✅ lesson (2087 words)
+- [x] `b3-blocking-vs-nonblocking` Blocking vs Non-Blocking Resources — ✅ lesson (1926 words)
+- [x] `b3-critical-css` Critical CSS Extraction — ✅ lesson (1763 words)
+- [x] `b3-above-fold-rendering` Above-the-Fold Rendering Strategy — ✅ lesson (1592 words)
+- [x] `b3-font-loading-render` Font Loading & FOIT/FOUT — ✅ lesson (2149 words) · nested 1/1
+- [x] `b3-content-visibility` content-visibility — ✅ lesson (1770 words)
 
-#### B3.7 · Layout, Reflow, Paint & Compositing — 0/8
+#### B3.7 · Layout, Reflow, Paint & Compositing — 8/8
 
-- [ ] `b3-layout` Layout (Reflow) — ◐ condensed notes · nested 0/3
-- [ ] `b3-paint` Paint — ◐ condensed notes · nested 0/2
-- [ ] `b3-compositing` Compositing — ◐ condensed notes · nested 0/3
-- [ ] `b3-reflow-repaint` Reflow & Repaint — ◐ condensed notes · nested 0/2
-- [ ] `b3-layout-thrashing` Layout Thrashing — ◐ condensed notes · nested 0/2
-- [ ] `b3-will-change` will-change — ◐ condensed notes
-- [ ] `b3-contain-property` contain Property — ◐ condensed notes
-- [ ] `b3-layer-promotion` Layer Promotion & Demotion — ◐ condensed notes
+- [x] `b3-layout` Layout (Reflow) — ✅ lesson (3376 words) · nested 3/3
+- [x] `b3-paint` Paint — ✅ lesson (2579 words) · nested 2/2
+- [x] `b3-compositing` Compositing — ✅ lesson (2537 words) · nested 3/3
+- [x] `b3-reflow-repaint` Reflow & Repaint — ✅ lesson (2197 words) · nested 2/2
+- [x] `b3-layout-thrashing` Layout Thrashing — ✅ lesson (2255 words) · nested 2/2
+- [x] `b3-will-change` will-change — ✅ lesson (1985 words)
+- [x] `b3-contain-property` contain Property — ✅ lesson (2269 words)
+- [x] `b3-layer-promotion` Layer Promotion & Demotion — ✅ lesson (1972 words)
 
-#### B3.8 · Browser Event Loop & Rendering — 0/7
+#### B3.8 · Browser Event Loop & Rendering — 7/7
 
-- [ ] `b3-browser-event-loop` Browser Event Loop — ◐ condensed notes · nested 0/3
-- [ ] `b3-long-tasks-browser` Long Tasks in the Browser — ◐ condensed notes · nested 0/2
-- [ ] `b3-idle-callback` requestIdleCallback — ◐ condensed notes
-- [ ] `b3-scheduler-posttask` Scheduler.postTask — ◐ condensed notes
-- [ ] `b3-input-delay` Input Delay & Responsiveness — ◐ condensed notes
-- [ ] `b3-frame-budget` Frame Budget (16.67ms) — ◐ condensed notes
-- [ ] `b3-event-loop-rendering-sync` Event Loop vs Rendering Sync Points — ◐ condensed notes
+- [x] `b3-browser-event-loop` Browser Event Loop — ✅ lesson (3252 words) · nested 3/3
+- [x] `b3-long-tasks-browser` Long Tasks in the Browser — ✅ lesson (2011 words) · nested 2/2
+- [x] `b3-idle-callback` requestIdleCallback — ✅ lesson (1518 words)
+- [x] `b3-scheduler-posttask` Scheduler.postTask — ✅ lesson (1377 words)
+- [x] `b3-input-delay` Input Delay & Responsiveness — ✅ lesson (1436 words)
+- [x] `b3-frame-budget` Frame Budget (16.67ms) — ✅ lesson (1373 words)
+- [x] `b3-event-loop-rendering-sync` Event Loop vs Rendering Sync Points — ✅ lesson (1567 words)
 
-#### B3.9 · requestAnimationFrame — 0/4
+#### B3.9 · requestAnimationFrame — 4/4
 
-- [ ] `b3-raf` requestAnimationFrame — ◐ condensed notes · nested 0/3
-- [ ] `b3-raf-patterns` rAF Animation Patterns — ◐ condensed notes · nested 0/2
-- [ ] `b3-raf-measure-layout` Measuring Layout in rAF — ◐ condensed notes
-- [ ] `b3-raf-double-buffer` Double rAF Pattern — ◐ condensed notes
+- [x] `b3-raf` requestAnimationFrame — ✅ lesson (3800 words) · nested 3/3
+- [x] `b3-raf-patterns` rAF Animation Patterns — ✅ lesson (2740 words) · nested 2/2
+- [x] `b3-raf-measure-layout` Measuring Layout in rAF — ✅ lesson (1838 words)
+- [x] `b3-raf-double-buffer` Double rAF Pattern — ✅ lesson (1324 words)
 
-#### B3.10 · Browser HTTP — 0/6
+#### B3.10 · Browser HTTP — 6/6
 
-- [ ] `b3-browser-http` HTTP in the Browser — ◐ condensed notes · nested 0/3
-- [ ] `b3-http-headers` HTTP Headers — ◐ condensed notes · nested 0/5
-- [ ] `b3-http-status-codes` HTTP Status Codes — ◐ condensed notes · nested 0/4
-- [ ] `b3-http-versions` HTTP Versions — ◐ condensed notes · nested 0/3
-- [ ] `b3-https-browser` HTTPS in the Browser — ◐ condensed notes · nested 0/2
-- [ ] `b3-cookies-http` Cookies in HTTP — ◐ condensed notes
+- [x] `b3-browser-http` HTTP in the Browser — ✅ lesson (3452 words) · nested 3/3
+- [x] `b3-http-headers` HTTP Headers — ✅ lesson (3756 words) · nested 5/5
+- [x] `b3-http-status-codes` HTTP Status Codes — ✅ lesson (2987 words) · nested 4/4
+- [x] `b3-http-versions` HTTP Versions — ✅ lesson (3079 words) · nested 3/3
+- [x] `b3-https-browser` HTTPS in the Browser — ✅ lesson (3124 words) · nested 2/2
+- [x] `b3-cookies-http` Cookies in HTTP — ✅ lesson (2978 words)
 
-#### B3.11 · Fetch API — 0/5
+#### B3.11 · Fetch API — 5/5
 
-- [ ] `b3-fetch` Fetch API — ◐ condensed notes · nested 0/8
-- [ ] `b3-fetch-error-handling` Fetch Error Handling — ◐ condensed notes · nested 0/2
-- [ ] `b3-fetch-streaming` Streaming with Fetch — ◐ condensed notes · nested 0/1
-- [ ] `b3-fetch-vs-xhr` Fetch vs XMLHttpRequest — ◐ condensed notes
-- [ ] `b3-formdata-fetch` FormData with Fetch — ◐ condensed notes
+- [x] `b3-fetch` Fetch API — ✅ lesson (5343 words) · nested 8/8
+- [x] `b3-fetch-error-handling` Fetch Error Handling — ✅ lesson (2348 words) · nested 2/2
+- [x] `b3-fetch-streaming` Streaming with Fetch — ✅ lesson (2142 words) · nested 1/1
+- [x] `b3-fetch-vs-xhr` Fetch vs XMLHttpRequest — ✅ lesson (1733 words)
+- [x] `b3-formdata-fetch` FormData with Fetch — ✅ lesson (1861 words)
 
-#### B3.12 · AbortController & Cancellation — 0/4
+#### B3.12 · AbortController & Cancellation — 4/4
 
-- [ ] `b3-abort-controller` AbortController — ◐ condensed notes · nested 0/3
-- [ ] `b3-stale-requests` Stale Request Handling — ◐ condensed notes · nested 0/2
-- [ ] `b3-race-conditions-fetch` Race Conditions in Data Fetching — ◐ condensed notes · nested 0/1
-- [ ] `b3-abort-other-apis` AbortSignal with Other APIs — ◐ condensed notes
+- [x] `b3-abort-controller` AbortController — ✅ lesson (3168 words) · nested 3/3
+- [x] `b3-stale-requests` Stale Request Handling — ✅ lesson (1604 words) · nested 2/2
+- [x] `b3-race-conditions-fetch` Race Conditions in Data Fetching — ✅ lesson (1596 words) · nested 1/1
+- [x] `b3-abort-other-apis` AbortSignal with Other APIs — ✅ lesson (1159 words)
 
-#### B3.13 · Same-Origin Policy — 0/3
+#### B3.13 · Same-Origin Policy — 3/3
 
-- [ ] `b3-same-origin` Same-Origin Policy — ◐ condensed notes · nested 0/5
-- [ ] `b3-cross-origin-isolation` Cross-Origin Isolation — ◐ condensed notes · nested 0/1
-- [ ] `b3-document-domain-legacy` document.domain (Legacy) — ◐ condensed notes
+- [x] `b3-same-origin` Same-Origin Policy — ✅ lesson (4037 words) · nested 5/5
+- [x] `b3-cross-origin-isolation` Cross-Origin Isolation — ✅ lesson (1919 words) · nested 1/1
+- [x] `b3-document-domain-legacy` document.domain (Legacy) — ✅ lesson (1188 words)
 
-#### B3.14 · CORS — 0/4
+#### B3.14 · CORS — 4/4
 
-- [ ] `b3-cors` CORS — ◐ condensed notes · nested 0/5
-- [ ] `b3-cors-server-config` Server-Side CORS Configuration — ◐ condensed notes
-- [ ] `b3-cors-proxy` CORS Proxy Patterns (Dev) — ◐ condensed notes
-- [ ] `b3-jsonp-legacy` JSONP (Legacy) — ◐ condensed notes
+- [x] `b3-cors` CORS — ✅ lesson (4260 words) · nested 5/5
+- [x] `b3-cors-server-config` Server-Side CORS Configuration — ✅ lesson (1565 words)
+- [x] `b3-cors-proxy` CORS Proxy Patterns (Dev) — ✅ lesson (1414 words)
+- [x] `b3-jsonp-legacy` JSONP (Legacy) — ✅ lesson (1189 words)
 
-#### B3.15 · Cookies — 0/6
+#### B3.15 · Cookies — 6/6
 
-- [ ] `b3-cookies` Cookies — ◐ condensed notes · nested 0/6
-- [ ] `b3-document-cookie` document.cookie API — ◐ condensed notes
-- [ ] `b3-cookie-size-limits` Cookie Size & Count Limits — ◐ condensed notes
-- [ ] `b3-third-party-cookies` Third-Party Cookies — ◐ condensed notes · nested 0/1
-- [ ] `b3-cookie-security-model` Cookie Security Model — ◐ condensed notes
-- [ ] `b3-cookie-storage-api` Cookie Store API — ◐ condensed notes
+- [x] `b3-cookies` Cookies — ✅ lesson (3958 words) · nested 6/6
+- [x] `b3-document-cookie` document.cookie API — ✅ lesson (999 words)
+- [x] `b3-cookie-size-limits` Cookie Size & Count Limits — ✅ lesson (924 words)
+- [x] `b3-third-party-cookies` Third-Party Cookies — ✅ lesson (1311 words) · nested 1/1
+- [x] `b3-cookie-security-model` Cookie Security Model — ✅ lesson (989 words)
+- [x] `b3-cookie-storage-api` Cookie Store API — ✅ lesson (981 words)
 
 #### B3.16 · Web Storage — 0/4
 
