@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import hljs from 'highlight.js/lib/core'
 import java from 'highlight.js/lib/languages/java'
 import cpp from 'highlight.js/lib/languages/cpp'
+import { addIndentGuides } from '../lesson/indentGuides'
 
 hljs.registerLanguage('java', java)
 hljs.registerLanguage('cpp', cpp)
@@ -23,7 +24,7 @@ export function HighlightedCode({
 }) {
   const html = useMemo(() => {
     try {
-      return hljs.highlight(code.trimEnd(), { language }).value
+      return addIndentGuides(hljs.highlight(code.trimEnd(), { language }).value)
     } catch {
       return escapeHtml(code.trimEnd())
     }

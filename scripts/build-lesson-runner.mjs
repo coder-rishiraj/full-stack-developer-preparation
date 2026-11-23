@@ -241,10 +241,10 @@ try {
 
     // 2. TeaVM; drop programs it cannot compile and try again.
     let compiled = { ok: false, output: '' }
-    for (let attempt = 0; attempt < 8 && survivors.length > 0; attempt++) {
-      compiled = compileChunk(
+    const build = (list) =>
+      compileChunk(
         chunk,
-        survivors.map((p) => ({
+        list.map((p) => ({
           key: p.key,
           pkg: p.pkg,
           mainClass: p.mainClass,
@@ -254,8 +254,22 @@ try {
         jdkHome,
         { quiet: true },
       )
+    /** When TeaVM's error names no program, halve the list until one program fails on its own. */
+    const bisect = (list) => {
+      while (list.length > 1) {
+        const half = list.slice(0, Math.ceil(list.length / 2))
+        list = build(half).ok ? list.slice(half.length) : half
+      }
+      return list.length === 1 && !build(list).ok ? list[0] : null
+    }
+    for (let attempt = 0; attempt < 8 && survivors.length > 0; attempt++) {
+      compiled = build(survivors)
       if (compiled.ok) break
       const bad = new Set([...compiled.output.matchAll(/\b(l_[a-z0-9_]+)[./]/g)].map((m) => m[1]))
+      if (bad.size === 0 || !survivors.some((p) => bad.has(p.pkg))) {
+        const culprit = bisect(survivors)
+        if (culprit) bad.add(culprit.pkg)
+      }
       const failing = survivors.filter((p) => bad.has(p.pkg))
       if (failing.length === 0) {
         process.stderr.write(compiled.output)

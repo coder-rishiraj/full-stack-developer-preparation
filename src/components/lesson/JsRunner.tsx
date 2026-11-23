@@ -4,6 +4,7 @@ import { isTypeScript, programMode, type SourceLang } from '@/runner/js/compile'
 import { JS_TIME_LIMIT_MS, prepareJs, runJs, type JsRunResult } from '@/runner/js/run-js'
 import type { OutputEvent } from '@/runner/js/runtime'
 import { highlight } from './CodeBlock'
+import { FoldableCode, stripFoldMarkers } from './FoldableCode'
 
 const LABEL: Record<SourceLang, string> = {
   js: 'JavaScript',
@@ -80,7 +81,7 @@ export function JsCodeBlock({
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(source)
+      await navigator.clipboard.writeText(stripFoldMarkers(source))
       setCopied(true)
       setTimeout(() => setCopied(false), 1500)
     } catch {
@@ -146,7 +147,7 @@ export function JsCodeBlock({
         />
       ) : (
         <pre tabIndex={0} onDoubleClick={startEditing}>
-          <code className={`hljs language-${language}`} dangerouslySetInnerHTML={{ __html: html }} />
+          <FoldableCode source={source} html={html} language={language} />
         </pre>
       )}
       <section className="cd-run cd-run-lesson" aria-label="Run this code">

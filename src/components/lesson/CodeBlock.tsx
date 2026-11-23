@@ -18,6 +18,8 @@ import python from 'highlight.js/lib/languages/python'
 import sql from 'highlight.js/lib/languages/sql'
 import typescript from 'highlight.js/lib/languages/typescript'
 import xml from 'highlight.js/lib/languages/xml'
+import { addIndentGuides } from './indentGuides'
+import { FoldableCode, stripFoldMarkers } from './FoldableCode'
 import yaml from 'highlight.js/lib/languages/yaml'
 
 const LANGS = {
@@ -111,7 +113,7 @@ export function highlight(code: string, language: string): string {
   const lang = ALIASES[language] ?? language
   if (!hljs.getLanguage(lang) || lang === 'plaintext') return escapeHtml(code)
   try {
-    return hljs.highlight(code, { language: lang, ignoreIllegals: true }).value
+    return addIndentGuides(hljs.highlight(code, { language: lang, ignoreIllegals: true }).value)
   } catch {
     return escapeHtml(code)
   }
@@ -138,7 +140,7 @@ export function CodeBlock({
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(trimmed)
+      await navigator.clipboard.writeText(stripFoldMarkers(trimmed))
       setCopied(true)
       setTimeout(() => setCopied(false), 1500)
     } catch {
@@ -156,7 +158,7 @@ export function CodeBlock({
         </button>
       </div>
       <pre tabIndex={0}>
-        <code className={`hljs language-${language}`} dangerouslySetInnerHTML={{ __html: html }} />
+        <FoldableCode source={trimmed} html={html} language={language} />
       </pre>
       {output !== undefined && (
         <div className="cd-code-output">

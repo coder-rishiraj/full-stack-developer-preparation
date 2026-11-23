@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react'
 import type { Runnable } from '@/runner/context'
 import { mainClassOf } from '@/runner/java/prepare'
 import { highlight } from './CodeBlock'
+import { FoldableCode, stripFoldMarkers } from './FoldableCode'
 import { CodeRunner, LessonRun } from './CodeRunner'
 
 /**
@@ -58,7 +59,7 @@ export function JavaCodeBlock({
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(source)
+      await navigator.clipboard.writeText(stripFoldMarkers(source))
       setCopied(true)
       setTimeout(() => setCopied(false), 1500)
     } catch {
@@ -120,7 +121,7 @@ export function JavaCodeBlock({
         />
       ) : (
         <pre tabIndex={0} onDoubleClick={startEditing}>
-          <code className="hljs language-java" dangerouslySetInnerHTML={{ __html: html }} />
+          <FoldableCode source={source} html={html} language="java" />
         </pre>
       )}
       {target.format === 'stdin' || target.format === 'leetcode' ? (
