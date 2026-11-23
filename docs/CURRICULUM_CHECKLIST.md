@@ -10,11 +10,11 @@ them under an anchored heading.
 | Track | Name | Lessons | Done |
 |---|---|---|---|
 | A | DSA & Problem Solving | 125 / 125 | 100% |
-| B | Frontend Engineering | 364 / 647 | 56% |
+| B | Frontend Engineering | 397 / 647 | 61% |
 | C | Java & Backend Engineering | 18 / 329 | 5% |
 | D | LLD, System Design & Distributed Systems | 25 / 111 | 23% |
 | E | Applied AI Engineering | 15 / 77 | 19% |
-| | **All tracks** | **547 / 1289** | **42%** |
+| | **All tracks** | **580 / 1289** | **45%** |
 
 Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template only · ✗ no content
 
@@ -874,62 +874,62 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 - [x] `b3-cookie-security-model` Cookie Security Model — ✅ lesson (989 words)
 - [x] `b3-cookie-storage-api` Cookie Store API — ✅ lesson (981 words)
 
-#### B3.16 · Web Storage — 0/4
+#### B3.16 · Web Storage — 4/4
 
-- [ ] `b3-web-storage` Web Storage API — ◐ condensed notes · nested 0/4
-- [ ] `b3-storage-comparison` localStorage vs sessionStorage vs Cookies — ◐ condensed notes · nested 0/2
-- [ ] `b3-storage-security` Web Storage Security Considerations — ◐ condensed notes
-- [ ] `b3-storage-serialization` Storage Serialization (Strings Only) — ◐ condensed notes
+- [x] `b3-web-storage` Web Storage API — ✅ lesson (3597 words) · nested 4/4
+- [x] `b3-storage-comparison` localStorage vs sessionStorage vs Cookies — ✅ lesson (2412 words) · nested 2/2
+- [x] `b3-storage-security` Web Storage Security Considerations — ✅ lesson (1622 words)
+- [x] `b3-storage-serialization` Storage Serialization (Strings Only) — ✅ lesson (1529 words)
 
-#### B3.17 · IndexedDB — 0/4
+#### B3.17 · IndexedDB — 4/4
 
-- [ ] `b3-indexeddb` IndexedDB — ◐ condensed notes · nested 0/4
-- [ ] `b3-idb-vs-localstorage` IndexedDB vs localStorage — ◐ condensed notes
-- [ ] `b3-idb-async-model` IndexedDB Async Model — ◐ condensed notes
-- [ ] `b3-idb-libraries` IndexedDB Wrapper Libraries — ◐ condensed notes
+- [x] `b3-indexeddb` IndexedDB — ✅ lesson (5676 words) · nested 4/4
+- [x] `b3-idb-vs-localstorage` IndexedDB vs localStorage — ✅ lesson (1967 words)
+- [x] `b3-idb-async-model` IndexedDB Async Model — ✅ lesson (1813 words)
+- [x] `b3-idb-libraries` IndexedDB Wrapper Libraries — ✅ lesson (1863 words)
 
-#### B3.18 · Browser Caching — 0/5
+#### B3.18 · Browser Caching — 5/5
 
-- [ ] `b3-http-caching` HTTP Caching — ◐ condensed notes · nested 0/4
-- [ ] `b3-memory-disk-cache` Memory Cache vs Disk Cache — ◐ condensed notes · nested 0/1
-- [ ] `b3-service-worker-cache` Service Worker Cache (Overview) — ◐ condensed notes
-- [ ] `b3-cache-busting` Cache Busting Strategies — ◐ condensed notes · nested 0/1
-- [ ] `b3-stale-while-revalidate` stale-while-revalidate — ◐ condensed notes
+- [x] `b3-http-caching` HTTP Caching — ✅ lesson (5406 words) · nested 4/4
+- [x] `b3-memory-disk-cache` Memory Cache vs Disk Cache — ✅ lesson (2379 words) · nested 1/1
+- [x] `b3-service-worker-cache` Service Worker Cache (Overview) — ✅ lesson (2170 words)
+- [x] `b3-cache-busting` Cache Busting Strategies — ✅ lesson (2109 words) · nested 1/1
+- [x] `b3-stale-while-revalidate` stale-while-revalidate — ✅ lesson (1709 words)
 
-#### B3.19 · Content Security Policy — 0/2
+#### B3.19 · Content Security Policy — 2/2
 
-- [ ] `b3-csp` Content Security Policy — ◐ condensed notes · nested 0/9
-- [ ] `b3-csp-deployment` CSP Deployment Strategy — ◐ condensed notes
+- [x] `b3-csp` Content Security Policy — ✅ lesson (6677 words) · nested 9/9
+- [x] `b3-csp-deployment` CSP Deployment Strategy — ✅ lesson (2476 words)
 
-#### B3.20 · Browser Security Fundamentals — 0/6
+#### B3.20 · Browser Security Fundamentals — 6/6
 
-- [ ] `b3-browser-security` Browser Security Fundamentals — ◐ condensed notes
-- [ ] `b3-xss` Cross-Site Scripting (XSS) — ◐ condensed notes · nested 0/4
-- [ ] `b3-csrf` Cross-Site Request Forgery (CSRF) — ◐ condensed notes · nested 0/3
-- [ ] `b3-clickjacking` Clickjacking — ◐ condensed notes · nested 0/2
-- [ ] `b3-open-redirect` Open Redirect Vulnerabilities — ◐ condensed notes
-- [ ] `b3-security-headers` Security Headers Overview — ◐ condensed notes · nested 0/3
+- [x] `b3-browser-security` Browser Security Fundamentals — ✅ lesson (2191 words)
+- [x] `b3-xss` Cross-Site Scripting (XSS) — ✅ lesson (3810 words) · nested 4/4
+- [x] `b3-csrf` Cross-Site Request Forgery (CSRF) — ✅ lesson (3223 words) · nested 3/3
+- [x] `b3-clickjacking` Clickjacking — ✅ lesson (2439 words) · nested 2/2
+- [x] `b3-open-redirect` Open Redirect Vulnerabilities — ✅ lesson (1550 words)
+- [x] `b3-security-headers` Security Headers Overview — ✅ lesson (2890 words) · nested 3/3
 
-#### B3.21 · Web Workers — 0/4
+#### B3.21 · Web Workers — 4/4
 
-- [ ] `b3-web-workers` Web Workers — ◐ condensed notes · nested 0/5
-- [ ] `b3-worker-limitations` Worker Limitations (No DOM) — ◐ condensed notes
-- [ ] `b3-worker-use-cases` Worker Use Cases — ◐ condensed notes · nested 0/2
-- [ ] `b3-worker-modules` Module Workers (type: module) — ◐ condensed notes
+- [x] `b3-web-workers` Web Workers — ✅ lesson (3991 words) · nested 5/5
+- [x] `b3-worker-limitations` Worker Limitations (No DOM) — ✅ lesson (1121 words)
+- [x] `b3-worker-use-cases` Worker Use Cases — ✅ lesson (1853 words) · nested 2/2
+- [x] `b3-worker-modules` Module Workers (type: module) — ✅ lesson (1231 words)
 
-#### B3.22 · Service Workers — 0/4
+#### B3.22 · Service Workers — 4/4
 
-- [ ] `b3-service-workers` Service Workers — ◐ condensed notes · nested 0/7
-- [ ] `b3-sw-offline` Offline-First Patterns — ◐ condensed notes
-- [ ] `b3-sw-push-notifications` Push Notifications (Overview) — ◐ condensed notes
-- [ ] `b3-sw-background-sync` Background Sync (Overview) — ◐ condensed notes
+- [x] `b3-service-workers` Service Workers — ✅ lesson (6667 words) · nested 7/7
+- [x] `b3-sw-offline` Offline-First Patterns — ✅ lesson (2497 words)
+- [x] `b3-sw-push-notifications` Push Notifications (Overview) — ✅ lesson (2085 words)
+- [x] `b3-sw-background-sync` Background Sync (Overview) — ✅ lesson (1963 words)
 
-#### B3.23 · WebSockets — 0/4
+#### B3.23 · WebSockets — 4/4
 
-- [ ] `b3-websockets` WebSockets — ◐ condensed notes · nested 0/4
-- [ ] `b3-ws-vs-http` WebSockets vs HTTP Polling — ◐ condensed notes
-- [ ] `b3-ws-security` WebSocket Security (wss://) — ◐ condensed notes
-- [ ] `b3-ws-use-cases` WebSocket Use Cases — ◐ condensed notes
+- [x] `b3-websockets` WebSockets — ✅ lesson (5104 words) · nested 4/4
+- [x] `b3-ws-vs-http` WebSockets vs HTTP Polling — ✅ lesson (1667 words)
+- [x] `b3-ws-security` WebSocket Security (wss://) — ✅ lesson (1913 words)
+- [x] `b3-ws-use-cases` WebSocket Use Cases — ✅ lesson (1571 words)
 
 #### B3.24 · Server-Sent Events — 0/4
 

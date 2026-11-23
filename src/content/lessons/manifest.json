@@ -3283,6 +3283,13 @@
   "words": 2764,
   "concepts": []
  },
+ "b3-browser-security": {
+  "summary": "The browser runs code from many mutually distrustful websites side by side, and its security model is the set of rules that keeps them apart. You will learn the threat model a web app faces, the boundaries the browser enforces (origins, sites, cookies, frames), where those boundaries leave gaps, and how the attacks in this module — XSS, CSRF, clickjacking and open redirects — each exploit one of those gaps.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2191,
+  "concepts": []
+ },
  "b3-browser-threads": {
   "summary": "Inside each renderer process, several threads share the work of running a page — the main thread runs your JavaScript, style and layout; the compositor thread scrolls and animates; raster threads produce pixels; and Web Workers run your own background code. You will learn what each thread does and how to keep the one that matters most free.",
   "difficulty": "intermediate",
@@ -3293,6 +3300,25 @@
    "b3-compositor-thread",
    "b3-raster-threads",
    "b3-worker-threads-browser"
+  ]
+ },
+ "b3-cache-busting": {
+  "summary": "Cache busting is how you get users onto new code after a deploy even though their browsers and CDNs were told to keep old files for a long time. You will learn why changing the URL is the only reliable way to do it, compare the common strategies, and see how build tools fingerprint assets with content hashes so files can be cached forever and still update instantly.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2109,
+  "concepts": [
+   "b3-fingerprinting-assets"
+  ]
+ },
+ "b3-clickjacking": {
+  "summary": "Clickjacking loads your page invisibly inside an attacker's page and tricks users into clicking it, so they perform real actions on your site without knowing. You will learn how the attack is built, why the browser allows it by default, and how to stop it with CSP frame-ancestors and X-Frame-Options — and why the older JavaScript frame-busting scripts are not enough.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2439,
+  "concepts": [
+   "b3-x-frame-options",
+   "b3-frame-busting"
   ]
  },
  "b3-compositing": {
@@ -3421,6 +3447,41 @@
   "words": 1919,
   "concepts": [
    "b3-coop-coep"
+  ]
+ },
+ "b3-csp-deployment": {
+  "summary": "Writing a Content Security Policy is the easy part; getting a strict one into production without breaking the site is the real engineering work. You will learn a step-by-step rollout using Report-Only, how to generate nonces in server-rendered and static apps, how to handle third-party scripts and frameworks, and how to keep a policy healthy once it is enforced.",
+  "difficulty": "advanced",
+  "minutes": 45,
+  "words": 2476,
+  "concepts": []
+ },
+ "b3-csp": {
+  "summary": "Content Security Policy (CSP) is a response header that tells the browser which scripts, styles, images, connections and embedders a page may use. You will learn how a policy is written and evaluated, how each major directive works, how nonces and hashes let you keep the few inline scripts you need, and why CSP is the strongest second line of defence against cross-site scripting.",
+  "difficulty": "intermediate",
+  "minutes": 70,
+  "words": 6677,
+  "concepts": [
+   "b3-csp-directives",
+   "b3-csp-script-src",
+   "b3-csp-inline-scripts",
+   "b3-csp-nonces-hashes",
+   "b3-csp-style-src",
+   "b3-csp-img-src",
+   "b3-csp-connect-src",
+   "b3-csp-frame-ancestors",
+   "b3-csp-report-only"
+  ]
+ },
+ "b3-csrf": {
+  "summary": "Cross-site request forgery (CSRF) tricks a logged-in user's browser into sending a state-changing request to your site, with the user's cookies attached. You will learn why browsers make this possible, which requests are at risk, and how the main defences work — synchronizer tokens, SameSite cookies, the double-submit cookie pattern, and Origin and Fetch Metadata checks.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 3223,
+  "concepts": [
+   "b3-csrf-tokens",
+   "b3-csrf-samesite-defense",
+   "b3-csrf-double-submit"
   ]
  },
  "b3-custom-events": {
@@ -3740,6 +3801,18 @@
    "b3-preload-scanner"
   ]
  },
+ "b3-http-caching": {
+  "summary": "HTTP caching lets browsers and CDNs reuse earlier responses instead of downloading them again. You will learn how a response's headers decide whether it may be stored, how long it stays fresh, and how a stale copy is cheaply re-checked with ETag or Last-Modified so that pages are fast without serving outdated code or leaking private data.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 5406,
+  "concepts": [
+   "b3-cache-control-directives",
+   "b3-etag",
+   "b3-last-modified",
+   "b3-cache-validation"
+  ]
+ },
  "b3-http-headers": {
   "summary": "Headers are the labelled metadata on every HTTP request and response — they negotiate formats, describe bodies, control caching, carry cookies and switch on security policies. You will learn how headers work as a mechanism and what the most common request and response headers do, so you can read any exchange in the Network panel and fix the bugs that live in headers.",
   "difficulty": "intermediate",
@@ -3786,12 +3859,45 @@
    "b3-mixed-content"
   ]
  },
+ "b3-idb-async-model": {
+  "summary": "IndexedDB reports every result through request objects and DOM events, and its transactions live only as long as you keep issuing requests. You will learn how requests, events, tasks and microtasks interact, how to wrap the API in promises safely, and why some awaits inside a transaction work while others make it commit too early.",
+  "difficulty": "advanced",
+  "minutes": 40,
+  "words": 1813,
+  "concepts": []
+ },
+ "b3-idb-libraries": {
+  "summary": "The raw IndexedDB API is event-based and verbose, so production apps usually reach it through a wrapper. You will learn what the main wrappers — idb, idb-keyval, Dexie and localForage — add, which rules they cannot remove, and how to choose one for a project.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 1863,
+  "concepts": []
+ },
+ "b3-idb-vs-localstorage": {
+  "summary": "localStorage and IndexedDB both keep data in the browser across visits, but they differ in almost every other way — sync vs async, strings vs structured values, a few megabytes vs a share of the disk, no transactions vs full transactions. You will learn to compare them precisely and pick the right one for a given feature.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 1967,
+  "concepts": []
+ },
  "b3-idle-callback": {
   "summary": "requestIdleCallback lets you run low-priority work only when the browser has nothing more important to do. You will learn when idle periods occur, how to use the deadline correctly, why the timeout option exists, and what not to do inside an idle callback.",
   "difficulty": "intermediate",
   "minutes": 30,
   "words": 1518,
   "concepts": []
+ },
+ "b3-indexeddb": {
+  "summary": "IndexedDB is the browser's built-in transactional database for structured data. You will learn how databases, object stores, indexes, transactions and cursors fit together, how schema versions are upgraded, and how to write IndexedDB code that does not lose data or hit the classic transaction-lifetime bugs.",
+  "difficulty": "intermediate",
+  "minutes": 70,
+  "words": 5676,
+  "concepts": [
+   "b3-idb-database",
+   "b3-idb-transactions",
+   "b3-idb-object-stores",
+   "b3-idb-cursor"
+  ]
  },
  "b3-inline-handlers": {
   "summary": "Event handlers can be written as HTML attributes (onclick=\"...\") or assigned as properties (el.onclick = fn). You will learn what the browser really builds from that attribute text, why its scope and return value behave strangely, how it interacts with addEventListener, and why modern code and Content Security Policy avoid it.",
@@ -3869,6 +3975,15 @@
    "b3-main-thread-blocking"
   ]
  },
+ "b3-memory-disk-cache": {
+  "summary": "Browsers keep cached resources in two tiers, a fast in-memory cache tied to the page and a persistent disk-backed HTTP cache, and since 2020–2021 they also split the cache by the site you are visiting. You will learn what each tier holds, why DevTools shows \"(memory cache)\" or \"(disk cache)\", and how cache partitioning changed the economics of shared CDNs.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 2379,
+  "concepts": [
+   "b3-cache-partitioning"
+  ]
+ },
  "b3-multi-tab-architecture": {
   "summary": "Users open your app in several tabs and windows at once, and the browser decides which of them share a process, a thread, storage and a JavaScript heap. You will learn how tabs map to processes and browsing context groups, what is shared and what is not, how tabs talk to each other, and how background tabs are throttled, frozen and discarded.",
   "difficulty": "intermediate",
@@ -3887,6 +4002,13 @@
    "b3-navigator-online",
    "b3-navigator-clipboard"
   ]
+ },
+ "b3-open-redirect": {
+  "summary": "An open redirect is an endpoint that sends users to whatever URL a parameter names, letting attackers borrow your trusted domain to reach theirs. You will learn why that matters for phishing, OAuth token theft and XSS, why prefix and substring checks fail, and how to validate redirect targets correctly with the URL API.",
+  "difficulty": "intermediate",
+  "minutes": 30,
+  "words": 1550,
+  "concepts": []
  },
  "b3-page-load-events": {
   "summary": "A page goes through a fixed sequence of lifecycle events from the first byte to the moment the user leaves. You will learn what DOMContentLoaded, load, beforeunload, unload and their modern replacements actually wait for, the exact order they fire in, and which one to use for each job.",
@@ -4016,6 +4138,39 @@
    "b3-script-dynamic-import"
   ]
  },
+ "b3-security-headers": {
+  "summary": "Security headers are HTTP response headers that switch on stricter browser behaviour for your site — forcing HTTPS, limiting what leaks in the Referer, disabling powerful features, blocking framing and MIME sniffing. You will learn what each important header does, how HSTS, Referrer-Policy and Permissions-Policy work in detail, and how to roll out a sensible baseline without breaking your site.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 2890,
+  "concepts": [
+   "b3-hsts",
+   "b3-referrer-policy",
+   "b3-permissions-policy"
+  ]
+ },
+ "b3-service-worker-cache": {
+  "summary": "A service worker can intercept every request its pages make and answer from a cache your own code manages, through the Cache API. You will learn how that cache differs from the HTTP cache, the standard strategies for using it (cache-first, network-first, stale-while-revalidate), and how to version and clean it so users are never stuck on old files.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2170,
+  "concepts": []
+ },
+ "b3-service-workers": {
+  "summary": "A service worker is a script the browser keeps registered for your site and runs on its own, outside any page, so it can answer your pages' network requests, cache files and wake up for push messages. You will learn its lifecycle from registration to replacement, how it intercepts requests, how it uses the Cache API, and how scope decides which pages it controls.",
+  "difficulty": "intermediate",
+  "minutes": 70,
+  "words": 6667,
+  "concepts": [
+   "b3-sw-lifecycle",
+   "b3-sw-install",
+   "b3-sw-activate",
+   "b3-sw-update",
+   "b3-sw-fetch-intercept",
+   "b3-sw-cache-api",
+   "b3-sw-scope"
+  ]
+ },
  "b3-site-isolation": {
   "summary": "Site isolation puts documents from different sites into different renderer processes — even when one site embeds another in an iframe — so that a compromised or Spectre-exploiting page cannot read another site's data. You will learn why it was needed, how sites are defined, how origin-keyed processes go further, and how cross-site iframes work across process boundaries.",
   "difficulty": "advanced",
@@ -4036,6 +4191,37 @@
    "b3-request-deduplication"
   ]
  },
+ "b3-stale-while-revalidate": {
+  "summary": "stale-while-revalidate lets a cache answer instantly with a slightly out-of-date response while it fetches a fresh one in the background. You will learn how the Cache-Control extension works in browsers and CDNs, how to choose its window, and how the same pattern appears in service workers and data-fetching libraries such as SWR and TanStack Query.",
+  "difficulty": "intermediate",
+  "minutes": 30,
+  "words": 1709,
+  "concepts": []
+ },
+ "b3-storage-comparison": {
+  "summary": "localStorage, sessionStorage and cookies all keep small amounts of data in the browser, but they differ in who can read the data, how long it lives, whether it travels to the server, and how much fits. You will learn to choose between them, handle storage limits, and keep tabs in sync with the storage event.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2412,
+  "concepts": [
+   "b3-storage-quota",
+   "b3-storage-events"
+  ]
+ },
+ "b3-storage-security": {
+  "summary": "Web Storage has no access control inside an origin, no encryption and no expiry, so what you put there is only as safe as every script that runs on your page. You will learn the real threats, why tokens in localStorage are risky, how stored data can itself become an attack vector, and what safer designs look like.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 1622,
+  "concepts": []
+ },
+ "b3-storage-serialization": {
+  "summary": "Web Storage stores only strings, so every number, boolean, object and date must be converted on the way in and rebuilt on the way out. You will learn what the implicit conversion does, what JSON keeps and loses, how to round-trip Dates, Maps, Sets and BigInts, and how to read stored data defensively with validation and versioning.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 1529,
+  "concepts": []
+ },
  "b3-stylesheet-loading": {
   "summary": "Stylesheets decide when a page can first appear, because browsers will not paint until the CSS that applies to the page has arrived. You will learn why CSS is render-blocking, how it also delays scripts, and how the media attribute and loading patterns let you ship only the CSS a page needs up front.",
   "difficulty": "intermediate",
@@ -4045,6 +4231,27 @@
    "b3-render-blocking-css",
    "b3-css-media-queries-loading"
   ]
+ },
+ "b3-sw-background-sync": {
+  "summary": "Background Sync lets a page hand a task to its service worker with the instruction \"run this when the network is back\", and the browser runs it even if the user has closed the tab. You will learn how one-off sync works, how it fits with an IndexedDB outbox, its retry rules, its limited browser support and the fallback every app needs, plus an overview of periodic sync and Background Fetch.",
+  "difficulty": "intermediate",
+  "minutes": 30,
+  "words": 1963,
+  "concepts": []
+ },
+ "b3-sw-offline": {
+  "summary": "Offline-first means designing a web app so that it works from local data first and treats the network as something that may or may not be there. You will learn the app-shell model, how to split caching between the Cache API and IndexedDB, how to queue writes with an outbox, and how to handle the conflicts and storage limits that come with it.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2497,
+  "concepts": []
+ },
+ "b3-sw-push-notifications": {
+  "summary": "Web push lets your server send a message to a user's browser even when none of your pages are open; the browser wakes your service worker, which shows a notification. You will learn the pieces involved (Notifications API, Push API, push services, VAPID keys, encryption), the full subscribe-send-display flow, and the permission and platform rules that decide whether it works.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 2085,
+  "concepts": []
  },
  "b3-third-party-cookies": {
   "summary": "A third-party cookie belongs to a site other than the one in the address bar, typically set by an embedded iframe, script or image. You will learn how they enable cross-site tracking and embedded logins, how each major browser restricts them today, and the replacements — partitioned cookies (CHIPS) and the Storage Access API.",
@@ -4074,6 +4281,43 @@
    "b3-document-download"
   ]
  },
+ "b3-web-storage": {
+  "summary": "The Web Storage API gives every origin two small key-value stores in the browser, localStorage and sessionStorage. You will learn how they are scoped, how long their data lives, exactly what each method does, and why the API's synchronous, string-only design shapes how you should use it.",
+  "difficulty": "beginner",
+  "minutes": 40,
+  "words": 3597,
+  "concepts": [
+   "b3-localstorage",
+   "b3-sessionstorage",
+   "b3-localstorage-api",
+   "b3-sessionstorage-lifecycle"
+  ]
+ },
+ "b3-web-workers": {
+  "summary": "Web Workers let a page run JavaScript on a background thread, so heavy work no longer freezes scrolling, typing and rendering. You will learn how dedicated and shared workers are created, how data crosses between threads by copying or transferring, and how to shut workers down cleanly.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 3991,
+  "concepts": [
+   "b3-dedicated-workers",
+   "b3-shared-workers",
+   "b3-worker-postmessage",
+   "b3-worker-transferables",
+   "b3-worker-termination"
+  ]
+ },
+ "b3-websockets": {
+  "summary": "A WebSocket is one long-lived connection on which the browser and the server can each send messages whenever they like. You will learn how the connection is opened from an HTTP request, how the browser API works, how text and binary messages travel as frames, and how to keep a connection alive across real-world network failures.",
+  "difficulty": "intermediate",
+  "minutes": 75,
+  "words": 5104,
+  "concepts": [
+   "b3-ws-handshake",
+   "b3-ws-api",
+   "b3-ws-binary-messages",
+   "b3-ws-reconnection"
+  ]
+ },
  "b3-will-change": {
   "summary": "The CSS `will-change` property tells the browser in advance which properties of an element are about to change, so it can prepare, usually by promoting the element to its own compositor layer. You will learn what it actually does in today's browsers, its side effects, and how to apply it only where and when it helps.",
   "difficulty": "intermediate",
@@ -4090,6 +4334,63 @@
    "b3-window-global-scope",
    "b3-window-properties",
    "b3-window-open-close"
+  ]
+ },
+ "b3-worker-limitations": {
+  "summary": "A Web Worker can run almost any computation, but it cannot touch the page. You will learn exactly which APIs a worker has and lacks, why the browser draws the line there, and the patterns for getting work done across that line.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 1121,
+  "concepts": []
+ },
+ "b3-worker-modules": {
+  "summary": "Passing `{ type: 'module' }` to the Worker constructor turns a worker script into an ES module, so it can use `import`, share code with the rest of your app and be bundled like any other module. You will learn how module workers differ from classic workers, how they load, and how bundlers build them.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 1231,
+  "concepts": []
+ },
+ "b3-worker-use-cases": {
+  "summary": "Knowing how to create a Web Worker is the easy part; knowing when one actually helps is the skill. You will learn to recognise work worth moving off the main thread, how to offload heavy computation and background parsing correctly, and when a worker costs more than it saves.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 1853,
+  "concepts": [
+   "b3-worker-heavy-computation",
+   "b3-worker-parsing"
+  ]
+ },
+ "b3-ws-security": {
+  "summary": "WebSockets bypass several protections that ordinary HTTP requests get from the browser, so securing them is mostly the server's job. You will learn why wss:// is required, how Cross-Site WebSocket Hijacking works and how origin checks stop it, how to authenticate a connection the browser API cannot add headers to, and how to defend against malicious messages and resource exhaustion.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 1913,
+  "concepts": []
+ },
+ "b3-ws-use-cases": {
+  "summary": "WebSockets fit features where both sides send often and delay is visible to users. You will walk through chat, presence, collaborative editing, multiplayer games, live dashboards and trading, see what each needs from the connection, and learn the cases where WebSockets are the wrong tool.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 1571,
+  "concepts": []
+ },
+ "b3-ws-vs-http": {
+  "summary": "Before WebSockets, browsers got live updates by asking the server again and again. You will compare short polling, long polling, Server-Sent Events and WebSockets on latency, cost and complexity, and learn to pick the simplest one that meets a feature's needs.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 1667,
+  "concepts": []
+ },
+ "b3-xss": {
+  "summary": "Cross-site scripting (XSS) happens when attacker-controlled text is treated as code inside your page, so the attacker's script runs with your origin's full rights. You will learn the three forms of XSS — reflected, stored and DOM-based — how each reaches the page, and the layered defence of context-aware encoding, HTML sanitising, safe DOM APIs, Trusted Types and Content Security Policy.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 3810,
+  "concepts": [
+   "b3-xss-reflected",
+   "b3-xss-stored",
+   "b3-xss-dom-based",
+   "b3-xss-prevention"
   ]
  },
  "b4-fiber": {

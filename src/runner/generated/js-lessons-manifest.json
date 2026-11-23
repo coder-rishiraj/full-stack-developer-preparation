@@ -6854,6 +6854,11 @@
     ],
     "b1-promise-combinators": [
       {
+        "hash": "4880211e",
+        "lang": "js",
+        "env": "node"
+      },
+      {
         "hash": "bdb276f7",
         "lang": "js",
         "env": "node"
@@ -6875,11 +6880,6 @@
       },
       {
         "hash": "da7587b4",
-        "lang": "js",
-        "env": "node"
-      },
-      {
-        "hash": "4d5f2f53",
         "lang": "js",
         "env": "node"
       }
@@ -7799,6 +7799,11 @@
       },
       {
         "hash": "a5004a80",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "9e572631",
         "lang": "js",
         "env": "node"
       },
@@ -15275,6 +15280,47 @@
         "env": "node"
       }
     ],
+    "b3-csp": [
+      {
+        "hash": "2dd805c8",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "a5e1f664",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "12341555",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "fde69a23",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "9b555206",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-csp-deployment": [
+      {
+        "hash": "fe3aed43",
+        "lang": "js",
+        "env": "page"
+      }
+    ],
+    "b3-csrf": [
+      {
+        "hash": "d888a6d2",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
     "b3-custom-events": [
       {
         "hash": "e0fbaa6d",
@@ -15651,6 +15697,23 @@
         "env": "node"
       }
     ],
+    "b3-http-caching": [
+      {
+        "hash": "73485365",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "bc41916b",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "85a9cb69",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
     "b3-http-headers": [
       {
         "hash": "f600813a",
@@ -15689,6 +15752,62 @@
         "env": "node"
       }
     ],
+    "b3-idb-async-model": [
+      {
+        "hash": "036e40ea",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "99302189",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "c5825232",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "3c72858c",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "23173ec9",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "2a91fbdb",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-idb-libraries": [
+      {
+        "hash": "cc9dba7f",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "3daf7e1f",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "be06f578",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-idb-vs-localstorage": [
+      {
+        "hash": "a8433a28",
+        "lang": "js",
+        "env": "page"
+      }
+    ],
     "b3-idle-callback": [
       {
         "hash": "33a4690f",
@@ -15697,6 +15816,43 @@
       },
       {
         "hash": "80f7fdf3",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-indexeddb": [
+      {
+        "hash": "2a10dce2",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "14a8c7a5",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "a7be9952",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "d5db9f5f",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "ee3863af",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "64b10e66",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "661dfe71",
         "lang": "js",
         "env": "node"
       }
@@ -15839,6 +15995,13 @@
         "env": "node"
       }
     ],
+    "b3-memory-disk-cache": [
+      {
+        "hash": "2c5c20a0",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
     "b3-multi-tab-architecture": [
       {
         "hash": "e84a4ff7",
@@ -15866,6 +16029,18 @@
         "hash": "40429da5",
         "lang": "js",
         "env": "page"
+      }
+    ],
+    "b3-open-redirect": [
+      {
+        "hash": "2ff1efae",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "13f828b4",
+        "lang": "js",
+        "env": "node"
       }
     ],
     "b3-page-load-events": [
@@ -16060,6 +16235,57 @@
         "env": "node"
       }
     ],
+    "b3-security-headers": [
+      {
+        "hash": "665abca7",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-service-worker-cache": [
+      {
+        "hash": "80f57043",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "29714fdf",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-service-workers": [
+      {
+        "hash": "86997231",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "5549f342",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "05049485",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "a2be8415",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "31588036",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "b45579bc",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
     "b3-site-isolation": [
       {
         "hash": "8e8e641a",
@@ -16080,6 +16306,61 @@
       },
       {
         "hash": "b7a33788",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-stale-while-revalidate": [
+      {
+        "hash": "aba156d6",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-storage-serialization": [
+      {
+        "hash": "0918bdf3",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "67bb9e18",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "a80fd4ee",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "a1821a60",
+        "lang": "js",
+        "env": "page"
+      }
+    ],
+    "b3-sw-background-sync": [
+      {
+        "hash": "8f96f401",
+        "lang": "js",
+        "env": "page"
+      }
+    ],
+    "b3-sw-offline": [
+      {
+        "hash": "641afabb",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "0d87d2f4",
+        "lang": "js",
+        "env": "page"
+      }
+    ],
+    "b3-sw-push-notifications": [
+      {
+        "hash": "3a494dce",
         "lang": "js",
         "env": "node"
       }
@@ -16119,6 +16400,161 @@
       },
       {
         "hash": "6269d45d",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-web-storage": [
+      {
+        "hash": "66081678",
+        "lang": "js",
+        "env": "page"
+      }
+    ],
+    "b3-web-workers": [
+      {
+        "hash": "7fa5a778",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "dbe96c04",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "a1e21dbd",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "bffa5b4a",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "651940da",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-websockets": [
+      {
+        "hash": "00ab3763",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "4c80a746",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "57faad1d",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "cdc3de6d",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "dd9ca7df",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "a931f87c",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-worker-limitations": [
+      {
+        "hash": "811f6619",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-worker-modules": [
+      {
+        "hash": "58c5d35a",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "8f534481",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "62247276",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-worker-use-cases": [
+      {
+        "hash": "860866d3",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "5ec00fb8",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "d2a38a0b",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "cb01d3e7",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-ws-security": [
+      {
+        "hash": "dbe2a90d",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-ws-use-cases": [
+      {
+        "hash": "60ade699",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-ws-vs-http": [
+      {
+        "hash": "07feee98",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-xss": [
+      {
+        "hash": "62988326",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "c5bb6548",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "f09e79fd",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "dbe53c5f",
         "lang": "js",
         "env": "node"
       }
@@ -16401,14 +16837,14 @@
         "title": "debounce-basic.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"623 ms: search \\\"react\\\"\", runner \"626 ms: search \\\"react\\\"\")"
+        "reason": "prints different output (line 1: Node \"624 ms: search \\\"react\\\"\", runner \"647 ms: search \\\"react\\\"\")"
       },
       {
         "hash": "113f4c87",
         "title": "debounce.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"0 ms: leading  0\", runner \"2 ms: leading  0\")"
+        "reason": "prints different output (line 2: Node \"6 ms: both     0\", runner \"2 ms: both     0\")"
       },
       {
         "hash": "ade6ea8b",
@@ -16422,7 +16858,7 @@
         "title": "compare.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 2: Node \"107 ms  throttle handled event @105\", runner \"106 ms  throttle handled event @105\")"
+        "reason": "prints different output (line 1: Node \"  1 ms  throttle handled event @0\", runner \"  2 ms  throttle handled event @0\")"
       }
     ],
     "b1-devtools": [
@@ -16868,7 +17304,7 @@
         "title": "reuse.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"toLocaleDateString 4356 ms\", runner \"toLocaleDateString 4065 ms\")"
+        "reason": "prints different output (line 1: Node \"toLocaleDateString 4679 ms\", runner \"toLocaleDateString 4654 ms\")"
       }
     ],
     "b1-js-engine": [
@@ -16893,21 +17329,21 @@
         "title": "blocking.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 2: Node \"timer due at 10 ms ran at 203 ms\", runner \"timer due at 10 ms ran at 211 ms\")"
+        "reason": "prints different output (line 1: Node \"busy work finished at 216 ms\", runner \"busy work finished at 200 ms\")"
       },
       {
         "hash": "026ada25",
         "title": "chunked.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"timer due at 10 ms ran at 22 ms\", runner \"timer due at 10 ms ran at 316 ms\")"
+        "reason": "prints different output (line 1: Node \"timer due at 10 ms ran at 22 ms\", runner \"timer due at 10 ms ran at 317 ms\")"
       },
       {
         "hash": "086d41c1",
         "title": "await-does-not-yield.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"work finished at 253 ms\", runner \"work finished at 267 ms\")"
+        "reason": "prints different output (line 1: Node \"work finished at 262 ms\", runner \"work finished at 234 ms\")"
       },
       {
         "hash": "e09d2c0e",
@@ -17053,18 +17489,18 @@
     ],
     "b1-promise-combinators": [
       {
-        "hash": "4880211e",
-        "title": "all-order.mjs",
-        "lang": "js",
-        "env": "node",
-        "reason": "prints different output (line 1: Node \"[ 'slow', 'fast', 42 ] after 60 ms\", runner \"[ 'slow', 'fast', 42 ] after 70 ms\")"
-      },
-      {
         "hash": "431e1689",
         "title": "race.mjs",
         "lang": "js",
         "env": "node",
         "reason": "prints different output (line 4: Node \"empty race still pending: Promise { <pending> }\", runner \"empty race still pending: Promise { <unknown> }\")"
+      },
+      {
+        "hash": "4d5f2f53",
+        "title": "dashboard.mjs",
+        "lang": "js",
+        "env": "node",
+        "reason": "prints different output (line 2: Node \"  recommendations cancelled at 140 ms\", runner \"  recommendations cancelled at 130 ms\")"
       }
     ],
     "b1-prototype-pollution": [
@@ -17082,7 +17518,7 @@
         "title": "backtracking.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"20 35 ms\", runner \"20 34 ms\")"
+        "reason": "prints different output (line 2: Node \"24 308 ms\", runner \"24 311 ms\")"
       }
     ],
     "b1-requestanimationframe-js": [
@@ -17156,15 +17592,6 @@
         "reason": "fails in the preview: SyntaxError: Cannot use 'import.meta' outside a module"
       }
     ],
-    "b1-sequential-vs-parallel": [
-      {
-        "hash": "9e572631",
-        "title": "checkout.mjs",
-        "lang": "js",
-        "env": "node",
-        "reason": "prints different output (line 5: Node \"  shipping done at 200 ms\", runner \"  shipping done at 190 ms\")"
-      }
-    ],
     "b1-setinterval": [
       {
         "hash": "4c0a6523",
@@ -17178,7 +17605,7 @@
         "title": "drift.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"tick 5: 4.7 ms behind schedule\", runner \"tick 5: 3.6 ms behind schedule\")"
+        "reason": "prints different output (line 1: Node \"tick 5: 4.0 ms behind schedule\", runner \"tick 5: 6.4 ms behind schedule\")"
       }
     ],
     "b1-settimeout": [
@@ -17194,7 +17621,7 @@
         "title": "nested-zero.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"1.4  0.1  1.2  1.2  1.2  1.2  1.2  1.3  1.1  1.4\", runner \"1.4  1.1  1.4  1.1  1.1  1.1  1.1  1.1  1.4  1.1\")"
+        "reason": "prints different output (line 1: Node \"1.3  1.2  1.2  1.2  1.2  1.2  1.2  1.3  0.3  1.3\", runner \"1.6  1.2  1.4  1.2  1.1  1.1  1.1  1.1  1.3  1.1\")"
       }
     ],
     "b1-source-maps": [
@@ -17297,7 +17724,7 @@
         "title": "detect.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"Temporal not available; falling back to Date 2026-11-23T13:39:09.281Z\", runner \"Temporal not available; falling back to Date 2026-11-23T13:39:09.326Z\")"
+        "reason": "prints different output (line 1: Node \"Temporal not available; falling back to Date 2026-11-23T13:56:54.456Z\", runner \"Temporal not available; falling back to Date 2026-11-23T13:56:54.491Z\")"
       }
     ],
     "b1-ternary": [
@@ -17315,14 +17742,14 @@
         "title": "throttle-timestamp.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"0 ms: scrollY = 0\", runner \"2 ms: scrollY = 0\")"
+        "reason": "prints different output (line 1: Node \"1 ms: scrollY = 0\", runner \"2 ms: scrollY = 0\")"
       },
       {
         "hash": "a1b1aa65",
         "title": "throttle.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"2 ms: scrollY = 0\", runner \"3 ms: scrollY = 0\")"
+        "reason": "prints different output (line 1: Node \"0 ms: scrollY = 0\", runner \"2 ms: scrollY = 0\")"
       }
     ],
     "b1-tostringtag": [
@@ -18032,6 +18459,15 @@
         "reason": "needs a web page: ReferenceError: self is not defined"
       }
     ],
+    "b3-cache-busting": [
+      {
+        "hash": "5ad5127f",
+        "title": "fingerprint.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "prints different output (line 1: Node \"release 1: { 'app.js': 'app.bee07646.js', 'app.css': 'app.20077037.css\", runner \"\")"
+      }
+    ],
     "b3-compositing": [
       {
         "hash": "7b911326",
@@ -18054,7 +18490,7 @@
         "title": "timing.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"sort: 95.774ms\", runner \"sort: 122.975ms\")"
+        "reason": "prints different output (line 1: Node \"sort: 114.787ms\", runner \"sort: 134.394ms\")"
       }
     ],
     "b3-cookie-security-model": [
@@ -18137,6 +18573,52 @@
         "lang": "js",
         "env": "node",
         "reason": "needs a web page: ReferenceError: self is not defined"
+      }
+    ],
+    "b3-csp": [
+      {
+        "hash": "e25e340d",
+        "title": "",
+        "lang": "js",
+        "env": "node",
+        "reason": "throws a different error (Node \"TypeError [ERR_INVALID_ARG_TYPE]: The \\\"callback\\\" argument must be of type functi\", runner \"TypeError: The \\\"callback\\\" argument must be of type function\")"
+      },
+      {
+        "hash": "56dd78a1",
+        "title": "save.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'addEventListener')"
+      },
+      {
+        "hash": "df037744",
+        "title": "",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'textContent')"
+      },
+      {
+        "hash": "f30a6b56",
+        "title": "",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'style')"
+      }
+    ],
+    "b3-csrf": [
+      {
+        "hash": "d35ee0e6",
+        "title": "csrf-token.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "fails in the runner: Error: Cannot find module 'node:crypto' (the browser runner has no Node modules or files)"
+      },
+      {
+        "hash": "c1c218ff",
+        "title": "client.js (fragment — page on the app's own origin)",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: fetch is not defined"
       }
     ],
     "b3-custom-events": [
@@ -18956,6 +19438,15 @@
         "reason": "fails in the preview: TypeError: Cannot set properties of null (setting 'textContent')"
       }
     ],
+    "b3-http-caching": [
+      {
+        "hash": "79521299",
+        "title": "Browser only",
+        "lang": "js",
+        "env": "node",
+        "reason": "throws a different error (Node \"TypeError: Failed to parse URL from /version.json\", runner \"ReferenceError: fetch is not defined\")"
+      }
+    ],
     "b3-http-versions": [
       {
         "hash": "21eaeec3",
@@ -18963,6 +19454,89 @@
         "lang": "js",
         "env": "node",
         "reason": "fails in the runner: TypeError: performance.getEntriesByType is not a function or its return value is not iterable"
+      }
+    ],
+    "b3-idb-libraries": [
+      {
+        "hash": "08e38cfc",
+        "title": "idb-open.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a web page: ReferenceError: indexedDB is not defined"
+      },
+      {
+        "hash": "4c1950aa",
+        "title": "idb-types.ts",
+        "lang": "ts",
+        "env": "node",
+        "reason": "needs a web page: ReferenceError: indexedDB is not defined"
+      },
+      {
+        "hash": "c0e36b5c",
+        "title": "idb-keyval.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'idb-keyval' imported from /Users/rishi/Desktop/Pe"
+      },
+      {
+        "hash": "c394b56b",
+        "title": "dexie-basics.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'dexie' imported from /Users/rishi/Desktop/Persona"
+      },
+      {
+        "hash": "a7cd4ef6",
+        "title": "query-persist.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@tanstack/react-query' imported from /Users/rishi"
+      }
+    ],
+    "b3-idb-vs-localstorage": [
+      {
+        "hash": "255a50f4",
+        "title": "string-coercion.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: DOMException [SecurityError]: localStorage is not available for opaque origins"
+      }
+    ],
+    "b3-indexeddb": [
+      {
+        "hash": "40518041",
+        "title": "clone-rules.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "prints different output (line 1: Node \"1 true true\", runner \"1 false true\")"
+      },
+      {
+        "hash": "b96bae38",
+        "title": "open-db.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a web page: ReferenceError: indexedDB is not defined"
+      },
+      {
+        "hash": "2b769bb4",
+        "title": "migrations.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a web page: ReferenceError: indexedDB is not defined"
+      },
+      {
+        "hash": "bd7ec58d",
+        "title": "store-crud.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a web page: ReferenceError: indexedDB is not defined"
+      },
+      {
+        "hash": "fd220d90",
+        "title": "cursor-walk.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a web page: ReferenceError: indexedDB is not defined"
       }
     ],
     "b3-input-delay": [
@@ -19019,7 +19593,7 @@
         "title": "yield-by-deadline.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 2: Node \"yields: 4 (depends on how fast this machine is)\", runner \"yields: 10 (depends on how fast this machine is)\")"
+        "reason": "prints different output (line 2: Node \"yields: 3 (depends on how fast this machine is)\", runner \"yields: 9 (depends on how fast this machine is)\")"
       }
     ],
     "b3-multi-tab-architecture": [
@@ -19197,6 +19771,195 @@
         "reason": "fails in the runner: Error: Cannot find module 'data:text/javascript,%0A%20%20console.log('chart%20module%20evaluated')%3B%0A%20%20export%20d"
       }
     ],
+    "b3-service-worker-cache": [
+      {
+        "hash": "27c1eae4",
+        "title": "sw.js (browser only)",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a web page: ReferenceError: self is not defined"
+      }
+    ],
+    "b3-service-workers": [
+      {
+        "hash": "0697fe1c",
+        "title": "main.js (runs in the page)",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of undefined (reading 'register')"
+      },
+      {
+        "hash": "02ed48c6",
+        "title": "sw.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a web page: ReferenceError: self is not defined"
+      },
+      {
+        "hash": "788a581d",
+        "title": "sw.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a web page: ReferenceError: self is not defined"
+      },
+      {
+        "hash": "f533c201",
+        "title": "sw.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a web page: ReferenceError: self is not defined"
+      },
+      {
+        "hash": "9992556e",
+        "title": "sw.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a web page: ReferenceError: self is not defined"
+      },
+      {
+        "hash": "72d35622",
+        "title": "main.js (runs in the page)",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of undefined (reading 'addEventListener')"
+      },
+      {
+        "hash": "582623e2",
+        "title": "sw.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a web page: ReferenceError: self is not defined"
+      },
+      {
+        "hash": "e5603c26",
+        "title": "sw.js (kill switch)",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a web page: ReferenceError: self is not defined"
+      },
+      {
+        "hash": "175614c3",
+        "title": "sw.js (wrong)",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a web page: ReferenceError: self is not defined"
+      },
+      {
+        "hash": "d535245f",
+        "title": "sw.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a web page: ReferenceError: self is not defined"
+      },
+      {
+        "hash": "89b570d6",
+        "title": "sw.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a web page: ReferenceError: self is not defined"
+      },
+      {
+        "hash": "607d3a68",
+        "title": "main.js (runs in the page)",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of undefined (reading 'register')"
+      }
+    ],
+    "b3-storage-comparison": [
+      {
+        "hash": "de13b014",
+        "title": "quota.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: DOMException [SecurityError]: localStorage is not available for opaque origins"
+      },
+      {
+        "hash": "2849ae03",
+        "title": "usage.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a web page: ReferenceError: localStorage is not defined"
+      },
+      {
+        "hash": "399b0361",
+        "title": "sync-theme.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: DOMException [SecurityError]: localStorage is not available for opaque origins"
+      }
+    ],
+    "b3-storage-security": [
+      {
+        "hash": "2d724464",
+        "title": "attacker-payload.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a web page: ReferenceError: localStorage is not defined"
+      },
+      {
+        "hash": "ab8b634b",
+        "title": "unsafe-render.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: DOMException [SecurityError]: localStorage is not available for opaque origins"
+      }
+    ],
+    "b3-sw-background-sync": [
+      {
+        "hash": "e5a88359",
+        "title": "sw.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a web page: ReferenceError: self is not defined"
+      },
+      {
+        "hash": "805c5e82",
+        "title": "sw.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a web page: ReferenceError: self is not defined"
+      },
+      {
+        "hash": "45cbaad7",
+        "title": "main.js (runs in the page)",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of undefined (reading 'ready')"
+      }
+    ],
+    "b3-sw-offline": [
+      {
+        "hash": "4a4f836d",
+        "title": "sw.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a web page: ReferenceError: self is not defined"
+      }
+    ],
+    "b3-sw-push-notifications": [
+      {
+        "hash": "ce5cee98",
+        "title": "main.js (runs in the page)",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'addEventListener')"
+      },
+      {
+        "hash": "e91b4855",
+        "title": "server/send.js (Node.js, needs the web-push package)",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'web-push' imported from /Users/rishi/Desktop/Pers"
+      },
+      {
+        "hash": "fa521fcc",
+        "title": "sw.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a web page: ReferenceError: self is not defined"
+      }
+    ],
     "b3-third-party-cookies": [
       {
         "hash": "604f7e94",
@@ -19231,6 +19994,103 @@
         "reason": "throws a different error (Node \"TypeError: Cannot read properties of undefined (reading 'redirectEnd')\", runner \"TypeError: performance.getEntriesByType is not a function or its return value is\")"
       }
     ],
+    "b3-web-storage": [
+      {
+        "hash": "2821ab0f",
+        "title": "theme.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: DOMException [SecurityError]: localStorage is not available for opaque origins"
+      },
+      {
+        "hash": "89dfc921",
+        "title": "wizard.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: DOMException [SecurityError]: sessionStorage is not available for opaque origins"
+      },
+      {
+        "hash": "fa3a00df",
+        "title": "coercion.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: DOMException [SecurityError]: localStorage is not available for opaque origins"
+      },
+      {
+        "hash": "c8d7374c",
+        "title": "list-keys.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: DOMException [SecurityError]: localStorage is not available for opaque origins"
+      }
+    ],
+    "b3-web-workers": [
+      {
+        "hash": "4312045b",
+        "title": "primes.worker.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a web page: ReferenceError: self is not defined"
+      },
+      {
+        "hash": "7617030f",
+        "title": "counter.shared.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a web page: ReferenceError: self is not defined"
+      },
+      {
+        "hash": "efc900b4",
+        "title": "page.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: SharedWorker is not defined"
+      },
+      {
+        "hash": "f748166a",
+        "title": "clone-rules.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "prints different output (line 2: Node \"true true\", runner \"false true\")"
+      },
+      {
+        "hash": "35734da1",
+        "title": "cancellable-search.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "fails in the runner: SyntaxError: Cannot use 'import.meta' outside a module"
+      },
+      {
+        "hash": "a5997cfb",
+        "title": "useWorker.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: SyntaxError: Cannot use 'import.meta' outside a module"
+      }
+    ],
+    "b3-websockets": [
+      {
+        "hash": "0478e283",
+        "title": "accept.mjs",
+        "lang": "js",
+        "env": "node",
+        "reason": "fails in the runner: Error: Cannot find module 'node:crypto' (the browser runner has no Node modules or files)"
+      },
+      {
+        "hash": "f01c4f77",
+        "title": "",
+        "lang": "js",
+        "env": "node",
+        "reason": "uses WebSocket, which the browser runner does not have"
+      },
+      {
+        "hash": "2bebfaac",
+        "title": "chat-client.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "uses WebSocket, which the browser runner does not have"
+      }
+    ],
     "b3-will-change": [
       {
         "hash": "2c0e3fe6",
@@ -19261,6 +20121,79 @@
         "lang": "js",
         "env": "page",
         "reason": "fails in the preview: ReferenceError: button is not defined"
+      }
+    ],
+    "b3-worker-limitations": [
+      {
+        "hash": "c5cc61ce",
+        "title": "search.worker.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a web page: ReferenceError: self is not defined"
+      },
+      {
+        "hash": "d0be317f",
+        "title": "main.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: worker is not defined"
+      },
+      {
+        "hash": "0ab273fe",
+        "title": "main.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'transferControlToOffscreen')"
+      }
+    ],
+    "b3-worker-modules": [
+      {
+        "hash": "9ac1cc6c",
+        "title": "math.worker.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/Users/rishi/Desktop/Personal/Full Stack Developer"
+      },
+      {
+        "hash": "03e457e9",
+        "title": "tools.worker.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a web page: ReferenceError: self is not defined"
+      }
+    ],
+    "b3-worker-use-cases": [
+      {
+        "hash": "d91a4a29",
+        "title": "stats.worker.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a web page: ReferenceError: self is not defined"
+      },
+      {
+        "hash": "cf6565ee",
+        "title": "csv.worker.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a web page: ReferenceError: self is not defined"
+      }
+    ],
+    "b3-ws-security": [
+      {
+        "hash": "9222418d",
+        "title": "ws-ticket.mjs",
+        "lang": "js",
+        "env": "node",
+        "reason": "fails in the runner: Error: Cannot find module 'node:crypto' (the browser runner has no Node modules or files)"
+      }
+    ],
+    "b3-ws-vs-http": [
+      {
+        "hash": "04343221",
+        "title": "",
+        "lang": "js",
+        "env": "node",
+        "reason": "throws a different error (Node \"ReferenceError: lastId is not defined\", runner \"ReferenceError: fetch is not defined\")"
       }
     ],
     "b4-fiber": [
