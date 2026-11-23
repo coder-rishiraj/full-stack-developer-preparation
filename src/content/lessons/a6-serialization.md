@@ -66,15 +66,29 @@ Compare plain preorder without markers, `1,2,3,-4,5`. After reading `1` and `2`,
 The same reasoning gives a neat check, used by the problem *Verify Preorder Serialization of a Binary Tree*. Think of **slots**: places in the tree waiting to be filled. Before reading anything there is one slot, for the root. Every token fills one slot. A value also creates two new slots, for its children; a marker creates none. A string is a valid encoding exactly when no token arrives while there are zero slots, and there are zero slots left at the end.
 
 ```java
-static boolean isValidPreorder(String data) {
-    int slots = 1;                                  // the root's slot
-    for (String tok : data.split(",")) {
-        if (slots == 0) return false;               // nowhere to put this token
-        slots--;                                    // every token fills one slot
-        if (!tok.equals("#")) slots += 2;           // a value opens two child slots
+// @fold imports and class
+import java.util.*;
+
+public class ValidPreorder {
+// @endfold
+    static boolean isValidPreorder(String data) {
+        int slots = 1;                                  // the root's slot
+        for (String tok : data.split(",")) {
+            if (slots == 0) return false;               // nowhere to put this token
+            slots--;                                    // every token fills one slot
+            if (!tok.equals("#")) slots += 2;           // a value opens two child slots
+        }
+        return slots == 0;
     }
-    return slots == 0;
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        System.out.println(isValidPreorder("9,3,4,#,#,1,#,#,2,#,6,#,#"));
+        System.out.println(isValidPreorder("1,#"));
+        System.out.println(isValidPreorder("9,#,#,1"));
+    }
 }
+// @endfold
 ```
 
 `"1,#"` fails because one slot (1's right child) is still open at the end. `"9,#,#,1"` fails because after `9,#,#` the tree is complete and `1` has nowhere to go. The count also explains the `n + 1` fact: starting at 1, each value adds a net +1 slot and each marker −1, so ending at 0 requires one more marker than values.
@@ -82,33 +96,56 @@ static boolean isValidPreorder(String data) {
 ### The code
 
 ```java
-static String serialize(TreeNode root) {
-    StringBuilder sb = new StringBuilder();
-    write(root, sb);
-    sb.setLength(sb.length() - 1);                  // drop the trailing comma
-    return sb.toString();
-}
+// @fold imports and class
+import java.util.*;
 
-static void write(TreeNode node, StringBuilder sb) {
-    if (node == null) { sb.append("#,"); return; }  // record the missing child
-    sb.append(node.val).append(',');
-    write(node.left, sb);
-    write(node.right, sb);
-}
+public class PreorderCodec {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
+    }
+// @endfold
+    static String serialize(TreeNode root) {
+        StringBuilder sb = new StringBuilder();
+        write(root, sb);
+        sb.setLength(sb.length() - 1);                  // drop the trailing comma
+        return sb.toString();
+    }
 
-static TreeNode deserialize(String data) {
-    Deque<String> tokens = new ArrayDeque<>(Arrays.asList(data.split(",")));
-    return read(tokens);
-}
+    static void write(TreeNode node, StringBuilder sb) {
+        if (node == null) { sb.append("#,"); return; }  // record the missing child
+        sb.append(node.val).append(',');
+        write(node.left, sb);
+        write(node.right, sb);
+    }
 
-static TreeNode read(Deque<String> tokens) {
-    String tok = tokens.removeFirst();
-    if (tok.equals("#")) return null;
-    TreeNode node = new TreeNode(Integer.parseInt(tok));
-    node.left = read(tokens);                       // same order as write()
-    node.right = read(tokens);
-    return node;
+    static TreeNode deserialize(String data) {
+        Deque<String> tokens = new ArrayDeque<>(Arrays.asList(data.split(",")));
+        return read(tokens);
+    }
+
+    static TreeNode read(Deque<String> tokens) {
+        String tok = tokens.removeFirst();
+        if (tok.equals("#")) return null;
+        TreeNode node = new TreeNode(Integer.parseInt(tok));
+        node.left = read(tokens);                       // same order as write()
+        node.right = read(tokens);
+        return node;
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        TreeNode root = new TreeNode(1, new TreeNode(2), new TreeNode(3, new TreeNode(4), new TreeNode(5)));
+        String data = serialize(root);
+        System.out.println(data);
+        System.out.println(serialize(deserialize(data)));
+    }
 }
+// @endfold
 ```
 
 The two halves mirror each other line for line. `write` emits the node, then the left subtree, then the right; `read` consumes a token, then builds the left subtree, then the right. The token queue plays the role of the listener's position in the phone call: each `read` call takes exactly the tokens of its own subtree and leaves the rest for its caller. An `int` index passed in a one-element array works just as well; the deque makes the "consume from the front" idea explicit.
@@ -289,13 +326,43 @@ Null markers are general but not compact: about half the tokens of a sparse tree
 *Serialize and Deserialize BST* asks for an encoding "as compact as possible". For a binary search tree, plain preorder **without** markers is enough, because the BST ordering decides where each value goes — exactly the construction in [[a6-construction]]. The deserialiser passes a range `(lo, hi)` down: the next value belongs to the current subtree only if it lies within the range; otherwise this subtree is empty and the value is left for an ancestor.
 
 ```java
-static TreeNode readBst(int[] pre, int lo, int hi) {
-    if (pos == pre.length || pre[pos] < lo || pre[pos] > hi) return null;
-    TreeNode n = new TreeNode(pre[pos++]);
-    n.left = readBst(pre, lo, n.val);
-    n.right = readBst(pre, n.val, hi);
-    return n;
+// @fold imports and class
+import java.util.*;
+
+public class ReadBst {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
+    }
+    static int pos;
+    static void inorder(TreeNode n, List<Integer> out) {
+        if (n == null) return;
+        inorder(n.left, out); out.add(n.val); inorder(n.right, out);
+    }
+// @endfold
+    static TreeNode readBst(int[] pre, int lo, int hi) {
+        if (pos == pre.length || pre[pos] < lo || pre[pos] > hi) return null;
+        TreeNode n = new TreeNode(pre[pos++]);
+        n.left = readBst(pre, lo, n.val);
+        n.right = readBst(pre, n.val, hi);
+        return n;
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        int[] pre = {8, 5, 1, 7, 10, 12};
+        pos = 0;
+        TreeNode root = readBst(pre, Integer.MIN_VALUE, Integer.MAX_VALUE);
+        List<Integer> out = new ArrayList<>();
+        inorder(root, out);
+        System.out.println("root " + root.val + ", inorder " + out);
+    }
 }
+// @endfold
 ```
 
 The BST `[8, 5, 10, 1, 7, null, 12]` serialises to `8,5,1,7,10,12` — six tokens instead of thirteen. This relies on distinct keys and on the tree really being a BST; applied to an arbitrary binary tree, it silently rebuilds a different tree. For further compactness, values can be written as fixed-width binary (four bytes per `int`) instead of decimal text with commas.
@@ -325,15 +392,38 @@ Serialisation is not only for storage. Because two subtrees have the same serial
 The improvement is to give each distinct shape a small **integer id** the first time it is seen. A node's key is then the triple "left id, value, right id", which has constant length, and two subtrees get the same id exactly when they have the same value and their children have the same ids — that is, the same shape.
 
 ```java
-static int assignId(TreeNode n, Map<String, Integer> idOf,
-                    Map<Integer, Integer> seen, List<TreeNode> result) {
-    if (n == null) return 0;                        // id 0 means "empty"
-    String key = assignId(n.left, idOf, seen, result) + "," + n.val + ","
-            + assignId(n.right, idOf, seen, result);
-    int id = idOf.computeIfAbsent(key, k -> idOf.size() + 1);
-    if (seen.merge(id, 1, Integer::sum) == 2) result.add(n);  // report once
-    return id;
+// @fold imports and class
+import java.util.*;
+
+public class DuplicateSubtrees {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
+    }
+// @endfold
+    static int assignId(TreeNode n, Map<String, Integer> idOf,
+                        Map<Integer, Integer> seen, List<TreeNode> result) {
+        if (n == null) return 0;                        // id 0 means "empty"
+        String key = assignId(n.left, idOf, seen, result) + "," + n.val + ","
+                + assignId(n.right, idOf, seen, result);
+        int id = idOf.computeIfAbsent(key, k -> idOf.size() + 1);
+        if (seen.merge(id, 1, Integer::sum) == 2) result.add(n);  // report once
+        return id;
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        TreeNode root = new TreeNode(1, new TreeNode(2, new TreeNode(4), null), new TreeNode(3, new TreeNode(2, new TreeNode(4), null), new TreeNode(4)));
+        List<TreeNode> result = new ArrayList<>();
+        assignId(root, new HashMap<>(), new HashMap<>(), result);
+        for (TreeNode n : result) System.out.println("duplicate subtree rooted at " + n.val);
+    }
 }
+// @endfold
 ```
 
 Each node builds one short key and does two map operations, so the whole pass is O(n) expected time. Reporting when the count reaches exactly 2 lists each duplicated shape once, however many copies exist.

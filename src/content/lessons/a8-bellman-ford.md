@@ -56,10 +56,27 @@ Why not use Dijkstra? Dijkstra finalises the closest unsettled vertex and never 
 Keep an array `dist[]` with `dist[s] = 0` and every other entry at infinity. To **relax** the edge `u → v` of weight `w` is to ask: is going to `u` and then along this edge cheaper than the best route to `v` found so far? If so, take it.
 
 ```java
-if (dist[u] != INF && dist[u] + w < dist[v]) {
-    dist[v] = dist[u] + w;      // a cheaper route to v, through u
-    parent[v] = u;              // remember where it came from
+// @fold imports and class
+import java.util.*;
+
+public class RelaxEdge {
+    public static void main(String[] args) {
+// @endfold
+        // @fold sample data
+        final int INF = Integer.MAX_VALUE;
+        int[] dist = {0, 7, INF};
+        int[] parent = {-1, 0, -1};
+        int u = 1, v = 2, w = -2;
+        // @endfold
+        if (dist[u] != INF && dist[u] + w < dist[v]) {
+            dist[v] = dist[u] + w;      // a cheaper route to v, through u
+            parent[v] = u;              // remember where it came from
+        }
+        // @fold print the result
+        System.out.println("dist = " + Arrays.toString(dist) + ", parent = " + Arrays.toString(parent));
+    }
 }
+// @endfold
 ```
 
 Relaxation has one property that makes it safe to apply in any order, any number of times: **`dist[v]` is always the length of some real path from `s` to `v`, or infinity.** It starts true (`dist[s] = 0` is the empty path), and each update sets `dist[v]` to a real path to `u` plus a real edge. So `dist[v]` can never drop below the true shortest distance — relaxation can only move estimates *down towards* the truth, never past it. The question is only how many relaxations it takes to get there.

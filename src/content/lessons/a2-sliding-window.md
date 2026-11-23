@@ -402,18 +402,29 @@ For the first array, `atMost(2) = 12` and `atMost(1) = 5`, giving 7. The `count.
 The fix is a **monotonic deque** of indices whose values are decreasing from front to back. When a new element arrives, every smaller element at the back can never be a maximum again (the new one is larger and will stay in the window longer), so pop them. The front is always the current maximum; pop it when it falls out of the window.
 
 ```java
-static int[] maxSlidingWindow(int[] a, int k) {
-    Deque<Integer> dq = new ArrayDeque<>();   // indices; values decrease front to back
-    int[] result = new int[a.length - k + 1];
-    for (int i = 0; i < a.length; i++) {
-        if (!dq.isEmpty() && dq.peekFirst() <= i - k) dq.pollFirst();   // left the window
-        while (!dq.isEmpty() && a[dq.peekLast()] <= a[i]) dq.pollLast(); // can never win
-        dq.offerLast(i);
-        if (i >= k - 1) result[i - k + 1] = a[dq.peekFirst()];
+// @fold imports and class
+import java.util.*;
+
+public class SlidingMax {
+// @endfold
+    static int[] maxSlidingWindow(int[] a, int k) {
+        Deque<Integer> dq = new ArrayDeque<>();   // indices; values decrease front to back
+        int[] result = new int[a.length - k + 1];
+        for (int i = 0; i < a.length; i++) {
+            if (!dq.isEmpty() && dq.peekFirst() <= i - k) dq.pollFirst();   // left the window
+            while (!dq.isEmpty() && a[dq.peekLast()] <= a[i]) dq.pollLast(); // can never win
+            dq.offerLast(i);
+            if (i >= k - 1) result[i - k + 1] = a[dq.peekFirst()];
+        }
+        return result;
     }
-    return result;
+    // maxSlidingWindow([1, 3, -1, -3, 5, 3, 6, 7], 3) -> [3, 3, 5, 5, 6, 7]
+    // @fold main method
+    public static void main(String[] args) {
+        System.out.println(Arrays.toString(maxSlidingWindow(new int[]{1, 3, -1, -3, 5, 3, 6, 7}, 3)));
+    }
 }
-// maxSlidingWindow([1, 3, -1, -3, 5, 3, 6, 7], 3) -> [3, 3, 5, 5, 6, 7]
+// @endfold
 ```
 
 Each index is pushed and popped at most once, so this is O(n). The full explanation lives in [[a5-monotonic-queue]].

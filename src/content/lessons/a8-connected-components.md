@@ -396,12 +396,25 @@ Two implementation details in the iterative version are worth copying. It **mark
 "Number of Provinces" gives the graph as an `n × n` matrix with `isConnected[i][j] == 1` when cities `i` and `j` are linked. The pattern is identical; only the neighbour loop changes:
 
 ```java
-static void dfs(int u, int[][] m, boolean[] seen) {
-    seen[u] = true;
-    for (int v = 0; v < m.length; v++) {           // scan the whole row: every possible neighbour
-        if (m[u][v] == 1 && !seen[v]) dfs(v, m, seen);
+// @fold imports and class
+public class MatrixDfs {
+// @endfold
+    static void dfs(int u, int[][] m, boolean[] seen) {
+        seen[u] = true;
+        for (int v = 0; v < m.length; v++) {           // scan the whole row: every possible neighbour
+            if (m[u][v] == 1 && !seen[v]) dfs(v, m, seen);
+        }
+    }
+    // @fold print the result
+    public static void main(String[] args) {
+        int[][] m = {{1, 1, 0}, {1, 1, 0}, {0, 0, 1}};
+        boolean[] seen = new boolean[m.length];
+        int components = 0;
+        for (int u = 0; u < m.length; u++) if (!seen[u]) { dfs(u, m, seen); components++; }
+        System.out.println("components = " + components);   // 2
     }
 }
+// @endfold
 ```
 
 This method sits inside the same class as the outer counting loop. Each vertex scans a full row of length `n`, so the total is O(n²) — optimal here, because reading the input matrix already costs O(n²). Scan the full row, not only the upper triangle: the vertex you need may have a smaller index.
@@ -763,10 +776,36 @@ Q: Which statement about sinks in directed graphs is true?
 BFS and DFS compute components from a complete graph in one pass. **Union-Find** (Disjoint Set Union, DSU) builds them incrementally: start with every vertex in its own set and, for each edge, merge the sets of its endpoints. After all edges, the number of sets is the number of components, and "same component?" is "same set representative?".
 
 ```java
-int components = n;
-for (int[] e : edges) {
-    if (uf.union(e[0], e[1])) components--;    // union returns false if already connected
+// @fold imports and class
+public class ComponentsUnionFind {
+    static class UF {
+        int[] parent;
+        UF(int n) { parent = new int[n]; for (int i = 0; i < n; i++) parent[i] = i; }
+        int find(int x) { return parent[x] == x ? x : (parent[x] = find(parent[x])); }
+        boolean union(int a, int b) {
+            int ra = find(a), rb = find(b);
+            if (ra == rb) return false;
+            parent[ra] = rb;
+            return true;
+        }
+    }
+
+    public static void main(String[] args) {
+// @endfold
+        // @fold sample data
+        int n = 5;
+        int[][] edges = {{0, 1}, {1, 2}, {0, 2}, {3, 4}};
+        UF uf = new UF(n);
+        // @endfold
+        int components = n;
+        for (int[] e : edges) {
+            if (uf.union(e[0], e[1])) components--;    // union returns false if already connected
+        }
+        // @fold print the result
+        System.out.println("components = " + components);   // 2
+    }
 }
+// @endfold
 ```
 
 This fragment assumes a Union-Find object `uf` like the one built in [[a8-union-find]]. With path compression and union by rank or size, it runs in O(V + E · α(V)), where α is the inverse Ackermann function — effectively constant. For a fixed graph it is no faster than a traversal. Its strength is that edges can arrive one at a time with queries in between: after every new edge you can still answer "how many components?" without re-traversing. Use a traversal when the whole graph is known and you need sizes, members or an order; use Union-Find when edges stream in, when you need to know which edge first connects two groups, or inside Kruskal's algorithm.

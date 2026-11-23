@@ -62,10 +62,24 @@ Why is the binary heap the default? Look at the workload priority queues usually
 `java.util.PriorityQueue<E>` is a min-priority queue backed by a binary heap. "Highest priority" means "smallest according to the ordering", where the ordering is either the elements' natural order (`Comparable`) or a `Comparator` you pass in.
 
 ```java
-PriorityQueue<Integer> minQ = new PriorityQueue<>();                         // natural order
-PriorityQueue<Integer> maxQ = new PriorityQueue<>(Comparator.reverseOrder()); // largest first
-PriorityQueue<int[]> byFirst = new PriorityQueue<>(Comparator.comparingInt(p -> p[0]));
-PriorityQueue<Integer> fromList = new PriorityQueue<>(List.of(5, 1, 4));      // O(n) heapify
+// @fold imports and class
+import java.util.*;
+
+public class PqConstructionDemo {
+    public static void main(String[] args) {
+// @endfold
+        PriorityQueue<Integer> minQ = new PriorityQueue<>();                         // natural order
+        PriorityQueue<Integer> maxQ = new PriorityQueue<>(Comparator.reverseOrder()); // largest first
+        PriorityQueue<int[]> byFirst = new PriorityQueue<>(Comparator.comparingInt(p -> p[0]));
+        PriorityQueue<Integer> fromList = new PriorityQueue<>(List.of(5, 1, 4));      // O(n) heapify
+        // @fold print the result
+        minQ.addAll(List.of(3, 1, 2));
+        maxQ.addAll(List.of(3, 1, 2));
+        byFirst.offer(new int[]{9, 0}); byFirst.offer(new int[]{4, 1});
+        System.out.println(minQ.poll() + " " + maxQ.poll() + " " + byFirst.poll()[0] + " " + fromList.poll());
+    }
+}
+// @endfold
 ```
 
 The methods come in two families that differ only on failure:
@@ -239,17 +253,40 @@ Each update is O(log n) instead of O(n). The price is memory: the queue may hold
 This is exactly how Dijkstra's algorithm is written with `PriorityQueue`: the `dist[]` array plays the role of the map, and an entry `(node, d)` is stale when `d > dist[node]`.
 
 ```java
-// pq holds {node, distance}; dist[] is the best distance found so far
-while (!pq.isEmpty()) {
-    long[] cur = pq.poll();
-    int u = (int) cur[0];
-    if (cur[1] > dist[u]) continue;            // stale: a shorter path was found later
-    for (int[] edge : adj.get(u)) {            // edge = {v, weight}
-        int v = edge[0];
-        long nd = dist[u] + edge[1];
-        if (nd < dist[v]) { dist[v] = nd; pq.offer(new long[]{v, nd}); }
+// @fold imports and class
+import java.util.*;
+
+public class LazyDijkstraDemo {
+    public static void main(String[] args) {
+// @endfold
+        // @fold sample data
+        int n = 4;
+        List<List<int[]>> adj = new ArrayList<>();
+        for (int i = 0; i < n; i++) adj.add(new ArrayList<>());
+        int[][] edges = {{0, 1, 4}, {0, 2, 1}, {2, 1, 2}, {1, 3, 1}, {2, 3, 5}};
+        for (int[] e : edges) adj.get(e[0]).add(new int[]{e[1], e[2]});
+        long[] dist = new long[n];
+        Arrays.fill(dist, Long.MAX_VALUE);
+        dist[0] = 0;
+        PriorityQueue<long[]> pq = new PriorityQueue<>(Comparator.comparingLong(p -> p[1]));
+        pq.offer(new long[]{0, 0});
+        // @endfold
+        // pq holds {node, distance}; dist[] is the best distance found so far
+        while (!pq.isEmpty()) {
+            long[] cur = pq.poll();
+            int u = (int) cur[0];
+            if (cur[1] > dist[u]) continue;            // stale: a shorter path was found later
+            for (int[] edge : adj.get(u)) {            // edge = {v, weight}
+                int v = edge[0];
+                long nd = dist[u] + edge[1];
+                if (nd < dist[v]) { dist[v] = nd; pq.offer(new long[]{v, nd}); }
+            }
+        }
+        // @fold print the result
+        System.out.println(Arrays.toString(dist));
     }
 }
+// @endfold
 ```
 
 The queue can hold up to one entry per successful relaxation, at most E entries, so the algorithm runs in O(E log E) = O(E log V) time. The full algorithm is taught in [[a8-dijkstra-priority-queue]].

@@ -96,6 +96,75 @@ Once a class is `Comparable`, everything that needs an order can use it with no 
 
 A class gets only one `compareTo`. But the same intervals often need sorting by start in one algorithm and by end in another, and you may want to sort a library class whose code you cannot change. A **`Comparator<T>`** is a separate object whose job is `compare(a, b)`. You pass it to whatever needs an order: `list.sort(cmp)`, `Arrays.sort(array, cmp)`, `new TreeSet<>(cmp)`, `new TreeMap<>(cmp)`, `new PriorityQueue<>(cmp)`.
 
+### In plain words: three ways to write the same comparator
+
+Say you want to sort employees by age. Here is the same sort written three ways, from most code to least:
+
+```java title="EmployeeSort.java"
+import java.util.*;
+
+public class EmployeeSort {
+    record Employee(String name, int age) {}
+
+    // Way 1: a whole class whose only job is compare()
+    static class AgeComparator implements Comparator<Employee> {
+        public int compare(Employee a, Employee b) {
+            return Integer.compare(a.age(), b.age());   // negative -> a first, positive -> b first
+        }
+    }
+
+    public static void main(String[] args) {
+        List<Employee> original = List.of(
+                new Employee("Rahul", 25), new Employee("Amit", 22), new Employee("Vishal", 28));
+
+        List<Employee> e1 = new ArrayList<>(original);
+        e1.sort(new AgeComparator());                               // 1. class by hand
+        System.out.println(e1);
+
+        List<Employee> e2 = new ArrayList<>(original);
+        e2.sort((a, b) -> Integer.compare(a.age(), b.age()));       // 2. lambda
+        System.out.println(e2);
+
+        List<Employee> e3 = new ArrayList<>(original);
+        e3.sort(Comparator.comparing(Employee::age));               // 3. factory + key extractor
+        System.out.println(e3);
+
+        e3.sort(Comparator.comparing(Employee::age).reversed());    // descending
+        System.out.println(e3);
+    }
+}
+```
+
+```output
+[Employee[name=Amit, age=22], Employee[name=Rahul, age=25], Employee[name=Vishal, age=28]]
+[Employee[name=Amit, age=22], Employee[name=Rahul, age=25], Employee[name=Vishal, age=28]]
+[Employee[name=Amit, age=22], Employee[name=Rahul, age=25], Employee[name=Vishal, age=28]]
+[Employee[name=Vishal, age=28], Employee[name=Rahul, age=25], Employee[name=Amit, age=22]]
+```
+
+**1. A class written by hand.** Works, but it is a whole class for one line of logic.
+
+**2. A lambda.** The same `compare` logic without the class around it. `a` and `b` are the two employees being compared.
+
+**3. A factory method with a key extractor.** You don't write the comparison at all. You only say *which value* to compare, and Java builds the comparator for you.
+
+- `Employee::age` is the **key extractor**: give it an employee, it hands back the age (Rahul → 25, Amit → 22, Vishal → 28).
+- `Comparator.comparing(...)` is the **factory method**: it takes that extractor and returns a ready-made comparator that compares employees by those ages.
+- All three give the same order: Amit (22), Rahul (25), Vishal (28).
+
+So the only difference is how much you write yourself:
+
+| Term | What it means |
+|---|---|
+| `Comparator` | The rule for *how* to compare two objects |
+| Lambda | A short way to write that rule inline |
+| Key extractor | *What* value to compare (`Employee::age`, `a -> a[0]`) |
+| Factory method | A built-in method like `comparing` that turns a key extractor into a `Comparator` |
+
+When you just want "sort by this field", way 3 is the cleanest. Add `.reversed()` for descending, as in the last line of the program.
+
+### The full toolkit
+
 You rarely write a `Comparator` class by hand. A lambda works, and the `Comparator` interface provides factory methods that build comparators from **key extractors** — functions that pull out the value to compare:
 
 | Building block | Meaning |
@@ -187,9 +256,24 @@ Swapping the arguments, `Integer.compare(q, p)` instead of `Integer.compare(p, q
 `Arrays.sort(int[])` sorts ascending and accepts no comparator, because comparators work on objects and `int` is a primitive. To sort numbers in a custom order you have three options: sort ascending and read the array backwards; use an `Integer[]` (boxed) with a comparator; or, very often the best choice, sort an array of **indices** by the values they point to:
 
 ```java
-Integer[] idx = new Integer[n];
-for (int i = 0; i < n; i++) idx[i] = i;
-Arrays.sort(idx, (i, j) -> Integer.compare(score[j], score[i]));   // highest score first
+// @fold imports and class
+import java.util.*;
+
+public class SortIndices {
+    public static void main(String[] args) {
+// @endfold
+        // @fold sample data
+        int[] score = {70, 95, 82, 60};
+        int n = score.length;
+        // @endfold
+        Integer[] idx = new Integer[n];
+        for (int i = 0; i < n; i++) idx[i] = i;
+        Arrays.sort(idx, (i, j) -> Integer.compare(score[j], score[i]));   // highest score first
+        // @fold print the result
+        System.out.println(Arrays.toString(idx));
+    }
+}
+// @endfold
 ```
 
 `int[][]`, by contrast, *can* take a comparator directly — each row is an `int[]`, which is an object.
@@ -371,10 +455,23 @@ So before writing the comparator, state why the order makes the scan correct. Th
 `PriorityQueue` treats whatever the comparator puts *first* as the element to poll first. So the default (natural order) gives a min-heap, and a reversed comparator gives a max-heap:
 
 ```java
-PriorityQueue<Integer> maxHeap = new PriorityQueue<>(Comparator.reverseOrder());
-PriorityQueue<int[]> closest = new PriorityQueue<>(            // smallest distance first,
-        Comparator.comparingLong((int[] p) -> (long) p[0] * p[0] + (long) p[1] * p[1])
-                  .thenComparingInt(p -> p[0]));               // ties broken by x
+// @fold imports and class
+import java.util.*;
+
+public class HeapOrders {
+    public static void main(String[] args) {
+// @endfold
+        PriorityQueue<Integer> maxHeap = new PriorityQueue<>(Comparator.reverseOrder());
+        PriorityQueue<int[]> closest = new PriorityQueue<>(            // smallest distance first,
+                Comparator.comparingLong((int[] p) -> (long) p[0] * p[0] + (long) p[1] * p[1])
+                          .thenComparingInt(p -> p[0]));               // ties broken by x
+        // @fold print the result
+        maxHeap.addAll(List.of(3, 9, 4));
+        closest.add(new int[]{3, 4}); closest.add(new int[]{1, -1}); closest.add(new int[]{-1, 1});
+        System.out.println("max first: " + maxHeap.poll() + ", closest: " + Arrays.toString(closest.poll()));
+    }
+}
+// @endfold
 ```
 
 The distance key is computed in `long` because squaring coordinates near 10⁵ already approaches the `int` limit. If computing a key is expensive, the cost multiplies: a sort performs about n log₂ n comparisons, each computing two keys. Precompute keys into an array, or store them in the element, when that matters.

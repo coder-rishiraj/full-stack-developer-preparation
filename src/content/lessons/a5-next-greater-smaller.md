@@ -42,12 +42,28 @@ The phrase "strictly greater" versus "greater or equal" changes answers when val
 For each `i`, walk right (or left) until the condition holds:
 
 ```java
-for (int i = 0; i < n; i++) {
-    res[i] = -1;
-    for (int j = i + 1; j < n; j++) {
-        if (a[j] > a[i]) { res[i] = j; break; }
+// @fold imports and class
+import java.util.*;
+
+public class BruteNextGreater {
+    public static void main(String[] args) {
+// @endfold
+        // @fold sample data
+        int[] a = {2, 1, 5, 3, 4};
+        int n = a.length;
+        int[] res = new int[n];
+        // @endfold
+        for (int i = 0; i < n; i++) {
+            res[i] = -1;
+            for (int j = i + 1; j < n; j++) {
+                if (a[j] > a[i]) { res[i] = j; break; }
+            }
+        }
+        // @fold print the result
+        System.out.println(Arrays.toString(res));   // indices of next greater
     }
 }
+// @endfold
 ```
 
 On a strictly decreasing array such as `[5, 4, 3, 2, 1]`, no element ever finds an answer, so every inner loop runs to the end: about n²/2 comparisons. With 10⁵ elements that is five billion — far too slow.
@@ -185,18 +201,29 @@ The scan always works on indices, but the *answer* a problem wants varies. Only 
 The snippets in the rest of this lesson are static methods of one class, `NgeVariants`, which imports `java.util.*`; each was run with the inputs quoted after it.
 
 ```java title="NgeVariants.java (Daily Temperatures)"
-static int[] dailyTemperatures(int[] t) {
-    int[] res = new int[t.length];                    // default 0 = no warmer day
-    Deque<Integer> st = new ArrayDeque<>();
-    for (int i = 0; i < t.length; i++) {
-        while (!st.isEmpty() && t[st.peek()] < t[i]) {
-            int j = st.pop();
-            res[j] = i - j;                           // distance, not value
+// @fold imports and class
+import java.util.*;
+public class NgeDailyTemps {
+// @endfold
+    static int[] dailyTemperatures(int[] t) {
+        int[] res = new int[t.length];                    // default 0 = no warmer day
+        Deque<Integer> st = new ArrayDeque<>();
+        for (int i = 0; i < t.length; i++) {
+            while (!st.isEmpty() && t[st.peek()] < t[i]) {
+                int j = st.pop();
+                res[j] = i - j;                           // distance, not value
+            }
+            st.push(i);
         }
-        st.push(i);
+        return res;
     }
-    return res;
+    // @fold main with sample inputs
+
+    public static void main(String[] args) {
+        System.out.println(Arrays.toString(dailyTemperatures(new int[]{73, 74, 75, 71, 69, 72, 76, 73})));
+    }
 }
+// @endfold
 ```
 
 For temperatures `[73, 74, 75, 71, 69, 72, 76, 73]`, this returns `[1, 1, 4, 2, 1, 1, 0, 0]`. Day 2 (75) waits four days for 76; day 3 (71) waits two days for 72. The last two days never see a warmer day, and the default `0` from array initialisation is exactly the required answer, so no clean-up is needed. "Warmer" means strictly warmer, hence `<`.
@@ -206,17 +233,28 @@ For temperatures `[73, 74, 75, 71, 69, 72, 76, 73]`, this returns `[1, 1, 4, 2, 
 There is a second, equally valid way to compute next-greater: scan from the right, and treat it as a *previous*-query in the reversed direction. The stack then holds values to the right that could still be the answer for something further left.
 
 ```java title="NgeVariants.java (right-to-left)"
-static int[] nextGreaterRightToLeft(int[] a) {
-    int n = a.length;
-    int[] res = new int[n];
-    Deque<Integer> st = new ArrayDeque<>();           // values to the right that might still be answers
-    for (int i = n - 1; i >= 0; i--) {
-        while (!st.isEmpty() && st.peek() <= a[i]) st.pop();   // hidden behind a[i] for everyone further left
-        res[i] = st.isEmpty() ? -1 : st.peek();
-        st.push(a[i]);
+// @fold imports and class
+import java.util.*;
+public class NgeRightToLeft {
+// @endfold
+    static int[] nextGreaterRightToLeft(int[] a) {
+        int n = a.length;
+        int[] res = new int[n];
+        Deque<Integer> st = new ArrayDeque<>();           // values to the right that might still be answers
+        for (int i = n - 1; i >= 0; i--) {
+            while (!st.isEmpty() && st.peek() <= a[i]) st.pop();   // hidden behind a[i] for everyone further left
+            res[i] = st.isEmpty() ? -1 : st.peek();
+            st.push(a[i]);
+        }
+        return res;
     }
-    return res;
+    // @fold main with sample inputs
+
+    public static void main(String[] args) {
+        System.out.println(Arrays.toString(nextGreaterRightToLeft(new int[]{2, 1, 2, 4, 3})));
+    }
 }
+// @endfold
 ```
 
 For `[2, 1, 2, 4, 3]` it returns `[4, 2, 4, -1, -1]`, the same as the left-to-right version. The advantage is that each answer is final the moment it is computed, which some people find easier to reason about; the left-to-right version is more natural when input arrives as a stream. Both are O(n).
@@ -228,17 +266,28 @@ For `[2, 1, 2, 4, 3]` it returns `[4, 2, 4, -1, -1]`, the same as the left-to-ri
 The positions you need answers for are in `nums2`, but the queries arrive as values. Since values are distinct, run the ordinary scan over `nums2`, record each value's answer in a `HashMap`, and look the queries up afterwards.
 
 ```java title="NgeVariants.java (Next Greater Element I)"
-static int[] nextGreaterSubset(int[] nums1, int[] nums2) {
-    Map<Integer, Integer> nextOf = new HashMap<>();   // value -> its next greater value in nums2
-    Deque<Integer> st = new ArrayDeque<>();           // values (distinct), decreasing bottom to top
-    for (int x : nums2) {
-        while (!st.isEmpty() && st.peek() < x) nextOf.put(st.pop(), x);
-        st.push(x);
+// @fold imports and class
+import java.util.*;
+public class NgeSubset {
+// @endfold
+    static int[] nextGreaterSubset(int[] nums1, int[] nums2) {
+        Map<Integer, Integer> nextOf = new HashMap<>();   // value -> its next greater value in nums2
+        Deque<Integer> st = new ArrayDeque<>();           // values (distinct), decreasing bottom to top
+        for (int x : nums2) {
+            while (!st.isEmpty() && st.peek() < x) nextOf.put(st.pop(), x);
+            st.push(x);
+        }
+        int[] res = new int[nums1.length];
+        for (int i = 0; i < nums1.length; i++) res[i] = nextOf.getOrDefault(nums1[i], -1);
+        return res;
     }
-    int[] res = new int[nums1.length];
-    for (int i = 0; i < nums1.length; i++) res[i] = nextOf.getOrDefault(nums1[i], -1);
-    return res;
+    // @fold main with sample inputs
+
+    public static void main(String[] args) {
+        System.out.println(Arrays.toString(nextGreaterSubset(new int[]{4, 1, 2}, new int[]{1, 3, 4, 2})));
+    }
 }
+// @endfold
 ```
 
 With `nums1 = [4, 1, 2]` and `nums2 = [1, 3, 4, 2]` the result is `[-1, 3, -1]`. Storing values on the stack is fine here *only because* the values are distinct and the answer is a value; if duplicates were allowed, a value would not identify a position, and you would need indices. Time is O(n + m) for the two arrays.
@@ -250,18 +299,30 @@ With `nums1 = [4, 1, 2]` and `nums2 = [1, 3, 4, 2]` the result is `[-1, 3, -1]`.
 **The idea.** Walking the array twice simulates the wrap-around: any element's next greater, if it exists, appears within the next `n - 1` positions of the doubled sequence. Rather than building a doubled array, loop `i` from `0` to `2n - 1` and use `i % n`.
 
 ```java title="NgeVariants.java (circular)"
-static int[] nextGreaterCircular(int[] nums) {
-    int n = nums.length;
-    int[] res = new int[n];
-    Arrays.fill(res, -1);
-    Deque<Integer> st = new ArrayDeque<>();
-    for (int i = 0; i < 2 * n; i++) {                 // walk the array twice
-        int idx = i % n;
-        while (!st.isEmpty() && nums[st.peek()] < nums[idx]) res[st.pop()] = nums[idx];
-        if (i < n) st.push(idx);                      // each index waits only once
+// @fold imports and class
+import java.util.*;
+public class NgeCircular {
+// @endfold
+    static int[] nextGreaterCircular(int[] nums) {
+        int n = nums.length;
+        int[] res = new int[n];
+        Arrays.fill(res, -1);
+        Deque<Integer> st = new ArrayDeque<>();
+        for (int i = 0; i < 2 * n; i++) {                 // walk the array twice
+            int idx = i % n;
+            while (!st.isEmpty() && nums[st.peek()] < nums[idx]) res[st.pop()] = nums[idx];
+            if (i < n) st.push(idx);                      // each index waits only once
+        }
+        return res;
     }
-    return res;
+    // @fold main with sample inputs
+
+    public static void main(String[] args) {
+        System.out.println(Arrays.toString(nextGreaterCircular(new int[]{1, 2, 1})));
+        System.out.println(Arrays.toString(nextGreaterCircular(new int[]{5, 4, 3, 2, 1})));
+    }
 }
+// @endfold
 ```
 
 For `[1, 2, 1]` the result is `[2, -1, 2]`: the last `1` wraps around to find `2`. For `[5, 4, 3, 2, 1]` it is `[-1, 5, 5, 5, 5]` — every smaller element wraps around to the 5 at the start.

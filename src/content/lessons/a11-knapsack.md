@@ -394,9 +394,24 @@ dp[i][w] = max( dp[i-1][w],  val[i-1] + dp[i][w - wt[i-1]] )   // note: row i, n
 The take branch now reads the *current* row. In the one-array version, the current row's values to the left of `w` are exactly what an **ascending** loop provides. So the loop that was a bug for 0/1 is the correct algorithm for unbounded:
 
 ```java
-for (int i = 0; i < wt.length; i++)
-    for (int w = wt[i]; w <= W; w++)              // ascending: dp[w - wt[i]] may include item i
-        dp[w] = Math.max(dp[w], dp[w - wt[i]] + val[i]);
+// @fold imports and class
+public class UnboundedKnapsack {
+    public static void main(String[] args) {
+// @endfold
+        // @fold sample data
+        int[] wt = {1, 3, 4};
+        int[] val = {15, 50, 60};
+        int W = 8;
+        int[] dp = new int[W + 1];
+        // @endfold
+        for (int i = 0; i < wt.length; i++)
+            for (int w = wt[i]; w <= W; w++)              // ascending: dp[w - wt[i]] may include item i
+                dp[w] = Math.max(dp[w], dp[w - wt[i]] + val[i]);
+        // @fold print the result
+        System.out.println("best value: " + dp[W]);
+    }
+}
+// @endfold
 ```
 
 On the trip example the unbounded answer is 14 — seven copies of the 1 kg item, worth 2 each, really are the best you can do with unlimited stock. That is the same 14 the buggy loop produced, which is the clearest way to remember the rule.

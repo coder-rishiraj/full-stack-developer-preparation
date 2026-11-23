@@ -63,19 +63,43 @@ There is a second way to see the LCA that leads to a faster algorithm. Stand at 
 The four cases above suggest a top-down search. Start at the root. Check whether `p` is in the left subtree and whether `q` is in the left subtree. If the answers differ, they split here and the current node is the LCA. If both are on the left, move left; if both are on the right, move right.
 
 ```java
-static boolean covers(TreeNode root, TreeNode target) {
-    if (root == null) return false;
-    if (root == target) return true;
-    return covers(root.left, target) || covers(root.right, target);
-}
+// @fold imports and class
+import java.util.*;
 
-static TreeNode lcaNaive(TreeNode root, TreeNode p, TreeNode q) {
-    if (root == null || root == p || root == q) return root;
-    boolean pLeft = covers(root.left, p);
-    boolean qLeft = covers(root.left, q);
-    if (pLeft != qLeft) return root;              // they split here
-    return lcaNaive(pLeft ? root.left : root.right, p, q);
+public class LcaNaive {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
+    }
+// @endfold
+    static boolean covers(TreeNode root, TreeNode target) {
+        if (root == null) return false;
+        if (root == target) return true;
+        return covers(root.left, target) || covers(root.right, target);
+    }
+
+    static TreeNode lcaNaive(TreeNode root, TreeNode p, TreeNode q) {
+        if (root == null || root == p || root == q) return root;
+        boolean pLeft = covers(root.left, p);
+        boolean qLeft = covers(root.left, q);
+        if (pLeft != qLeft) return root;              // they split here
+        return lcaNaive(pLeft ? root.left : root.right, p, q);
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        TreeNode root = new TreeNode(3, new TreeNode(5, new TreeNode(6), new TreeNode(2, new TreeNode(7), new TreeNode(4))), new TreeNode(1, new TreeNode(0), new TreeNode(8)));
+        TreeNode p = root.left, q = root.left.right.right;   // 5 and 4
+        TreeNode r = root.right.right;                      // 8
+        System.out.println("lca(5, 4) = " + lcaNaive(root, p, q).val);
+        System.out.println("lca(4, 8) = " + lcaNaive(root, q, r).val);
+    }
 }
+// @endfold
 ```
 
 This is correct, and it is a good thing to say first in an interview. But it is slow. At each level of the descent, `covers` may search the entire remaining subtree, and the descent can last `h` levels, where `h` is the height of the tree. Searching the same nodes again at every level costs O(n · h) in the worst case: O(n log n) for a balanced tree, and O(n²) for a tree shaped like a chain, where each `covers` call walks most of the chain.
@@ -89,13 +113,37 @@ The waste in the naive version is that the question "is `p` below this node?" ge
 Here is the whole algorithm:
 
 ```java
-static TreeNode lca(TreeNode root, TreeNode p, TreeNode q) {
-    if (root == null || root == p || root == q) return root;
-    TreeNode left = lca(root.left, p, q);
-    TreeNode right = lca(root.right, p, q);
-    if (left != null && right != null) return root;   // p and q split here
-    return left != null ? left : right;               // pass up whatever was found
+// @fold imports and class
+import java.util.*;
+
+public class LcaRecursive {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
+    }
+// @endfold
+    static TreeNode lca(TreeNode root, TreeNode p, TreeNode q) {
+        if (root == null || root == p || root == q) return root;
+        TreeNode left = lca(root.left, p, q);
+        TreeNode right = lca(root.right, p, q);
+        if (left != null && right != null) return root;   // p and q split here
+        return left != null ? left : right;               // pass up whatever was found
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        TreeNode root = new TreeNode(3, new TreeNode(5, new TreeNode(6), new TreeNode(2, new TreeNode(7), new TreeNode(4))), new TreeNode(1, new TreeNode(0), new TreeNode(8)));
+        TreeNode p = root.left, q = root.left.right.right;   // 5 and 4
+        TreeNode r = root.right.right;                      // 8
+        System.out.println("lca(5, 4) = " + lca(root, p, q).val);
+        System.out.println("lca(4, 8) = " + lca(root, q, r).val);
+    }
 }
+// @endfold
 ```
 
 It is short enough to memorise, and that is the danger: if you cannot say what the return value *means*, you cannot adapt it to variants or defend it in an interview. So let us state the contract precisely. Assuming both `p` and `q` are in the tree, `lca(node, p, q)` returns:
@@ -236,24 +284,48 @@ The one-pass solution is the centre of a family. Each variant changes one assump
 When you need the paths anyway — for example, to print the route between two nodes — build them and take the last common node:
 
 ```java
-static boolean pathTo(TreeNode node, TreeNode target, List<TreeNode> path) {
-    if (node == null) return false;
-    path.add(node);
-    if (node == target || pathTo(node.left, target, path)
-            || pathTo(node.right, target, path)) return true;
-    path.remove(path.size() - 1);                 // dead end: backtrack
-    return false;
-}
+// @fold imports and class
+import java.util.*;
 
-static TreeNode lcaByPaths(TreeNode root, TreeNode p, TreeNode q) {
-    List<TreeNode> a = new ArrayList<>(), b = new ArrayList<>();
-    if (!pathTo(root, p, a) || !pathTo(root, q, b)) return null;
-    TreeNode last = null;
-    for (int i = 0; i < Math.min(a.size(), b.size()) && a.get(i) == b.get(i); i++) {
-        last = a.get(i);                          // last node the paths share
+public class LcaByPaths {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
     }
-    return last;
+// @endfold
+    static boolean pathTo(TreeNode node, TreeNode target, List<TreeNode> path) {
+        if (node == null) return false;
+        path.add(node);
+        if (node == target || pathTo(node.left, target, path)
+                || pathTo(node.right, target, path)) return true;
+        path.remove(path.size() - 1);                 // dead end: backtrack
+        return false;
+    }
+
+    static TreeNode lcaByPaths(TreeNode root, TreeNode p, TreeNode q) {
+        List<TreeNode> a = new ArrayList<>(), b = new ArrayList<>();
+        if (!pathTo(root, p, a) || !pathTo(root, q, b)) return null;
+        TreeNode last = null;
+        for (int i = 0; i < Math.min(a.size(), b.size()) && a.get(i) == b.get(i); i++) {
+            last = a.get(i);                          // last node the paths share
+        }
+        return last;
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        TreeNode root = new TreeNode(3, new TreeNode(5, new TreeNode(6), new TreeNode(2, new TreeNode(7), new TreeNode(4))), new TreeNode(1, new TreeNode(0), new TreeNode(8)));
+        TreeNode p = root.left, q = root.left.right.right;   // 5 and 4
+        TreeNode r = root.right.right;                      // 8
+        System.out.println("lca(5, 4) = " + lcaByPaths(root, p, q).val);
+        System.out.println("lca(4, 8) = " + lcaByPaths(root, q, r).val);
+    }
 }
+// @endfold
 ```
 
 `pathTo` is the backtracking pattern from [[a6-dfs]]: add a node on the way down and remove it if the target was not found beneath it. It is O(n) time and O(h) space, and it naturally handles a missing node by returning `null`.
@@ -265,14 +337,44 @@ Some trees store a `parent` reference in each node, as DOM nodes do with `parent
 The neat solution uses two pointers. Each walks up from its own node, and when it falls off the top it restarts from the *other* node. After at most `depth(p) + depth(q) + 2` steps, both pointers have walked the same total distance and they meet at the merge point:
 
 ```java
-static TreeNode lcaWithParents(TreeNode p, TreeNode q) {
-    TreeNode a = p, b = q;
-    while (a != b) {                              // same trick as list intersection
-        a = (a == null) ? q : a.parent;
-        b = (b == null) ? p : b.parent;
+// @fold imports and class
+import java.util.*;
+
+public class LcaParents {
+    static class TreeNode {
+        int val;
+        TreeNode left, right, parent;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
     }
-    return a;
+    static void link(TreeNode n, TreeNode parent) {
+        if (n == null) return;
+        n.parent = parent;
+        link(n.left, n); link(n.right, n);
+    }
+// @endfold
+    static TreeNode lcaWithParents(TreeNode p, TreeNode q) {
+        TreeNode a = p, b = q;
+        while (a != b) {                              // same trick as list intersection
+            a = (a == null) ? q : a.parent;
+            b = (b == null) ? p : b.parent;
+        }
+        return a;
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        TreeNode root = new TreeNode(3, new TreeNode(5, new TreeNode(6), new TreeNode(2, new TreeNode(7), new TreeNode(4))), new TreeNode(1, new TreeNode(0), new TreeNode(8)));
+        TreeNode p = root.left, q = root.left.right.right;   // 5 and 4
+        TreeNode r = root.right.right;                      // 8
+        link(root, null);
+        System.out.println("lca(5, 4) = " + lcaWithParents(p, q).val);
+        System.out.println("lca(4, 8) = " + lcaWithParents(q, r).val);
+    }
 }
+// @endfold
 ```
 
 Why they meet: say `p` is `x` steps below the LCA, `q` is `y` steps below it, and the LCA is `z` steps below the root. Pointer `a` takes `x + z` steps to the root, one step off the top to `null`, one step to restart at `q`, and then `y` more to reach the LCA from `q`'s side; pointer `b` takes `y + z`, then two, then `x`. Both totals are `x + y + z + 2`, so they arrive together. (If `p` and `q` are at the same depth, `x = y` and they meet at the LCA on the first pass.) This is O(h) time and O(1) extra space. A simpler alternative stores all of `p`'s ancestors in a `HashSet` and walks up from `q` until it hits one, at the cost of O(h) extra space.
@@ -282,21 +384,45 @@ Why they meet: say `p` is `x` steps below the LCA, `q` is `y` steps below it, an
 If the tree is too deep for recursion, build the parent references yourself with an iterative BFS ([[a6-bfs]]), stopping once both targets have been seen, and then use the hash-set walk:
 
 ```java
-static TreeNode lcaWithParentMap(TreeNode root, TreeNode p, TreeNode q) {
-    Map<TreeNode, TreeNode> parent = new HashMap<>();
-    parent.put(root, null);
-    Queue<TreeNode> queue = new ArrayDeque<>(List.of(root));
-    while (!parent.containsKey(p) || !parent.containsKey(q)) {
-        TreeNode node = queue.remove();           // stop as soon as both are seen
-        if (node.left != null) { parent.put(node.left, node); queue.add(node.left); }
-        if (node.right != null) { parent.put(node.right, node); queue.add(node.right); }
+// @fold imports and class
+import java.util.*;
+
+public class LcaParentMap {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
     }
-    Set<TreeNode> ancestorsOfP = new HashSet<>();
-    for (TreeNode a = p; a != null; a = parent.get(a)) ancestorsOfP.add(a);
-    TreeNode b = q;
-    while (!ancestorsOfP.contains(b)) b = parent.get(b);
-    return b;
+// @endfold
+    static TreeNode lcaWithParentMap(TreeNode root, TreeNode p, TreeNode q) {
+        Map<TreeNode, TreeNode> parent = new HashMap<>();
+        parent.put(root, null);
+        Queue<TreeNode> queue = new ArrayDeque<>(List.of(root));
+        while (!parent.containsKey(p) || !parent.containsKey(q)) {
+            TreeNode node = queue.remove();           // stop as soon as both are seen
+            if (node.left != null) { parent.put(node.left, node); queue.add(node.left); }
+            if (node.right != null) { parent.put(node.right, node); queue.add(node.right); }
+        }
+        Set<TreeNode> ancestorsOfP = new HashSet<>();
+        for (TreeNode a = p; a != null; a = parent.get(a)) ancestorsOfP.add(a);
+        TreeNode b = q;
+        while (!ancestorsOfP.contains(b)) b = parent.get(b);
+        return b;
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        TreeNode root = new TreeNode(3, new TreeNode(5, new TreeNode(6), new TreeNode(2, new TreeNode(7), new TreeNode(4))), new TreeNode(1, new TreeNode(0), new TreeNode(8)));
+        TreeNode p = root.left, q = root.left.right.right;   // 5 and 4
+        TreeNode r = root.right.right;                      // 8
+        System.out.println("lca(5, 4) = " + lcaWithParentMap(root, p, q).val);
+        System.out.println("lca(4, 8) = " + lcaWithParentMap(root, q, r).val);
+    }
 }
+// @endfold
 ```
 
 The root is stored with a `null` parent so the upward walk knows where to stop. This version is O(n) time and O(n) space for the map, but it never uses the call stack. As written, it assumes both nodes exist; if they might not, the `queue.remove()` would eventually throw on an empty queue, so add an `isEmpty` check and return `null`.
@@ -306,23 +432,47 @@ The root is stored with a `null` parent so the upward walk knows where to stop. 
 *Lowest Common Ancestor of a Binary Tree II* says `p` or `q` may not be in the tree, and the answer is then `null`. The short-circuit in the base case is now a problem: stopping at `p` means we never learn whether `q` exists. The fix is to **always recurse first**, count how many targets were actually seen, and only trust the result if the count is two:
 
 ```java
-static TreeNode lcaSafe(TreeNode root, TreeNode p, TreeNode q) {
-    int[] found = {0};
-    TreeNode candidate = search(root, p, q, found);
-    return found[0] == 2 ? candidate : null;
-}
+// @fold imports and class
+import java.util.*;
 
-static TreeNode search(TreeNode node, TreeNode p, TreeNode q, int[] found) {
-    if (node == null) return null;
-    TreeNode left = search(node.left, p, q, found);   // recurse first: never stop early
-    TreeNode right = search(node.right, p, q, found);
-    if (node == p || node == q) {
-        found[0]++;
-        return node;
+public class LcaSafe {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
     }
-    if (left != null && right != null) return node;
-    return left != null ? left : right;
+// @endfold
+    static TreeNode lcaSafe(TreeNode root, TreeNode p, TreeNode q) {
+        int[] found = {0};
+        TreeNode candidate = search(root, p, q, found);
+        return found[0] == 2 ? candidate : null;
+    }
+
+    static TreeNode search(TreeNode node, TreeNode p, TreeNode q, int[] found) {
+        if (node == null) return null;
+        TreeNode left = search(node.left, p, q, found);   // recurse first: never stop early
+        TreeNode right = search(node.right, p, q, found);
+        if (node == p || node == q) {
+            found[0]++;
+            return node;
+        }
+        if (left != null && right != null) return node;
+        return left != null ? left : right;
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        TreeNode root = new TreeNode(3, new TreeNode(5, new TreeNode(6), new TreeNode(2, new TreeNode(7), new TreeNode(4))), new TreeNode(1, new TreeNode(0), new TreeNode(8)));
+        TreeNode p = root.left, q = root.left.right.right;   // 5 and 4
+        TreeNode r = root.right.right;                      // 8
+        System.out.println("lca(5, 4) = " + lcaSafe(root, p, q).val);
+        System.out.println("lca(4, missing) = " + lcaSafe(root, q, new TreeNode(99)));
+    }
 }
+// @endfold
 ```
 
 Moving the target check *after* the recursive calls is what guarantees the whole tree is searched. The return logic is unchanged; only the trust in it is. This always visits all `n` nodes, so it loses the early exit, but it stays O(n).
@@ -332,15 +482,37 @@ Moving the target check *after* the recursive calls is what guarantees the whole
 In a BST every key in the left subtree is smaller than the node and every key in the right subtree is larger ([[a6-bst]]). That ordering tells you, at each node, which side each target is on without searching. If both values are smaller than the node, the LCA is on the left; if both are larger, it is on the right; otherwise they split here (or the node equals one of them), and this node is the LCA:
 
 ```java
-static TreeNode lcaBst(TreeNode root, int p, int q) {
-    TreeNode node = root;
-    while (node != null) {
-        if (p < node.val && q < node.val) node = node.left;
-        else if (p > node.val && q > node.val) node = node.right;
-        else return node;                         // split point, or equal to p or q
+// @fold imports and class
+import java.util.*;
+
+public class LcaBst {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
     }
-    return null;
+// @endfold
+    static TreeNode lcaBst(TreeNode root, int p, int q) {
+        TreeNode node = root;
+        while (node != null) {
+            if (p < node.val && q < node.val) node = node.left;
+            else if (p > node.val && q > node.val) node = node.right;
+            else return node;                         // split point, or equal to p or q
+        }
+        return null;
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        TreeNode root = new TreeNode(6, new TreeNode(2, new TreeNode(0), new TreeNode(4, new TreeNode(3), new TreeNode(5))), new TreeNode(8, new TreeNode(7), new TreeNode(9)));
+        System.out.println("lca(2, 8) = " + lcaBst(root, 2, 8).val);
+        System.out.println("lca(3, 5) = " + lcaBst(root, 3, 5).val);
+    }
 }
+// @endfold
 ```
 
 This is O(h) time and O(1) space, because it follows a single root-to-node path. It is the BST version of the naive "descend towards the side that covers both" idea, except that the ordering answers the `covers` question in O(1). Like the basic version, it assumes both keys are present; a value that is absent can still produce a node.
@@ -350,27 +522,72 @@ This is O(h) time and O(1) space, because it follows a single root-to-node path.
 The postorder pattern extends to more than two targets. For the LCA of a whole set of nodes, the base case becomes "is this node in the set?", and nothing else changes: a subtree reports a node if it contains any targets, and the split rule still finds the deepest node with targets on both sides or at itself.
 
 ```java
-static TreeNode lcaOfSet(TreeNode node, Set<TreeNode> targets) {
-    if (node == null || targets.contains(node)) return node;
-    TreeNode left = lcaOfSet(node.left, targets);
-    TreeNode right = lcaOfSet(node.right, targets);
-    if (left != null && right != null) return node;
-    return left != null ? left : right;
+// @fold imports and class
+import java.util.*;
+
+public class LcaOfSet {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
+    }
+// @endfold
+    static TreeNode lcaOfSet(TreeNode node, Set<TreeNode> targets) {
+        if (node == null || targets.contains(node)) return node;
+        TreeNode left = lcaOfSet(node.left, targets);
+        TreeNode right = lcaOfSet(node.right, targets);
+        if (left != null && right != null) return node;
+        return left != null ? left : right;
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        TreeNode root = new TreeNode(3, new TreeNode(5, new TreeNode(6), new TreeNode(2, new TreeNode(7), new TreeNode(4))), new TreeNode(1, new TreeNode(0), new TreeNode(8)));
+        Set<TreeNode> targets = Set.of(root.left.left, root.left.right.left, root.left.right.right);   // 6, 7, 4
+        System.out.println("lca of {6, 7, 4} = " + lcaOfSet(root, targets).val);
+    }
 }
+// @endfold
 ```
 
 On the example tree, the LCA of `{7, 6, 4}` is `5`, and of `{7, 4, 0}` is `3`. A close relative is *Lowest Common Ancestor of Deepest Leaves*: there the targets are not given but defined as the deepest nodes. Each call returns a pair — the height of its subtree and the LCA of the deepest nodes inside it. If the two children have equal height, the deepest nodes are on both sides and this node is their LCA; otherwise the taller side's answer is passed up:
 
 ```java
+// @fold imports
+import java.util.*;
+
+// @endfold
 record Info(int height, TreeNode lca) {}
 
-static Info deepest(TreeNode node) {
-    if (node == null) return new Info(0, null);
-    Info l = deepest(node.left), r = deepest(node.right);
-    if (l.height() == r.height()) return new Info(l.height() + 1, node); // tie: meet here
-    return l.height() > r.height() ? new Info(l.height() + 1, l.lca())
-                                   : new Info(r.height() + 1, r.lca());
+// @fold class
+class TreeNode {
+    int val;
+    TreeNode left, right;
+    TreeNode(int val) { this.val = val; }
+    TreeNode(int val, TreeNode left, TreeNode right) {
+        this.val = val; this.left = left; this.right = right;
+    }
 }
+
+public class DeepestLeaves {
+// @endfold
+    static Info deepest(TreeNode node) {
+        if (node == null) return new Info(0, null);
+        Info l = deepest(node.left), r = deepest(node.right);
+        if (l.height() == r.height()) return new Info(l.height() + 1, node); // tie: meet here
+        return l.height() > r.height() ? new Info(l.height() + 1, l.lca())
+                                       : new Info(r.height() + 1, r.lca());
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        System.out.println("lca of deepest leaves = " + deepest(new TreeNode(3, new TreeNode(5, new TreeNode(6), new TreeNode(2, new TreeNode(7), new TreeNode(4))), new TreeNode(1, new TreeNode(0), new TreeNode(8)))).lca().val);
+    }
+}
+// @endfold
 ```
 
 On the example tree the deepest leaves are `7` and `4`, and the result is `2`. Returning a pair like this — one value the parent needs, plus the answer so far — is the same "return one thing, carry another" idea used for the diameter in [[a6-diameter]].

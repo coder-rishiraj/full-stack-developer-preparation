@@ -46,17 +46,55 @@ Name the references:
 Moving `cur` to the front of the reversed part is the single assignment `cur.next = prev`. But that assignment overwrites `cur.next`, which was the only reference to the rest of the remaining part. So we save it first in a third reference, `next`. That gives four lines, in an order that is forced:
 
 ```java
-static ListNode reverse(ListNode head) {
-    ListNode prev = null;      // head of the reversed part (empty so far)
-    ListNode cur = head;       // first node not yet reversed
-    while (cur != null) {
-        ListNode next = cur.next;  // 1. save the rest of the list
-        cur.next = prev;           // 2. flip this node's arrow
-        prev = cur;                // 3. reversed part now starts at cur
-        cur = next;                // 4. move on to the saved rest
+// @fold imports and class
+import java.util.*;
+
+public class ReverseDemo {
+// @endfold
+    // @fold list node and helpers
+    static class ListNode {
+        int val;
+        ListNode next;
+        ListNode(int val) { this.val = val; }
+        ListNode(int val, ListNode next) { this.val = val; this.next = next; }
     }
-    return prev;
+
+    static ListNode build(int... values) {
+        ListNode dummy = new ListNode(0), t = dummy;
+        for (int v : values) { t.next = new ListNode(v); t = t.next; }
+        return dummy.next;
+    }
+
+    static ListNode cyclic(int pos, int... values) {   // last node links back to index pos
+        ListNode head = build(values), entry = null, t = head;
+        for (int i = 0; t.next != null; i++, t = t.next) if (i == pos) entry = t;
+        t.next = (pos == values.length - 1) ? t : entry;
+        return head;
+    }
+
+    static String show(ListNode head) {
+        StringBuilder sb = new StringBuilder("[");
+        for (ListNode c = head; c != null; c = c.next) sb.append(sb.length() > 1 ? ", " : "").append(c.val);
+        return sb.append("]").toString();
+    }
+    // @endfold
+    static ListNode reverse(ListNode head) {
+        ListNode prev = null;      // head of the reversed part (empty so far)
+        ListNode cur = head;       // first node not yet reversed
+        while (cur != null) {
+            ListNode next = cur.next;  // 1. save the rest of the list
+            cur.next = prev;           // 2. flip this node's arrow
+            prev = cur;                // 3. reversed part now starts at cur
+            cur = next;                // 4. move on to the saved rest
+        }
+        return prev;
+    }
+    // @fold print the result
+    public static void main(String[] args) {
+        System.out.println(show(reverse(build(1, 2, 3, 4, 5))));
+    }
 }
+// @endfold
 ```
 
 ### The invariant
@@ -102,13 +140,51 @@ Each node is visited once and each iteration does four assignments, so time is *
 The recursive version comes from a different way of describing the problem: *to reverse a list, reverse everything after the head, then put the head at the end*.
 
 ```java
-static ListNode reverseRecursive(ListNode head) {
-    if (head == null || head.next == null) return head;  // 0 or 1 node: already reversed
-    ListNode newHead = reverseRecursive(head.next);       // reverse everything after head
-    head.next.next = head;     // the old second node is now the tail; hang head after it
-    head.next = null;          // head is the new tail
-    return newHead;
+// @fold imports and class
+import java.util.*;
+
+public class ReverseRecursiveDemo {
+// @endfold
+    // @fold list node and helpers
+    static class ListNode {
+        int val;
+        ListNode next;
+        ListNode(int val) { this.val = val; }
+        ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+    }
+
+    static ListNode build(int... values) {
+        ListNode dummy = new ListNode(0), t = dummy;
+        for (int v : values) { t.next = new ListNode(v); t = t.next; }
+        return dummy.next;
+    }
+
+    static ListNode cyclic(int pos, int... values) {   // last node links back to index pos
+        ListNode head = build(values), entry = null, t = head;
+        for (int i = 0; t.next != null; i++, t = t.next) if (i == pos) entry = t;
+        t.next = (pos == values.length - 1) ? t : entry;
+        return head;
+    }
+
+    static String show(ListNode head) {
+        StringBuilder sb = new StringBuilder("[");
+        for (ListNode c = head; c != null; c = c.next) sb.append(sb.length() > 1 ? ", " : "").append(c.val);
+        return sb.append("]").toString();
+    }
+    // @endfold
+    static ListNode reverseRecursive(ListNode head) {
+        if (head == null || head.next == null) return head;  // 0 or 1 node: already reversed
+        ListNode newHead = reverseRecursive(head.next);       // reverse everything after head
+        head.next.next = head;     // the old second node is now the tail; hang head after it
+        head.next = null;          // head is the new tail
+        return newHead;
+    }
+    // @fold print the result
+    public static void main(String[] args) {
+        System.out.println(show(reverseRecursive(build(1, 2, 3, 4, 5))));
+    }
 }
+// @endfold
 ```
 
 The line that confuses people is `head.next.next = head`. Take `1 → 2 → 3 → 4`. The recursive call reverses `2 → 3 → 4` into `4 → 3 → 2`. Crucially, the call does not touch node `1`, so `1.next` still points at `2` — and `2` is now the *tail* of the reversed part. So `head.next` is the reversed part's tail, and `head.next.next = head` hangs `1` after it. Then `head.next = null` makes `1` the new tail, which also removes the old forward link from `1` to `2` (without it, `1` and `2` would point at each other — a two-node cycle). The new head, `4`, is found at the bottom of the recursion and passed back up unchanged through every level.
@@ -136,19 +212,57 @@ A segment reversal has four nodes that matter: the node **before** the segment (
 Stand on `before` and keep a reference to `first`, the segment's first node. Note that `first` will end up as the segment's *last* node, and it stays connected to the rest of the list throughout. Then, `right − left` times, take the node immediately after `first` and move it to the front of the segment, directly after `before`:
 
 ```java
-static ListNode reverseBetween(ListNode head, int left, int right) {
-    ListNode dummy = new ListNode(0, head);
-    ListNode before = dummy;
-    for (int i = 1; i < left; i++) before = before.next;   // node just before the segment
-    ListNode first = before.next;                           // will end up last in the segment
-    for (int i = 0; i < right - left; i++) {
-        ListNode moving = first.next;     // next node to pull to the front
-        first.next = moving.next;         // unlink it
-        moving.next = before.next;        // insert it at the front of the segment
-        before.next = moving;
+// @fold imports and class
+import java.util.*;
+
+public class ReverseBetweenDemo {
+// @endfold
+    // @fold list node and helpers
+    static class ListNode {
+        int val;
+        ListNode next;
+        ListNode(int val) { this.val = val; }
+        ListNode(int val, ListNode next) { this.val = val; this.next = next; }
     }
-    return dummy.next;
+
+    static ListNode build(int... values) {
+        ListNode dummy = new ListNode(0), t = dummy;
+        for (int v : values) { t.next = new ListNode(v); t = t.next; }
+        return dummy.next;
+    }
+
+    static ListNode cyclic(int pos, int... values) {   // last node links back to index pos
+        ListNode head = build(values), entry = null, t = head;
+        for (int i = 0; t.next != null; i++, t = t.next) if (i == pos) entry = t;
+        t.next = (pos == values.length - 1) ? t : entry;
+        return head;
+    }
+
+    static String show(ListNode head) {
+        StringBuilder sb = new StringBuilder("[");
+        for (ListNode c = head; c != null; c = c.next) sb.append(sb.length() > 1 ? ", " : "").append(c.val);
+        return sb.append("]").toString();
+    }
+    // @endfold
+    static ListNode reverseBetween(ListNode head, int left, int right) {
+        ListNode dummy = new ListNode(0, head);
+        ListNode before = dummy;
+        for (int i = 1; i < left; i++) before = before.next;   // node just before the segment
+        ListNode first = before.next;                           // will end up last in the segment
+        for (int i = 0; i < right - left; i++) {
+            ListNode moving = first.next;     // next node to pull to the front
+            first.next = moving.next;         // unlink it
+            moving.next = before.next;        // insert it at the front of the segment
+            before.next = moving;
+        }
+        return dummy.next;
+    }
+    // @fold print the result
+    public static void main(String[] args) {
+        System.out.println(show(reverseBetween(build(1, 2, 3, 4, 5), 2, 4)));
+    }
 }
+// @endfold
 ```
 
 Dry run on `1 → 2 → 3 → 4 → 5`, `left = 2`, `right = 4` (`before` is `1`, `first` is `2`, two moves):

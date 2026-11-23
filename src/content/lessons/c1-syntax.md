@@ -284,11 +284,31 @@ Since Java 23, documentation comments can also be written as consecutive lines s
 Code says *what* happens; a good comment says *why*. Compare these:
 
 ```java
-i++; // increment i
+// @fold class and sample data
+public class IncrementComment {
+    public static void main(String[] args) {
+        int i = 0;
+// @endfold
+        i++; // increment i
+        // @fold print the result
+        System.out.println(i);
+    }
+}
+// @endfold
 ```
 
 ```java
-retries++; // the payment gateway drops about 1% of first attempts, so we retry once
+// @fold class and sample data
+public class RetryComment {
+    public static void main(String[] args) {
+        int retries = 0;
+// @endfold
+        retries++; // the payment gateway drops about 1% of first attempts, so we retry once
+        // @fold print the result
+        System.out.println("retries = " + retries);
+    }
+}
+// @endfold
 ```
 
 The first comment repeats the code and adds nothing. The second records a fact the code cannot express. If a comment is needed to explain *what* a block does, that is often a sign the code should be clearer — a well-named method or variable usually does the job better, and unlike a comment, it cannot silently go out of date when the code changes.

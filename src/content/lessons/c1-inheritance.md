@@ -439,6 +439,9 @@ Every constructor, except `Object()`, starts by running a constructor of its dir
 class Account {
     private final String owner;
     Account(String owner) { this.owner = owner; }
+    // @fold getter for the demo
+    String owner() { return owner; }
+    // @endfold
 }
 
 class SavingsAccount extends Account {
@@ -449,6 +452,14 @@ class SavingsAccount extends Account {
         this.rate = rate;
     }
 }
+// @fold main class
+public class SuperConstructorDemo {
+    public static void main(String[] args) {
+        SavingsAccount s = new SavingsAccount("Ana", 0.03);
+        System.out.println("owner = " + s.owner());
+    }
+}
+// @endfold
 ```
 
 The call is not optional politeness. `owner` is private to `Account`, so `SavingsAccount` has no way to set it except by asking `Account`'s constructor to do so. This keeps `Account` in control of its own invariants: if its constructor rejects a blank owner, no subclass can create an account that skips the check.

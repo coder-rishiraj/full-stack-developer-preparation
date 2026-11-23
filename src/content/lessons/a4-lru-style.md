@@ -67,17 +67,46 @@ flowchart LR
 The sentinels mean every real node always has a non-null `prev` and `next`, so the two list operations need no special cases:
 
 ```java
-private void unlink(Node node) {
-    node.prev.next = node.next;
-    node.next.prev = node.prev;
-}
+// @fold class, node and sentinels
+public class LruListDemo {
+    static class Node {
+        int key;
+        Node prev, next;
+        Node(int key) { this.key = key; }
+    }
 
-private void addToFront(Node node) {
-    node.prev = head;
-    node.next = head.next;
-    head.next.prev = node;
-    head.next = node;
+    private final Node head = new Node(-1), tail = new Node(-1);
+    { head.next = tail; tail.prev = head; }
+// @endfold
+
+    private void unlink(Node node) {
+        node.prev.next = node.next;
+        node.next.prev = node.prev;
+    }
+
+    private void addToFront(Node node) {
+        node.prev = head;
+        node.next = head.next;
+        head.next.prev = node;
+        head.next = node;
+    }
+    // @fold print the result
+    String order() {
+        StringBuilder sb = new StringBuilder();
+        for (Node n = head.next; n != tail; n = n.next) sb.append(n.key).append(' ');
+        return sb.toString().trim();
+    }
+
+    public static void main(String[] args) {
+        LruListDemo list = new LruListDemo();
+        Node a = new Node(1), b = new Node(2), c = new Node(3);
+        list.addToFront(a); list.addToFront(b); list.addToFront(c);
+        System.out.println(list.order());      // 3 2 1
+        list.unlink(a); list.addToFront(a);    // touch 1: move it to the front
+        System.out.println(list.order());      // 1 3 2
+    }
 }
+// @endfold
 ```
 
 ### `get(key)`

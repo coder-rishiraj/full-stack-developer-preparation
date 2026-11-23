@@ -79,7 +79,21 @@ The natural way to compute the middle index is `(low + high) / 2`. In Java this 
 The fix is to compute the midpoint as an offset from `low`:
 
 ```java
-int mid = low + (high - low) / 2;
+// @fold imports and class
+import java.util.*;
+
+public class MidPoint {
+    public static void main(String[] args) {
+// @endfold
+        // @fold sample data
+        int low = 2_000_000_000, high = 2_100_000_000;   // low + high would overflow int
+        // @endfold
+        int mid = low + (high - low) / 2;
+        // @fold print the result
+        System.out.println("mid = " + mid);
+    }
+}
+// @endfold
 ```
 
 `high - low` is at most the array length, so it never overflows, and adding half of it to `low` can never go past `high`. Mathematically the two expressions give the same result whenever the first one does not overflow. This exact bug existed in the JDK's own `Arrays.binarySearch` for about nine years before it was fixed in 2006, which is why interviewers like to ask about it.
@@ -200,8 +214,16 @@ Doubling the data adds one step. That is what makes logarithmic algorithms so va
 The method above returns *some* index where `a[mid] == target`. With duplicates, which one is not specified:
 
 ```java
-int[] a = {1, 2, 2, 2, 2, 3};
-System.out.println(BinarySearch.search(a, 2));
+// @fold imports and class
+public class SearchDuplicates {
+    public static void main(String[] args) {
+// @endfold
+        int[] a = {1, 2, 2, 2, 2, 3};
+        System.out.println(BinarySearch.search(a, 2));
+        // @fold end of class
+    }
+}
+// @endfold
 ```
 
 ```output

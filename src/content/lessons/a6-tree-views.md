@@ -67,21 +67,42 @@ A word of warning about the simplified drawing: the column model treats each ste
 The right side view lists, from top to bottom, the last node in each row. BFS already processes the tree row by row: snapshot the queue size at the start of each level, process exactly that many nodes, and the last one is the rightmost. This is covered in detail in [[a6-bfs]]:
 
 ```java
-static List<Integer> rightView(TreeNode root) {
-    List<Integer> out = new ArrayList<>();
-    if (root == null) return out;
-    Queue<TreeNode> q = new ArrayDeque<>(List.of(root));
-    while (!q.isEmpty()) {
-        int size = q.size();
-        for (int i = 0; i < size; i++) {
-            TreeNode n = q.remove();
-            if (i == size - 1) out.add(n.val);       // rightmost in this level
-            if (n.left != null) q.add(n.left);
-            if (n.right != null) q.add(n.right);
+// @fold imports and class
+import java.util.*;
+
+public class RightView {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
         }
     }
-    return out;
+// @endfold
+    static List<Integer> rightView(TreeNode root) {
+        List<Integer> out = new ArrayList<>();
+        if (root == null) return out;
+        Queue<TreeNode> q = new ArrayDeque<>(List.of(root));
+        while (!q.isEmpty()) {
+            int size = q.size();
+            for (int i = 0; i < size; i++) {
+                TreeNode n = q.remove();
+                if (i == size - 1) out.add(n.val);       // rightmost in this level
+                if (n.left != null) q.add(n.left);
+                if (n.right != null) q.add(n.right);
+            }
+        }
+        return out;
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        TreeNode root = new TreeNode(1, new TreeNode(2, new TreeNode(4), new TreeNode(5, new TreeNode(7), null)), new TreeNode(3, null, new TreeNode(6)));
+        System.out.println("right view: " + rightView(root));
+    }
 }
+// @endfold
 ```
 
 A common misconception is that the right view is the chain of right children from the root. It is not. In the tree `[1, 2, 3, 4]`, where `4` is the left child of `2`, the third row contains only `4`, so `4` is visible from the right even though it is in the left subtree. The right view is `[1, 3, 4]`.
@@ -91,12 +112,35 @@ A common misconception is that the right view is the chain of right children fro
 The left view is the mirror image: the first node of each row. It can be done with BFS (record the node at `i == 0`) or with a DFS that passes the depth down and visits the **left child first**. The first node a left-first DFS reaches at a new depth is the leftmost node of that row, because it explores everything to the left before anything to the right at the same depth. The trick for "is this a new depth?" is to compare the depth with the size of the output list: when they are equal, no node has been recorded at this depth yet.
 
 ```java
-static void leftView(TreeNode n, int depth, List<Integer> out) {
-    if (n == null) return;
-    if (depth == out.size()) out.add(n.val);         // first visit to this depth
-    leftView(n.left, depth + 1, out);
-    leftView(n.right, depth + 1, out);
+// @fold imports and class
+import java.util.*;
+
+public class LeftView {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
+    }
+// @endfold
+    static void leftView(TreeNode n, int depth, List<Integer> out) {
+        if (n == null) return;
+        if (depth == out.size()) out.add(n.val);         // first visit to this depth
+        leftView(n.left, depth + 1, out);
+        leftView(n.right, depth + 1, out);
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        TreeNode root = new TreeNode(1, new TreeNode(2, new TreeNode(4), new TreeNode(5, new TreeNode(7), null)), new TreeNode(3, null, new TreeNode(6)));
+        List<Integer> out = new ArrayList<>();
+        leftView(root, 0, out);
+        System.out.println("left view: " + out);
+    }
 }
+// @endfold
 ```
 
 Visiting the right child first instead gives the right view. The DFS version uses O(h) stack instead of an O(w) queue, where `h` is the height and `w` the largest level width.
@@ -114,23 +158,46 @@ To print the columns in order, either use a `TreeMap` (which sorts its keys) or 
 The bottom view is the lowest node in each column. BFS can do that too, by **overwriting** the column's value every time instead of keeping the first: the last node BFS reaches in a column is in the deepest row. When two nodes share the same row and column, like `5` and `6` above, the one later in level order wins, which is the conventional definition. One method handles both views:
 
 ```java
-static List<Integer> columnView(TreeNode root, boolean top) {
-    Map<Integer, Integer> byCol = new HashMap<>();
-    int minCol = 0, maxCol = 0;
-    Queue<Cell> q = new ArrayDeque<>(List.of(new Cell(root, 0, 0)));
-    while (!q.isEmpty()) {
-        Cell c = q.remove();
-        if (top) byCol.putIfAbsent(c.col(), c.node().val);  // first = highest
-        else byCol.put(c.col(), c.node().val);              // last = lowest
-        minCol = Math.min(minCol, c.col());
-        maxCol = Math.max(maxCol, c.col());
-        if (c.node().left != null) q.add(new Cell(c.node().left, c.row() + 1, c.col() - 1));
-        if (c.node().right != null) q.add(new Cell(c.node().right, c.row() + 1, c.col() + 1));
+// @fold imports and class
+import java.util.*;
+
+public class ColumnView {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
     }
-    List<Integer> out = new ArrayList<>();
-    for (int col = minCol; col <= maxCol; col++) out.add(byCol.get(col));
-    return out;
+    record Cell(TreeNode node, int row, int col) {}
+// @endfold
+    static List<Integer> columnView(TreeNode root, boolean top) {
+        Map<Integer, Integer> byCol = new HashMap<>();
+        int minCol = 0, maxCol = 0;
+        Queue<Cell> q = new ArrayDeque<>(List.of(new Cell(root, 0, 0)));
+        while (!q.isEmpty()) {
+            Cell c = q.remove();
+            if (top) byCol.putIfAbsent(c.col(), c.node().val);  // first = highest
+            else byCol.put(c.col(), c.node().val);              // last = lowest
+            minCol = Math.min(minCol, c.col());
+            maxCol = Math.max(maxCol, c.col());
+            if (c.node().left != null) q.add(new Cell(c.node().left, c.row() + 1, c.col() - 1));
+            if (c.node().right != null) q.add(new Cell(c.node().right, c.row() + 1, c.col() + 1));
+        }
+        List<Integer> out = new ArrayList<>();
+        for (int col = minCol; col <= maxCol; col++) out.add(byCol.get(col));
+        return out;
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        TreeNode root = new TreeNode(1, new TreeNode(2, new TreeNode(4), new TreeNode(5, new TreeNode(7), null)), new TreeNode(3, null, new TreeNode(6)));
+        System.out.println("top view:    " + columnView(root, true));
+        System.out.println("bottom view: " + columnView(root, false));
+    }
 }
+// @endfold
 ```
 
 `Cell` is a small `record` holding the node with its row and column. Putting the coordinates in the same queue entry as the node keeps them in step; keeping a second, parallel queue of coordinates works too but is easy to desynchronise.
@@ -140,12 +207,35 @@ static List<Integer> columnView(TreeNode root, boolean top) {
 Here is a solution that appears in many notes and looks right:
 
 ```java
-static void topViewWrong(TreeNode n, int col, TreeMap<Integer, Integer> map) {
-    if (n == null) return;
-    map.putIfAbsent(col, n.val);
-    topViewWrong(n.left, col - 1, map);
-    topViewWrong(n.right, col + 1, map);
+// @fold imports and class
+import java.util.*;
+
+public class TopViewWrong {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
+    }
+// @endfold
+    static void topViewWrong(TreeNode n, int col, TreeMap<Integer, Integer> map) {
+        if (n == null) return;
+        map.putIfAbsent(col, n.val);
+        topViewWrong(n.left, col - 1, map);
+        topViewWrong(n.right, col + 1, map);
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        TreeNode root = new TreeNode(1, new TreeNode(2, null, new TreeNode(4, null, new TreeNode(5, null, new TreeNode(6)))), new TreeNode(3));
+        TreeMap<Integer, Integer> map = new TreeMap<>();
+        topViewWrong(root, 0, map);
+        System.out.println("dfs top view: " + map.values() + " (true top view is [2, 1, 3, 6])");
+    }
 }
+// @endfold
 ```
 
 It keeps the first node a **preorder DFS** reaches in each column. The flaw is that preorder does not visit nodes in order of depth. It dives deep into the left subtree before it ever looks at the right subtree, and a deep node in the left subtree can reach a column on the right side of the tree before a shallow node of the right subtree does. Consider:
@@ -165,13 +255,38 @@ The correct top view is `[2, 1, 3]`: column +1 contains `3` at row 1 and `5` at 
 There are two correct fixes. Use BFS, whose visiting order *is* row order. Or keep using DFS but store the row along with the value for each column and replace the stored node whenever a shallower one arrives:
 
 ```java
-static void topViewDfs(TreeNode n, int row, int col, TreeMap<Integer, int[]> best) {
-    if (n == null) return;
-    int[] cur = best.get(col);
-    if (cur == null || row < cur[0]) best.put(col, new int[] {row, n.val});
-    topViewDfs(n.left, row + 1, col - 1, best);
-    topViewDfs(n.right, row + 1, col + 1, best);
+// @fold imports and class
+import java.util.*;
+
+public class TopViewDfs {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
+    }
+// @endfold
+    static void topViewDfs(TreeNode n, int row, int col, TreeMap<Integer, int[]> best) {
+        if (n == null) return;
+        int[] cur = best.get(col);
+        if (cur == null || row < cur[0]) best.put(col, new int[] {row, n.val});
+        topViewDfs(n.left, row + 1, col - 1, best);
+        topViewDfs(n.right, row + 1, col + 1, best);
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        TreeNode root = new TreeNode(1, new TreeNode(2, null, new TreeNode(4, null, new TreeNode(5, null, new TreeNode(6)))), new TreeNode(3));
+        TreeMap<Integer, int[]> best = new TreeMap<>();
+        topViewDfs(root, 0, 0, best);
+        List<Integer> view = new ArrayList<>();
+        for (int[] cell : best.values()) view.add(cell[1]);
+        System.out.println("top view: " + view);
+    }
 }
+// @endfold
 ```
 
 The same reasoning applies to the bottom view: with DFS you must compare rows (and break ties between equal rows deliberately), whereas with BFS the visiting order does the work.
@@ -342,20 +457,47 @@ The difference only shows when two nodes share a cell. In the tree `[1, 2, 3, 4,
 For the BFS version, append each node to its column's list as BFS reaches it: BFS order is already top to bottom, and left to right within a row. For the sorted version, collect a `(col, row, val)` triple for every node with any traversal, sort the triples by column, then row, then value, and cut the sorted list into groups by column.
 
 ```java
-static List<List<Integer>> verticalSorted(TreeNode root) {
-    List<int[]> cells = new ArrayList<>();               // {col, row, val}
-    collect(root, 0, 0, cells);
-    cells.sort((a, b) -> a[0] != b[0] ? Integer.compare(a[0], b[0])
-                       : a[1] != b[1] ? Integer.compare(a[1], b[1])
-                       : Integer.compare(a[2], b[2]));
-    List<List<Integer>> out = new ArrayList<>();
-    Integer lastCol = null;
-    for (int[] c : cells) {
-        if (lastCol == null || c[0] != lastCol) { out.add(new ArrayList<>()); lastCol = c[0]; }
-        out.get(out.size() - 1).add(c[2]);
+// @fold imports and class
+import java.util.*;
+
+public class VerticalSorted {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
     }
-    return out;
+    static void collect(TreeNode n, int row, int col, List<int[]> cells) {
+        if (n == null) return;
+        cells.add(new int[] {col, row, n.val});
+        collect(n.left, row + 1, col - 1, cells);
+        collect(n.right, row + 1, col + 1, cells);
+    }
+// @endfold
+    static List<List<Integer>> verticalSorted(TreeNode root) {
+        List<int[]> cells = new ArrayList<>();               // {col, row, val}
+        collect(root, 0, 0, cells);
+        cells.sort((a, b) -> a[0] != b[0] ? Integer.compare(a[0], b[0])
+                           : a[1] != b[1] ? Integer.compare(a[1], b[1])
+                           : Integer.compare(a[2], b[2]));
+        List<List<Integer>> out = new ArrayList<>();
+        Integer lastCol = null;
+        for (int[] c : cells) {
+            if (lastCol == null || c[0] != lastCol) { out.add(new ArrayList<>()); lastCol = c[0]; }
+            out.get(out.size() - 1).add(c[2]);
+        }
+        return out;
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        TreeNode root = new TreeNode(1, new TreeNode(2, new TreeNode(4), new TreeNode(6)), new TreeNode(3, new TreeNode(5), new TreeNode(7)));
+        System.out.println(verticalSorted(root));
+    }
 }
+// @endfold
 ```
 
 `Integer.compare` is used instead of subtraction (`a[0] - b[0]`) because subtraction can overflow for large values and produce a wrong ordering. The BFS version is O(n) time; the sorted version is **O(n log n)** because of the sort. A common mistake in notes is to sort each column by row but forget the value tie-break, which passes most tests and fails exactly the cells where two nodes coincide.
@@ -379,22 +521,50 @@ boundary: 1, 2, 4, 7, 8, 9, 10, 6, 3
 Reading it: the root `1`; the left boundary is just `2` (its next step, `4`, is a leaf); the leaves `4, 7, 8, 9, 10` from left to right; and the right boundary `3, 6` read bottom-up as `6, 3`. Three simple passes produce it: walk the left edge, collect leaves with a DFS, and walk the right edge into a list that is then reversed.
 
 ```java
-static List<Integer> boundary(TreeNode root) {
-    List<Integer> out = new ArrayList<>();
-    if (root == null) return out;
-    if (!isLeaf(root)) out.add(root.val);
-    for (TreeNode n = root.left; n != null; n = (n.left != null) ? n.left : n.right) {
-        if (!isLeaf(n)) out.add(n.val);                  // left edge, top down
+// @fold imports and class
+import java.util.*;
+
+public class Boundary {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
     }
-    addLeaves(root, out);
-    List<Integer> right = new ArrayList<>();
-    for (TreeNode n = root.right; n != null; n = (n.right != null) ? n.right : n.left) {
-        if (!isLeaf(n)) right.add(n.val);                // right edge, top down...
+    static boolean isLeaf(TreeNode n) { return n.left == null && n.right == null; }
+    static void addLeaves(TreeNode n, List<Integer> out) {
+        if (n == null) return;
+        if (isLeaf(n)) { out.add(n.val); return; }
+        addLeaves(n.left, out);
+        addLeaves(n.right, out);
     }
-    Collections.reverse(right);                          // ...then bottom up
-    out.addAll(right);
-    return out;
+// @endfold
+    static List<Integer> boundary(TreeNode root) {
+        List<Integer> out = new ArrayList<>();
+        if (root == null) return out;
+        if (!isLeaf(root)) out.add(root.val);
+        for (TreeNode n = root.left; n != null; n = (n.left != null) ? n.left : n.right) {
+            if (!isLeaf(n)) out.add(n.val);                  // left edge, top down
+        }
+        addLeaves(root, out);
+        List<Integer> right = new ArrayList<>();
+        for (TreeNode n = root.right; n != null; n = (n.right != null) ? n.right : n.left) {
+            if (!isLeaf(n)) right.add(n.val);                // right edge, top down...
+        }
+        Collections.reverse(right);                          // ...then bottom up
+        out.addAll(right);
+        return out;
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        TreeNode root = new TreeNode(1, new TreeNode(2, new TreeNode(4), new TreeNode(5, new TreeNode(7), new TreeNode(8))), new TreeNode(3, new TreeNode(6, new TreeNode(9), new TreeNode(10)), null));
+        System.out.println("boundary: " + boundary(root));
+    }
 }
+// @endfold
 ```
 
 The edge cases are what make this problem tricky. A root that is itself a leaf is listed once, by the leaf pass. A root with no left child has an empty left boundary — the left boundary does not "borrow" from the right subtree. The leaf pass must start at the root, not at its children, so that a single-node tree still outputs its root.
@@ -406,25 +576,46 @@ The edge cases are what make this problem tricky. A root that is itself a leaf i
 Positions double at every level, so on a deep, skewed tree they overflow even a `long` after about 63 levels. The fix is to **renumber each level** relative to its first position before computing children:
 
 ```java
-static int maxWidth(TreeNode root) {
-    record Pos(TreeNode node, long index) {}
-    int best = 0;
-    Queue<Pos> q = new ArrayDeque<>(List.of(new Pos(root, 0)));
-    while (!q.isEmpty()) {
-        int size = q.size();
-        long first = q.peek().index();
-        long last = first;
-        for (int i = 0; i < size; i++) {
-            Pos p = q.remove();
-            long idx = p.index() - first;                // keep numbers small
-            last = idx;
-            if (p.node().left != null) q.add(new Pos(p.node().left, 2 * idx));
-            if (p.node().right != null) q.add(new Pos(p.node().right, 2 * idx + 1));
+// @fold imports and class
+import java.util.*;
+
+public class MaxWidth {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
         }
-        best = Math.max(best, (int) (last + 1));
     }
-    return best;
+// @endfold
+    static int maxWidth(TreeNode root) {
+        record Pos(TreeNode node, long index) {}
+        int best = 0;
+        Queue<Pos> q = new ArrayDeque<>(List.of(new Pos(root, 0)));
+        while (!q.isEmpty()) {
+            int size = q.size();
+            long first = q.peek().index();
+            long last = first;
+            for (int i = 0; i < size; i++) {
+                Pos p = q.remove();
+                long idx = p.index() - first;                // keep numbers small
+                last = idx;
+                if (p.node().left != null) q.add(new Pos(p.node().left, 2 * idx));
+                if (p.node().right != null) q.add(new Pos(p.node().right, 2 * idx + 1));
+            }
+            best = Math.max(best, (int) (last + 1));
+        }
+        return best;
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        TreeNode root = new TreeNode(1, new TreeNode(3, new TreeNode(5), new TreeNode(3)), new TreeNode(2, null, new TreeNode(9)));
+        System.out.println("max width: " + maxWidth(root));
+    }
 }
+// @endfold
 ```
 
 Subtracting `first` shifts the level so its leftmost node is at 0, and the next level's positions are then at most about twice the current level's width, rather than `2^depth`. Widths themselves stay small because the problem guarantees the answer fits in 32 bits.

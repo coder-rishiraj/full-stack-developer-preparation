@@ -41,13 +41,52 @@ Finding the entrance is the surprising part. After they meet, send one runner ba
 The most direct method walks the list and records every node it visits in a `HashSet`. If it ever arrives at a node that is already in the set, the list loops, and that node is the entrance — the first node reached twice. If it reaches `null`, there is no cycle.
 
 ```java
-static boolean hasCycleWithSet(ListNode head) {
-    Set<ListNode> seen = new HashSet<>();      // identity: ListNode doesn't override equals
-    for (ListNode cur = head; cur != null; cur = cur.next) {
-        if (!seen.add(cur)) return true;        // add returns false if already present
+// @fold imports and class
+import java.util.*;
+
+public class CycleSetDemo {
+// @endfold
+    // @fold list node and helpers
+    static class ListNode {
+        int val;
+        ListNode next;
+        ListNode(int val) { this.val = val; }
+        ListNode(int val, ListNode next) { this.val = val; this.next = next; }
     }
-    return false;
+
+    static ListNode build(int... values) {
+        ListNode dummy = new ListNode(0), t = dummy;
+        for (int v : values) { t.next = new ListNode(v); t = t.next; }
+        return dummy.next;
+    }
+
+    static ListNode cyclic(int pos, int... values) {   // last node links back to index pos
+        ListNode head = build(values), entry = null, t = head;
+        for (int i = 0; t.next != null; i++, t = t.next) if (i == pos) entry = t;
+        t.next = (pos == values.length - 1) ? t : entry;
+        return head;
+    }
+
+    static String show(ListNode head) {
+        StringBuilder sb = new StringBuilder("[");
+        for (ListNode c = head; c != null; c = c.next) sb.append(sb.length() > 1 ? ", " : "").append(c.val);
+        return sb.append("]").toString();
+    }
+    // @endfold
+    static boolean hasCycleWithSet(ListNode head) {
+        Set<ListNode> seen = new HashSet<>();      // identity: ListNode doesn't override equals
+        for (ListNode cur = head; cur != null; cur = cur.next) {
+            if (!seen.add(cur)) return true;        // add returns false if already present
+        }
+        return false;
+    }
+    // @fold print the result
+    public static void main(String[] args) {
+        System.out.println(hasCycleWithSet(build(1, 2, 3, 4)));
+        System.out.println(hasCycleWithSet(cyclic(1, 1, 2, 3, 4)));
+    }
 }
+// @endfold
 ```
 
 This is correct, O(n) time on average, and easy to explain. Two details matter.
@@ -61,15 +100,54 @@ Second, it costs **O(n) extra space** — one set entry per node, and a `HashSet
 ### The procedure
 
 ```java
-static ListNode meetingPoint(ListNode head) {
-    ListNode slow = head, fast = head;
-    while (fast != null && fast.next != null) {
-        slow = slow.next;
-        fast = fast.next.next;
-        if (slow == fast) return slow;   // compare references
+// @fold imports and class
+import java.util.*;
+
+public class MeetingPointDemo {
+// @endfold
+    // @fold list node and helpers
+    static class ListNode {
+        int val;
+        ListNode next;
+        ListNode(int val) { this.val = val; }
+        ListNode(int val, ListNode next) { this.val = val; this.next = next; }
     }
-    return null;                         // fast reached the end: no cycle
+
+    static ListNode build(int... values) {
+        ListNode dummy = new ListNode(0), t = dummy;
+        for (int v : values) { t.next = new ListNode(v); t = t.next; }
+        return dummy.next;
+    }
+
+    static ListNode cyclic(int pos, int... values) {   // last node links back to index pos
+        ListNode head = build(values), entry = null, t = head;
+        for (int i = 0; t.next != null; i++, t = t.next) if (i == pos) entry = t;
+        t.next = (pos == values.length - 1) ? t : entry;
+        return head;
+    }
+
+    static String show(ListNode head) {
+        StringBuilder sb = new StringBuilder("[");
+        for (ListNode c = head; c != null; c = c.next) sb.append(sb.length() > 1 ? ", " : "").append(c.val);
+        return sb.append("]").toString();
+    }
+    // @endfold
+    static ListNode meetingPoint(ListNode head) {
+        ListNode slow = head, fast = head;
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+            if (slow == fast) return slow;   // compare references
+        }
+        return null;                         // fast reached the end: no cycle
+    }
+    // @fold print the result
+    public static void main(String[] args) {
+        System.out.println(meetingPoint(build(1, 2, 3)) == null);
+        System.out.println(meetingPoint(cyclic(1, 1, 2, 3, 4, 5)).val);
+    }
 }
+// @endfold
 ```
 
 Both pointers start at the head. Each iteration moves `slow` one node and `fast` two. Returning the meeting node (rather than a boolean) lets phase 2 continue from it.
@@ -94,16 +172,65 @@ That argument also bounds the running time. Phase 1 takes `L` iterations to get 
 After phase 1 returns the meeting node, put one pointer back at the head, leave the other at the meeting point, and advance **both one step at a time**. The node where they meet is the entrance.
 
 ```java
-static ListNode cycleStart(ListNode head) {
-    ListNode meet = meetingPoint(head);
-    if (meet == null) return null;
-    ListNode a = head, b = meet;
-    while (a != b) {          // both move at speed 1; they meet at the entrance
-        a = a.next;
-        b = b.next;
+// @fold imports and class
+import java.util.*;
+
+public class CycleStartDemo {
+// @endfold
+    // @fold list node and helpers
+    static class ListNode {
+        int val;
+        ListNode next;
+        ListNode(int val) { this.val = val; }
+        ListNode(int val, ListNode next) { this.val = val; this.next = next; }
     }
-    return a;
+
+    static ListNode build(int... values) {
+        ListNode dummy = new ListNode(0), t = dummy;
+        for (int v : values) { t.next = new ListNode(v); t = t.next; }
+        return dummy.next;
+    }
+
+    static ListNode cyclic(int pos, int... values) {   // last node links back to index pos
+        ListNode head = build(values), entry = null, t = head;
+        for (int i = 0; t.next != null; i++, t = t.next) if (i == pos) entry = t;
+        t.next = (pos == values.length - 1) ? t : entry;
+        return head;
+    }
+
+    static String show(ListNode head) {
+        StringBuilder sb = new StringBuilder("[");
+        for (ListNode c = head; c != null; c = c.next) sb.append(sb.length() > 1 ? ", " : "").append(c.val);
+        return sb.append("]").toString();
+    }
+
+    static ListNode meetingPoint(ListNode head) {
+        ListNode slow = head, fast = head;
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+            if (slow == fast) return slow;
+        }
+        return null;
+    }
+    // @endfold
+    static ListNode cycleStart(ListNode head) {
+        ListNode meet = meetingPoint(head);
+        if (meet == null) return null;
+        ListNode a = head, b = meet;
+        while (a != b) {          // both move at speed 1; they meet at the entrance
+            a = a.next;
+            b = b.next;
+        }
+        return a;
+    }
+    // @fold print the result
+    public static void main(String[] args) {
+        System.out.println(cycleStart(cyclic(2, 1, 2, 3, 4, 5)).val);
+        System.out.println(cycleStart(build(1, 2, 3)));
+    }
 }
+// @endfold
 ```
 
 ### The proof
@@ -292,14 +419,31 @@ Replace a positive integer by the sum of the squares of its digits, and repeat. 
 Why must it either reach 1 or loop? For a number with `d` digits the next value is at most `81d`. For any number with four or more digits that is smaller than the number itself, so the sequence soon drops below 1,000 and stays in a finite range, where it must repeat. (`1` is itself a cycle of length 1, since `1² = 1`.) So "is it happy?" is "does the cycle this sequence falls into consist of `1`?" — a cycle-detection question, answerable in O(1) space with fast and slow values instead of pointers:
 
 ```java
-static boolean isHappy(int n) {
-    int slow = n, fast = digitSquareSum(n);
-    while (fast != 1 && slow != fast) {
-        slow = digitSquareSum(slow);
-        fast = digitSquareSum(digitSquareSum(fast));
+// @fold imports and class
+public class HappyDemo {
+// @endfold
+    // @fold helper method
+    static int digitSquareSum(int n) {
+        int sum = 0;
+        for (; n > 0; n /= 10) sum += (n % 10) * (n % 10);
+        return sum;
     }
-    return fast == 1;
+    // @endfold
+    static boolean isHappy(int n) {
+        int slow = n, fast = digitSquareSum(n);
+        while (fast != 1 && slow != fast) {
+            slow = digitSquareSum(slow);
+            fast = digitSquareSum(digitSquareSum(fast));
+        }
+        return fast == 1;
+    }
+    // @fold print the result
+    public static void main(String[] args) {
+        System.out.println("19 -> " + isHappy(19));
+        System.out.println("2 -> " + isHappy(2));
+    }
 }
+// @endfold
 ```
 
 Here `fast` starts one step ahead so the loop condition is not true immediately. That is fine because we only need *whether* the sequence reaches 1, not where the cycle begins — the warning about starting positions applies only when you need phase 2. A `HashSet<Integer>` of seen values is an equally valid answer — the sequence visits only a small number of distinct values before repeating — and Floyd is the O(1)-space follow-up.
@@ -316,19 +460,29 @@ The trick is to read the array as a linked list: **index `i` points to index `nu
 So the duplicate is the cycle's entrance, and Floyd's two phases find it:
 
 ```java
-static int findDuplicate(int[] nums) {
-    int slow = nums[0], fast = nums[nums[0]];     // index i "points to" index nums[i]
-    while (slow != fast) {
-        slow = nums[slow];
-        fast = nums[nums[fast]];
+// @fold imports and class
+public class DuplicateDemo {
+// @endfold
+    static int findDuplicate(int[] nums) {
+        int slow = nums[0], fast = nums[nums[0]];     // index i "points to" index nums[i]
+        while (slow != fast) {
+            slow = nums[slow];
+            fast = nums[nums[fast]];
+        }
+        int a = 0, b = slow;                          // phase 2 from the start (index 0)
+        while (a != b) {
+            a = nums[a];
+            b = nums[b];
+        }
+        return a;
     }
-    int a = 0, b = slow;                          // phase 2 from the start (index 0)
-    while (a != b) {
-        a = nums[a];
-        b = nums[b];
+    // @fold print the result
+    public static void main(String[] args) {
+        System.out.println(findDuplicate(new int[]{1, 3, 4, 2, 2}));
+        System.out.println(findDuplicate(new int[]{3, 1, 3, 4, 2}));
     }
-    return a;
 }
+// @endfold
 ```
 
 Phase 1 here begins with both pointers already advanced once from index 0 (`slow` one step, `fast` two), which is the same as starting both at 0 and moving before the first comparison. Phase 2 therefore restarts from index 0, the head. On `[1, 3, 4, 2, 2]` the walk is `0 → 1 → 3 → 2 → 4 → 2 → …`: the tail is `0, 1, 3`, the cycle is `2 → 4 → 2`, and the entrance is `2`, the duplicate.

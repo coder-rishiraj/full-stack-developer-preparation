@@ -300,9 +300,22 @@ The loop reads until input ends, because `hasNext()` returns `false` only when n
 Scanner's numeric methods interpret tokens using a **locale** — the language and country settings that decide, among other things, whether the decimal separator is `.` or `,`. By default Scanner uses the computer's default locale. On a machine set to German, `nextDouble()` expects `3,5` and throws `InputMismatchException` for `3.5`; on a US machine it is the reverse. The same program can therefore pass on your laptop and fail on a colleague's or on a server.
 
 ```java
-new Scanner("3,5").useLocale(Locale.GERMANY).nextDouble();  // 3.5
-new Scanner("3.5").useLocale(Locale.US).nextDouble();       // 3.5
-new Scanner("1,234").useLocale(Locale.US).nextInt();        // 1234: group separator accepted
+// @fold imports and class
+import java.util.*;
+
+public class ScannerLocales {
+    public static void main(String[] args) {
+// @endfold
+        new Scanner("3,5").useLocale(Locale.GERMANY).nextDouble();  // 3.5
+        new Scanner("3.5").useLocale(Locale.US).nextDouble();       // 3.5
+        new Scanner("1,234").useLocale(Locale.US).nextInt();        // 1234: group separator accepted
+        // @fold print the result
+        System.out.println(new Scanner("3,5").useLocale(Locale.GERMANY).nextDouble());
+        System.out.println(new Scanner("3.5").useLocale(Locale.US).nextDouble());
+        System.out.println(new Scanner("1,234").useLocale(Locale.US).nextInt());
+    }
+}
+// @endfold
 ```
 
 When input has a fixed format — data files, judge systems, machine-generated text — set the locale explicitly with `useLocale(Locale.US)` or `useLocale(Locale.ROOT)`, or read lines and parse with `Double.parseDouble`, which always uses `.` regardless of locale. The last example also shows that integer methods accept locale-specific digit grouping, which may or may not be what you want.

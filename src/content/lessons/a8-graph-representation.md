@@ -70,8 +70,26 @@ In a **directed graph** (or **digraph**), each edge goes *from* one vertex *to* 
 The practical difference shows up the moment you store an edge. For an undirected edge you record it in both directions, so that a traversal starting from either end can see it. For a directed edge you record it once:
 
 ```java
-adj.get(u).add(v);                 // directed: u -> v only
-if (!directed) adj.get(v).add(u);  // undirected: also v -> u
+// @fold imports and class
+import java.util.*;
+
+public class AddEdgeDemo {
+    public static void main(String[] args) {
+// @endfold
+        // @fold sample data
+        int n = 3;
+        boolean directed = false;
+        List<List<Integer>> adj = new ArrayList<>();
+        for (int i = 0; i < n; i++) adj.add(new ArrayList<>());
+        int u = 0, v = 2;
+        // @endfold
+        adj.get(u).add(v);                 // directed: u -> v only
+        if (!directed) adj.get(v).add(u);  // undirected: also v -> u
+        // @fold print the result
+        System.out.println(adj);   // [[2], [], [0]]
+    }
+}
+// @endfold
 ```
 
 Getting this wrong is one of the most common graph bugs. Storing a prerequisite edge in both directions creates cycles that do not exist, so a course-schedule check would report "impossible" for a perfectly valid schedule. Storing a friendship in only one direction makes half the graph unreachable from the other half.

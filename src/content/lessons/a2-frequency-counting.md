@@ -53,14 +53,29 @@ Prefer the array when it fits: it allocates nothing per update and its space is 
 ### Counting idioms in Java
 
 ```java
-int[] letters = new int[26];
-for (char c : s.toCharArray()) letters[c - 'a']++;
+// @fold imports and class
+import java.util.*;
 
-Map<String, Integer> freq = new HashMap<>();
-for (String w : words) {
-    freq.merge(w, 1, Integer::sum);   // insert 1, or add 1 to the existing count
+public class CountDemo {
+    public static void main(String[] args) {
+// @endfold
+        // @fold sample data
+        String s = "apple";
+        String[] words = {"apple", "pear", "apple"};
+        // @endfold
+        int[] letters = new int[26];
+        for (char c : s.toCharArray()) letters[c - 'a']++;
+
+        Map<String, Integer> freq = new HashMap<>();
+        for (String w : words) {
+            freq.merge(w, 1, Integer::sum);   // insert 1, or add 1 to the existing count
+        }
+        int seen = freq.getOrDefault("apple", 0);   // 0 for keys never counted
+        // @fold print the result
+        System.out.println("a: " + letters[0] + ", p: " + letters['p' - 'a'] + ", apple: " + seen + ", kiwi: " + freq.getOrDefault("kiwi", 0));
+    }
 }
-int seen = freq.getOrDefault("apple", 0);   // 0 for keys never counted
+// @endfold
 ```
 
 `merge(key, 1, Integer::sum)` reads as "if the key is absent, store 1; otherwise store `old + 1`". It replaces the older three-line `containsKey` / `get` / `put` dance and does only one lookup. With streams, `Collectors.groupingBy(Function.identity(), Collectors.counting())` produces a `Map<T, Long>` of counts; it is concise in production code, though interviewers usually prefer the explicit loop.
@@ -115,15 +130,25 @@ For `"rat"` and `"car"`, the `c` in `"car"` drives `count['c' - 'a']` from 0 to 
 **Ransom Note**: can the string `ransomNote` be built from the letters of `magazine`, using each magazine letter at most once? This is the anagram check made one-sided. Count what is *available* (the magazine) first, then spend from it:
 
 ```java
-static boolean canConstruct(String ransomNote, String magazine) {
-    int[] available = new int[26];
-    for (char c : magazine.toCharArray()) available[c - 'a']++;
-    for (char c : ransomNote.toCharArray()) {
-        if (--available[c - 'a'] < 0) return false;   // needed a letter we don't have
+// @fold imports and class
+public class RansomNote {
+// @endfold
+    static boolean canConstruct(String ransomNote, String magazine) {
+        int[] available = new int[26];
+        for (char c : magazine.toCharArray()) available[c - 'a']++;
+        for (char c : ransomNote.toCharArray()) {
+            if (--available[c - 'a'] < 0) return false;   // needed a letter we don't have
+        }
+        return true;
     }
-    return true;
+    // canConstruct("aa", "aab") == true;  canConstruct("aa", "ab") == false
+    // @fold main method
+    public static void main(String[] args) {
+        System.out.println(canConstruct("aa", "aab"));
+        System.out.println(canConstruct("aa", "ab"));
+    }
 }
-// canConstruct("aa", "aab") == true;  canConstruct("aa", "ab") == false
+// @endfold
 ```
 
 There is no length check here, because the magazine may have spare letters. The order of the two loops matters: if you counted the note first, you would be checking the wrong direction.

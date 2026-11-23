@@ -78,9 +78,20 @@ Notice that the sorted classes (`TreeSet`, `TreeMap`) implement richer interface
 The standard way to create a collection is:
 
 ```java
-List<Integer> nums = new ArrayList<>();
-Map<String, Integer> count = new HashMap<>();
-Deque<Integer> stack = new ArrayDeque<>();
+// @fold imports and class
+import java.util.*;
+
+public class Declarations {
+    public static void main(String[] args) {
+// @endfold
+        List<Integer> nums = new ArrayList<>();
+        Map<String, Integer> count = new HashMap<>();
+        Deque<Integer> stack = new ArrayDeque<>();
+        // @fold print the result
+        System.out.println(nums + " " + count + " " + stack);
+    }
+}
+// @endfold
 ```
 
 The angle brackets are **generics**: `List<Integer>` means "a list whose elements are `Integer`s", and the compiler rejects any attempt to add a `String` to it. The empty `<>` on the right, called the **diamond**, tells Java to infer the type from the left side.

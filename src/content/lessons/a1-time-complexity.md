@@ -219,15 +219,30 @@ The number of copies per `add` stays a small constant however large `n` becomes.
 **The sliding window** is the other amortized pattern you meet constantly in interviews ([[a2-sliding-window]]). Its code has an outer loop that moves the right edge and an inner `while` loop that moves the left edge:
 
 ```java
-int left = 0, best = 0, sum = 0;
-for (int right = 0; right < a.length; right++) {
-    sum += a[right];
-    while (sum > limit) {        // looks nested...
-        sum -= a[left];
-        left++;
+// @fold imports and class
+import java.util.*;
+
+public class WindowLoop {
+    public static void main(String[] args) {
+// @endfold
+        // @fold sample data
+        int[] a = {2, 1, 3, 2, 1, 1, 4};
+        int limit = 5;
+        // @endfold
+        int left = 0, best = 0, sum = 0;
+        for (int right = 0; right < a.length; right++) {
+            sum += a[right];
+            while (sum > limit) {        // looks nested...
+                sum -= a[left];
+                left++;
+            }
+            best = Math.max(best, right - left + 1);
+        }
+        // @fold print the result
+        System.out.println("best = " + best);
     }
-    best = Math.max(best, right - left + 1);
 }
+// @endfold
 ```
 
 It looks like a nested loop and therefore O(n²), but count differently: instead of asking how many times the inner loop runs *per outer iteration*, ask how many times it runs *in total*. Each inner iteration increments `left`, and `left` only ever moves forward from 0 to at most `n`. So across the whole run, the inner body executes at most `n` times, and the total work is O(n) + O(n) = O(n). This "each element enters once and leaves once" argument is the key to analysing two pointers ([[a2-two-pointers]]) and monotonic stacks ([[a5-monotonic-stack]]) as well.
@@ -348,14 +363,27 @@ The question "how much memory does it use?" has three different parts, and good 
 The clearest way to report space is to name each part: "O(n) auxiliary space for the hash map, plus the output list". For an in-place algorithm such as reversing an array by swapping, you would say "O(1) auxiliary space": the only extra memory is two indices and a temporary variable, and none of them grows with `n`.
 
 ```java
-// O(1) auxiliary: the input array is modified in place
-static void reverse(int[] a) {
-    for (int l = 0, r = a.length - 1; l < r; l++, r--) {
-        int t = a[l];
-        a[l] = a[r];
-        a[r] = t;
+// @fold imports and class
+import java.util.*;
+
+public class ReverseInPlace {
+// @endfold
+    // O(1) auxiliary: the input array is modified in place
+    static void reverse(int[] a) {
+        for (int l = 0, r = a.length - 1; l < r; l++, r--) {
+            int t = a[l];
+            a[l] = a[r];
+            a[r] = t;
+        }
+    }
+    // @fold main method
+    public static void main(String[] args) {
+        int[] a = {1, 2, 3, 4, 5};
+        reverse(a);
+        System.out.println(Arrays.toString(a));
     }
 }
+// @endfold
 ```
 
 ### The recursion stack counts
@@ -365,10 +393,28 @@ Every method call that has not yet returned keeps a **stack frame** — its para
 Consider the height of a binary tree, computed recursively:
 
 ```java
-static int height(TreeNode node) {
-    if (node == null) return 0;
-    return 1 + Math.max(height(node.left), height(node.right));
+// @fold tree node class
+class TreeNode {
+    int val;
+    TreeNode left, right;
+    TreeNode(int val, TreeNode left, TreeNode right) { this.val = val; this.left = left; this.right = right; }
 }
+
+public class TreeHeight {
+// @endfold
+    static int height(TreeNode node) {
+        if (node == null) return 0;
+        return 1 + Math.max(height(node.left), height(node.right));
+    }
+    // @fold main method
+    public static void main(String[] args) {
+        TreeNode root = new TreeNode(1,
+                new TreeNode(2, new TreeNode(4, null, null), null),
+                new TreeNode(3, null, null));
+        System.out.println("height = " + height(root));
+    }
+}
+// @endfold
 ```
 
 At any moment, the active calls form a path from the root to the current node, so the stack holds at most `h + 1` frames, where `h` is the tree's height. For a balanced tree, `h` is about log₂ n, giving O(log n) space. For a tree that is really a linked list — every node has only a right child — `h` is `n - 1`, giving O(n) space. Say both: "O(h) stack, which is O(log n) if balanced and O(n) in the worst case".

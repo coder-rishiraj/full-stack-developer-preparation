@@ -49,12 +49,36 @@ Paths that bend, by contrast, need information from both children, so they flow 
 *Path Sum* asks whether some root-to-leaf path adds up to `target`. Carry the amount still needed down the tree. At each node subtract its value; at a leaf, check whether nothing remains.
 
 ```java
-static boolean hasPathSum(TreeNode node, int remaining) {
-    if (node == null) return false;
-    remaining -= node.val;
-    if (isLeaf(node)) return remaining == 0;          // only leaves may finish a path
-    return hasPathSum(node.left, remaining) || hasPathSum(node.right, remaining);
+// @fold imports and class
+import java.util.*;
+
+public class HasPathSum {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
+    }
+    static boolean isLeaf(TreeNode n) { return n.left == null && n.right == null; }
+// @endfold
+    static boolean hasPathSum(TreeNode node, int remaining) {
+        if (node == null) return false;
+        remaining -= node.val;
+        if (isLeaf(node)) return remaining == 0;          // only leaves may finish a path
+        return hasPathSum(node.left, remaining) || hasPathSum(node.right, remaining);
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        TreeNode root = new TreeNode(5, new TreeNode(4, new TreeNode(11, new TreeNode(7), new TreeNode(2)), null), new TreeNode(8, new TreeNode(13), new TreeNode(4, new TreeNode(5), new TreeNode(1))));
+        System.out.println("sum 22: " + hasPathSum(root, 22));
+        System.out.println("sum 26: " + hasPathSum(root, 26));
+        System.out.println("sum 10: " + hasPathSum(root, 10));
+    }
 }
+// @endfold
 ```
 
 The leaf check is where most bugs live. It is tempting to write `if (node == null) return remaining == 0;`, treating "fell off the tree" as the end of a path. That is wrong for a node with only one child: falling off its empty side would count a path that stops at a non-leaf. In the tree below, `3 → 1` sums to 4, but node `1` has a child, so `[3, 1]` is not a root-to-leaf path and the answer for target 4 must be `false`. A **leaf** is a node whose two children are both `null`, and only a leaf may finish the path.
@@ -184,19 +208,42 @@ Every function here visits each node once and does O(1) work there, except `path
 *Path Sum II* asks for the paths themselves, not just whether one exists. Now the state carried down is a list of values, and copying a list at every node would cost O(h) per node. The standard solution shares **one** list among all calls: add the node on arrival, remove it on departure, and copy the list only at a successful leaf.
 
 ```java
-static void dfs(TreeNode node, int remaining, List<Integer> path,
-                List<List<Integer>> result) {
-    if (node == null) return;
-    path.add(node.val);                                   // choose
-    remaining -= node.val;
-    if (node.left == null && node.right == null) {
-        if (remaining == 0) result.add(new ArrayList<>(path)); // save a copy
-    } else {
-        dfs(node.left, remaining, path, result);          // explore
-        dfs(node.right, remaining, path, result);
+// @fold imports and class
+import java.util.*;
+
+public class AllPathSums {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
     }
-    path.remove(path.size() - 1);                         // un-choose
+// @endfold
+    static void dfs(TreeNode node, int remaining, List<Integer> path,
+                    List<List<Integer>> result) {
+        if (node == null) return;
+        path.add(node.val);                                   // choose
+        remaining -= node.val;
+        if (node.left == null && node.right == null) {
+            if (remaining == 0) result.add(new ArrayList<>(path)); // save a copy
+        } else {
+            dfs(node.left, remaining, path, result);          // explore
+            dfs(node.right, remaining, path, result);
+        }
+        path.remove(path.size() - 1);                         // un-choose
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        TreeNode root = new TreeNode(5, new TreeNode(4, new TreeNode(11, new TreeNode(7), new TreeNode(2)), null), new TreeNode(8, new TreeNode(13), new TreeNode(4, new TreeNode(5), new TreeNode(1))));
+        List<List<Integer>> result = new ArrayList<>();
+        dfs(root, 22, new ArrayList<>(), result);
+        System.out.println(result);
+    }
 }
+// @endfold
 ```
 
 This choose–explore–un-choose shape is **backtracking**, and the full program with a step-by-step trace is in [[a6-dfs]]. The two rules to remember: the removal must run on every exit from the call, and the saved path must be a copy, because the shared list is emptied again as the search unwinds.
@@ -224,19 +271,40 @@ The answer is 3: `5 → 3`, `5 → 2 → 1` and `-3 → 11`. None of them starts
 Every downward path has a top node. So: for every node, start a fresh search downward from it, carrying the remaining amount, and count every node where the remaining amount hits zero. Note that a path may end at *any* node, so the check happens at every node, not just leaves.
 
 ```java
-static int countFrom(TreeNode node, long remaining) {
-    if (node == null) return 0;
-    remaining -= node.val;
-    int here = remaining == 0 ? 1 : 0;               // a path may end at any node
-    return here + countFrom(node.left, remaining) + countFrom(node.right, remaining);
-}
+// @fold imports and class
+import java.util.*;
 
-static int pathSumNaive(TreeNode node, int target) {
-    if (node == null) return 0;
-    return countFrom(node, target)                   // paths starting here
-            + pathSumNaive(node.left, target)        // paths starting lower down
-            + pathSumNaive(node.right, target);
+public class PathSumNaive {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
+    }
+// @endfold
+    static int countFrom(TreeNode node, long remaining) {
+        if (node == null) return 0;
+        remaining -= node.val;
+        int here = remaining == 0 ? 1 : 0;               // a path may end at any node
+        return here + countFrom(node.left, remaining) + countFrom(node.right, remaining);
+    }
+
+    static int pathSumNaive(TreeNode node, int target) {
+        if (node == null) return 0;
+        return countFrom(node, target)                   // paths starting here
+                + pathSumNaive(node.left, target)        // paths starting lower down
+                + pathSumNaive(node.right, target);
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        TreeNode root = new TreeNode(10, new TreeNode(5, new TreeNode(3, new TreeNode(3), new TreeNode(-2)), new TreeNode(2, null, new TreeNode(1))), new TreeNode(-3, null, new TreeNode(11)));
+        System.out.println("paths summing to 8: " + pathSumNaive(root, 8));
+    }
 }
+// @endfold
 ```
 
 How much work is that? `countFrom` started at a node visits its whole subtree, so each node is visited once for every ancestor it has (plus itself): about `depth + 1` times. Summed over all nodes, that is O(n · h): O(n log n) for a balanced tree, and O(n²) for a chain of length `n`, where depths add up to about `n²/2`. With LeetCode's limit of 1,000 nodes that passes, but it does not scale, and the interviewer will ask for better.
@@ -250,22 +318,43 @@ That array question has a classic answer ([[a2-prefix-suffix]]). Let `prefix` be
 Keep a hash map from "root-path sum" to "how many nodes on the current root path have it". Then each node needs one map lookup. The only subtlety is that the map must describe the **current** root path only. When the DFS finishes a node's subtree and returns to the parent, that node is no longer on the path, so its prefix sum must be removed from the map — otherwise it would be counted for nodes in its sibling's subtree, which are not its descendants.
 
 ```java
-static int pathSum(TreeNode root, int target) {
-    Map<Long, Integer> seen = new HashMap<>();
-    seen.put(0L, 1);                                 // the empty prefix above the root
-    return dfs(root, 0L, target, seen);
-}
+// @fold imports and class
+import java.util.*;
 
-static int dfs(TreeNode node, long prefix, int target, Map<Long, Integer> seen) {
-    if (node == null) return 0;
-    prefix += node.val;                              // sum from the root to this node
-    int count = seen.getOrDefault(prefix - target, 0);   // paths ending here
-    seen.merge(prefix, 1, Integer::sum);             // make this prefix visible below
-    count += dfs(node.left, prefix, target, seen);
-    count += dfs(node.right, prefix, target, seen);
-    seen.merge(prefix, -1, Integer::sum);            // leaving: hide it from siblings
-    return count;
+public class PathSumPrefix {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
+    }
+// @endfold
+    static int pathSum(TreeNode root, int target) {
+        Map<Long, Integer> seen = new HashMap<>();
+        seen.put(0L, 1);                                 // the empty prefix above the root
+        return dfs(root, 0L, target, seen);
+    }
+
+    static int dfs(TreeNode node, long prefix, int target, Map<Long, Integer> seen) {
+        if (node == null) return 0;
+        prefix += node.val;                              // sum from the root to this node
+        int count = seen.getOrDefault(prefix - target, 0);   // paths ending here
+        seen.merge(prefix, 1, Integer::sum);             // make this prefix visible below
+        count += dfs(node.left, prefix, target, seen);
+        count += dfs(node.right, prefix, target, seen);
+        seen.merge(prefix, -1, Integer::sum);            // leaving: hide it from siblings
+        return count;
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        TreeNode root = new TreeNode(10, new TreeNode(5, new TreeNode(3, new TreeNode(3), new TreeNode(-2)), new TreeNode(2, null, new TreeNode(1))), new TreeNode(-3, null, new TreeNode(11)));
+        System.out.println("paths summing to 8: " + pathSum(root, 8));
+    }
 }
+// @endfold
 ```
 
 Three details are each load-bearing:

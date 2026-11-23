@@ -51,15 +51,29 @@ Number the elements `0` to `n − 1`. Store one array:
 Initially every element is its own set: `parent[i] = i`. The structure is a **forest** — a set of trees — where each tree is one set and its root is the representative.
 
 ```java
-int find(int x) {
-    while (parent[x] != x) x = parent[x];   // climb until the root
-    return x;
-}
+// @fold imports and class
+public class NaiveUnionFind {
+    int[] parent = {0, 1, 2, 3, 4};
+// @endfold
+    int find(int x) {
+        while (parent[x] != x) x = parent[x];   // climb until the root
+        return x;
+    }
 
-void union(int a, int b) {
-    int ra = find(a), rb = find(b);
-    if (ra != rb) parent[ra] = rb;          // one root now points at the other
+    void union(int a, int b) {
+        int ra = find(a), rb = find(b);
+        if (ra != rb) parent[ra] = rb;          // one root now points at the other
+    }
+    // @fold print the result
+    public static void main(String[] args) {
+        NaiveUnionFind uf = new NaiveUnionFind();
+        uf.union(0, 1);
+        uf.union(1, 2);
+        System.out.println(uf.find(0) == uf.find(2));   // true
+        System.out.println(uf.find(0) == uf.find(3));   // false
+    }
 }
+// @endfold
 ```
 
 These two methods are the naive Union-Find, written as members of a class holding the `parent` array. Three details matter. `union` links **roots**, never the original elements: writing `parent[a] = b` would detach `a` from its own set and leave the rest of that set behind. `union` checks `ra != rb` first, because linking a root to itself is harmless but linking it into its own subtree would create a cycle in the "tree". And the representative of a set is not fixed — it changes when sets merge — so never store a `find` result and assume it stays valid after later unions.
@@ -82,10 +96,24 @@ flowchart LR
 ### The recursive version
 
 ```java
-int find(int x) {
-    if (parent[x] != x) parent[x] = find(parent[x]);   // re-point x at the root on the way back
-    return parent[x];
+// @fold imports and class
+import java.util.*;
+
+public class PathCompressionFind {
+    int[] parent = {0, 0, 1, 2, 3};   // a chain 4 -> 3 -> 2 -> 1 -> 0
+// @endfold
+    int find(int x) {
+        if (parent[x] != x) parent[x] = find(parent[x]);   // re-point x at the root on the way back
+        return parent[x];
+    }
+    // @fold print the result
+    public static void main(String[] args) {
+        PathCompressionFind uf = new PathCompressionFind();
+        System.out.println("root of 4: " + uf.find(4));
+        System.out.println("parent after: " + Arrays.toString(uf.parent));   // [0, 0, 0, 0, 0]
+    }
 }
+// @endfold
 ```
 
 Read it as: "if `x` is not a root, find the root of my parent, make that my parent, and return it." The recursion descends to the root, then, as each call returns, assigns the root to `parent[x]` for every `x` on the path. One line of change turns the naive `find` into a compressing one.
@@ -216,14 +244,32 @@ Path compression without any union rule still gives an amortised bound of O(log 
 ### The rule
 
 ```java
-boolean union(int a, int b) {
-    int ra = find(a), rb = find(b);
-    if (ra == rb) return false;                     // already in the same set
-    if (rank[ra] < rank[rb]) { int t = ra; ra = rb; rb = t; }   // make ra the taller root
-    parent[rb] = ra;                                // shorter tree hangs below
-    if (rank[ra] == rank[rb]) rank[ra]++;           // a tie: the merged tree is one taller
-    return true;
+// @fold imports and class
+public class RankUnion {
+    int[] parent = {0, 1, 2, 3, 4};
+    int[] rank = new int[5];
+
+    int find(int x) {
+        if (parent[x] != x) parent[x] = find(parent[x]);
+        return parent[x];
+    }
+// @endfold
+    boolean union(int a, int b) {
+        int ra = find(a), rb = find(b);
+        if (ra == rb) return false;                     // already in the same set
+        if (rank[ra] < rank[rb]) { int t = ra; ra = rb; rb = t; }   // make ra the taller root
+        parent[rb] = ra;                                // shorter tree hangs below
+        if (rank[ra] == rank[rb]) rank[ra]++;           // a tie: the merged tree is one taller
+        return true;
+    }
+    // @fold print the result
+    public static void main(String[] args) {
+        RankUnion uf = new RankUnion();
+        System.out.println(uf.union(0, 1) + " " + uf.union(2, 3) + " " + uf.union(1, 3) + " " + uf.union(0, 2));
+        System.out.println("root rank: " + uf.rank[uf.find(0)]);   // 2
+    }
 }
+// @endfold
 ```
 
 This method sits in a class with `parent` and `rank` arrays, both of length `n`, with `parent[i] = i` and `rank[i] = 0` initially. The swap normalises the order so that only one linking line is needed. Returning `boolean` costs nothing and tells the caller whether a merge happened — which is how Kruskal's algorithm and "Redundant Connection" detect an edge that closes a cycle.

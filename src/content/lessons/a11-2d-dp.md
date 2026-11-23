@@ -483,23 +483,33 @@ The full edit-distance table uses `(m + 1)(n + 1)` integers. But look at the arr
 **One row with a saved diagonal.** You can go further and overwrite a single array in place. Before `row[j]` is overwritten it still holds `dp[i-1][j]` (the "up" value), and `row[j - 1]` has already been overwritten with `dp[i][j-1]` (the "left" value). The only value that has been lost is the diagonal `dp[i-1][j-1]`, which was in `row[j - 1]` before it was overwritten. So save it in a variable as you go.
 
 ```java
-static int oneRow(String a, String b) {
-    int m = a.length(), n = b.length();
-    int[] row = new int[n + 1];
-    for (int j = 0; j <= n; j++) row[j] = j;
-    for (int i = 1; i <= m; i++) {
-        int diag = row[0];                             // dp[i-1][0]
-        row[0] = i;                                    // dp[i][0]
-        for (int j = 1; j <= n; j++) {
-            int up = row[j];                           // still dp[i-1][j]
-            int value = a.charAt(i - 1) == b.charAt(j - 1) ? diag
-                : 1 + Math.min(diag, Math.min(up, row[j - 1]));
-            diag = up;                                 // becomes dp[i-1][j-1] for j+1
-            row[j] = value;
+// @fold imports and class
+public class EditDistanceOneRow {
+// @endfold
+    static int oneRow(String a, String b) {
+        int m = a.length(), n = b.length();
+        int[] row = new int[n + 1];
+        for (int j = 0; j <= n; j++) row[j] = j;
+        for (int i = 1; i <= m; i++) {
+            int diag = row[0];                             // dp[i-1][0]
+            row[0] = i;                                    // dp[i][0]
+            for (int j = 1; j <= n; j++) {
+                int up = row[j];                           // still dp[i-1][j]
+                int value = a.charAt(i - 1) == b.charAt(j - 1) ? diag
+                    : 1 + Math.min(diag, Math.min(up, row[j - 1]));
+                diag = up;                                 // becomes dp[i-1][j-1] for j+1
+                row[j] = value;
+            }
         }
+        return row[n];
     }
-    return row[n];
+    // @fold print the result
+    public static void main(String[] args) {
+        System.out.println(oneRow("horse", "ros"));        // 3
+        System.out.println(oneRow("intention", "execution")); // 5
+    }
 }
+// @endfold
 ```
 
 This method appears inside the complete test program in the next section, which also prints `oneRow(horse, ros) = 3`. Because you may swap the roles of `a` and `b` (edit distance is symmetric: insert and delete swap roles), you can make the row as long as the *shorter* string, giving O(min(m, n)) space.

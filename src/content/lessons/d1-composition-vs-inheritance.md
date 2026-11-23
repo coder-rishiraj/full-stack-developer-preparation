@@ -193,6 +193,19 @@ public final class BoundedStack<E> {
     public E pop() { return items.pop(); }
     public E peek() { return items.peek(); }
     public boolean isEmpty() { return items.isEmpty(); }
+    // @fold main method
+    public static void main(String[] args) {
+        BoundedStack<String> s = new BoundedStack<>(2);
+        s.push("a");
+        s.push("b");
+        try {
+            s.push("c");
+        } catch (IllegalStateException e) {
+            System.out.println("push c: " + e.getMessage());
+        }
+        System.out.println(s.pop() + " " + s.peek());
+    }
+    // @endfold
 }
 ```
 

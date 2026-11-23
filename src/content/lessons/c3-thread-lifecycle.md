@@ -280,13 +280,26 @@ So the rule is: model work as a `Runnable` (no result) or `Callable` (result or 
 Java 21 added **thread builders**, which make the platform/virtual choice explicit and set common properties in one expression:
 
 ```java
-Thread worker = Thread.ofPlatform()
-        .name("importer-", 0)      // importer-0, importer-1, ... for each thread built
-        .daemon(true)
-        .start(task);
+// @fold class and sample task
+public class ThreadBuilders {
+    public static void main(String[] args) throws InterruptedException {
+        java.lang.Runnable task = () -> {};
+// @endfold
+        Thread worker = Thread.ofPlatform()
+                .name("importer-", 0)      // importer-0, importer-1, ... for each thread built
+                .daemon(true)
+                .start(task);
 
-Thread light = Thread.ofVirtual().name("request-handler").start(task);
-Thread quick = Thread.startVirtualThread(task);
+        Thread light = Thread.ofVirtual().name("request-handler").start(task);
+        Thread quick = Thread.startVirtualThread(task);
+        // @fold print the result
+        worker.join(); light.join(); quick.join();
+        System.out.println(worker.getName() + " daemon=" + worker.isDaemon());
+        System.out.println(light.getName() + " virtual=" + light.isVirtual());
+        System.out.println("quick virtual=" + quick.isVirtual());
+    }
+}
+// @endfold
 ```
 
 A builder can also produce a `ThreadFactory` (`Thread.ofVirtual().factory()`) to hand to an executor. Every one of these threads still takes its work as a `Runnable`.
@@ -686,14 +699,28 @@ Some data belongs to "whatever this thread is currently doing" — the user maki
 The other classic use is giving each thread its own instance of an expensive object that is not thread-safe, such as a `MessageDigest` or a reusable buffer, instead of creating one per call or sharing one with locks:
 
 ```java
-private static final ThreadLocal<MessageDigest> SHA256 = ThreadLocal.withInitial(() -> {
-    try {
-        return MessageDigest.getInstance("SHA-256");
-    } catch (NoSuchAlgorithmException e) {
-        throw new IllegalStateException(e);
+// @fold imports and class
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.HexFormat;
+
+public class PerThreadDigest {
+// @endfold
+    private static final ThreadLocal<MessageDigest> SHA256 = ThreadLocal.withInitial(() -> {
+        try {
+            return MessageDigest.getInstance("SHA-256");
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
+    });
+    // each thread: SHA256.get().digest(bytes)
+    // @fold main method
+    public static void main(String[] args) {
+        byte[] bytes = "abc".getBytes();
+        System.out.println(HexFormat.of().formatHex(SHA256.get().digest(bytes)));
     }
-});
-// each thread: SHA256.get().digest(bytes)
+}
+// @endfold
 ```
 
 `withInitial` supplies the value the first time a thread calls `get()` without having called `set()`. (The old example of a per-thread `SimpleDateFormat` is obsolete: `DateTimeFormatter` is immutable and can simply be shared.)

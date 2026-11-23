@@ -1,19 +1,19 @@
 {
   "chunks": {
-    "lessons-a1": "9f70afecc8d01857",
+    "lessons-a1": "c658b05fee1d9868",
     "lessons-a10": "a42e512841127a2f",
-    "lessons-a11": "7e42ff911523350a",
-    "lessons-a12": "101b9c5fc61bda5f",
-    "lessons-a13": "436aed3791fd922d",
-    "lessons-a14": "4b2a15cf3c834c69",
-    "lessons-a2": "9e2672f1defe98f7",
-    "lessons-a3": "68d8df10244cc252",
-    "lessons-a4": "78a012c9ec0211f0",
-    "lessons-a5": "88d3f8c11cbd62ae",
-    "lessons-a6": "77dc6c7e06c1ec0f",
-    "lessons-a7": "be23ad27622e2e93",
-    "lessons-a8": "32ec534fa5737c8c",
-    "lessons-a9": "126fd54f85ab1b6f"
+    "lessons-a11": "f9a6672ddb0c2009",
+    "lessons-a12": "a3557716e30ef2e4",
+    "lessons-a13": "e0f3bfff619bda02",
+    "lessons-a14": "cb35701c2ed99d0b",
+    "lessons-a2": "721ff358fce96429",
+    "lessons-a3": "10980f8eddd283c3",
+    "lessons-a4": "7ea275b5bb3d5fa1",
+    "lessons-a5": "0d5de58d892ff394",
+    "lessons-a6": "13197a60f551b08e",
+    "lessons-a7": "28fd74afa92ceab1",
+    "lessons-a8": "454b27fe479cec2f",
+    "lessons-a9": "795ccb9beb02799b"
   },
   "lessons": {
     "a1-arraylist": {
@@ -21,116 +21,146 @@
       "programs": [
         {
           "key": "a1-arraylist#1",
+          "title": "",
+          "hash": "600fbb1e",
+          "stdin": false
+        },
+        {
+          "key": "a1-arraylist#2",
           "title": "ListBasics.java",
           "hash": "892419db",
           "stdin": false
         },
         {
-          "key": "a1-arraylist#2",
+          "key": "a1-arraylist#3",
           "title": "RemoveTrap.java",
           "hash": "a9590963",
           "stdin": false
         },
         {
-          "key": "a1-arraylist#3",
+          "key": "a1-arraylist#4",
           "title": "SafeRemoval.java",
           "hash": "ad9a350b",
           "stdin": false
         },
         {
-          "key": "a1-arraylist#4",
+          "key": "a1-arraylist#5",
           "title": "Adjacency.java",
           "hash": "4bec8343",
           "stdin": false
         },
         {
-          "key": "a1-arraylist#5",
+          "key": "a1-arraylist#6",
           "title": "MapBasics.java",
           "hash": "50d2a2cb",
           "stdin": false
         },
         {
-          "key": "a1-arraylist#6",
+          "key": "a1-arraylist#7",
           "title": "TwoSum.java",
           "hash": "4ea9957b",
           "stdin": false
         },
         {
-          "key": "a1-arraylist#7",
+          "key": "a1-arraylist#8",
           "title": "SubarraySum.java",
           "hash": "5914ead6",
           "stdin": false
         },
         {
-          "key": "a1-arraylist#8",
+          "key": "a1-arraylist#9",
           "title": "SetBasics.java",
           "hash": "4c55fabc",
           "stdin": false
         },
         {
-          "key": "a1-arraylist#9",
+          "key": "a1-arraylist#10",
           "title": "LongestRun.java",
           "hash": "c1f9e7f6",
           "stdin": false
         },
         {
-          "key": "a1-arraylist#10",
+          "key": "a1-arraylist#11",
           "title": "ArrayKeys.java",
           "hash": "4f4f38bb",
           "stdin": false
         },
         {
-          "key": "a1-arraylist#11",
+          "key": "a1-arraylist#12",
           "title": "TreeMapNav.java",
           "hash": "f362bdee",
           "stdin": false
         },
         {
-          "key": "a1-arraylist#12",
+          "key": "a1-arraylist#13",
+          "title": "ViewsAndCopies.java",
+          "hash": "e2edc66b",
+          "stdin": false
+        },
+        {
+          "key": "a1-arraylist#14",
           "title": "MeetingRooms.java",
           "hash": "c64d30b2",
           "stdin": false
         },
         {
-          "key": "a1-arraylist#13",
+          "key": "a1-arraylist#15",
+          "title": "MyCalendar.java",
+          "hash": "bf8d3852",
+          "stdin": false
+        },
+        {
+          "key": "a1-arraylist#16",
           "title": "TreeSetNav.java",
           "hash": "6309f9c3",
           "stdin": false
         },
         {
-          "key": "a1-arraylist#14",
+          "key": "a1-arraylist#17",
           "title": "NearbyAlmostDuplicate.java",
           "hash": "9dc272b4",
           "stdin": false
         },
         {
-          "key": "a1-arraylist#15",
+          "key": "a1-arraylist#18",
           "title": "DequeBasics.java",
           "hash": "9f6ffa99",
           "stdin": false
         },
         {
-          "key": "a1-arraylist#16",
+          "key": "a1-arraylist#19",
           "title": "BfsDemo.java",
           "hash": "15f2573f",
           "stdin": false
         },
         {
-          "key": "a1-arraylist#17",
+          "key": "a1-arraylist#20",
           "title": "WindowMax.java",
           "hash": "9435e24a",
           "stdin": false
         },
         {
-          "key": "a1-arraylist#18",
+          "key": "a1-arraylist#21",
           "title": "HeapBasics.java",
           "hash": "e9f35f21",
           "stdin": false
         },
         {
-          "key": "a1-arraylist#19",
+          "key": "a1-arraylist#22",
+          "title": "HeapifyDemo.java",
+          "hash": "faef8ff7",
+          "stdin": false
+        },
+        {
+          "key": "a1-arraylist#23",
           "title": "TopKFrequent.java",
           "hash": "177b3db8",
+          "stdin": false
+        },
+        {
+          "key": "a1-arraylist#24",
+          "title": "DijkstraDemo.java",
+          "hash": "1c8a5cea",
           "stdin": false
         }
       ]
@@ -149,6 +179,36 @@
           "title": "Growth.java",
           "hash": "09b2ac93",
           "stdin": false
+        },
+        {
+          "key": "a1-big-o#3",
+          "title": "",
+          "hash": "4dbe2ca6",
+          "stdin": false
+        },
+        {
+          "key": "a1-big-o#4",
+          "title": "",
+          "hash": "49253b71",
+          "stdin": false
+        },
+        {
+          "key": "a1-big-o#5",
+          "title": "",
+          "hash": "b83ef691",
+          "stdin": false
+        },
+        {
+          "key": "a1-big-o#6",
+          "title": "",
+          "hash": "097464a7",
+          "stdin": false
+        },
+        {
+          "key": "a1-big-o#7",
+          "title": "",
+          "hash": "e3a1005f",
+          "stdin": false
         }
       ]
     },
@@ -163,32 +223,56 @@
         },
         {
           "key": "a1-comparable-comparator#2",
+          "title": "EmployeeSort.java",
+          "hash": "18dc2efa",
+          "stdin": false
+        },
+        {
+          "key": "a1-comparable-comparator#3",
           "title": "ComparatorDemo.java",
           "hash": "1a4adc55",
           "stdin": false
         },
         {
-          "key": "a1-comparable-comparator#3",
+          "key": "a1-comparable-comparator#4",
+          "title": "",
+          "hash": "89254772",
+          "stdin": false
+        },
+        {
+          "key": "a1-comparable-comparator#5",
+          "title": "",
+          "hash": "c68fa98e",
+          "stdin": false
+        },
+        {
+          "key": "a1-comparable-comparator#6",
           "title": "SubtractionBug.java",
           "hash": "7a8a7551",
           "stdin": false
         },
         {
-          "key": "a1-comparable-comparator#4",
+          "key": "a1-comparable-comparator#7",
           "title": "TieDrop.java",
           "hash": "afd8afaf",
           "stdin": false
         },
         {
-          "key": "a1-comparable-comparator#5",
+          "key": "a1-comparable-comparator#8",
           "title": "ConsistentWithEquals.java",
           "hash": "90773412",
           "stdin": false
         },
         {
-          "key": "a1-comparable-comparator#6",
+          "key": "a1-comparable-comparator#9",
           "title": "MergeIntervals.java",
           "hash": "06de0911",
+          "stdin": false
+        },
+        {
+          "key": "a1-comparable-comparator#10",
+          "title": "",
+          "hash": "1874ff51",
           "stdin": false
         }
       ]
@@ -245,12 +329,30 @@
       "programs": [
         {
           "key": "a1-java-streams-interviews#1",
+          "title": "",
+          "hash": "26a22ba1",
+          "stdin": false
+        },
+        {
+          "key": "a1-java-streams-interviews#2",
           "title": "Lazy.java",
           "hash": "9434d35b",
           "stdin": false
         },
         {
-          "key": "a1-java-streams-interviews#3",
+          "key": "a1-java-streams-interviews#4",
+          "title": "",
+          "hash": "5ecfec84",
+          "stdin": false
+        },
+        {
+          "key": "a1-java-streams-interviews#6",
+          "title": "",
+          "hash": "b9bfaa31",
+          "stdin": false
+        },
+        {
+          "key": "a1-java-streams-interviews#7",
           "title": "Recipes.java",
           "hash": "822c464e",
           "stdin": false
@@ -310,27 +412,45 @@
         },
         {
           "key": "a1-java-syntax-competitive#9",
+          "title": "",
+          "hash": "3e01c787",
+          "stdin": false
+        },
+        {
+          "key": "a1-java-syntax-competitive#10",
           "title": "ModMath.java",
           "hash": "56433edd",
           "stdin": false
         },
         {
-          "key": "a1-java-syntax-competitive#10",
+          "key": "a1-java-syntax-competitive#11",
           "title": "ModInverse.java",
           "hash": "66aed273",
           "stdin": false
         },
         {
-          "key": "a1-java-syntax-competitive#11",
+          "key": "a1-java-syntax-competitive#12",
+          "title": "",
+          "hash": "33f8fee1",
+          "stdin": false
+        },
+        {
+          "key": "a1-java-syntax-competitive#13",
           "title": "Factorials.java",
           "hash": "effbbf20",
           "stdin": false
         },
         {
-          "key": "a1-java-syntax-competitive#12",
+          "key": "a1-java-syntax-competitive#14",
           "title": "Main.java",
           "hash": "efd0644f",
           "stdin": true
+        },
+        {
+          "key": "a1-java-syntax-competitive#15",
+          "title": "",
+          "hash": "287ea524",
+          "stdin": false
         }
       ]
     },
@@ -398,36 +518,42 @@
         },
         {
           "key": "a1-strings-stringbuilder#3",
+          "title": "",
+          "hash": "e223f301",
+          "stdin": false
+        },
+        {
+          "key": "a1-strings-stringbuilder#4",
           "title": "BuilderBasics.java",
           "hash": "ce5da08b",
           "stdin": false
         },
         {
-          "key": "a1-strings-stringbuilder#4",
+          "key": "a1-strings-stringbuilder#5",
           "title": "BuildFast.java",
           "hash": "c6949374",
           "stdin": false
         },
         {
-          "key": "a1-strings-stringbuilder#5",
+          "key": "a1-strings-stringbuilder#6",
           "title": "Anagram.java",
           "hash": "cfdb21d4",
           "stdin": false
         },
         {
-          "key": "a1-strings-stringbuilder#6",
+          "key": "a1-strings-stringbuilder#7",
           "title": "Palindrome.java",
           "hash": "97a09300",
           "stdin": false
         },
         {
-          "key": "a1-strings-stringbuilder#7",
+          "key": "a1-strings-stringbuilder#8",
           "title": "Compress.java",
           "hash": "ce0099bf",
           "stdin": false
         },
         {
-          "key": "a1-strings-stringbuilder#9",
+          "key": "a1-strings-stringbuilder#10",
           "title": "SplitTraps.java",
           "hash": "d0a63d4d",
           "stdin": false
@@ -451,12 +577,30 @@
         },
         {
           "key": "a1-time-complexity#3",
+          "title": "",
+          "hash": "e7d4d7c4",
+          "stdin": false
+        },
+        {
+          "key": "a1-time-complexity#4",
           "title": "TwoSum.java",
           "hash": "d52d4974",
           "stdin": false
         },
         {
-          "key": "a1-time-complexity#4",
+          "key": "a1-time-complexity#5",
+          "title": "",
+          "hash": "70ff35f0",
+          "stdin": false
+        },
+        {
+          "key": "a1-time-complexity#6",
+          "title": "",
+          "hash": "3fb327a9",
+          "stdin": false
+        },
+        {
+          "key": "a1-time-complexity#7",
           "title": "UniquePaths.java",
           "hash": "7623f5d9",
           "stdin": false
@@ -649,6 +793,12 @@
         },
         {
           "key": "a11-2d-dp#5",
+          "title": "",
+          "hash": "284741a9",
+          "stdin": false
+        },
+        {
+          "key": "a11-2d-dp#6",
           "title": "EditDistanceCheck.java",
           "hash": "ae02dfab",
           "stdin": false
@@ -712,36 +862,42 @@
         },
         {
           "key": "a11-knapsack#6",
+          "title": "",
+          "hash": "aca5cb99",
+          "stdin": false
+        },
+        {
+          "key": "a11-knapsack#7",
           "title": "PartitionEqualSubset.java",
           "hash": "eb040269",
           "stdin": false
         },
         {
-          "key": "a11-knapsack#7",
+          "key": "a11-knapsack#8",
           "title": "TargetSum.java",
           "hash": "47cca14e",
           "stdin": false
         },
         {
-          "key": "a11-knapsack#8",
+          "key": "a11-knapsack#9",
           "title": "CoinChangeWays.java",
           "hash": "8dd89bad",
           "stdin": false
         },
         {
-          "key": "a11-knapsack#9",
+          "key": "a11-knapsack#10",
           "title": "ExactVsAtMost.java",
           "hash": "a76a07a2",
           "stdin": false
         },
         {
-          "key": "a11-knapsack#10",
+          "key": "a11-knapsack#11",
           "title": "Bounded.java",
           "hash": "2d008464",
           "stdin": false
         },
         {
-          "key": "a11-knapsack#11",
+          "key": "a11-knapsack#12",
           "title": "KnapsackCheck.java",
           "hash": "511a27a4",
           "stdin": false
@@ -829,36 +985,42 @@
         },
         {
           "key": "a11-memoization#2",
+          "title": "",
+          "hash": "e5436380",
+          "stdin": false
+        },
+        {
+          "key": "a11-memoization#3",
           "title": "MinSteps.java",
           "hash": "488cf30e",
           "stdin": false
         },
         {
-          "key": "a11-memoization#4",
+          "key": "a11-memoization#5",
           "title": "DiceWays.java",
           "hash": "57b30b91",
           "stdin": false
         },
         {
-          "key": "a11-memoization#5",
+          "key": "a11-memoization#6",
           "title": "MinStepsHuge.java",
           "hash": "363fcf48",
           "stdin": false
         },
         {
-          "key": "a11-memoization#6",
+          "key": "a11-memoization#7",
           "title": "MinStepsTable.java",
           "hash": "96dc37fd",
           "stdin": false
         },
         {
-          "key": "a11-memoization#7",
+          "key": "a11-memoization#8",
           "title": "FibRolling.java",
           "hash": "f50b4b1d",
           "stdin": false
         },
         {
-          "key": "a11-memoization#8",
+          "key": "a11-memoization#9",
           "title": "MinStepsCheck.java",
           "hash": "26cf5e9e",
           "stdin": false
@@ -962,24 +1124,36 @@
       "programs": [
         {
           "key": "a12-fenwick#1",
+          "title": "",
+          "hash": "145e4236",
+          "stdin": false
+        },
+        {
+          "key": "a12-fenwick#2",
+          "title": "",
+          "hash": "1295e58a",
+          "stdin": false
+        },
+        {
+          "key": "a12-fenwick#3",
           "title": "Fenwick.java",
           "hash": "224b8769",
           "stdin": false
         },
         {
-          "key": "a12-fenwick#2",
+          "key": "a12-fenwick#4",
           "title": "RangeFenwick.java",
           "hash": "ac58ba78",
           "stdin": false
         },
         {
-          "key": "a12-fenwick#3",
+          "key": "a12-fenwick#5",
           "title": "Inversions.java",
           "hash": "5253d553",
           "stdin": false
         },
         {
-          "key": "a12-fenwick#4",
+          "key": "a12-fenwick#6",
           "title": "KthFenwick.java",
           "hash": "c3596a32",
           "stdin": false
@@ -1176,19 +1350,25 @@
       "chunk": "lessons-a13",
       "programs": [
         {
-          "key": "a13-powers-of-two#2",
+          "key": "a13-powers-of-two#1",
+          "title": "",
+          "hash": "903ec307",
+          "stdin": false
+        },
+        {
+          "key": "a13-powers-of-two#3",
           "title": "PowerOfFour.java",
           "hash": "6b3d3fdd",
           "stdin": false
         },
         {
-          "key": "a13-powers-of-two#3",
+          "key": "a13-powers-of-two#4",
           "title": "Rounding.java",
           "hash": "d7d845cb",
           "stdin": false
         },
         {
-          "key": "a13-powers-of-two#4",
+          "key": "a13-powers-of-two#5",
           "title": "ModPow2.java",
           "hash": "d4fac8cd",
           "stdin": false
@@ -1200,30 +1380,36 @@
       "programs": [
         {
           "key": "a13-set-bit#1",
+          "title": "",
+          "hash": "64ae38ec",
+          "stdin": false
+        },
+        {
+          "key": "a13-set-bit#2",
           "title": "SetPitfalls.java",
           "hash": "630f59bb",
           "stdin": false
         },
         {
-          "key": "a13-set-bit#2",
+          "key": "a13-set-bit#3",
           "title": "UnsetDemo.java",
           "hash": "00094453",
           "stdin": false
         },
         {
-          "key": "a13-set-bit#4",
+          "key": "a13-set-bit#5",
           "title": "CheckDemo.java",
           "hash": "56ecc5dc",
           "stdin": false
         },
         {
-          "key": "a13-set-bit#5",
+          "key": "a13-set-bit#6",
           "title": "SetBitsList.java",
           "hash": "18273b65",
           "stdin": false
         },
         {
-          "key": "a13-set-bit#6",
+          "key": "a13-set-bit#7",
           "title": "Permissions.java",
           "hash": "3715eefb",
           "stdin": false
@@ -1259,12 +1445,18 @@
         },
         {
           "key": "a13-xor-tricks#5",
+          "title": "",
+          "hash": "8d7b3428",
+          "stdin": false
+        },
+        {
+          "key": "a13-xor-tricks#6",
           "title": "SubarrayXor.java",
           "hash": "6e969af4",
           "stdin": false
         },
         {
-          "key": "a13-xor-tricks#6",
+          "key": "a13-xor-tricks#7",
           "title": "XorSwap.java",
           "hash": "31bce703",
           "stdin": false
@@ -1390,6 +1582,12 @@
       "programs": [
         {
           "key": "a14-manual-testing#1",
+          "title": "",
+          "hash": "8a969d5a",
+          "stdin": false
+        },
+        {
+          "key": "a14-manual-testing#2",
           "title": "WindowSum.java",
           "hash": "23b787d9",
           "stdin": false
@@ -1434,42 +1632,54 @@
       "programs": [
         {
           "key": "a2-array-string-traversal#1",
+          "title": "",
+          "hash": "90b8db96",
+          "stdin": false
+        },
+        {
+          "key": "a2-array-string-traversal#2",
           "title": "MaxOnes.java",
           "hash": "f65d9b0f",
           "stdin": false
         },
         {
-          "key": "a2-array-string-traversal#2",
+          "key": "a2-array-string-traversal#3",
           "title": "PlusOne.java",
           "hash": "6516036d",
           "stdin": false
         },
         {
-          "key": "a2-array-string-traversal#3",
+          "key": "a2-array-string-traversal#4",
           "title": "MoveZeroes.java",
           "hash": "5e51c6da",
           "stdin": false
         },
         {
-          "key": "a2-array-string-traversal#4",
+          "key": "a2-array-string-traversal#5",
           "title": "RemoveDuplicates.java",
           "hash": "633d75dd",
           "stdin": false
         },
         {
-          "key": "a2-array-string-traversal#5",
+          "key": "a2-array-string-traversal#6",
+          "title": "",
+          "hash": "cf5b9424",
+          "stdin": false
+        },
+        {
+          "key": "a2-array-string-traversal#8",
           "title": "ReverseWords.java",
           "hash": "f90fc7e9",
           "stdin": false
         },
         {
-          "key": "a2-array-string-traversal#6",
+          "key": "a2-array-string-traversal#9",
           "title": "Palindrome.java",
           "hash": "572dacf8",
           "stdin": false
         },
         {
-          "key": "a2-array-string-traversal#7",
+          "key": "a2-array-string-traversal#10",
           "title": "Atoi.java",
           "hash": "28c41e5a",
           "stdin": false
@@ -1516,30 +1726,42 @@
       "programs": [
         {
           "key": "a2-frequency-counting#1",
+          "title": "",
+          "hash": "26eaa30e",
+          "stdin": false
+        },
+        {
+          "key": "a2-frequency-counting#2",
           "title": "Anagram.java",
           "hash": "f33fd49f",
           "stdin": false
         },
         {
-          "key": "a2-frequency-counting#2",
+          "key": "a2-frequency-counting#3",
+          "title": "",
+          "hash": "479f14e3",
+          "stdin": false
+        },
+        {
+          "key": "a2-frequency-counting#4",
           "title": "FirstUnique.java",
           "hash": "f30fe9b7",
           "stdin": false
         },
         {
-          "key": "a2-frequency-counting#3",
+          "key": "a2-frequency-counting#5",
           "title": "GroupAnagrams.java",
           "hash": "a72bb3de",
           "stdin": false
         },
         {
-          "key": "a2-frequency-counting#4",
+          "key": "a2-frequency-counting#6",
           "title": "TopKFrequent.java",
           "hash": "81d3ad48",
           "stdin": false
         },
         {
-          "key": "a2-frequency-counting#5",
+          "key": "a2-frequency-counting#7",
           "title": "MajorityElement.java",
           "hash": "c4efc378",
           "stdin": false
@@ -1557,18 +1779,30 @@
         },
         {
           "key": "a2-hashing#2",
+          "title": "",
+          "hash": "f5685275",
+          "stdin": false
+        },
+        {
+          "key": "a2-hashing#3",
           "title": "TwoSum.java",
           "hash": "483e422c",
           "stdin": false
         },
         {
-          "key": "a2-hashing#3",
+          "key": "a2-hashing#4",
+          "title": "",
+          "hash": "e6b4e110",
+          "stdin": false
+        },
+        {
+          "key": "a2-hashing#5",
           "title": "SubarraySumK.java",
           "hash": "29ed7687",
           "stdin": false
         },
         {
-          "key": "a2-hashing#4",
+          "key": "a2-hashing#6",
           "title": "LongestConsecutive.java",
           "hash": "0da71633",
           "stdin": false
@@ -1715,24 +1949,30 @@
         },
         {
           "key": "a2-prefix-suffix#3",
+          "title": "",
+          "hash": "0ced3cd4",
+          "stdin": false
+        },
+        {
+          "key": "a2-prefix-suffix#4",
           "title": "ProductExceptSelf.java",
           "hash": "2e7437e1",
           "stdin": false
         },
         {
-          "key": "a2-prefix-suffix#4",
+          "key": "a2-prefix-suffix#5",
           "title": "TrappingRainWater.java",
           "hash": "fddcdd00",
           "stdin": false
         },
         {
-          "key": "a2-prefix-suffix#5",
+          "key": "a2-prefix-suffix#6",
           "title": "PivotIndex.java",
           "hash": "1e4d198a",
           "stdin": false
         },
         {
-          "key": "a2-prefix-suffix#6",
+          "key": "a2-prefix-suffix#7",
           "title": "MatrixSum.java",
           "hash": "2c0ddbae",
           "stdin": false
@@ -1776,6 +2016,12 @@
           "key": "a2-sliding-window#6",
           "title": "SubarraysWithKDistinct.java",
           "hash": "9e161c47",
+          "stdin": false
+        },
+        {
+          "key": "a2-sliding-window#7",
+          "title": "",
+          "hash": "c06563ff",
           "stdin": false
         }
       ]
@@ -1853,6 +2099,12 @@
           "title": "MergeSortedArray.java",
           "hash": "403a1fdb",
           "stdin": false
+        },
+        {
+          "key": "a2-two-pointers#6",
+          "title": "",
+          "hash": "477eb11b",
+          "stdin": false
         }
       ]
     },
@@ -1861,8 +2113,20 @@
       "programs": [
         {
           "key": "a3-binary-search#1",
+          "title": "",
+          "hash": "338868df",
+          "stdin": false
+        },
+        {
+          "key": "a3-binary-search#2",
           "title": "BinarySearch.java",
           "hash": "d3454721",
+          "stdin": false
+        },
+        {
+          "key": "a3-binary-search#3",
+          "title": "",
+          "hash": "b62606a1",
           "stdin": false
         }
       ]
@@ -1872,24 +2136,30 @@
       "programs": [
         {
           "key": "a3-binary-search-on-answer#1",
+          "title": "",
+          "hash": "ca685997",
+          "stdin": false
+        },
+        {
+          "key": "a3-binary-search-on-answer#2",
           "title": "ShipWithinDays.java",
           "hash": "f9e5eec2",
           "stdin": false
         },
         {
-          "key": "a3-binary-search-on-answer#2",
+          "key": "a3-binary-search-on-answer#3",
           "title": "Koko.java",
           "hash": "a9891c8b",
           "stdin": false
         },
         {
-          "key": "a3-binary-search-on-answer#3",
+          "key": "a3-binary-search-on-answer#4",
           "title": "MagneticForce.java",
           "hash": "b26383c0",
           "stdin": false
         },
         {
-          "key": "a3-binary-search-on-answer#4",
+          "key": "a3-binary-search-on-answer#5",
           "title": "SqrtBisection.java",
           "hash": "bc1b5f7f",
           "stdin": false
@@ -1913,24 +2183,30 @@
         },
         {
           "key": "a3-comparator-sorting#3",
+          "title": "",
+          "hash": "25796435",
+          "stdin": false
+        },
+        {
+          "key": "a3-comparator-sorting#4",
           "title": "ArraysAndIndices.java",
           "hash": "a94e69cb",
           "stdin": false
         },
         {
-          "key": "a3-comparator-sorting#4",
+          "key": "a3-comparator-sorting#5",
           "title": "LargestNumber.java",
           "hash": "2c05cf3a",
           "stdin": false
         },
         {
-          "key": "a3-comparator-sorting#5",
+          "key": "a3-comparator-sorting#6",
           "title": "MeetingRooms.java",
           "hash": "2a793098",
           "stdin": false
         },
         {
-          "key": "a3-comparator-sorting#6",
+          "key": "a3-comparator-sorting#7",
           "title": "TreeSetDrop.java",
           "hash": "3015edba",
           "stdin": false
@@ -2001,6 +2277,12 @@
         },
         {
           "key": "a3-lower-upper-bounds#5",
+          "title": "",
+          "hash": "08c43cd6",
+          "stdin": false
+        },
+        {
+          "key": "a3-lower-upper-bounds#6",
           "title": "LibraryBounds.java",
           "hash": "1cb4afb8",
           "stdin": false
@@ -2099,12 +2381,42 @@
       "programs": [
         {
           "key": "a4-cycle-detection#1",
+          "title": "",
+          "hash": "ef738c16",
+          "stdin": false
+        },
+        {
+          "key": "a4-cycle-detection#2",
+          "title": "",
+          "hash": "04fe9635",
+          "stdin": false
+        },
+        {
+          "key": "a4-cycle-detection#3",
+          "title": "",
+          "hash": "d7db179f",
+          "stdin": false
+        },
+        {
+          "key": "a4-cycle-detection#4",
           "title": "CycleDetection.java",
           "hash": "e5dcfd00",
           "stdin": false
         },
         {
-          "key": "a4-cycle-detection#2",
+          "key": "a4-cycle-detection#5",
+          "title": "",
+          "hash": "f76d4194",
+          "stdin": false
+        },
+        {
+          "key": "a4-cycle-detection#6",
+          "title": "",
+          "hash": "630c197d",
+          "stdin": false
+        },
+        {
+          "key": "a4-cycle-detection#7",
           "title": "Implicit.java",
           "hash": "706aef32",
           "stdin": false
@@ -2116,8 +2428,32 @@
       "programs": [
         {
           "key": "a4-fast-slow-pointers#1",
+          "title": "",
+          "hash": "88d68304",
+          "stdin": false
+        },
+        {
+          "key": "a4-fast-slow-pointers#2",
+          "title": "",
+          "hash": "89f2d266",
+          "stdin": false
+        },
+        {
+          "key": "a4-fast-slow-pointers#3",
+          "title": "",
+          "hash": "6a23c0c7",
+          "stdin": false
+        },
+        {
+          "key": "a4-fast-slow-pointers#4",
           "title": "FastSlow.java",
           "hash": "ae274b17",
+          "stdin": false
+        },
+        {
+          "key": "a4-fast-slow-pointers#5",
+          "title": "",
+          "hash": "2ecd3cd5",
           "stdin": false
         }
       ]
@@ -2127,6 +2463,24 @@
       "programs": [
         {
           "key": "a4-intersection#1",
+          "title": "",
+          "hash": "2061de0c",
+          "stdin": false
+        },
+        {
+          "key": "a4-intersection#2",
+          "title": "",
+          "hash": "26159c8d",
+          "stdin": false
+        },
+        {
+          "key": "a4-intersection#3",
+          "title": "",
+          "hash": "c9499746",
+          "stdin": false
+        },
+        {
+          "key": "a4-intersection#4",
           "title": "Intersection.java",
           "hash": "ba42b2a2",
           "stdin": false
@@ -2138,12 +2492,18 @@
       "programs": [
         {
           "key": "a4-lru-style#1",
+          "title": "",
+          "hash": "6dc07e7a",
+          "stdin": false
+        },
+        {
+          "key": "a4-lru-style#2",
           "title": "LRUCache.java",
           "hash": "87a79cbd",
           "stdin": false
         },
         {
-          "key": "a4-lru-style#2",
+          "key": "a4-lru-style#3",
           "title": "LinkedHashMapLru.java",
           "hash": "61c6780d",
           "stdin": false
@@ -2155,8 +2515,67 @@
       "programs": [
         {
           "key": "a4-merge-lists#1",
+          "title": "",
+          "hash": "50580b98",
+          "stdin": false
+        },
+        {
+          "key": "a4-merge-lists#2",
+          "title": "",
+          "hash": "fd4f3441",
+          "stdin": false
+        },
+        {
+          "key": "a4-merge-lists#3",
+          "title": "",
+          "hash": "b582530d",
+          "stdin": false
+        },
+        {
+          "key": "a4-merge-lists#4",
+          "title": "",
+          "hash": "9d676f16",
+          "stdin": false
+        },
+        {
+          "key": "a4-merge-lists#5",
+          "title": "",
+          "hash": "44e61f03",
+          "stdin": false
+        },
+        {
+          "key": "a4-merge-lists#6",
+          "title": "",
+          "hash": "95585b5a",
+          "stdin": false
+        },
+        {
+          "key": "a4-merge-lists#7",
           "title": "MergeLists.java",
           "hash": "3263081a",
+          "stdin": false
+        }
+      ]
+    },
+    "a4-reversal": {
+      "chunk": "lessons-a4",
+      "programs": [
+        {
+          "key": "a4-reversal#1",
+          "title": "",
+          "hash": "c3a823c0",
+          "stdin": false
+        },
+        {
+          "key": "a4-reversal#2",
+          "title": "",
+          "hash": "657eb898",
+          "stdin": false
+        },
+        {
+          "key": "a4-reversal#3",
+          "title": "",
+          "hash": "013714fc",
           "stdin": false
         }
       ]
@@ -2166,12 +2585,60 @@
       "programs": [
         {
           "key": "a4-singly-linked-lists#1",
+          "title": "ListNode.java",
+          "hash": "f6a4b98b",
+          "stdin": false
+        },
+        {
+          "key": "a4-singly-linked-lists#2",
+          "title": "",
+          "hash": "9d2f6726",
+          "stdin": false
+        },
+        {
+          "key": "a4-singly-linked-lists#3",
+          "title": "",
+          "hash": "5ddaba87",
+          "stdin": false
+        },
+        {
+          "key": "a4-singly-linked-lists#4",
+          "title": "",
+          "hash": "224ac46b",
+          "stdin": false
+        },
+        {
+          "key": "a4-singly-linked-lists#5",
+          "title": "",
+          "hash": "94cae22b",
+          "stdin": false
+        },
+        {
+          "key": "a4-singly-linked-lists#6",
           "title": "LinkedListBasics.java",
           "hash": "28d5bb11",
           "stdin": false
         },
         {
-          "key": "a4-singly-linked-lists#2",
+          "key": "a4-singly-linked-lists#7",
+          "title": "",
+          "hash": "06c95165",
+          "stdin": false
+        },
+        {
+          "key": "a4-singly-linked-lists#8",
+          "title": "",
+          "hash": "e99b7ee3",
+          "stdin": false
+        },
+        {
+          "key": "a4-singly-linked-lists#9",
+          "title": "",
+          "hash": "34790715",
+          "stdin": false
+        },
+        {
+          "key": "a4-singly-linked-lists#10",
           "title": "DoublyLinkedList.java",
           "hash": "72212c34",
           "stdin": false
@@ -2270,12 +2737,42 @@
       "programs": [
         {
           "key": "a5-next-greater-smaller#1",
+          "title": "",
+          "hash": "44e5804d",
+          "stdin": false
+        },
+        {
+          "key": "a5-next-greater-smaller#2",
           "title": "Nearest.java",
           "hash": "b4c5d72d",
           "stdin": false
         },
         {
-          "key": "a5-next-greater-smaller#2",
+          "key": "a5-next-greater-smaller#3",
+          "title": "NgeVariants.java (Daily Temperatures)",
+          "hash": "6b36913f",
+          "stdin": false
+        },
+        {
+          "key": "a5-next-greater-smaller#4",
+          "title": "NgeVariants.java (right-to-left)",
+          "hash": "a4b34c99",
+          "stdin": false
+        },
+        {
+          "key": "a5-next-greater-smaller#5",
+          "title": "NgeVariants.java (Next Greater Element I)",
+          "hash": "0a72319c",
+          "stdin": false
+        },
+        {
+          "key": "a5-next-greater-smaller#6",
+          "title": "NgeVariants.java (circular)",
+          "hash": "b37dddd5",
+          "stdin": false
+        },
+        {
+          "key": "a5-next-greater-smaller#7",
           "title": "StockSpanner.java",
           "hash": "4704eda5",
           "stdin": false
@@ -2287,54 +2784,72 @@
       "programs": [
         {
           "key": "a5-parentheses#1",
+          "title": "ValidParens.java (single type)",
+          "hash": "3cb10535",
+          "stdin": false
+        },
+        {
+          "key": "a5-parentheses#2",
           "title": "ValidParens.java",
           "hash": "24113038",
           "stdin": false
         },
         {
-          "key": "a5-parentheses#2",
+          "key": "a5-parentheses#3",
           "title": "ParenFixes.java",
           "hash": "aa53be06",
           "stdin": false
         },
         {
-          "key": "a5-parentheses#3",
+          "key": "a5-parentheses#4",
           "title": "LongestValid.java",
           "hash": "5df8768e",
           "stdin": false
         },
         {
-          "key": "a5-parentheses#4",
+          "key": "a5-parentheses#5",
           "title": "GenerateParens.java",
           "hash": "f7b4c33e",
           "stdin": false
         },
         {
-          "key": "a5-parentheses#5",
+          "key": "a5-parentheses#6",
+          "title": "ParenMisc.java (score)",
+          "hash": "2390b9be",
+          "stdin": false
+        },
+        {
+          "key": "a5-parentheses#7",
+          "title": "ParenMisc.java (wildcards)",
+          "hash": "27842786",
+          "stdin": false
+        },
+        {
+          "key": "a5-parentheses#8",
           "title": "EvalRpn.java",
           "hash": "2af2ad4e",
           "stdin": false
         },
         {
-          "key": "a5-parentheses#6",
+          "key": "a5-parentheses#9",
           "title": "Calc2.java",
           "hash": "3cfac1e1",
           "stdin": false
         },
         {
-          "key": "a5-parentheses#7",
+          "key": "a5-parentheses#10",
           "title": "Calc1.java",
           "hash": "2c895250",
           "stdin": false
         },
         {
-          "key": "a5-parentheses#8",
+          "key": "a5-parentheses#11",
           "title": "ShuntingYard.java",
           "hash": "a83fc12c",
           "stdin": false
         },
         {
-          "key": "a5-parentheses#9",
+          "key": "a5-parentheses#12",
           "title": "Descent.java",
           "hash": "5031dbf0",
           "stdin": false
@@ -2416,18 +2931,36 @@
       "programs": [
         {
           "key": "a6-bfs#1",
+          "title": "",
+          "hash": "30f97795",
+          "stdin": false
+        },
+        {
+          "key": "a6-bfs#2",
           "title": "TreeBfs.java",
           "hash": "548480f6",
           "stdin": false
         },
         {
-          "key": "a6-bfs#2",
+          "key": "a6-bfs#3",
+          "title": "",
+          "hash": "e05ea16a",
+          "stdin": false
+        },
+        {
+          "key": "a6-bfs#4",
           "title": "LevelProblems.java",
           "hash": "f1d46f35",
           "stdin": false
         },
         {
-          "key": "a6-bfs#3",
+          "key": "a6-bfs#5",
+          "title": "",
+          "hash": "b630cd5a",
+          "stdin": false
+        },
+        {
+          "key": "a6-bfs#6",
           "title": "LevelOrderVariants.java",
           "hash": "0b7ce2a1",
           "stdin": false
@@ -2456,7 +2989,13 @@
           "stdin": false
         },
         {
-          "key": "a6-binary-trees#5",
+          "key": "a6-binary-trees#4",
+          "title": "",
+          "hash": "6d315b19",
+          "stdin": false
+        },
+        {
+          "key": "a6-binary-trees#6",
           "title": "ExpressionTree.java",
           "hash": "7eb7ca53",
           "stdin": false
@@ -2468,24 +3007,36 @@
       "programs": [
         {
           "key": "a6-bst#1",
+          "title": "",
+          "hash": "97dd447c",
+          "stdin": false
+        },
+        {
+          "key": "a6-bst#2",
+          "title": "",
+          "hash": "623a44dc",
+          "stdin": false
+        },
+        {
+          "key": "a6-bst#3",
           "title": "BstShapes.java",
           "hash": "ae6884b3",
           "stdin": false
         },
         {
-          "key": "a6-bst#2",
+          "key": "a6-bst#4",
           "title": "BstDelete.java",
           "hash": "5041c67d",
           "stdin": false
         },
         {
-          "key": "a6-bst#3",
+          "key": "a6-bst#5",
           "title": "ValidateBst.java",
           "hash": "3c6685ce",
           "stdin": false
         },
         {
-          "key": "a6-bst#4",
+          "key": "a6-bst#6",
           "title": "BstQueries.java",
           "hash": "15bfcd64",
           "stdin": false
@@ -2497,12 +3048,48 @@
       "programs": [
         {
           "key": "a6-construction#1",
+          "title": "",
+          "hash": "feaaa021",
+          "stdin": false
+        },
+        {
+          "key": "a6-construction#2",
+          "title": "",
+          "hash": "62ffae8e",
+          "stdin": false
+        },
+        {
+          "key": "a6-construction#3",
+          "title": "",
+          "hash": "123e28dd",
+          "stdin": false
+        },
+        {
+          "key": "a6-construction#4",
           "title": "BuildTree.java",
           "hash": "e43a54fc",
           "stdin": false
         },
         {
-          "key": "a6-construction#2",
+          "key": "a6-construction#5",
+          "title": "",
+          "hash": "6a37edbe",
+          "stdin": false
+        },
+        {
+          "key": "a6-construction#6",
+          "title": "",
+          "hash": "ad3b55f0",
+          "stdin": false
+        },
+        {
+          "key": "a6-construction#7",
+          "title": "",
+          "hash": "6962ba8e",
+          "stdin": false
+        },
+        {
+          "key": "a6-construction#8",
           "title": "MoreBuilds.java",
           "hash": "79eef589",
           "stdin": false
@@ -2520,20 +3107,38 @@
         },
         {
           "key": "a6-dfs#2",
+          "title": "",
+          "hash": "88e9778a",
+          "stdin": false
+        },
+        {
+          "key": "a6-dfs#3",
+          "title": "",
+          "hash": "763d2704",
+          "stdin": false
+        },
+        {
+          "key": "a6-dfs#4",
           "title": "SumOfDescendants.java",
           "hash": "c322e037",
           "stdin": false
         },
         {
-          "key": "a6-dfs#3",
+          "key": "a6-dfs#5",
           "title": "PathSumII.java",
           "hash": "27b91225",
           "stdin": false
         },
         {
-          "key": "a6-dfs#4",
+          "key": "a6-dfs#6",
           "title": "IterativeDfs.java",
           "hash": "032dec3c",
+          "stdin": false
+        },
+        {
+          "key": "a6-dfs#7",
+          "title": "",
+          "hash": "eac21d11",
           "stdin": false
         }
       ]
@@ -2543,18 +3148,30 @@
       "programs": [
         {
           "key": "a6-diameter#1",
+          "title": "",
+          "hash": "fee07d33",
+          "stdin": false
+        },
+        {
+          "key": "a6-diameter#2",
+          "title": "",
+          "hash": "ca4eb0c4",
+          "stdin": false
+        },
+        {
+          "key": "a6-diameter#3",
           "title": "Diameter.java",
           "hash": "2d167c5a",
           "stdin": false
         },
         {
-          "key": "a6-diameter#2",
+          "key": "a6-diameter#4",
           "title": "PathPatterns.java",
           "hash": "8d15eddd",
           "stdin": false
         },
         {
-          "key": "a6-diameter#3",
+          "key": "a6-diameter#5",
           "title": "TreeDiameterTwoBfs.java",
           "hash": "7a727512",
           "stdin": false
@@ -2566,6 +3183,54 @@
       "programs": [
         {
           "key": "a6-height-depth#1",
+          "title": "",
+          "hash": "9a1f268e",
+          "stdin": false
+        },
+        {
+          "key": "a6-height-depth#2",
+          "title": "",
+          "hash": "511259c8",
+          "stdin": false
+        },
+        {
+          "key": "a6-height-depth#3",
+          "title": "",
+          "hash": "93c3aa9c",
+          "stdin": false
+        },
+        {
+          "key": "a6-height-depth#4",
+          "title": "",
+          "hash": "7faa4ed7",
+          "stdin": false
+        },
+        {
+          "key": "a6-height-depth#5",
+          "title": "",
+          "hash": "68969e56",
+          "stdin": false
+        },
+        {
+          "key": "a6-height-depth#6",
+          "title": "",
+          "hash": "584bbbfd",
+          "stdin": false
+        },
+        {
+          "key": "a6-height-depth#7",
+          "title": "",
+          "hash": "6a611d67",
+          "stdin": false
+        },
+        {
+          "key": "a6-height-depth#8",
+          "title": "",
+          "hash": "6cf6451c",
+          "stdin": false
+        },
+        {
+          "key": "a6-height-depth#9",
           "title": "HeightDepth.java",
           "hash": "4e674c01",
           "stdin": false
@@ -2577,18 +3242,72 @@
       "programs": [
         {
           "key": "a6-lca#1",
+          "title": "",
+          "hash": "7df5c938",
+          "stdin": false
+        },
+        {
+          "key": "a6-lca#2",
+          "title": "",
+          "hash": "cca8b340",
+          "stdin": false
+        },
+        {
+          "key": "a6-lca#3",
           "title": "Lca.java",
           "hash": "c48f1203",
           "stdin": false
         },
         {
-          "key": "a6-lca#2",
+          "key": "a6-lca#4",
+          "title": "",
+          "hash": "a120357a",
+          "stdin": false
+        },
+        {
+          "key": "a6-lca#5",
+          "title": "",
+          "hash": "ef0140a2",
+          "stdin": false
+        },
+        {
+          "key": "a6-lca#6",
+          "title": "",
+          "hash": "1a9e4465",
+          "stdin": false
+        },
+        {
+          "key": "a6-lca#7",
+          "title": "",
+          "hash": "7cc59a2d",
+          "stdin": false
+        },
+        {
+          "key": "a6-lca#8",
+          "title": "",
+          "hash": "fae6c20d",
+          "stdin": false
+        },
+        {
+          "key": "a6-lca#9",
+          "title": "",
+          "hash": "f08b65c9",
+          "stdin": false
+        },
+        {
+          "key": "a6-lca#10",
+          "title": "",
+          "hash": "40da2386",
+          "stdin": false
+        },
+        {
+          "key": "a6-lca#11",
           "title": "LcaVariants.java",
           "hash": "db686bee",
           "stdin": false
         },
         {
-          "key": "a6-lca#3",
+          "key": "a6-lca#12",
           "title": "BinaryLifting.java",
           "hash": "8cc700ef",
           "stdin": false
@@ -2600,12 +3319,60 @@
       "programs": [
         {
           "key": "a6-nary-trees#1",
+          "title": "",
+          "hash": "277fcdc6",
+          "stdin": false
+        },
+        {
+          "key": "a6-nary-trees#2",
+          "title": "",
+          "hash": "32535649",
+          "stdin": false
+        },
+        {
+          "key": "a6-nary-trees#3",
+          "title": "",
+          "hash": "f8dc98a2",
+          "stdin": false
+        },
+        {
+          "key": "a6-nary-trees#4",
+          "title": "",
+          "hash": "384ea7be",
+          "stdin": false
+        },
+        {
+          "key": "a6-nary-trees#5",
+          "title": "",
+          "hash": "4f5f8457",
+          "stdin": false
+        },
+        {
+          "key": "a6-nary-trees#6",
           "title": "NaryTree.java",
           "hash": "f7d24fc7",
           "stdin": false
         },
         {
-          "key": "a6-nary-trees#2",
+          "key": "a6-nary-trees#7",
+          "title": "",
+          "hash": "33051878",
+          "stdin": false
+        },
+        {
+          "key": "a6-nary-trees#8",
+          "title": "",
+          "hash": "583e945b",
+          "stdin": false
+        },
+        {
+          "key": "a6-nary-trees#9",
+          "title": "",
+          "hash": "5ab06df8",
+          "stdin": false
+        },
+        {
+          "key": "a6-nary-trees#10",
           "title": "NaryEncodings.java",
           "hash": "bfd071f8",
           "stdin": false
@@ -2617,18 +3384,42 @@
       "programs": [
         {
           "key": "a6-path-problems#1",
+          "title": "",
+          "hash": "3a2531cb",
+          "stdin": false
+        },
+        {
+          "key": "a6-path-problems#2",
           "title": "RootToLeaf.java",
           "hash": "0d2555a0",
           "stdin": false
         },
         {
-          "key": "a6-path-problems#2",
+          "key": "a6-path-problems#3",
+          "title": "",
+          "hash": "637c1168",
+          "stdin": false
+        },
+        {
+          "key": "a6-path-problems#4",
+          "title": "",
+          "hash": "239db44b",
+          "stdin": false
+        },
+        {
+          "key": "a6-path-problems#5",
+          "title": "",
+          "hash": "a84b9548",
+          "stdin": false
+        },
+        {
+          "key": "a6-path-problems#6",
           "title": "PathSumIII.java",
           "hash": "015c505e",
           "stdin": false
         },
         {
-          "key": "a6-path-problems#3",
+          "key": "a6-path-problems#7",
           "title": "AnyPaths.java",
           "hash": "6efaed77",
           "stdin": false
@@ -2640,12 +3431,36 @@
       "programs": [
         {
           "key": "a6-serialization#1",
+          "title": "",
+          "hash": "b2eea37d",
+          "stdin": false
+        },
+        {
+          "key": "a6-serialization#2",
+          "title": "",
+          "hash": "ff94af5c",
+          "stdin": false
+        },
+        {
+          "key": "a6-serialization#3",
           "title": "Codec.java",
           "hash": "dacd6e2c",
           "stdin": false
         },
         {
-          "key": "a6-serialization#2",
+          "key": "a6-serialization#4",
+          "title": "",
+          "hash": "5faa652e",
+          "stdin": false
+        },
+        {
+          "key": "a6-serialization#5",
+          "title": "",
+          "hash": "1f03f722",
+          "stdin": false
+        },
+        {
+          "key": "a6-serialization#6",
           "title": "SerializationUses.java",
           "hash": "a98a2a0c",
           "stdin": false
@@ -2657,12 +3472,60 @@
       "programs": [
         {
           "key": "a6-tree-views#1",
+          "title": "",
+          "hash": "4553fcc1",
+          "stdin": false
+        },
+        {
+          "key": "a6-tree-views#2",
+          "title": "",
+          "hash": "f422c94d",
+          "stdin": false
+        },
+        {
+          "key": "a6-tree-views#3",
+          "title": "",
+          "hash": "4fd89ef0",
+          "stdin": false
+        },
+        {
+          "key": "a6-tree-views#4",
+          "title": "",
+          "hash": "a5e497d3",
+          "stdin": false
+        },
+        {
+          "key": "a6-tree-views#5",
+          "title": "",
+          "hash": "6f8e2283",
+          "stdin": false
+        },
+        {
+          "key": "a6-tree-views#6",
           "title": "Views.java",
           "hash": "db401c39",
           "stdin": false
         },
         {
-          "key": "a6-tree-views#2",
+          "key": "a6-tree-views#7",
+          "title": "",
+          "hash": "4464cf3a",
+          "stdin": false
+        },
+        {
+          "key": "a6-tree-views#8",
+          "title": "",
+          "hash": "b3d83e78",
+          "stdin": false
+        },
+        {
+          "key": "a6-tree-views#9",
+          "title": "",
+          "hash": "81128777",
+          "stdin": false
+        },
+        {
+          "key": "a6-tree-views#10",
           "title": "VerticalAndBoundary.java",
           "hash": "17754046",
           "stdin": false
@@ -2715,12 +3578,18 @@
         },
         {
           "key": "a7-min-heap#2",
+          "title": "",
+          "hash": "4530af87",
+          "stdin": false
+        },
+        {
+          "key": "a7-min-heap#3",
           "title": "MaxHeapDemo.java",
           "hash": "2bd658a3",
           "stdin": false
         },
         {
-          "key": "a7-min-heap#3",
+          "key": "a7-min-heap#4",
           "title": "KSmallest.java",
           "hash": "1c5a3701",
           "stdin": false
@@ -2731,25 +3600,37 @@
       "chunk": "lessons-a7",
       "programs": [
         {
-          "key": "a7-priority-queues#2",
+          "key": "a7-priority-queues#1",
+          "title": "",
+          "hash": "e9232528",
+          "stdin": false
+        },
+        {
+          "key": "a7-priority-queues#3",
           "title": "MutationBug.java",
           "hash": "dc0aeb3c",
           "stdin": false
         },
         {
-          "key": "a7-priority-queues#3",
+          "key": "a7-priority-queues#4",
           "title": "LazyUpdate.java",
           "hash": "c5e29b15",
           "stdin": false
         },
         {
-          "key": "a7-priority-queues#4",
+          "key": "a7-priority-queues#5",
+          "title": "",
+          "hash": "c0084c48",
+          "stdin": false
+        },
+        {
+          "key": "a7-priority-queues#6",
           "title": "MeetingRooms.java",
           "hash": "e61a2993",
           "stdin": false
         },
         {
-          "key": "a7-priority-queues#5",
+          "key": "a7-priority-queues#7",
           "title": "TaskScheduler.java",
           "hash": "c5669731",
           "stdin": false
@@ -2773,6 +3654,12 @@
         },
         {
           "key": "a7-running-median#3",
+          "title": "",
+          "hash": "742cb264",
+          "stdin": false
+        },
+        {
+          "key": "a7-running-median#4",
           "title": "CountingMedian.java",
           "hash": "f3571e27",
           "stdin": false
@@ -2859,36 +3746,42 @@
       "programs": [
         {
           "key": "a8-bellman-ford#1",
+          "title": "",
+          "hash": "3060c148",
+          "stdin": false
+        },
+        {
+          "key": "a8-bellman-ford#2",
           "title": "BellmanFord.java",
           "hash": "d3010358",
           "stdin": false
         },
         {
-          "key": "a8-bellman-ford#2",
+          "key": "a8-bellman-ford#3",
           "title": "NegativeCycles.java",
           "hash": "32a92593",
           "stdin": false
         },
         {
-          "key": "a8-bellman-ford#3",
+          "key": "a8-bellman-ford#4",
           "title": "CycleFromSource.java",
           "hash": "814652cf",
           "stdin": false
         },
         {
-          "key": "a8-bellman-ford#4",
+          "key": "a8-bellman-ford#5",
           "title": "CheapestFlights.java",
           "hash": "341942f4",
           "stdin": false
         },
         {
-          "key": "a8-bellman-ford#5",
+          "key": "a8-bellman-ford#6",
           "title": "DiffConstraints.java",
           "hash": "463b35f2",
           "stdin": false
         },
         {
-          "key": "a8-bellman-ford#6",
+          "key": "a8-bellman-ford#7",
           "title": "Spfa.java",
           "hash": "d4cb0e39",
           "stdin": false
@@ -2936,18 +3829,24 @@
         },
         {
           "key": "a8-bfs#8",
+          "title": "",
+          "hash": "6ef77344",
+          "stdin": false
+        },
+        {
+          "key": "a8-bfs#9",
           "title": "IterativeDfs.java",
           "hash": "68b4699c",
           "stdin": false
         },
         {
-          "key": "a8-bfs#9",
+          "key": "a8-bfs#10",
           "title": "CloneGraph.java",
           "hash": "8be66d31",
           "stdin": false
         },
         {
-          "key": "a8-bfs#10",
+          "key": "a8-bfs#11",
           "title": "CloneDag.java",
           "hash": "d801f715",
           "stdin": false
@@ -3035,26 +3934,38 @@
         },
         {
           "key": "a8-connected-components#5",
+          "title": "",
+          "hash": "fe791ac7",
+          "stdin": false
+        },
+        {
+          "key": "a8-connected-components#6",
           "title": "LargestRegion.java",
           "hash": "cf422b96",
           "stdin": false
         },
         {
-          "key": "a8-connected-components#6",
+          "key": "a8-connected-components#7",
           "title": "CountTrees.java",
           "hash": "ea5baf86",
           "stdin": false
         },
         {
-          "key": "a8-connected-components#7",
+          "key": "a8-connected-components#8",
           "title": "UniversalSink.java",
           "hash": "c521f91b",
           "stdin": false
         },
         {
-          "key": "a8-connected-components#8",
+          "key": "a8-connected-components#9",
           "title": "NumberOfSinks.java",
           "hash": "9dd95c2d",
+          "stdin": false
+        },
+        {
+          "key": "a8-connected-components#10",
+          "title": "",
+          "hash": "97a416dd",
           "stdin": false
         }
       ]
@@ -3158,42 +4069,54 @@
       "programs": [
         {
           "key": "a8-dijkstra#1",
+          "title": "",
+          "hash": "cb29ad46",
+          "stdin": false
+        },
+        {
+          "key": "a8-dijkstra#2",
           "title": "DijkstraPQ.java",
           "hash": "40f62bcc",
           "stdin": false
         },
         {
-          "key": "a8-dijkstra#2",
+          "key": "a8-dijkstra#3",
           "title": "DijkstraSet.java",
           "hash": "661d2185",
           "stdin": false
         },
         {
-          "key": "a8-dijkstra#3",
+          "key": "a8-dijkstra#4",
+          "title": "",
+          "hash": "8753a656",
+          "stdin": false
+        },
+        {
+          "key": "a8-dijkstra#5",
           "title": "DenseDijkstra.java",
           "hash": "a02f8e9d",
           "stdin": false
         },
         {
-          "key": "a8-dijkstra#4",
+          "key": "a8-dijkstra#6",
           "title": "DijkstraPath.java",
           "hash": "f3097e21",
           "stdin": false
         },
         {
-          "key": "a8-dijkstra#5",
+          "key": "a8-dijkstra#7",
           "title": "NegativeEdge.java",
           "hash": "e5e104c6",
           "stdin": false
         },
         {
-          "key": "a8-dijkstra#6",
+          "key": "a8-dijkstra#8",
           "title": "DialsAlgorithm.java",
           "hash": "3c73a2e1",
           "stdin": false
         },
         {
-          "key": "a8-dijkstra#7",
+          "key": "a8-dijkstra#9",
           "title": "DesopoPape.java",
           "hash": "ae219aa6",
           "stdin": false
@@ -3398,54 +4321,60 @@
       "programs": [
         {
           "key": "a8-graph-representation#1",
+          "title": "",
+          "hash": "e5c33241",
+          "stdin": false
+        },
+        {
+          "key": "a8-graph-representation#2",
           "title": "Degrees.java",
           "hash": "c0bb81e6",
           "stdin": false
         },
         {
-          "key": "a8-graph-representation#2",
+          "key": "a8-graph-representation#3",
           "title": "AdjacencyListDemo.java",
           "hash": "6080083c",
           "stdin": false
         },
         {
-          "key": "a8-graph-representation#3",
+          "key": "a8-graph-representation#4",
           "title": "MapGraph.java",
           "hash": "a8eb5530",
           "stdin": false
         },
         {
-          "key": "a8-graph-representation#4",
+          "key": "a8-graph-representation#5",
           "title": "Csr.java",
           "hash": "2e40866c",
           "stdin": false
         },
         {
-          "key": "a8-graph-representation#5",
+          "key": "a8-graph-representation#6",
           "title": "AdjacencyMatrixDemo.java",
           "hash": "48318d5f",
           "stdin": false
         },
         {
-          "key": "a8-graph-representation#6",
+          "key": "a8-graph-representation#7",
           "title": "EdgeListDemo.java",
           "hash": "0af29dfa",
           "stdin": false
         },
         {
-          "key": "a8-graph-representation#7",
+          "key": "a8-graph-representation#8",
           "title": "TransitiveClosure.java",
           "hash": "97b6aa58",
           "stdin": false
         },
         {
-          "key": "a8-graph-representation#8",
+          "key": "a8-graph-representation#9",
           "title": "BitClosure.java",
           "hash": "ee4d13a0",
           "stdin": false
         },
         {
-          "key": "a8-graph-representation#9",
+          "key": "a8-graph-representation#10",
           "title": "HavelHakimi.java",
           "hash": "aae0b0ad",
           "stdin": false
@@ -3794,48 +4723,66 @@
       "programs": [
         {
           "key": "a8-union-find#1",
+          "title": "",
+          "hash": "80af0ac2",
+          "stdin": false
+        },
+        {
+          "key": "a8-union-find#2",
+          "title": "",
+          "hash": "a28dbd95",
+          "stdin": false
+        },
+        {
+          "key": "a8-union-find#3",
           "title": "PathCompression.java",
           "hash": "74859855",
           "stdin": false
         },
         {
-          "key": "a8-union-find#3",
+          "key": "a8-union-find#5",
+          "title": "",
+          "hash": "ddd0d9d0",
+          "stdin": false
+        },
+        {
+          "key": "a8-union-find#6",
           "title": "UnionByRank.java",
           "hash": "e7a755d5",
           "stdin": false
         },
         {
-          "key": "a8-union-find#4",
+          "key": "a8-union-find#7",
           "title": "UnionBySize.java",
           "hash": "b7a0661f",
           "stdin": false
         },
         {
-          "key": "a8-union-find#5",
+          "key": "a8-union-find#8",
           "title": "UnionFind.java",
           "hash": "929d5b0e",
           "stdin": false
         },
         {
-          "key": "a8-union-find#7",
+          "key": "a8-union-find#10",
           "title": "IslandsOnline.java",
           "hash": "a132bd1d",
           "stdin": false
         },
         {
-          "key": "a8-union-find#8",
+          "key": "a8-union-find#11",
           "title": "Percolation.java",
           "hash": "5d6f330f",
           "stdin": false
         },
         {
-          "key": "a8-union-find#9",
+          "key": "a8-union-find#12",
           "title": "ReverseDeletions.java",
           "hash": "f258db3f",
           "stdin": false
         },
         {
-          "key": "a8-union-find#10",
+          "key": "a8-union-find#13",
           "title": "LimitedPaths.java",
           "hash": "0608226e",
           "stdin": false
@@ -4074,6 +5021,12 @@
         },
         {
           "key": "a9-subsets#4",
+          "title": "",
+          "hash": "a90cdc44",
+          "stdin": false
+        },
+        {
+          "key": "a9-subsets#5",
           "title": "SubsetSumCount.java",
           "hash": "1c16df9b",
           "stdin": false
@@ -4092,6 +5045,10 @@
       {
         "title": "Reuse.java",
         "reason": "the browser build prints different output from the JVM (line 2: JVM \"IllegalStateException: stream has already been operated upon\", browser \"0\")"
+      },
+      {
+        "title": "",
+        "reason": "the browser build prints different output from the JVM (line 1: JVM \"Duplicate key aa (attempted merging values 2 and 2)\", browser \"Key aa corresponds to values 2 and 2\")"
       },
       {
         "title": "PeekCount.java",
@@ -4160,6 +5117,12 @@
       {
         "title": "KokoBananas.java",
         "reason": "the browser build prints different output from the JVM (line 3: JVM \"h=1 draft=ArithmeticException: / by zero fixed=1\", browser \"\")"
+      }
+    ],
+    "a2-array-string-traversal": [
+      {
+        "title": "",
+        "reason": "TeaVM cannot compile it: * What went wrong:"
       }
     ],
     "a2-sorting-based": [

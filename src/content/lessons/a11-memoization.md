@@ -118,13 +118,23 @@ The best source of the five decisions is a brute-force recursion. Write the recu
 From `n`, there are up to three moves. Try each and keep the best:
 
 ```java
-static int brute(int n) {
-    if (n == 1) return 0;                                  // already there
-    int best = 1 + brute(n - 1);
-    if (n % 2 == 0) best = Math.min(best, 1 + brute(n / 2));
-    if (n % 3 == 0) best = Math.min(best, 1 + brute(n / 3));
-    return best;
+// @fold imports and class
+public class MinStepsBrute {
+// @endfold
+    static int brute(int n) {
+        if (n == 1) return 0;                                  // already there
+        int best = 1 + brute(n - 1);
+        if (n % 2 == 0) best = Math.min(best, 1 + brute(n / 2));
+        if (n % 3 == 0) best = Math.min(best, 1 + brute(n / 3));
+        return best;
+    }
+    // @fold print the result
+    public static void main(String[] args) {
+        System.out.println(brute(10));   // 3: 10 -> 9 -> 3 -> 1
+        System.out.println(brute(25));
+    }
 }
+// @endfold
 ```
 
 This is correct, because it compares every route. It is slow because `brute(5)` is reached from 10 by halving and from 6 by subtracting, and `brute(3)` from 9, 6 and 4, and so on — every repeated call re-explores the whole subtree below it.

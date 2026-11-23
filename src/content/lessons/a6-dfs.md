@@ -130,13 +130,34 @@ In a **top-down** DFS, each call receives something from its parent as a paramet
 Consider LeetCode's *Count Good Nodes in Binary Tree*: a node is **good** if no node on the path from the root to it has a larger value. A node cannot decide this by looking at its subtrees; it needs to know the largest value *above* it. So the parent passes that value down:
 
 ```java
-static int goodNodes(TreeNode node, int maxAbove) {
-    if (node == null) return 0;
-    int good = node.val >= maxAbove ? 1 : 0;
-    int newMax = Math.max(maxAbove, node.val);
-    return good + goodNodes(node.left, newMax) + goodNodes(node.right, newMax);
+// @fold imports and class
+import java.util.*;
+
+public class GoodNodes {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
+    }
+// @endfold
+    static int goodNodes(TreeNode node, int maxAbove) {
+        if (node == null) return 0;
+        int good = node.val >= maxAbove ? 1 : 0;
+        int newMax = Math.max(maxAbove, node.val);
+        return good + goodNodes(node.left, newMax) + goodNodes(node.right, newMax);
+    }
+    // call: goodNodes(root, Integer.MIN_VALUE)
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        TreeNode root = new TreeNode(3, new TreeNode(1, new TreeNode(3), null), new TreeNode(4, new TreeNode(1), new TreeNode(5)));
+        System.out.println("good nodes: " + goodNodes(root, Integer.MIN_VALUE));
+    }
 }
-// call: goodNodes(root, Integer.MIN_VALUE)
+// @endfold
 ```
 
 Each call gets its own copy of `maxAbove`, because Java passes `int` by value. That is what makes top-down recursion with primitive parameters so tidy: when the call for the left child returns, the parent's `newMax` is untouched and is passed to the right child unchanged. Nothing has to be undone.
@@ -152,11 +173,35 @@ Top-down and bottom-up often appear together. Validating a binary search tree pa
 The bottom-up style is also how you avoid a hidden quadratic cost. Take this problem: count the nodes whose value equals the sum of all their descendants. The direct approach calls a `sum` helper at every node:
 
 ```java
-static int countNaive(TreeNode node) {
-    if (node == null) return 0;
-    int self = node.val == sum(node.left) + sum(node.right) ? 1 : 0;
-    return self + countNaive(node.left) + countNaive(node.right);
+// @fold imports and class
+import java.util.*;
+
+public class CountNaive {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
+    }
+    static int sum(TreeNode n) {
+        return n == null ? 0 : n.val + sum(n.left) + sum(n.right);
+    }
+// @endfold
+    static int countNaive(TreeNode node) {
+        if (node == null) return 0;
+        int self = node.val == sum(node.left) + sum(node.right) ? 1 : 0;
+        return self + countNaive(node.left) + countNaive(node.right);
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        TreeNode root = new TreeNode(10, new TreeNode(3, new TreeNode(2), new TreeNode(1)), new TreeNode(5));
+        System.out.println("nodes equal to descendant sum: " + countNaive(root));
+    }
 }
+// @endfold
 ```
 
 It is correct, but each `sum` call walks the whole subtree, so every node is summed once for each of its ancestors. On a degenerate tree of `n` nodes, the node at depth `d` is summed by `d` ancestors, for a total of `0 + 1 + … + (n - 1) = n(n - 1) / 2` visits — O(n²). On a balanced tree each node has about `log₂ n` ancestors, giving O(n log n). Either way, the same subtree sums are computed over and over.
@@ -437,28 +482,48 @@ The reversal trick for postorder uses O(n) extra space for the output list, whic
 Every method so far uses O(h) memory for a stack. **Morris traversal** visits a tree in inorder using O(1) extra space by temporarily rewiring the tree. The stack exists to answer one question: "after I finish this left subtree, where do I go back to?" Morris answers it by making the last node of the left subtree — the current node's **inorder predecessor**, the rightmost node in its left subtree — point back to the current node through its unused `right` reference. That temporary link is called a **thread**.
 
 ```java
-static List<Integer> morrisInorder(TreeNode root) {
-    List<Integer> out = new ArrayList<>();
-    TreeNode cur = root;
-    while (cur != null) {
-        if (cur.left == null) {
-            out.add(cur.val);                      // nothing on the left: visit
-            cur = cur.right;                       // (may follow a thread back up)
-        } else {
-            TreeNode pred = cur.left;              // find the inorder predecessor
-            while (pred.right != null && pred.right != cur) pred = pred.right;
-            if (pred.right == null) {
-                pred.right = cur;                  // first arrival: lay the thread
-                cur = cur.left;
-            } else {
-                pred.right = null;                 // second arrival: remove it
-                out.add(cur.val);                  // left subtree done: visit
-                cur = cur.right;
-            }
+// @fold imports and class
+import java.util.*;
+
+public class MorrisInorder {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
         }
     }
-    return out;
+// @endfold
+    static List<Integer> morrisInorder(TreeNode root) {
+        List<Integer> out = new ArrayList<>();
+        TreeNode cur = root;
+        while (cur != null) {
+            if (cur.left == null) {
+                out.add(cur.val);                      // nothing on the left: visit
+                cur = cur.right;                       // (may follow a thread back up)
+            } else {
+                TreeNode pred = cur.left;              // find the inorder predecessor
+                while (pred.right != null && pred.right != cur) pred = pred.right;
+                if (pred.right == null) {
+                    pred.right = cur;                  // first arrival: lay the thread
+                    cur = cur.left;
+                } else {
+                    pred.right = null;                 // second arrival: remove it
+                    out.add(cur.val);                  // left subtree done: visit
+                    cur = cur.right;
+                }
+            }
+        }
+        return out;
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        System.out.println(morrisInorder(new TreeNode(3, new TreeNode(5, new TreeNode(6), new TreeNode(2, new TreeNode(7), new TreeNode(4))), new TreeNode(1, new TreeNode(0), new TreeNode(8)))));
+    }
 }
+// @endfold
 ```
 
 On the example tree this returns `[4, 2, 5, 1, 3, 6]`, the same as before, and leaves the tree exactly as it found it. Each node with a left child is reached twice: once to lay its thread and once, via the thread, to remove it. Each predecessor search walks down a right spine, and every edge is walked by such searches at most twice in total, so the running time is still O(n). The price is that the tree is modified while the traversal runs, so it is unsafe if another thread reads the tree at the same time, and an exception mid-traversal leaves threads behind. Morris traversal is a favourite follow-up question rather than something you would normally ship.

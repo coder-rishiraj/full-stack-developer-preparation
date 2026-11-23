@@ -58,14 +58,62 @@ For each node of A, walk all of B looking for the same node. It is correct and u
 Walk A and add every node to a `HashSet`. Then walk B; the first node already in the set is the intersection, because B's nodes are visited in order and the shared part is a contiguous tail.
 
 ```java
-static ListNode withHashSet(ListNode headA, ListNode headB) {
-    Set<ListNode> inA = new HashSet<>();
-    for (ListNode n = headA; n != null; n = n.next) inA.add(n);
-    for (ListNode n = headB; n != null; n = n.next) {
-        if (inA.contains(n)) return n;                     // first B node that is also in A
+// @fold imports and class
+import java.util.*;
+
+public class IntersectSetDemo {
+// @endfold
+    // @fold list node and helpers
+    static class ListNode {
+        int val;
+        ListNode next;
+        ListNode(int val) { this.val = val; }
+        ListNode(int val, ListNode next) { this.val = val; this.next = next; }
     }
-    return null;
+
+    static ListNode build(int... values) {
+        ListNode dummy = new ListNode(0), t = dummy;
+        for (int v : values) { t.next = new ListNode(v); t = t.next; }
+        return dummy.next;
+    }
+
+    static ListNode cyclic(int pos, int... values) {   // last node links back to index pos
+        ListNode head = build(values), entry = null, t = head;
+        for (int i = 0; t.next != null; i++, t = t.next) if (i == pos) entry = t;
+        t.next = (pos == values.length - 1) ? t : entry;
+        return head;
+    }
+
+    static String show(ListNode head) {
+        StringBuilder sb = new StringBuilder("[");
+        for (ListNode c = head; c != null; c = c.next) sb.append(sb.length() > 1 ? ", " : "").append(c.val);
+        return sb.append("]").toString();
+    }
+
+    static ListNode[] shared() {   // A = 4,1,[8,4,5]  B = 5,6,1,[8,4,5]
+        ListNode common = build(8, 4, 5);
+        ListNode a = build(4, 1), b = build(5, 6, 1);
+        a.next.next = common;
+        b.next.next.next = common;
+        return new ListNode[]{a, b};
+    }
+    // @endfold
+    static ListNode withHashSet(ListNode headA, ListNode headB) {
+        Set<ListNode> inA = new HashSet<>();
+        for (ListNode n = headA; n != null; n = n.next) inA.add(n);
+        for (ListNode n = headB; n != null; n = n.next) {
+            if (inA.contains(n)) return n;                     // first B node that is also in A
+        }
+        return null;
+    }
+    // @fold print the result
+    public static void main(String[] args) {
+        ListNode[] ab = shared();
+        System.out.println(withHashSet(ab[0], ab[1]).val);
+        System.out.println(withHashSet(build(1, 2), build(1, 2)));
+    }
 }
+// @endfold
 ```
 
 The set holds node references; since `ListNode` does not override `equals`, `HashSet` compares by identity, which is exactly what we need. Time is **O(m + n)** on average and extra space is **O(m)**. It is the fastest solution to write correctly under pressure, and a reasonable first answer, but the follow-up will be "now in O(1) space".
@@ -77,17 +125,71 @@ The set holds node references; since `ListNode` does not override `equals`, `Has
 Because the shared tail is at the end and has some length `c`, the intersection node is exactly `c` nodes from the end of *both* lists. If A has unique prefix length `p` and B has `q`, then A's length is `p + c` and B's length is `q + c`, so the difference in lengths, `|m − n|`, equals the difference in prefix lengths, `|p − q|`. Skip that many nodes at the start of the longer list, and both pointers are now the same distance from the end — and therefore the same distance from the intersection. Walk them together; the first time they are equal, they are on the intersection node.
 
 ```java
-static ListNode byLengthAlignment(ListNode headA, ListNode headB) {
-    int lenA = length(headA), lenB = length(headB);
-    ListNode a = headA, b = headB;
-    for (; lenA > lenB; lenA--) a = a.next;                // skip the longer list's extra prefix
-    for (; lenB > lenA; lenB--) b = b.next;
-    while (a != b) {                                       // same distance to the end now
-        a = a.next;
-        b = b.next;
+// @fold imports and class
+import java.util.*;
+
+public class LengthAlignDemo {
+// @endfold
+    // @fold list node and helpers
+    static class ListNode {
+        int val;
+        ListNode next;
+        ListNode(int val) { this.val = val; }
+        ListNode(int val, ListNode next) { this.val = val; this.next = next; }
     }
-    return a;                                              // the shared node, or null
+
+    static ListNode build(int... values) {
+        ListNode dummy = new ListNode(0), t = dummy;
+        for (int v : values) { t.next = new ListNode(v); t = t.next; }
+        return dummy.next;
+    }
+
+    static ListNode cyclic(int pos, int... values) {   // last node links back to index pos
+        ListNode head = build(values), entry = null, t = head;
+        for (int i = 0; t.next != null; i++, t = t.next) if (i == pos) entry = t;
+        t.next = (pos == values.length - 1) ? t : entry;
+        return head;
+    }
+
+    static String show(ListNode head) {
+        StringBuilder sb = new StringBuilder("[");
+        for (ListNode c = head; c != null; c = c.next) sb.append(sb.length() > 1 ? ", " : "").append(c.val);
+        return sb.append("]").toString();
+    }
+
+    static ListNode[] shared() {   // A = 4,1,[8,4,5]  B = 5,6,1,[8,4,5]
+        ListNode common = build(8, 4, 5);
+        ListNode a = build(4, 1), b = build(5, 6, 1);
+        a.next.next = common;
+        b.next.next.next = common;
+        return new ListNode[]{a, b};
+    }
+
+    static int length(ListNode head) {
+        int n = 0;
+        for (ListNode c = head; c != null; c = c.next) n++;
+        return n;
+    }
+    // @endfold
+    static ListNode byLengthAlignment(ListNode headA, ListNode headB) {
+        int lenA = length(headA), lenB = length(headB);
+        ListNode a = headA, b = headB;
+        for (; lenA > lenB; lenA--) a = a.next;                // skip the longer list's extra prefix
+        for (; lenB > lenA; lenB--) b = b.next;
+        while (a != b) {                                       // same distance to the end now
+            a = a.next;
+            b = b.next;
+        }
+        return a;                                              // the shared node, or null
+    }
+    // @fold print the result
+    public static void main(String[] args) {
+        ListNode[] ab = shared();
+        System.out.println(byLengthAlignment(ab[0], ab[1]).val);
+        System.out.println(byLengthAlignment(build(1, 2), build(3)));
+    }
 }
+// @endfold
 ```
 
 ### Dry run
@@ -115,14 +217,62 @@ Time is **O(m + n)**: one pass to measure each list, then at most `min(m, n)` pa
 The alignment approach needs the lengths up front. The switching approach achieves the same alignment without measuring. Start `a` at A's head and `b` at B's head and advance both one step at a time. When `a` falls off the end of A, send it to the head of B; when `b` falls off the end of B, send it to the head of A. Stop when `a == b`.
 
 ```java
-static ListNode bySwitching(ListNode headA, ListNode headB) {
-    ListNode a = headA, b = headB;
-    while (a != b) {
-        a = (a == null) ? headB : a.next;                  // finished A? walk B next
-        b = (b == null) ? headA : b.next;                  // finished B? walk A next
+// @fold imports and class
+import java.util.*;
+
+public class SwitchingDemo {
+// @endfold
+    // @fold list node and helpers
+    static class ListNode {
+        int val;
+        ListNode next;
+        ListNode(int val) { this.val = val; }
+        ListNode(int val, ListNode next) { this.val = val; this.next = next; }
     }
-    return a;
+
+    static ListNode build(int... values) {
+        ListNode dummy = new ListNode(0), t = dummy;
+        for (int v : values) { t.next = new ListNode(v); t = t.next; }
+        return dummy.next;
+    }
+
+    static ListNode cyclic(int pos, int... values) {   // last node links back to index pos
+        ListNode head = build(values), entry = null, t = head;
+        for (int i = 0; t.next != null; i++, t = t.next) if (i == pos) entry = t;
+        t.next = (pos == values.length - 1) ? t : entry;
+        return head;
+    }
+
+    static String show(ListNode head) {
+        StringBuilder sb = new StringBuilder("[");
+        for (ListNode c = head; c != null; c = c.next) sb.append(sb.length() > 1 ? ", " : "").append(c.val);
+        return sb.append("]").toString();
+    }
+
+    static ListNode[] shared() {   // A = 4,1,[8,4,5]  B = 5,6,1,[8,4,5]
+        ListNode common = build(8, 4, 5);
+        ListNode a = build(4, 1), b = build(5, 6, 1);
+        a.next.next = common;
+        b.next.next.next = common;
+        return new ListNode[]{a, b};
+    }
+    // @endfold
+    static ListNode bySwitching(ListNode headA, ListNode headB) {
+        ListNode a = headA, b = headB;
+        while (a != b) {
+            a = (a == null) ? headB : a.next;                  // finished A? walk B next
+            b = (b == null) ? headA : b.next;                  // finished B? walk A next
+        }
+        return a;
+    }
+    // @fold print the result
+    public static void main(String[] args) {
+        ListNode[] ab = shared();
+        System.out.println(bySwitching(ab[0], ab[1]).val);
+        System.out.println(bySwitching(build(1, 2), build(3)));
+    }
 }
+// @endfold
 ```
 
 ### Why it works

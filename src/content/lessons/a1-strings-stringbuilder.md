@@ -129,10 +129,24 @@ Because strings are immutable, `String` can cache its hash code after the first 
 Consider building a string of `n` characters one at a time:
 
 ```java
-String s = "";
-for (int i = 0; i < n; i++) {
-    s += (char) ('a' + i % 26);      // looks like O(1) per step
+// @fold imports and class
+import java.util.*;
+
+public class ConcatLoop {
+    public static void main(String[] args) {
+// @endfold
+        // @fold sample data
+        int n = 30;
+        // @endfold
+        String s = "";
+        for (int i = 0; i < n; i++) {
+            s += (char) ('a' + i % 26);      // looks like O(1) per step
+        }
+        // @fold print the result
+        System.out.println(s);
+    }
 }
+// @endfold
 ```
 
 Since `s` cannot change, `s += c` means "allocate a new string of length `|s| + 1`, copy every character of the old `s` into it, add `c`, and point `s` at the new string". The old string becomes garbage. Count the characters copied:

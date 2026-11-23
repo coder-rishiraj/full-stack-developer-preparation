@@ -44,10 +44,19 @@ The box's shape is its type, and it is fixed when the box is created. An `int` b
 A **variable** is a named storage location with a type. Three operations are involved:
 
 ```java
-int quantity;          // declaration: name and type
-quantity = 5;          // assignment: store a value
-int price = 1_299;     // declaration with an initial value (initialisation)
-quantity = quantity + 1;
+// @fold class
+public class DeclareAssign {
+    public static void main(String[] args) {
+// @endfold
+        int quantity;          // declaration: name and type
+        quantity = 5;          // assignment: store a value
+        int price = 1_299;     // declaration with an initial value (initialisation)
+        quantity = quantity + 1;
+        // @fold print the result
+        System.out.println(quantity + " x " + price);
+    }
+}
+// @endfold
 ```
 
 The right-hand side of an assignment must have a type compatible with the variable. A variable can be reassigned as often as you like, unless it is declared **`final`**, which allows exactly one assignment:
@@ -263,9 +272,17 @@ Use `double` rather than `float` unless you have a specific reason (memory in ve
 A `char` holds one **UTF-16 code unit**: a 16-bit unsigned number that identifies a character. `'A'` is stored as 65. Because a `char` is a number underneath, you can do arithmetic on it, and the result is an `int`:
 
 ```java
-char c = 'A';
-System.out.println(c + 1);          // 66: char promoted to int
-System.out.println((char) (c + 1)); // B: cast back to char
+// @fold class
+public class CharPromotion {
+    public static void main(String[] args) {
+// @endfold
+        char c = 'A';
+        System.out.println(c + 1);          // 66: char promoted to int
+        System.out.println((char) (c + 1)); // B: cast back to char
+    // @fold close class
+    }
+}
+// @endfold
 ```
 
 Sixteen bits can only number 65,536 characters, and Unicode now defines far more. Characters outside the first 65,536 — many emoji, historic scripts, musical symbols — are stored as a **surrogate pair** of two `char`s. The musical G clef symbol, U+1D11E, is one character to a reader but two `char`s to Java: a `String` containing only it has `length()` 2 and `codePointCount(0, 2)` 1. Most business text never meets this, but code that reverses or truncates strings by `char` can split a pair and produce garbage. String handling is covered in [[c1-strings]].
@@ -291,8 +308,19 @@ This one difference — the variable holds a pointer to the data, not the data �
 Objects are usually created with `new`, which allocates memory on the heap, runs a constructor to initialise it and returns a reference to it:
 
 ```java
-StringBuilder builder = new StringBuilder("draft");
-int[] scores = new int[5];
+// @fold imports and class
+import java.util.Arrays;
+
+public class ReferenceTypes {
+    public static void main(String[] args) {
+// @endfold
+        StringBuilder builder = new StringBuilder("draft");
+        int[] scores = new int[5];
+        // @fold print the result
+        System.out.println(builder + " " + Arrays.toString(scores));
+    }
+}
+// @endfold
 ```
 
 Some types have shortcuts — string literals (`"Ada"`), array initialisers (`{1, 2, 3}`) and factory methods such as `List.of(...)` — but the result is the same: an object on the heap and a reference in the variable.
@@ -426,10 +454,19 @@ byte → short → int → long → float → double
 Any type on that chain converts automatically to any type to its right, and `char` converts to `int` and beyond. You need no cast:
 
 ```java
-int count = 42;
-long widened = count;          // 42
-double asDouble = count;       // 42.0
-int code = 'a';                // 97
+// @fold class
+public class Widening {
+    public static void main(String[] args) {
+// @endfold
+        int count = 42;
+        long widened = count;          // 42
+        double asDouble = count;       // 42.0
+        int code = 'a';                // 97
+        // @fold print the result
+        System.out.println(widened + " " + asDouble + " " + code);
+    }
+}
+// @endfold
 ```
 
 There is one subtlety. `long` to `float` or `double`, and `int` to `float`, are widening — the range always fits — but they can lose **precision**, because a `double` has only 53 bits for its digits while a `long` has 64:
@@ -597,7 +634,19 @@ public class Parse {
 The motivation is repetition. Java declarations often state the same type twice:
 
 ```java
-Map<String, List<Integer>> scoresByStudent = new HashMap<String, List<Integer>>();
+// @fold imports and class
+import java.util.*;
+
+public class VerboseGenerics {
+    public static void main(String[] args) {
+// @endfold
+        Map<String, List<Integer>> scoresByStudent = new HashMap<String, List<Integer>>();
+        // @fold print the result
+        scoresByStudent.put("Ana", List.of(90, 85));
+        System.out.println(scoresByStudent);
+    }
+}
+// @endfold
 ```
 
 The diamond operator `<>` (Java 7) removed the repetition on the right. `var` removes it on the left when the right-hand side already makes the type obvious:

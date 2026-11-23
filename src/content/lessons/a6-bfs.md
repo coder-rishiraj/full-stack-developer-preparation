@@ -38,12 +38,35 @@ Compare a stack, where the newest arrival is served first. Using a stack instead
 Suppose you need the nodes grouped by level. With only DFS in your toolbox, one approach is: compute the height `h`, then for each depth `d` from `0` to `h`, run a DFS that collects the nodes at depth `d`.
 
 ```java
-static void collectAtDepth(TreeNode node, int depth, int target, List<Integer> out) {
-    if (node == null || depth > target) return;
-    if (depth == target) { out.add(node.val); return; }
-    collectAtDepth(node.left, depth + 1, target, out);
-    collectAtDepth(node.right, depth + 1, target, out);
+// @fold imports and class
+import java.util.*;
+
+public class CollectAtDepth {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
+    }
+// @endfold
+    static void collectAtDepth(TreeNode node, int depth, int target, List<Integer> out) {
+        if (node == null || depth > target) return;
+        if (depth == target) { out.add(node.val); return; }
+        collectAtDepth(node.left, depth + 1, target, out);
+        collectAtDepth(node.right, depth + 1, target, out);
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        TreeNode root = new TreeNode(3, new TreeNode(5, new TreeNode(6), new TreeNode(2, new TreeNode(7), new TreeNode(4))), new TreeNode(1, new TreeNode(0), new TreeNode(8)));
+        List<Integer> out = new ArrayList<>();
+        collectAtDepth(root, 0, 2, out);
+        System.out.println("depth 2: " + out);
+    }
 }
+// @endfold
 ```
 
 This works, and on a balanced tree it is not terrible, because the DFS for depth `d` visits only the top `d` levels. On a skewed tree of `n` nodes, though, there are `n` levels and the DFS for level `d` walks `d + 1` nodes, for a total of about `n² / 2` visits — O(n²). The waste is that each pass rediscovers the same top of the tree.
@@ -152,16 +175,44 @@ The basic loop visits nodes in level order, but it does not tell you *where one 
 The standard technique is the **level-size snapshot**. At the start of each outer iteration, the queue contains exactly one complete level and nothing else. (It starts as `[root]`, a complete level; and processing a complete level removes all of it while adding exactly the next level.) So record `int size = queue.size()` and poll exactly `size` nodes. Those are the current level. Their children, added during the inner loop, form the next level and wait for the next outer iteration.
 
 ```java
-while (!queue.isEmpty()) {
-    int size = queue.size();               // snapshot: this many nodes form the level
-    for (int i = 0; i < size; i++) {
-        TreeNode node = queue.poll();
-        // process node; i == 0 is the leftmost, i == size - 1 the rightmost
-        if (node.left != null) queue.offer(node.left);
-        if (node.right != null) queue.offer(node.right);
+// @fold imports and class
+import java.util.*;
+
+public class LevelLoop {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
     }
-    // the level is complete here
+
+    public static void main(String[] args) {
+        Queue<TreeNode> queue = new ArrayDeque<>();
+        queue.offer(new TreeNode(3, new TreeNode(5, new TreeNode(6), new TreeNode(2, new TreeNode(7), new TreeNode(4))), new TreeNode(1, new TreeNode(0), new TreeNode(8))));
+        int level = 0;
+// @endfold
+        while (!queue.isEmpty()) {
+            int size = queue.size();               // snapshot: this many nodes form the level
+            for (int i = 0; i < size; i++) {
+                TreeNode node = queue.poll();
+                // process node; i == 0 is the leftmost, i == size - 1 the rightmost
+                // @fold print the node
+                System.out.print(node.val + " ");
+                // @endfold
+                if (node.left != null) queue.offer(node.left);
+                if (node.right != null) queue.offer(node.right);
+            }
+            // the level is complete here
+            // @fold print the level end
+            System.out.println("<- level " + level++);
+            // @endfold
+        }
+        // @fold close main
+    }
 }
+// @endfold
 ```
 
 The snapshot must be taken **before** the inner loop. Writing `for (int i = 0; i < queue.size(); i++)` re-reads the size on each iteration while children are being added, so the loop runs past the end of the level and mixes levels together.
@@ -260,22 +311,46 @@ All the variants rest on two facts. First, a queue visits nodes in order of dept
 ### The standard version
 
 ```java
-List<List<Integer>> levels = new ArrayList<>();
-if (root == null) return levels;                 // empty tree: [] (not null)
-Queue<TreeNode> queue = new ArrayDeque<>();
-queue.offer(root);
-while (!queue.isEmpty()) {
-    int size = queue.size();
-    List<Integer> row = new ArrayList<>(size);
-    for (int i = 0; i < size; i++) {
-        TreeNode node = queue.poll();
-        row.add(node.val);
-        if (node.left != null) queue.offer(node.left);
-        if (node.right != null) queue.offer(node.right);
+// @fold imports and class
+import java.util.*;
+
+public class LevelOrderBody {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
     }
-    levels.add(row);
+
+    static List<List<Integer>> levelOrder(TreeNode root) {
+// @endfold
+        List<List<Integer>> levels = new ArrayList<>();
+        if (root == null) return levels;                 // empty tree: [] (not null)
+        Queue<TreeNode> queue = new ArrayDeque<>();
+        queue.offer(root);
+        while (!queue.isEmpty()) {
+            int size = queue.size();
+            List<Integer> row = new ArrayList<>(size);
+            for (int i = 0; i < size; i++) {
+                TreeNode node = queue.poll();
+                row.add(node.val);
+                if (node.left != null) queue.offer(node.left);
+                if (node.right != null) queue.offer(node.right);
+            }
+            levels.add(row);
+        }
+        return levels;
+        // @fold main with sample tree
+    }
+
+    public static void main(String[] args) {
+        System.out.println(levelOrder(new TreeNode(3, new TreeNode(5, new TreeNode(6), new TreeNode(2, new TreeNode(7), new TreeNode(4))), new TreeNode(1, new TreeNode(0), new TreeNode(8)))));
+        System.out.println(levelOrder(null));
+    }
 }
-return levels;
+// @endfold
 ```
 
 ### Variants by output shape

@@ -166,16 +166,27 @@ On the first day `p - minSoFar` is `7 - Integer.MAX_VALUE`, a large negative num
 The mirror image is a **suffix** aggregate. **Replace Elements with Greatest Element on Right Side** asks to replace every element with the maximum of the elements after it, and the last element with `-1`. Scanning from the right with a running maximum does it in one pass:
 
 ```java
-static int[] replaceWithGreatestOnRight(int[] a) {
-    int maxRight = -1;                      // the problem's value for "nothing to the right"
-    for (int i = a.length - 1; i >= 0; i--) {
-        int current = a[i];
-        a[i] = maxRight;                    // everything strictly to the right of i
-        maxRight = Math.max(maxRight, current);
+// @fold imports and class
+import java.util.*;
+
+public class GreatestOnRight {
+// @endfold
+    static int[] replaceWithGreatestOnRight(int[] a) {
+        int maxRight = -1;                      // the problem's value for "nothing to the right"
+        for (int i = a.length - 1; i >= 0; i--) {
+            int current = a[i];
+            a[i] = maxRight;                    // everything strictly to the right of i
+            maxRight = Math.max(maxRight, current);
+        }
+        return a;
     }
-    return a;
+    // [17, 18, 5, 4, 6, 1] -> [18, 6, 6, 6, 1, -1]
+    // @fold main method
+    public static void main(String[] args) {
+        System.out.println(Arrays.toString(replaceWithGreatestOnRight(new int[]{17, 18, 5, 4, 6, 1})));
+    }
 }
-// [17, 18, 5, 4, 6, 1] -> [18, 6, 6, 6, 1, -1]
+// @endfold
 ```
 
 The temporary `current` is needed because `a[i]` is overwritten before it is folded into the running maximum.

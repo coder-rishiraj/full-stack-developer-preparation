@@ -370,13 +370,26 @@ Why round up? Suppose `lo = 4` and `hi = 5`. A rounded-down midpoint is `4`. If 
 A third style you will meet often uses a closed range and a separate answer variable:
 
 ```java
-int lo = 0, hi = a.length - 1, ans = a.length;
-while (lo <= hi) {
-    int mid = lo + (hi - lo) / 2;
-    if (a[mid] >= x) { ans = mid; hi = mid - 1; }   // record the candidate, look left
-    else lo = mid + 1;
+// @fold imports and class
+public class LowerBoundLoop {
+    static int lowerBound(int[] a, int x) {
+// @endfold
+        int lo = 0, hi = a.length - 1, ans = a.length;
+        while (lo <= hi) {
+            int mid = lo + (hi - lo) / 2;
+            if (a[mid] >= x) { ans = mid; hi = mid - 1; }   // record the candidate, look left
+            else lo = mid + 1;
+        }
+        return ans;                                          // same result as lowerBound
+    // @fold main method
+    }
+
+    public static void main(String[] args) {
+        int[] a = {1, 3, 3, 5, 8};
+        for (int x : new int[]{0, 3, 4, 9}) System.out.println("x = " + x + " -> " + lowerBound(a, x));
+    }
 }
-return ans;                                          // same result as lowerBound
+// @endfold
 ```
 
 It is equally correct and avoids thinking about rounding, because both updates skip past `mid`. The price is an extra variable whose meaning ("best answer seen so far") you have to keep straight. Pick one style, learn to derive it, and use it consistently; mixing them inside one function is where bugs come from.

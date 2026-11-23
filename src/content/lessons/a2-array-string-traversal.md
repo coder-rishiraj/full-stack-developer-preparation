@@ -43,10 +43,24 @@ A Java `String` is backed by an array too (since Java 9 it is a `byte[]`, using 
 Immutability has a cost that catches many people out:
 
 ```java
-String result = "";
-for (int i = 0; i < n; i++) {
-    result += "x";          // creates a brand-new String every iteration
+// @fold imports and class
+import java.util.*;
+
+public class ConcatResult {
+    public static void main(String[] args) {
+// @endfold
+        // @fold sample data
+        int n = 10;
+        // @endfold
+        String result = "";
+        for (int i = 0; i < n; i++) {
+            result += "x";          // creates a brand-new String every iteration
+        }
+        // @fold print the result
+        System.out.println(result);
+    }
 }
+// @endfold
 ```
 
 Each `+=` allocates a new string and copies all the existing characters into it. The copies have lengths 1, 2, 3, …, n, which add up to about n²/2 character copies — **O(n²)** for what looks like a linear loop. A `StringBuilder` keeps an internal resizable buffer; appending writes into spare capacity and only occasionally doubles the buffer, so `n` appends cost O(n) in total. Use `StringBuilder` whenever you build a string in a loop.
@@ -251,13 +265,26 @@ Because the array is sorted, if `a[read]` equals the element two places back in 
 Reversing a range in place uses two indices that start at its ends and move inward, swapping as they go. When they meet or cross, every element has been swapped with its mirror partner.
 
 ```java
-static void reverse(int[] a, int lo, int hi) {   // reverses a[lo..hi], inclusive
-    while (lo < hi) {
-        int t = a[lo];
-        a[lo++] = a[hi];
-        a[hi--] = t;
+// @fold imports and class
+import java.util.*;
+
+public class ReverseRange {
+// @endfold
+    static void reverse(int[] a, int lo, int hi) {   // reverses a[lo..hi], inclusive
+        while (lo < hi) {
+            int t = a[lo];
+            a[lo++] = a[hi];
+            a[hi--] = t;
+        }
+    }
+    // @fold main method
+    public static void main(String[] args) {
+        int[] a = {1, 2, 3, 4, 5, 6};
+        reverse(a, 1, 4);
+        System.out.println(Arrays.toString(a));
     }
 }
+// @endfold
 ```
 
 The loop runs about `(hi - lo + 1) / 2` times. The condition is `lo < hi`, not `lo <= hi`: when they are equal, the middle element would be swapped with itself, which is harmless but pointless.
@@ -276,14 +303,35 @@ The reversal trick achieves O(n) time and O(1) space. Look at the target: the la
 | Reverse the remaining 4 | `[5, 6, 7, 1, 2, 3, 4]` |
 
 ```java
-static void rotate(int[] a, int k) {
-    int n = a.length;
-    if (n == 0) return;
-    k %= n;                    // rotating by n is the same as not rotating at all
-    reverse(a, 0, n - 1);
-    reverse(a, 0, k - 1);
-    reverse(a, k, n - 1);
+// @fold imports and class
+import java.util.*;
+
+public class RotateArray {
+// @endfold
+    static void rotate(int[] a, int k) {
+        int n = a.length;
+        if (n == 0) return;
+        k %= n;                    // rotating by n is the same as not rotating at all
+        reverse(a, 0, n - 1);
+        reverse(a, 0, k - 1);
+        reverse(a, k, n - 1);
+    }
+    // @fold helper method and main
+    static void reverse(int[] a, int lo, int hi) {   // reverses a[lo..hi], inclusive
+        while (lo < hi) {
+            int t = a[lo];
+            a[lo++] = a[hi];
+            a[hi--] = t;
+        }
+    }
+
+    public static void main(String[] args) {
+        int[] a = {1, 2, 3, 4, 5, 6, 7};
+        rotate(a, 3);
+        System.out.println(Arrays.toString(a));
+    }
 }
+// @endfold
 ```
 
 `k %= n` is essential. Without it, `k = 10` on a 7-element array would call `reverse(a, 0, 9)` and read past the end. With `k = 0` the middle call is `reverse(a, 0, -1)`, whose loop never runs — correct.

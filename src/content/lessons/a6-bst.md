@@ -66,13 +66,36 @@ The converse is also true: if inorder traversal of a binary tree with distinct k
 Searching only ever moves down, choosing one child at each step, so it needs no recursion or stack:
 
 ```java
-static TreeNode search(TreeNode root, int key) {
-    TreeNode cur = root;
-    while (cur != null && cur.val != key) {
-        cur = key < cur.val ? cur.left : cur.right;   // discard the other subtree
+// @fold imports and class
+import java.util.*;
+
+public class BstSearch {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
     }
-    return cur;                                        // the node, or null if absent
+// @endfold
+    static TreeNode search(TreeNode root, int key) {
+        TreeNode cur = root;
+        while (cur != null && cur.val != key) {
+            cur = key < cur.val ? cur.left : cur.right;   // discard the other subtree
+        }
+        return cur;                                        // the node, or null if absent
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        TreeNode root = new TreeNode(8, new TreeNode(3, new TreeNode(1), new TreeNode(6)), new TreeNode(10, null, new TreeNode(14)));
+        TreeNode hit = search(root, 6);
+        System.out.println("search 6: " + (hit == null ? "null" : hit.val));
+        System.out.println("search 7: " + search(root, 7));
+    }
 }
+// @endfold
 ```
 
 Each iteration moves one level deeper, so the loop runs at most `h + 1` times, where `h` is the tree's height. Search is **O(h)** time and O(1) space. Whether that is fast depends entirely on `h`, which is the subject of the balance section below.
@@ -84,14 +107,42 @@ A new key belongs exactly where an unsuccessful search for it ends. Search for t
 The recursive form is compact because it returns the (possibly new) root of each subtree, and the parent re-attaches whatever it gets back:
 
 ```java
-static TreeNode insert(TreeNode node, int key) {
-    if (node == null) return new TreeNode(key);          // the empty spot: put it here
-    if (key < node.val) node.left = insert(node.left, key);
-    else if (key > node.val) node.right = insert(node.right, key);
-    // key == node.val: already present, nothing to do
-    return node;
+// @fold imports and class
+import java.util.*;
+
+public class BstInsert {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
+    }
+    static void inorder(TreeNode n, List<Integer> out) {
+        if (n == null) return;
+        inorder(n.left, out); out.add(n.val); inorder(n.right, out);
+    }
+// @endfold
+    static TreeNode insert(TreeNode node, int key) {
+        if (node == null) return new TreeNode(key);          // the empty spot: put it here
+        if (key < node.val) node.left = insert(node.left, key);
+        else if (key > node.val) node.right = insert(node.right, key);
+        // key == node.val: already present, nothing to do
+        return node;
+    }
+    // usage: root = insert(root, key);
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        TreeNode root = null;
+        for (int key : new int[] {8, 3, 10, 1, 6, 14, 6}) root = insert(root, key);
+        List<Integer> out = new ArrayList<>();
+        inorder(root, out);
+        System.out.println("inorder: " + out);
+    }
 }
-// usage: root = insert(root, key);
+// @endfold
 ```
 
 Insertion is O(h) time. The recursive version uses O(h) stack space; an iterative version that tracks the parent uses O(1).

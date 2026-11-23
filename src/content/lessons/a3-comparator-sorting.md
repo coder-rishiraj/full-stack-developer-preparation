@@ -139,11 +139,30 @@ Useful pieces of the API:
 The hand-written equivalent of a two-key comparator is a chain of comparisons on each key in turn:
 
 ```java
-(p, q) -> {
-    int c = p.city().compareTo(q.city());
-    if (c != 0) return c;                       // the primary key decides
-    return Integer.compare(q.age(), p.age());   // swapped arguments: descending
+// @fold imports and class
+import java.util.*;
+
+public class ManualComparator {
+    record Person(String name, String city, int age) {}
+
+    public static void main(String[] args) {
+        Comparator<Person> cmp =
+// @endfold
+        (p, q) -> {
+            int c = p.city().compareTo(q.city());
+            if (c != 0) return c;                       // the primary key decides
+            return Integer.compare(q.age(), p.age());   // swapped arguments: descending
+        }
+        // @fold sort sample data and print
+        ;
+        List<Person> people = new ArrayList<>(List.of(
+            new Person("Asha", "Pune", 31), new Person("Ravi", "Delhi", 40),
+            new Person("Meera", "Pune", 25), new Person("Kiran", "Delhi", 22)));
+        people.sort(cmp);
+        for (Person p : people) System.out.println(p.city() + " " + p.age() + " " + p.name());
+    }
 }
+// @endfold
 ```
 
 Swapping the arguments (`compare(q, p)`) is the idiomatic way to reverse one key by hand. Negating the result (`-Integer.compare(...)`) also works, but negating a raw `compareTo` result is fragile in general: if a comparator ever returned `Integer.MIN_VALUE`, its negation would still be negative.

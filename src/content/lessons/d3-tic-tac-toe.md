@@ -467,26 +467,43 @@ The demo already supports any `n`: `new Game(4, x, o)` plays four in a row on a 
 Games like Gomoku need five in a row on a 15×15 board. A row is no longer "the whole row", so line counters do not apply. Return to the last-move insight: from the new mark, count matching marks in both directions along each of the four axes.
 
 ```java
-/** Did the mark just placed at (r, c) complete k in a row in any direction? */
-static boolean completesRun(Mark[][] cells, int r, int c, int k) {
-    int[][] directions = {{0, 1}, {1, 0}, {1, 1}, {1, -1}};   // -, |, \, /
-    for (int[] d : directions) {
-        int count = 1 + run(cells, r, c, d[0], d[1]) + run(cells, r, c, -d[0], -d[1]);
-        if (count >= k) return true;
-    }
-    return false;
-}
+// @fold class and mark type
+public class RunCheck {
+    enum Mark { X, O }
 
-/** Counts consecutive cells with the same mark as (r, c), stepping by (dr, dc). */
-static int run(Mark[][] cells, int r, int c, int dr, int dc) {
-    Mark me = cells[r][c];
-    int count = 0;
-    for (r += dr, c += dc; r >= 0 && r < cells.length && c >= 0 && c < cells[r].length
-            && cells[r][c] == me; r += dr, c += dc) {
-        count++;
+// @endfold
+    /** Did the mark just placed at (r, c) complete k in a row in any direction? */
+    static boolean completesRun(Mark[][] cells, int r, int c, int k) {
+        int[][] directions = {{0, 1}, {1, 0}, {1, 1}, {1, -1}};   // -, |, \, /
+        for (int[] d : directions) {
+            int count = 1 + run(cells, r, c, d[0], d[1]) + run(cells, r, c, -d[0], -d[1]);
+            if (count >= k) return true;
+        }
+        return false;
     }
-    return count;
+
+    /** Counts consecutive cells with the same mark as (r, c), stepping by (dr, dc). */
+    static int run(Mark[][] cells, int r, int c, int dr, int dc) {
+        Mark me = cells[r][c];
+        int count = 0;
+        for (r += dr, c += dc; r >= 0 && r < cells.length && c >= 0 && c < cells[r].length
+                && cells[r][c] == me; r += dr, c += dc) {
+            count++;
+        }
+        return count;
+    }
+    // @fold main method
+    public static void main(String[] args) {
+        Mark[][] cells = new Mark[3][3];
+        cells[0][2] = Mark.X;
+        cells[1][1] = Mark.X;
+        cells[2][0] = Mark.X;
+        cells[0][0] = Mark.O;
+        System.out.println(completesRun(cells, 1, 1, 3));
+        System.out.println(completesRun(cells, 0, 0, 3));
+    }
 }
+// @endfold
 ```
 
 Each direction stops at the first non-matching cell, so the work is O(k) per move. The 1 in `1 + run(...) + run(...)` counts the new mark itself. In the design, this would replace the counters inside `Board`, perhaps as a `WinRule` strategy that the board is constructed with — a three-in-a-row rule for tic-tac-toe and a five-in-a-row rule for Gomoku.

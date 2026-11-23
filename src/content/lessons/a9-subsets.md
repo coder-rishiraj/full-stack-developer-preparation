@@ -290,12 +290,30 @@ The condition is `j > start`, not `j > 0`, and the difference is the heart of th
 The include/exclude version needs a different form of the same rule. When you *exclude* a value, you must exclude every copy of it, otherwise "exclude the first 2, include the second" duplicates "include the first 2, exclude the second":
 
 ```java
-path.add(nums[i]);                               // include nums[i]
-build(nums, i + 1, path, out);
-path.remove(path.size() - 1);
-int next = i + 1;                                // exclude nums[i] and all its copies
-while (next < nums.length && nums[next] == nums[i]) next++;
-build(nums, next, path, out);
+// @fold imports and class
+import java.util.*;
+
+public class SubsetsDupBuild {
+    static void build(int[] nums, int i, List<Integer> path, List<List<Integer>> out) {
+        if (i == nums.length) { out.add(new ArrayList<>(path)); return; }
+// @endfold
+        path.add(nums[i]);                               // include nums[i]
+        build(nums, i + 1, path, out);
+        path.remove(path.size() - 1);
+        int next = i + 1;                                // exclude nums[i] and all its copies
+        while (next < nums.length && nums[next] == nums[i]) next++;
+        build(nums, next, path, out);
+        // @fold print the result
+    }
+
+    public static void main(String[] args) {
+        int[] nums = {1, 2, 2};   // sorted, so copies sit together
+        List<List<Integer>> out = new ArrayList<>();
+        build(nums, 0, new ArrayList<>(), out);
+        System.out.println(out);
+    }
+}
+// @endfold
 ```
 
 Both versions generate only distinct subsets, so their running time stays proportional to the size of the deduplicated output.

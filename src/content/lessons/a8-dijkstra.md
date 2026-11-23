@@ -48,9 +48,24 @@ Let the graph have `V` vertices and `E` edges, each edge `u → v` with weight `
 Every shortest-path algorithm in this lesson is built on one operation. Keep an array `dist[]`, with `dist[s] = 0` and every other entry at infinity. To **relax** the edge `u → v` means: if going to `u` and then along the edge is cheaper than the best route to `v` known so far, take it.
 
 ```java
-if (dist[u] + w < dist[v]) {
-    dist[v] = dist[u] + w;      // found a shorter route to v, through u
+// @fold imports and class
+import java.util.*;
+
+public class RelaxDemo {
+    public static void main(String[] args) {
+// @endfold
+        // @fold sample data
+        int[] dist = {0, 4, 9};
+        int u = 1, v = 2, w = 3;
+        // @endfold
+        if (dist[u] + w < dist[v]) {
+            dist[v] = dist[u] + w;      // found a shorter route to v, through u
+        }
+        // @fold print the result
+        System.out.println(Arrays.toString(dist));   // [0, 4, 7]
+    }
 }
+// @endfold
 ```
 
 Relaxation preserves an important property: `dist[v]` is always the length of *some* real path to `v` (or infinity), so it never drops below the true distance. Algorithms differ only in **which edges they relax, and in what order**. Bellman-Ford relaxes every edge `V − 1` times. Dijkstra relaxes each vertex's edges exactly once, in a carefully chosen order, and that order is the whole idea.
@@ -251,10 +266,20 @@ public class DijkstraSet {
 **The tie-breaker in the comparator.** A `TreeSet` treats two elements whose comparator returns 0 as duplicates and keeps only one. With a comparator on distance alone, two different vertices at the same distance collide:
 
 ```java
-TreeSet<long[]> s = new TreeSet<>((x, y) -> Long.compare(x[0], y[0]));
-s.add(new long[]{5, 1});
-s.add(new long[]{5, 2});
-System.out.println("distance-only comparator keeps " + s.size() + " of 2 entries");
+// @fold imports and class
+import java.util.*;
+
+public class TreeSetTieDemo {
+    public static void main(String[] args) {
+// @endfold
+        TreeSet<long[]> s = new TreeSet<>((x, y) -> Long.compare(x[0], y[0]));
+        s.add(new long[]{5, 1});
+        s.add(new long[]{5, 2});
+        System.out.println("distance-only comparator keeps " + s.size() + " of 2 entries");
+    // @fold close class
+    }
+}
+// @endfold
 ```
 
 ```output

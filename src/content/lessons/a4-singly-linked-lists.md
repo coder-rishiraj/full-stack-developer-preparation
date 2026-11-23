@@ -44,6 +44,16 @@ class ListNode {
     ListNode(int val) { this.val = val; }
     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
 }
+// @fold demo main
+
+public class ListNodeDemo {
+    public static void main(String[] args) {
+        ListNode head = new ListNode(1, new ListNode(2, new ListNode(3)));   // 1 -> 2 -> 3
+        for (ListNode cur = head; cur != null; cur = cur.next)
+            System.out.print(cur.val + (cur.next != null ? " -> " : "\n"));
+    }
+}
+// @endfold
 ```
 
 The list itself is represented by a single reference to its first node, conventionally called **`head`**. The last node is the **tail**; its `next` is `null`, which is how code knows the list has ended. An empty list is `head == null`. This is the representation coding interviews use (LeetCode's `ListNode` is identical), so it is the one we use throughout the module.
@@ -69,9 +79,52 @@ Each node is a full Java object. On a typical 64-bit HotSpot JVM with compressed
 Every operation that needs to look at the elements walks the list with a cursor that starts at `head` and follows `next` until it falls off the end:
 
 ```java
-for (ListNode cur = head; cur != null; cur = cur.next) {
-    // use cur.val
+// @fold imports and class
+import java.util.*;
+
+public class TraverseDemo {
+// @endfold
+    // @fold list node and helpers
+    static class ListNode {
+        int val;
+        ListNode next;
+        ListNode(int val) { this.val = val; }
+        ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+    }
+
+    static ListNode build(int... values) {
+        ListNode dummy = new ListNode(0), t = dummy;
+        for (int v : values) { t.next = new ListNode(v); t = t.next; }
+        return dummy.next;
+    }
+
+    static ListNode cyclic(int pos, int... values) {   // last node links back to index pos
+        ListNode head = build(values), entry = null, t = head;
+        for (int i = 0; t.next != null; i++, t = t.next) if (i == pos) entry = t;
+        t.next = (pos == values.length - 1) ? t : entry;
+        return head;
+    }
+
+    static String show(ListNode head) {
+        StringBuilder sb = new StringBuilder("[");
+        for (ListNode c = head; c != null; c = c.next) sb.append(sb.length() > 1 ? ", " : "").append(c.val);
+        return sb.append("]").toString();
+    }
+
+    public static void main(String[] args) {
+        ListNode head = build(1, 2, 3);
+        // @endfold
+        for (ListNode cur = head; cur != null; cur = cur.next) {
+            // use cur.val
+            // @fold print the value
+            System.out.println(cur.val);
+            // @endfold
+        }
+        // @fold print the result
+        System.out.println("done");
+    }
 }
+// @endfold
 ```
 
 The loop condition is `cur != null`, not `cur.next != null`. With `cur.next != null` the loop stops *on* the last node without processing it, and it crashes with `NullPointerException` when the list is empty, because `cur` is `null` before the first check. Some algorithms do want to stop on the last node — appending at the tail, for instance — and those use `cur.next != null` deliberately, after checking that `head` is not `null`.
@@ -83,15 +136,97 @@ Counting the length and finding the node at an index are both traversals, and bo
 **At the head** is O(1): create a node whose `next` is the current head, and make it the new head.
 
 ```java
-head = new ListNode(val, head);
+// @fold imports and class
+import java.util.*;
+
+public class PrependDemo {
+// @endfold
+    // @fold list node and helpers
+    static class ListNode {
+        int val;
+        ListNode next;
+        ListNode(int val) { this.val = val; }
+        ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+    }
+
+    static ListNode build(int... values) {
+        ListNode dummy = new ListNode(0), t = dummy;
+        for (int v : values) { t.next = new ListNode(v); t = t.next; }
+        return dummy.next;
+    }
+
+    static ListNode cyclic(int pos, int... values) {   // last node links back to index pos
+        ListNode head = build(values), entry = null, t = head;
+        for (int i = 0; t.next != null; i++, t = t.next) if (i == pos) entry = t;
+        t.next = (pos == values.length - 1) ? t : entry;
+        return head;
+    }
+
+    static String show(ListNode head) {
+        StringBuilder sb = new StringBuilder("[");
+        for (ListNode c = head; c != null; c = c.next) sb.append(sb.length() > 1 ? ", " : "").append(c.val);
+        return sb.append("]").toString();
+    }
+
+    public static void main(String[] args) {
+        ListNode head = build(2, 3);
+        int val = 1;
+        // @endfold
+        head = new ListNode(val, head);
+        // @fold print the result
+        System.out.println(show(head));
+    }
+}
+// @endfold
 ```
 
 **After a node you hold** is also O(1). Suppose `node` holds `2` in `1 → 2 → 3` and we want `1 → 2 → 5 → 3`. Two references must change, and the **order matters**:
 
 ```java
-ListNode fresh = new ListNode(5);
-fresh.next = node.next;   // 1. the new node points at 3
-node.next = fresh;        // 2. then 2 points at the new node
+// @fold imports and class
+import java.util.*;
+
+public class InsertAfterDemo {
+// @endfold
+    // @fold list node and helpers
+    static class ListNode {
+        int val;
+        ListNode next;
+        ListNode(int val) { this.val = val; }
+        ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+    }
+
+    static ListNode build(int... values) {
+        ListNode dummy = new ListNode(0), t = dummy;
+        for (int v : values) { t.next = new ListNode(v); t = t.next; }
+        return dummy.next;
+    }
+
+    static ListNode cyclic(int pos, int... values) {   // last node links back to index pos
+        ListNode head = build(values), entry = null, t = head;
+        for (int i = 0; t.next != null; i++, t = t.next) if (i == pos) entry = t;
+        t.next = (pos == values.length - 1) ? t : entry;
+        return head;
+    }
+
+    static String show(ListNode head) {
+        StringBuilder sb = new StringBuilder("[");
+        for (ListNode c = head; c != null; c = c.next) sb.append(sb.length() > 1 ? ", " : "").append(c.val);
+        return sb.append("]").toString();
+    }
+
+    public static void main(String[] args) {
+        ListNode head = build(1, 2, 3, 4);
+        ListNode node = head.next;   // the node holding 2
+        // @endfold
+        ListNode fresh = new ListNode(5);
+        fresh.next = node.next;   // 1. the new node points at 3
+        node.next = fresh;        // 2. then 2 points at the new node
+        // @fold print the result
+        System.out.println(show(head));
+    }
+}
+// @endfold
 ```
 
 If you swap the two lines, `node.next = fresh` runs first and the only reference to `3` is overwritten. The next line then sets `fresh.next = node.next`, which is `fresh` itself — the new node points at itself, and the rest of the list is gone. This is the save-before-you-rewire rule in its simplest form: **link the new node to the rest of the list before you link the list to the new node**.
@@ -111,16 +246,59 @@ Deleting the **head** is different: it has no predecessor, so instead you move t
 A **dummy node** (also called a **sentinel**) is an extra node placed in front of the real head. It holds no meaningful value; its only job is to guarantee that *every real node has a predecessor*. With that guarantee, "delete the head" becomes the same operation as "delete any other node", and "insert before the head" is the same as "insert after a node".
 
 ```java
-ListNode dummy = new ListNode(0, head);   // dummy.next is the real head
-ListNode prev = dummy;
-while (prev.next != null) {
-    if (prev.next.val == target) {
-        prev.next = prev.next.next;       // skip it; prev stays where it is
-    } else {
-        prev = prev.next;
+// @fold imports and class
+import java.util.*;
+
+public class RemoveValuesDemo {
+// @endfold
+    // @fold list node and helpers
+    static class ListNode {
+        int val;
+        ListNode next;
+        ListNode(int val) { this.val = val; }
+        ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+    }
+
+    static ListNode build(int... values) {
+        ListNode dummy = new ListNode(0), t = dummy;
+        for (int v : values) { t.next = new ListNode(v); t = t.next; }
+        return dummy.next;
+    }
+
+    static ListNode cyclic(int pos, int... values) {   // last node links back to index pos
+        ListNode head = build(values), entry = null, t = head;
+        for (int i = 0; t.next != null; i++, t = t.next) if (i == pos) entry = t;
+        t.next = (pos == values.length - 1) ? t : entry;
+        return head;
+    }
+
+    static String show(ListNode head) {
+        StringBuilder sb = new StringBuilder("[");
+        for (ListNode c = head; c != null; c = c.next) sb.append(sb.length() > 1 ? ", " : "").append(c.val);
+        return sb.append("]").toString();
+    }
+    // @endfold
+    // @fold method header
+    static ListNode removeAll(ListNode head, int target) {
+    // @endfold
+        ListNode dummy = new ListNode(0, head);   // dummy.next is the real head
+        ListNode prev = dummy;
+        while (prev.next != null) {
+            if (prev.next.val == target) {
+                prev.next = prev.next.next;       // skip it; prev stays where it is
+            } else {
+                prev = prev.next;
+            }
+        }
+        return dummy.next;                        // the head may have changed
+    // @fold print the result
+    }
+
+    public static void main(String[] args) {
+        System.out.println(show(removeAll(build(7, 1, 7, 2, 7), 7)));
     }
 }
-return dummy.next;                        // the head may have changed
+// @endfold
 ```
 
 Two details in this loop are easy to miss. First, the cursor is `prev`, and the code inspects `prev.next` — you always stand on the node *before* the one you might remove, because that is the node whose reference has to change. Second, after a deletion `prev` does not advance. The node that slid into `prev.next` has not been examined yet, and it might also need deleting. Advancing anyway is a classic bug that leaves the second of two adjacent matches in the list.
@@ -252,10 +430,50 @@ Steps 1 and 2 are the case that breaks code without a dummy: the head is deleted
 A well-known interview question gives you only a reference to a node in the middle of a list — not the head — and asks you to delete it. You cannot reach the predecessor, so you cannot make it skip the node. The trick is to make the node *become* its successor and delete the successor instead:
 
 ```java
-static void deleteNode(ListNode node) {   // node must not be the tail
-    node.val = node.next.val;              // copy the next node's value...
-    node.next = node.next.next;            // ...then unlink the next node
+// @fold imports and class
+import java.util.*;
+
+public class DeleteNodeDemo {
+// @endfold
+    // @fold list node and helpers
+    static class ListNode {
+        int val;
+        ListNode next;
+        ListNode(int val) { this.val = val; }
+        ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+    }
+
+    static ListNode build(int... values) {
+        ListNode dummy = new ListNode(0), t = dummy;
+        for (int v : values) { t.next = new ListNode(v); t = t.next; }
+        return dummy.next;
+    }
+
+    static ListNode cyclic(int pos, int... values) {   // last node links back to index pos
+        ListNode head = build(values), entry = null, t = head;
+        for (int i = 0; t.next != null; i++, t = t.next) if (i == pos) entry = t;
+        t.next = (pos == values.length - 1) ? t : entry;
+        return head;
+    }
+
+    static String show(ListNode head) {
+        StringBuilder sb = new StringBuilder("[");
+        for (ListNode c = head; c != null; c = c.next) sb.append(sb.length() > 1 ? ", " : "").append(c.val);
+        return sb.append("]").toString();
+    }
+    // @endfold
+    static void deleteNode(ListNode node) {   // node must not be the tail
+        node.val = node.next.val;              // copy the next node's value...
+        node.next = node.next.next;            // ...then unlink the next node
+    }
+    // @fold print the result
+    public static void main(String[] args) {
+        ListNode head = build(1, 2, 3, 4);
+        deleteNode(head.next);   // delete the node holding 2
+        System.out.println(show(head));
+    }
 }
+// @endfold
 ```
 
 Given `4 → 5 → 1 → 9` and the node holding `5`, the list becomes `4 → 1 → 9`. Be clear about what really happened: the *object* that held `5` is still in the list, now holding `1`; the object that held `1` is the one removed. That distinction matters in real code, where other parts of the program might hold references to those objects, and it is why the trick cannot delete the tail — there is no successor to copy from. Mention both limitations if you use it in an interview.
@@ -318,8 +536,36 @@ This is not a minor convenience. Several important structures need to *find* a n
 Removing node `x` from `A ⇄ x ⇄ B` means making `A` and `B` point at each other. Two references change, one in each neighbour:
 
 ```java
-x.prev.next = x.next;   // A now skips forward over x to B
-x.next.prev = x.prev;   // B now skips backward over x to A
+// @fold imports and class
+public class UnlinkDemo {
+// @endfold
+    // @fold node class and helpers
+    static class Node {
+        String name;
+        Node prev, next;
+        Node(String name) { this.name = name; }
+    }
+
+    static void link(Node a, Node b) { a.next = b; b.prev = a; }
+
+    static String show(Node first) {
+        StringBuilder sb = new StringBuilder();
+        for (Node n = first; n != null; n = n.next) sb.append(n.name).append(n.next != null ? " <-> " : "");
+        return sb.toString();
+    }
+
+    public static void main(String[] args) {
+        Node a = new Node("A"), x = new Node("x"), b = new Node("B");
+        link(a, x); link(x, b);
+        // @endfold
+        x.prev.next = x.next;   // A now skips forward over x to B
+        x.next.prev = x.prev;   // B now skips backward over x to A
+        // @fold print the result
+        System.out.println(show(a));
+        System.out.println(b.prev.name);
+    }
+}
+// @endfold
 ```
 
 Forgetting the second line is the most common doubly-linked bug. Forward traversal still looks correct, but `B.prev` still points at the removed node, so the next backward walk — or the next removal of `B` — silently corrupts the list. The rule to hold in your head is the **doubly linked invariant**: for every node `n` with neighbours, `n.next.prev == n` and `n.prev.next == n`. Every operation must leave it true.
@@ -327,10 +573,38 @@ Forgetting the second line is the most common doubly-linked bug. Forward travers
 Inserting `node` after `anchor` touches four references. Set the new node's own two fields first, while `anchor.next` still names the old successor, then repair the two neighbours:
 
 ```java
-node.prev = anchor;
-node.next = anchor.next;
-anchor.next.prev = node;   // old successor now points back at node
-anchor.next = node;        // must come last: it overwrites the reference used above
+// @fold imports and class
+public class InsertNodeDemo {
+// @endfold
+    // @fold node class and helpers
+    static class Node {
+        String name;
+        Node prev, next;
+        Node(String name) { this.name = name; }
+    }
+
+    static void link(Node a, Node b) { a.next = b; b.prev = a; }
+
+    static String show(Node first) {
+        StringBuilder sb = new StringBuilder();
+        for (Node n = first; n != null; n = n.next) sb.append(n.name).append(n.next != null ? " <-> " : "");
+        return sb.toString();
+    }
+
+    public static void main(String[] args) {
+        Node anchor = new Node("A"), b = new Node("B"), node = new Node("new");
+        link(anchor, b);
+        // @endfold
+        node.prev = anchor;
+        node.next = anchor.next;
+        anchor.next.prev = node;   // old successor now points back at node
+        anchor.next = node;        // must come last: it overwrites the reference used above
+        // @fold print the result
+        System.out.println(show(anchor));
+        System.out.println(b.prev.name);
+    }
+}
+// @endfold
 ```
 
 The order of the last two lines matters for the same reason as in the singly linked case: `anchor.next = node` destroys the only direct reference to the old successor, so it goes last.

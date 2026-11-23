@@ -66,10 +66,30 @@ This lesson uses "maximum depth" for the node-counting LeetCode quantity and "he
 The tallest path from a node goes through whichever child has the taller subtree. So the maximum depth of a tree is one (for the root) plus the larger of its two subtrees' maximum depths, and the empty tree has depth 0:
 
 ```java
-static int maxDepth(TreeNode node) {
-    if (node == null) return 0;
-    return 1 + Math.max(maxDepth(node.left), maxDepth(node.right));
+// @fold imports and class
+import java.util.*;
+
+public class MaxDepth {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
+    }
+// @endfold
+    static int maxDepth(TreeNode node) {
+        if (node == null) return 0;
+        return 1 + Math.max(maxDepth(node.left), maxDepth(node.right));
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        System.out.println("max depth: " + maxDepth(new TreeNode(3, new TreeNode(9), new TreeNode(20, new TreeNode(15), new TreeNode(7)))));
+    }
 }
+// @endfold
 ```
 
 This is a postorder computation: a node's answer needs both children's answers first. Trace it on the tree above; each row is one call, in the order calls return:
@@ -89,14 +109,36 @@ This is a postorder computation: a node's answer needs both children's answers f
 Alternatively, pass each node its own depth and keep the largest depth seen at any node. This is the "depth flows down" view:
 
 ```java
-static int best;
-static void visit(TreeNode node, int depth) {
-    if (node == null) return;
-    best = Math.max(best, depth);          // depth of this node, counting nodes
-    visit(node.left, depth + 1);
-    visit(node.right, depth + 1);
+// @fold imports and class
+import java.util.*;
+
+public class MaxDepthTopDown {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
+    }
+// @endfold
+    static int best;
+    static void visit(TreeNode node, int depth) {
+        if (node == null) return;
+        best = Math.max(best, depth);          // depth of this node, counting nodes
+        visit(node.left, depth + 1);
+        visit(node.right, depth + 1);
+    }
+    // best = 0; visit(root, 1);
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        best = 0;
+        visit(new TreeNode(3, new TreeNode(9), new TreeNode(20, new TreeNode(15), new TreeNode(7))), 1);
+        System.out.println("max depth: " + best);
+    }
 }
-// best = 0; visit(root, 1);
+// @endfold
 ```
 
 Both versions visit every node once. The bottom-up version is usually preferred because it returns its answer without shared state, but the top-down version generalises naturally to questions such as "list every node with its depth".
@@ -106,22 +148,42 @@ Both versions visit every node once. The bottom-up version is usually preferred 
 BFS processes the tree one level at a time ([[a6-bfs]]), so the maximum depth is simply the number of levels. With the level-size snapshot, count how many times the outer loop runs:
 
 ```java
-static int maxDepthBfs(TreeNode root) {
-    if (root == null) return 0;
-    Queue<TreeNode> queue = new ArrayDeque<>();
-    queue.offer(root);
-    int levels = 0;
-    while (!queue.isEmpty()) {
-        int size = queue.size();
-        for (int i = 0; i < size; i++) {
-            TreeNode node = queue.poll();
-            if (node.left != null) queue.offer(node.left);
-            if (node.right != null) queue.offer(node.right);
+// @fold imports and class
+import java.util.*;
+
+public class MaxDepthBfs {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
         }
-        levels++;                          // one full level processed
     }
-    return levels;
+// @endfold
+    static int maxDepthBfs(TreeNode root) {
+        if (root == null) return 0;
+        Queue<TreeNode> queue = new ArrayDeque<>();
+        queue.offer(root);
+        int levels = 0;
+        while (!queue.isEmpty()) {
+            int size = queue.size();
+            for (int i = 0; i < size; i++) {
+                TreeNode node = queue.poll();
+                if (node.left != null) queue.offer(node.left);
+                if (node.right != null) queue.offer(node.right);
+            }
+            levels++;                          // one full level processed
+        }
+        return levels;
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        System.out.println("max depth: " + maxDepthBfs(new TreeNode(3, new TreeNode(9), new TreeNode(20, new TreeNode(15), new TreeNode(7)))));
+    }
 }
+// @endfold
 ```
 
 This uses no recursion, so it cannot overflow the call stack. Its queue holds up to one level, O(w), where `w` is the maximum width. An iterative DFS with a stack of `(node, depth)` pairs is the other option, using O(h) heap memory instead.
@@ -131,14 +193,36 @@ This uses no recursion, so it cannot overflow the call stack. Its queue holds up
 Depth is a property of one node's position, so it is computed top-down: the root has depth 0, and a child's depth is its parent's plus one. To find the depth of a node with a given value in a general binary tree, search for it while passing the depth along:
 
 ```java
-static int depthOf(TreeNode node, int target, int depth) {
-    if (node == null) return -1;                       // not in this subtree
-    if (node.val == target) return depth;
-    int left = depthOf(node.left, target, depth + 1);
-    if (left != -1) return left;                       // found on the left
-    return depthOf(node.right, target, depth + 1);
+// @fold imports and class
+import java.util.*;
+
+public class DepthOf {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
+    }
+// @endfold
+    static int depthOf(TreeNode node, int target, int depth) {
+        if (node == null) return -1;                       // not in this subtree
+        if (node.val == target) return depth;
+        int left = depthOf(node.left, target, depth + 1);
+        if (left != -1) return left;                       // found on the left
+        return depthOf(node.right, target, depth + 1);
+    }
+    // depthOf(root, 15, 0) returns 2
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        TreeNode root = new TreeNode(3, new TreeNode(9), new TreeNode(20, new TreeNode(15), new TreeNode(7)));
+        System.out.println("depth of 15: " + depthOf(root, 15, 0));
+        System.out.println("depth of 99: " + depthOf(root, 99, 0));
+    }
 }
-// depthOf(root, 15, 0) returns 2
+// @endfold
 ```
 
 In a general tree this is O(n), because the target could be anywhere. In a binary search tree you would instead walk straight down by comparisons in O(h). If you need the depth of *many* nodes, one traversal that records every node's depth in a map is O(n) in total, rather than O(n) per query.
@@ -148,10 +232,31 @@ In a general tree this is O(n), because the target could be anywhere. In a binar
 The **minimum depth** is the number of nodes on the *shortest* path from the root down to a **leaf** — a node with no children. It seems that you could take the maximum-depth formula and replace `max` with `min`:
 
 ```java
-static int minDepthWrong(TreeNode node) {
-    if (node == null) return 0;
-    return 1 + Math.min(minDepthWrong(node.left), minDepthWrong(node.right));
+// @fold imports and class
+import java.util.*;
+
+public class MinDepthWrong {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
+    }
+// @endfold
+    static int minDepthWrong(TreeNode node) {
+        if (node == null) return 0;
+        return 1 + Math.min(minDepthWrong(node.left), minDepthWrong(node.right));
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        TreeNode skewed = new TreeNode(1, null, new TreeNode(2, null, new TreeNode(3)));
+        System.out.println("minDepthWrong: " + minDepthWrong(skewed) + " (true answer is 3)");
+    }
 }
+// @endfold
 ```
 
 Try it on a tree whose root has only a right child: `1 → 2 → 3`, each node with only a right child. The only leaf is `3`, at depth 3. But at the root, the missing left child returns 0, `min(0, 2) = 0`, and the function returns `1`, as if the root were a leaf. **A missing child is not a path to a leaf.** The `max` version never had this problem, because an empty side never wins a maximum against a real one; with `min`, the empty side always wins.
@@ -159,12 +264,34 @@ Try it on a tree whose root has only a right child: `1 → 2 → 3`, each node w
 The fix is to only take the minimum over children that exist:
 
 ```java
-static int minDepth(TreeNode node) {
-    if (node == null) return 0;
-    if (node.left == null) return 1 + minDepth(node.right);   // only one way down
-    if (node.right == null) return 1 + minDepth(node.left);
-    return 1 + Math.min(minDepth(node.left), minDepth(node.right));
+// @fold imports and class
+import java.util.*;
+
+public class MinDepth {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
+    }
+// @endfold
+    static int minDepth(TreeNode node) {
+        if (node == null) return 0;
+        if (node.left == null) return 1 + minDepth(node.right);   // only one way down
+        if (node.right == null) return 1 + minDepth(node.left);
+        return 1 + Math.min(minDepth(node.left), minDepth(node.right));
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        TreeNode skewed = new TreeNode(1, null, new TreeNode(2, null, new TreeNode(3)));
+        System.out.println("skewed: " + minDepth(skewed));
+        System.out.println("balanced: " + minDepth(new TreeNode(3, new TreeNode(9), new TreeNode(20, new TreeNode(15), new TreeNode(7)))));
+    }
 }
+// @endfold
 ```
 
 When a node has one child, the shortest path to a leaf must go through that child. Only when both children exist do we choose between them. A leaf falls into the first line with `node.right == null`, which returns `1 + 0 = 1` — correct.
@@ -180,11 +307,36 @@ A binary tree is **height-balanced** if, at **every** node, the heights of the l
 The definition translates directly into code that calls a height function at every node:
 
 ```java
-static boolean isBalancedNaive(TreeNode node) {
-    if (node == null) return true;
-    return Math.abs(maxDepth(node.left) - maxDepth(node.right)) <= 1
-            && isBalancedNaive(node.left) && isBalancedNaive(node.right);
+// @fold imports and class
+import java.util.*;
+
+public class BalancedNaive {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
+    }
+    static int maxDepth(TreeNode n) {
+        return n == null ? 0 : 1 + Math.max(maxDepth(n.left), maxDepth(n.right));
+    }
+// @endfold
+    static boolean isBalancedNaive(TreeNode node) {
+        if (node == null) return true;
+        return Math.abs(maxDepth(node.left) - maxDepth(node.right)) <= 1
+                && isBalancedNaive(node.left) && isBalancedNaive(node.right);
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        TreeNode skewed = new TreeNode(1, null, new TreeNode(2, null, new TreeNode(3)));
+        System.out.println("balanced tree: " + isBalancedNaive(new TreeNode(3, new TreeNode(9), new TreeNode(20, new TreeNode(15), new TreeNode(7)))));
+        System.out.println("skewed tree: " + isBalancedNaive(skewed));
+    }
 }
+// @endfold
 ```
 
 It is correct, but it does repeated work. `maxDepth` walks the whole subtree, and it is called again at every descendant, so each node's height is recomputed once for each of its ancestors that the check visits. The total work is the sum of all visited nodes' depths, which is O(n · h): O(n log n) for a balanced tree, and up to O(n²) for tall trees when the check does not stop early.
@@ -194,16 +346,38 @@ It is correct, but it does repeated work. `maxDepth` walks the whole subtree, an
 The fix is the same idea as in [[a6-dfs]]: compute heights bottom-up once, and let each node check its own balance using the heights its children already returned. One extra trick makes it clean. The function returns the subtree's height when the subtree is balanced, and the sentinel `-1` when it is not. Since a real height (counting nodes) is never negative, `-1` cannot be confused with an answer, and once any subtree reports `-1`, every ancestor passes it straight up without further work.
 
 ```java
-static int checkedHeight(TreeNode node) {     // height in nodes, or -1 if unbalanced
-    if (node == null) return 0;
-    int left = checkedHeight(node.left);
-    if (left == -1) return -1;                // stop early: already unbalanced
-    int right = checkedHeight(node.right);
-    if (right == -1) return -1;
-    if (Math.abs(left - right) > 1) return -1;
-    return 1 + Math.max(left, right);
+// @fold imports and class
+import java.util.*;
+
+public class CheckedHeight {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
+    }
+// @endfold
+    static int checkedHeight(TreeNode node) {     // height in nodes, or -1 if unbalanced
+        if (node == null) return 0;
+        int left = checkedHeight(node.left);
+        if (left == -1) return -1;                // stop early: already unbalanced
+        int right = checkedHeight(node.right);
+        if (right == -1) return -1;
+        if (Math.abs(left - right) > 1) return -1;
+        return 1 + Math.max(left, right);
+    }
+    // balanced if checkedHeight(root) != -1
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        TreeNode skewed = new TreeNode(1, null, new TreeNode(2, null, new TreeNode(3)));
+        System.out.println("balanced tree: " + (checkedHeight(new TreeNode(3, new TreeNode(9), new TreeNode(20, new TreeNode(15), new TreeNode(7)))) != -1));
+        System.out.println("skewed tree: " + (checkedHeight(skewed) != -1));
+    }
 }
-// balanced if checkedHeight(root) != -1
+// @endfold
 ```
 
 Each node is visited at most once and does O(1) work, so the check is **O(n) time** and O(h) space. If you prefer not to overload the return value with a sentinel, return a small record such as `record Result(boolean balanced, int height)`; it is clearer to read and costs an object per call.

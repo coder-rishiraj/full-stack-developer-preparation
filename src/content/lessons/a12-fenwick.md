@@ -64,11 +64,30 @@ i & -i      = 0000 0100 = 4
 To compute `prefix(i) = a[1] + … + a[i]`, take `tree[i]`, which covers `a[i − lowbit(i) + 1 .. i]`. What remains is the prefix ending immediately before that block, at `i − lowbit(i)`. Repeat until the index reaches 0.
 
 ```java
-long prefix(int i) {
-    long total = 0;
-    for (; i > 0; i -= i & -i) total += tree[i];
-    return total;
+// @fold imports and class
+public class FenwickPrefix {
+    static int n = 8;
+    static long[] tree = new long[n + 1];
+
+    static void add(int i, long delta) {
+        for (; i <= n; i += i & -i) tree[i] += delta;
+    }
+// @endfold
+    long prefix(int i) {
+        long total = 0;
+        for (; i > 0; i -= i & -i) total += tree[i];
+        return total;
+    }
+    // @fold print the result
+    public static void main(String[] args) {
+        long[] a = {5, 2, 9, -3, 7, 1, 4, 6};
+        for (int i = 1; i <= n; i++) add(i, a[i - 1]);
+        FenwickPrefix f = new FenwickPrefix();
+        System.out.println(f.prefix(4));   // 5+2+9-3 = 13
+        System.out.println(f.prefix(8));   // 31
+    }
 }
+// @endfold
 ```
 
 Subtracting the lowest set bit **clears** it, so each iteration removes one 1-bit from `i`. An `int` up to `n` has at most ⌊log₂ n⌋ + 1 set bits, so the loop runs **O(log n)** times. For `prefix(7)`: 7 = `111` → add `tree[7]` (`a[7]`), go to 6 = `110` → add `tree[6]` (`a[5..6]`), go to 4 = `100` → add `tree[4]` (`a[1..4]`), go to 0 and stop. The three blocks tile `a[1..7]` exactly, with no overlap and no gap.
@@ -78,9 +97,29 @@ Subtracting the lowest set bit **clears** it, so each iteration removes one 1-bi
 To add `delta` to `a[i]`, every cell whose block contains position `i` must change. The first is `tree[i]` itself. The next larger block that contains `i` ends at `i + lowbit(i)`: adding the lowest bit carries into a higher bit, producing an index whose lowest bit is larger, and whose block therefore reaches back far enough to include `i`. Repeat until past `n`.
 
 ```java
-void add(int i, long delta) {
-    for (; i <= n; i += i & -i) tree[i] += delta;
+// @fold imports and class
+public class FenwickAdd {
+    static int n = 8;
+    static long[] tree = new long[n + 1];
+
+    static long prefix(int i) {
+        long total = 0;
+        for (; i > 0; i -= i & -i) total += tree[i];
+        return total;
+    }
+// @endfold
+    void add(int i, long delta) {
+        for (; i <= n; i += i & -i) tree[i] += delta;
+    }
+    // @fold print the result
+    public static void main(String[] args) {
+        FenwickAdd f = new FenwickAdd();
+        f.add(3, 10);
+        f.add(6, 5);
+        System.out.println(prefix(2) + " " + prefix(3) + " " + prefix(8));   // 0 10 15
+    }
 }
+// @endfold
 ```
 
 For `add(5, …)` with `n = 8`: 5 = `0101` updates `tree[5]` (`a[5]`); 5 + 1 = 6 = `0110` updates `tree[6]` (`a[5..6]`); 6 + 2 = 8 = `1000` updates `tree[8]` (`a[1..8]`); 8 + 8 = 16 > 8 stops. Check against the table: those are exactly the three cells whose blocks contain position 5. Each step moves the lowest set bit at least one position left, so there are at most about log₂ n steps: **O(log n)**.

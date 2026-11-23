@@ -342,12 +342,28 @@ The calls go down the left side first, reach `null`, and answers flow back up. N
 The examples so far compute answers **bottom-up**: children return values to their parent. The other direction is **top-down**: the parent passes information to its children as a parameter. Printing each node with its depth is a top-down problem, because a node cannot know its depth without being told its parent's depth.
 
 ```java
-static void printDepths(TreeNode node, int depth) {
-    if (node == null) return;
-    System.out.println(node.val + " at depth " + depth);
-    printDepths(node.left, depth + 1);
-    printDepths(node.right, depth + 1);
+// @fold imports and class
+// TreeNode comes from the class block above
+
+public class PrintDepths {
+// @endfold
+    static void printDepths(TreeNode node, int depth) {
+        if (node == null) return;
+        System.out.println(node.val + " at depth " + depth);
+        printDepths(node.left, depth + 1);
+        printDepths(node.right, depth + 1);
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        TreeNode root = new TreeNode(1);
+        root.left = new TreeNode(2);
+        root.right = new TreeNode(3);
+        root.left.left = new TreeNode(4);
+        printDepths(root, 0);
+    }
 }
+// @endfold
 ```
 
 Called as `printDepths(root, 0)` on the example tree, this prints `1 at depth 0`, `2 at depth 1`, `4 at depth 2`, `5 at depth 2`, `3 at depth 1`, `6 at depth 2`. Many real problems combine both directions: constraints flow down (for example, the allowed value range when validating a binary search tree) and results flow up. [[a6-dfs]] develops both styles fully.

@@ -319,22 +319,31 @@ The same two-sequence idea checks whether one string is a **subsequence** of ano
 Keep `left` and `right` at the ends, with `leftMax` and `rightMax` holding the tallest bar each pointer has seen. If `h[left] < h[right]`, the water above `left` is decided by `leftMax` alone. The reason: the left pointer only ever moved past a bar when some bar at or beyond the current `right` was taller, so every bar on the left so far is shorter than some bar still to the right. The true right maximum for position `left` is therefore at least `leftMax`, and the minimum in the formula is `leftMax`. The symmetric argument applies on the right.
 
 ```java
-static int trap(int[] h) {
-    int left = 0, right = h.length - 1, leftMax = 0, rightMax = 0, water = 0;
-    while (left < right) {
-        if (h[left] < h[right]) {
-            leftMax = Math.max(leftMax, h[left]);
-            water += leftMax - h[left];        // the right side is guaranteed to be at least as tall
-            left++;
-        } else {
-            rightMax = Math.max(rightMax, h[right]);
-            water += rightMax - h[right];
-            right--;
+// @fold imports and class
+public class TrapWater {
+// @endfold
+    static int trap(int[] h) {
+        int left = 0, right = h.length - 1, leftMax = 0, rightMax = 0, water = 0;
+        while (left < right) {
+            if (h[left] < h[right]) {
+                leftMax = Math.max(leftMax, h[left]);
+                water += leftMax - h[left];        // the right side is guaranteed to be at least as tall
+                left++;
+            } else {
+                rightMax = Math.max(rightMax, h[right]);
+                water += rightMax - h[right];
+                right--;
+            }
         }
+        return water;
     }
-    return water;
+    // trap([0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]) == 6
+    // @fold main method
+    public static void main(String[] args) {
+        System.out.println(trap(new int[]{0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1}));
+    }
 }
-// trap([0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]) == 6
+// @endfold
 ```
 
 O(n) time and O(1) space. It is a harder proof than the prefix-array version, so in an interview present the prefix version first and offer this as the optimisation.

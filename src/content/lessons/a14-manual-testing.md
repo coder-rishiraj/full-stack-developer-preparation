@@ -69,15 +69,24 @@ For **nested loops**, use a small input and give the inner index its own column;
 The problem: *"Given an array of integers and an integer `k`, return the maximum sum of any contiguous subarray of length exactly `k`."* Clarified: `1 ≤ k ≤ nums.length`, values can be negative. Here is a first draft, written live in an interview:
 
 ```java
-static int maxWindowSumDraft(int[] nums, int k) {
-    int sum = 0, best = 0;
-    for (int i = 0; i < nums.length; i++) {
-        sum += nums[i];
-        if (i >= k) sum -= nums[i - k];
-        if (i >= k) best = Math.max(best, sum);
+// @fold imports and class
+public class WindowSumDraft {
+// @endfold
+    static int maxWindowSumDraft(int[] nums, int k) {
+        int sum = 0, best = 0;
+        for (int i = 0; i < nums.length; i++) {
+            sum += nums[i];
+            if (i >= k) sum -= nums[i - k];
+            if (i >= k) best = Math.max(best, sum);
+        }
+        return best;
     }
-    return best;
+    // @fold print the result
+    public static void main(String[] args) {
+        System.out.println(maxWindowSumDraft(new int[]{2, 1, 5, 1, 3, 2}, 3));
+    }
 }
+// @endfold
 ```
 
 The idea is right: keep a running sum of the last `k` elements, adding the new element and subtracting the one that fell out of the window, and track the best. The details are not, but they look plausible. Now test.

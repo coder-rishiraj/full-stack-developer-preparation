@@ -15,10 +15,24 @@ objectives:
 Much of the code you write in an interview, and even more in production, is some version of "go through a collection, keep the elements that match a condition, transform each one, and combine the results". Written as a loop, that logic is mixed with mechanics: an index or iterator, a result list to create, an `if`, an `add`. Java 8 introduced the **Stream API** as a second way to write the same thing, by naming the steps instead:
 
 ```java
-List<String> shortNamesUpper = names.stream()
-        .filter(n -> n.length() <= 3)
-        .map(String::toUpperCase)
-        .toList();
+// @fold imports and class
+import java.util.*;
+
+public class ShortNames {
+    public static void main(String[] args) {
+// @endfold
+        // @fold sample data
+        List<String> names = List.of("ann", "bob", "carla", "dee", "edward");
+        // @endfold
+        List<String> shortNamesUpper = names.stream()
+                .filter(n -> n.length() <= 3)
+                .map(String::toUpperCase)
+                .toList();
+        // @fold print the result
+        System.out.println(shortNamesUpper);
+    }
+}
+// @endfold
 ```
 
 A **stream** is a sequence of elements flowing from a source through a pipeline of operations. It is not a data structure — it stores nothing — and it is not the same as the I/O streams in `java.io` (`InputStream`, `Reader`), which are unrelated despite the name. A stream reads from a source such as a list, an array or a range of numbers, processes elements on demand, and produces a result once.
@@ -162,10 +176,21 @@ If you need the results more than once, keep the *collected* result — a `List`
 **`flatMap(function)`** handles the case where each element maps to *several* elements (or none). The function returns a stream for each element, and `flatMap` splices all those streams into one. The difference is easiest to see with a list of lists:
 
 ```java
-List<List<Integer>> nested = List.of(List.of(1, 2), List.of(), List.of(3, 4, 5));
+// @fold imports and class
+import java.util.*;
 
-nested.stream().map(List::stream);       // Stream<Stream<Integer>> — three inner streams
-nested.stream().flatMap(List::stream);   // Stream<Integer> — 1, 2, 3, 4, 5
+public class FlatMapDemo {
+    public static void main(String[] args) {
+// @endfold
+        List<List<Integer>> nested = List.of(List.of(1, 2), List.of(), List.of(3, 4, 5));
+
+        nested.stream().map(List::stream);       // Stream<Stream<Integer>> — three inner streams
+        nested.stream().flatMap(List::stream);   // Stream<Integer> — 1, 2, 3, 4, 5
+        // @fold print the result
+        System.out.println("map: " + nested.stream().map(List::stream).count() + " elements, flatMap: " + nested.stream().flatMap(List::stream).toList());
+    }
+}
+// @endfold
 ```
 
 With `map`, you get one element per inner list: a stream of streams, which is rarely what you want. With `flatMap`, the inner elements are lifted up one level into a single stream, and the empty inner list simply contributes nothing. `flatMap` removes exactly **one** level of nesting; a list of lists of lists needs two `flatMap` calls. A common interview use is splitting sentences into words: `lines.stream().flatMap(line -> Arrays.stream(line.split(" ")))`.
@@ -205,11 +230,30 @@ Note that `counting()` produces `Long` values, not `int`. Comparing two boxed `L
 `Collectors.toMap(keyFn, valueFn)` builds a map with one entry per element. If two elements produce the same key, it throws `IllegalStateException` — a frequent surprise. The fix is a third argument, a **merge function** that combines the two values:
 
 ```java
-Stream.of("aa", "b", "aa").collect(Collectors.toMap(s -> s, String::length));
-// throws IllegalStateException: Duplicate key aa (attempted merging values 2 and 2)
+// @fold imports and class
+import java.util.*;
+import java.util.stream.*;
 
-Stream.of("aa", "b", "aa").collect(Collectors.toMap(s -> s, String::length, Integer::sum));
-// {aa=4, b=1} (in some order)
+public class ToMapMerge {
+    public static void main(String[] args) {
+        try {
+// @endfold
+        Stream.of("aa", "b", "aa").collect(Collectors.toMap(s -> s, String::length));
+        // throws IllegalStateException: Duplicate key aa (attempted merging values 2 and 2)
+        // @fold catch and print the error
+        } catch (IllegalStateException e) {
+            System.out.println(e.getMessage());
+        }
+        Map<String, Integer> merged =
+        // @endfold
+
+        Stream.of("aa", "b", "aa").collect(Collectors.toMap(s -> s, String::length, Integer::sum));
+        // {aa=4, b=1} (in some order)
+        // @fold print the result
+        System.out.println(merged);
+    }
+}
+// @endfold
 ```
 
 Choose by what you expect: if many elements share a key and you want all of them, use `groupingBy`; if each key should have one value, use `toMap` and decide explicitly what happens on a collision (`Integer::sum`, `(a, b) -> a` to keep the first, `Math::max`).
@@ -231,10 +275,25 @@ One trap: `IntStream.sum()` returns an `int` and overflows silently, exactly lik
 `sorted()` uses natural order, and `sorted(comparator)` uses a comparator. Comparators compose well:
 
 ```java
-people.stream()
-      .sorted(Comparator.comparing(Person::age).reversed()
-                        .thenComparing(Person::name))
-      .toList();
+// @fold imports and class
+import java.util.*;
+
+record Person(String name, int age) {}
+
+public class SortPeople {
+    public static void main(String[] args) {
+        List<Person> people = List.of(new Person("Cy", 30), new Person("Al", 41), new Person("Bo", 30));
+        List<Person> sorted =
+// @endfold
+        people.stream()
+              .sorted(Comparator.comparing(Person::age).reversed()
+                                .thenComparing(Person::name))
+              .toList();
+        // @fold print the result
+        System.out.println(sorted);
+    }
+}
+// @endfold
 ```
 
 This sorts by age descending, then by name ascending for equal ages. `reversed()` applies to the whole comparator built so far, so place it carefully. Sorting a stream is stable for ordered sources and costs O(n log n) time and O(n) extra memory for the buffer.

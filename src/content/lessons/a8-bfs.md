@@ -553,17 +553,37 @@ The exact depth at which this fails depends on the JVM, its settings and the siz
 **Cycle detection in directed graphs.** A Boolean visited array is not enough here. In the diamond 0 → 1, 0 → 2, 1 → 2, the edge 0 → 2 reaches 2 after 2 has already been fully explored via 1, but there is no cycle. What matters is whether the edge points to a vertex that is *still on the current recursion path*. Three colours capture that: white (unvisited), gray (in progress) and black (finished).
 
 ```java
-static final int WHITE = 0, GRAY = 1, BLACK = 2;
+// @fold imports and class
+import java.util.*;
 
-static boolean hasDirectedCycle(int u) {          // color[] and adj are fields
-    color[u] = GRAY;                              // u is on the current recursion path
-    for (int v : adj.get(u)) {
-        if (color[v] == GRAY) return true;        // edge back into the path: a cycle
-        if (color[v] == WHITE && hasDirectedCycle(v)) return true;
+public class ThreeColorCycle {
+    static int[] color;
+    static List<List<Integer>> adj = new ArrayList<>();
+// @endfold
+    static final int WHITE = 0, GRAY = 1, BLACK = 2;
+
+    static boolean hasDirectedCycle(int u) {          // color[] and adj are fields
+        color[u] = GRAY;                              // u is on the current recursion path
+        for (int v : adj.get(u)) {
+            if (color[v] == GRAY) return true;        // edge back into the path: a cycle
+            if (color[v] == WHITE && hasDirectedCycle(v)) return true;
+        }
+        color[u] = BLACK;                             // finished; edges into u are now harmless
+        return false;
     }
-    color[u] = BLACK;                             // finished; edges into u are now harmless
-    return false;
+    // @fold print the result
+    public static void main(String[] args) {
+        int n = 4;
+        for (int i = 0; i < n; i++) adj.add(new ArrayList<>());
+        adj.get(0).add(1); adj.get(1).add(2); adj.get(0).add(2); adj.get(2).add(3);
+        color = new int[n];
+        System.out.println("DAG has cycle? " + hasDirectedCycle(0));       // false
+        adj.get(3).add(1);                                                 // 1 -> 2 -> 3 -> 1
+        color = new int[n];
+        System.out.println("after 3->1, cycle? " + hasDirectedCycle(0));   // true
+    }
 }
+// @endfold
 ```
 
 The caller runs it from every white vertex. On the diamond it returns `false`; on 0 → 1 → 2 → 0 it returns `true`. This is the standard Course Schedule check, covered fully in [[a8-cycle-detection]].

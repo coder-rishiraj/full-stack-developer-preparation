@@ -71,17 +71,40 @@ The **parent array** is how relational databases usually store hierarchies: each
 Preorder visits a node before its children; postorder visits it after them. With a list of children, each is a loop:
 
 ```java
-static void preorder(Node n, List<Integer> out) {
-    if (n == null) return;
-    out.add(n.val);                                   // node before its children
-    for (Node c : n.children) preorder(c, out);
-}
+// @fold imports and class
+import java.util.*;
 
-static void postorder(Node n, List<Integer> out) {
-    if (n == null) return;
-    for (Node c : n.children) postorder(c, out);
-    out.add(n.val);                                   // node after its children
+public class NaryOrders {
+    static class Node {
+        int val;
+        List<Node> children = new ArrayList<>();
+        Node(int val) { this.val = val; }
+        Node(int val, Node... kids) { this(val); children.addAll(List.of(kids)); }
+    }
+// @endfold
+    static void preorder(Node n, List<Integer> out) {
+        if (n == null) return;
+        out.add(n.val);                                   // node before its children
+        for (Node c : n.children) preorder(c, out);
+    }
+
+    static void postorder(Node n, List<Integer> out) {
+        if (n == null) return;
+        for (Node c : n.children) postorder(c, out);
+        out.add(n.val);                                   // node after its children
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        Node root = new Node(1, new Node(3, new Node(5), new Node(6)), new Node(2), new Node(4));
+        List<Integer> pre = new ArrayList<>(), post = new ArrayList<>();
+        preorder(root, pre);
+        postorder(root, post);
+        System.out.println("preorder:  " + pre);
+        System.out.println("postorder: " + post);
+    }
 }
+// @endfold
 ```
 
 Preorder suits work that must happen before the children — printing a path, copying a node before its subtree, passing a value down. Postorder suits work that needs the children's results — sizes, sums, deleting a tree from the bottom up. That is the same division of labour as in [[a6-dfs]].
@@ -99,17 +122,36 @@ For **preorder**, pop a node, output it, and push its children **in reverse orde
 For **postorder**, there is a neat trick. A traversal that outputs the node and then its children *from last to first* is the exact reverse of postorder (which outputs children first to last, then the node). So run that "reversed preorder" — pop, output, push children in natural order so the last child is popped first — and reverse the result at the end.
 
 ```java
-static List<Integer> preorderIterative(Node root) {
-    List<Integer> out = new ArrayList<>();
-    if (root == null) return out;
-    Deque<Node> stack = new ArrayDeque<>(List.of(root));
-    while (!stack.isEmpty()) {
-        Node n = stack.pop();
-        out.add(n.val);
-        for (int i = n.children.size() - 1; i >= 0; i--) stack.push(n.children.get(i));
+// @fold imports and class
+import java.util.*;
+
+public class NaryPreorderStack {
+    static class Node {
+        int val;
+        List<Node> children = new ArrayList<>();
+        Node(int val) { this.val = val; }
+        Node(int val, Node... kids) { this(val); children.addAll(List.of(kids)); }
     }
-    return out;
+// @endfold
+    static List<Integer> preorderIterative(Node root) {
+        List<Integer> out = new ArrayList<>();
+        if (root == null) return out;
+        Deque<Node> stack = new ArrayDeque<>(List.of(root));
+        while (!stack.isEmpty()) {
+            Node n = stack.pop();
+            out.add(n.val);
+            for (int i = n.children.size() - 1; i >= 0; i--) stack.push(n.children.get(i));
+        }
+        return out;
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        Node root = new Node(1, new Node(3, new Node(5), new Node(6)), new Node(2), new Node(4));
+        System.out.println(preorderIterative(root));
+    }
 }
+// @endfold
 ```
 
 The reverse-and-flip postorder costs O(n) extra space for the output, which you need anyway. A postorder that emits nodes as it goes, without the final reversal, needs to track how many children of each stacked node have been processed — possible, but rarely worth the complexity.
@@ -119,21 +161,40 @@ The reverse-and-flip postorder costs O(n) extra space for the output, which you 
 Level-order traversal is unchanged from binary trees except that each dequeued node enqueues **all** its children. The level-size snapshot — reading `q.size()` once at the start of each level — still separates the levels ([[a6-level-order]]).
 
 ```java
-static List<List<Integer>> levelOrder(Node root) {
-    List<List<Integer>> out = new ArrayList<>();
-    if (root == null) return out;
-    Queue<Node> q = new ArrayDeque<>(List.of(root));
-    while (!q.isEmpty()) {
-        List<Integer> level = new ArrayList<>();
-        for (int i = q.size(); i > 0; i--) {
-            Node n = q.remove();
-            level.add(n.val);
-            q.addAll(n.children);
-        }
-        out.add(level);
+// @fold imports and class
+import java.util.*;
+
+public class NaryLevelOrder {
+    static class Node {
+        int val;
+        List<Node> children = new ArrayList<>();
+        Node(int val) { this.val = val; }
+        Node(int val, Node... kids) { this(val); children.addAll(List.of(kids)); }
     }
-    return out;
+// @endfold
+    static List<List<Integer>> levelOrder(Node root) {
+        List<List<Integer>> out = new ArrayList<>();
+        if (root == null) return out;
+        Queue<Node> q = new ArrayDeque<>(List.of(root));
+        while (!q.isEmpty()) {
+            List<Integer> level = new ArrayList<>();
+            for (int i = q.size(); i > 0; i--) {
+                Node n = q.remove();
+                level.add(n.val);
+                q.addAll(n.children);
+            }
+            out.add(level);
+        }
+        return out;
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        Node root = new Node(1, new Node(3, new Node(5), new Node(6)), new Node(2), new Node(4));
+        System.out.println(levelOrder(root));
+    }
 }
+// @endfold
 ```
 
 Writing the loop as `for (int i = q.size(); i > 0; i--)` evaluates `q.size()` exactly once, before any children are added. Writing `for (int i = 0; i < q.size(); i++)` re-reads the size every iteration, and since children are being added, the loop would run into the next level.
@@ -145,12 +206,31 @@ Bottom-up problems compute something for each node from its children's results. 
 **Maximum depth.** The depth of a tree is one more than the deepest child's depth, and a leaf has depth 1 (the empty loop leaves `best` at 0). An empty tree has depth 0.
 
 ```java
-static int maxDepth(Node n) {
-    if (n == null) return 0;
-    int best = 0;
-    for (Node c : n.children) best = Math.max(best, maxDepth(c));
-    return 1 + best;
+// @fold imports and class
+import java.util.*;
+
+public class NaryMaxDepth {
+    static class Node {
+        int val;
+        List<Node> children = new ArrayList<>();
+        Node(int val) { this.val = val; }
+        Node(int val, Node... kids) { this(val); children.addAll(List.of(kids)); }
+    }
+// @endfold
+    static int maxDepth(Node n) {
+        if (n == null) return 0;
+        int best = 0;
+        for (Node c : n.children) best = Math.max(best, maxDepth(c));
+        return 1 + best;
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        Node root = new Node(1, new Node(3, new Node(5), new Node(6)), new Node(2), new Node(4));
+        System.out.println("max depth: " + maxDepth(root));
+    }
 }
+// @endfold
 ```
 
 **Sums, sizes and counts.** The size of a subtree is one plus the sizes of its children; a folder's disk usage is its own size plus its children's usage. These are the same loop with `+` instead of `max`. *Employee Importance* is this pattern on an organisation chart stored as a map from employee id to record.
@@ -158,16 +238,37 @@ static int maxDepth(Node n) {
 **Diameter.** The longest path between two nodes bends at a single highest node, as explained in [[a6-diameter]]. On a binary tree the bent path uses the left and right heights. On an N-ary tree it uses the **two tallest** children — any other pair is shorter. Track the largest and second-largest child heights in one pass; record their sum; return one plus the largest:
 
 ```java
-static int height(Node n, int[] diameter) {          // height in nodes
-    int first = 0, second = 0;                       // two tallest child heights
-    for (Node c : n.children) {
-        int h = height(c, diameter);
-        if (h > first) { second = first; first = h; }
-        else if (h > second) second = h;
+// @fold imports and class
+import java.util.*;
+
+public class NaryDiameter {
+    static class Node {
+        int val;
+        List<Node> children = new ArrayList<>();
+        Node(int val) { this.val = val; }
+        Node(int val, Node... kids) { this(val); children.addAll(List.of(kids)); }
     }
-    diameter[0] = Math.max(diameter[0], first + second);
-    return 1 + first;
+// @endfold
+    static int height(Node n, int[] diameter) {          // height in nodes
+        int first = 0, second = 0;                       // two tallest child heights
+        for (Node c : n.children) {
+            int h = height(c, diameter);
+            if (h > first) { second = first; first = h; }
+            else if (h > second) second = h;
+        }
+        diameter[0] = Math.max(diameter[0], first + second);
+        return 1 + first;
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        Node root = new Node(1, new Node(3, new Node(5), new Node(6)), new Node(2), new Node(4));
+        int[] diameter = {0};
+        height(root, diameter);
+        System.out.println("diameter (edges): " + diameter[0]);
+    }
 }
+// @endfold
 ```
 
 The update order matters: when a new height beats the current maximum, the old maximum moves down to second place before being replaced. Sorting all child heights would also work but costs O(k log k) per node instead of O(k).
@@ -330,16 +431,41 @@ Every traversal and aggregate visits each node once and looks at each child refe
 When a tree arrives as `parent[i]` (with `-1` for the root), build the children lists in one pass: create all nodes, then append each node to its parent's list. Iterating `i` in increasing order keeps each child list in index order, which matters if the output order is checked.
 
 ```java
-static Node fromParents(int[] parent) {
-    Node[] nodes = new Node[parent.length];
-    for (int i = 0; i < parent.length; i++) nodes[i] = new Node(i);
-    Node root = null;
-    for (int i = 0; i < parent.length; i++) {         // children keep index order
-        if (parent[i] == -1) root = nodes[i];
-        else nodes[parent[i]].children.add(nodes[i]);
+// @fold imports and class
+import java.util.*;
+
+public class NaryFromParents {
+    static class Node {
+        int val;
+        List<Node> children = new ArrayList<>();
+        Node(int val) { this.val = val; }
+        Node(int val, Node... kids) { this(val); children.addAll(List.of(kids)); }
     }
-    return root;
+    static String show(Node n) {
+        if (n.children.isEmpty()) return String.valueOf(n.val);
+        StringJoiner j = new StringJoiner(" ", n.val + "[", "]");
+        for (Node c : n.children) j.add(show(c));
+        return j.toString();
+    }
+// @endfold
+    static Node fromParents(int[] parent) {
+        Node[] nodes = new Node[parent.length];
+        for (int i = 0; i < parent.length; i++) nodes[i] = new Node(i);
+        Node root = null;
+        for (int i = 0; i < parent.length; i++) {         // children keep index order
+            if (parent[i] == -1) root = nodes[i];
+            else nodes[parent[i]].children.add(nodes[i]);
+        }
+        return root;
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        Node root = fromParents(new int[] {-1, 0, 0, 1, 1, 2});
+        System.out.println(show(root));
+    }
 }
+// @endfold
 ```
 
 When it arrives as undirected edges, you do not know which endpoint is the parent. Build an adjacency list and run a DFS or BFS from the chosen root, treating every neighbour except the one you came from as a child. That "skip the parent" rule is what turns a graph traversal into a tree traversal without a visited set ([[a8-dfs]]).
@@ -363,22 +489,47 @@ The decoder never has to guess: the count tells it exactly how many subtrees to 
 LeetCode writes N-ary trees level by level, with a `null` after each node's group of children: the tree above is `[1,null,3,2,4,null,5,6]`. Read it as: the root `1`, then a `null` closing the root's own "group"; then `3,2,4`, the children of `1`, closed by `null`; then `5,6`, the children of `3`. The groups for `2` and `4` would be empty, and trailing `null`s are dropped. Parsing uses a queue of nodes waiting for their child group, just like the binary level-order builder:
 
 ```java
-static Node fromLeetCode(Integer[] v) {
-    if (v.length == 0) return null;
-    Node root = new Node(v[0]);
-    Queue<Node> waiting = new ArrayDeque<>(List.of(root));
-    int i = 2;                                        // v[1] is the null after the root
-    while (!waiting.isEmpty() && i < v.length) {
-        Node parent = waiting.remove();
-        while (i < v.length && v[i] != null) {        // this parent's children...
-            Node c = new Node(v[i++]);
-            parent.children.add(c);
-            waiting.add(c);
-        }
-        i++;                                          // ...up to the null separator
+// @fold imports and class
+import java.util.*;
+
+public class NaryFromLeetCode {
+    static class Node {
+        int val;
+        List<Node> children = new ArrayList<>();
+        Node(int val) { this.val = val; }
+        Node(int val, Node... kids) { this(val); children.addAll(List.of(kids)); }
     }
-    return root;
+    static String show(Node n) {
+        if (n.children.isEmpty()) return String.valueOf(n.val);
+        StringJoiner j = new StringJoiner(" ", n.val + "[", "]");
+        for (Node c : n.children) j.add(show(c));
+        return j.toString();
+    }
+// @endfold
+    static Node fromLeetCode(Integer[] v) {
+        if (v.length == 0) return null;
+        Node root = new Node(v[0]);
+        Queue<Node> waiting = new ArrayDeque<>(List.of(root));
+        int i = 2;                                        // v[1] is the null after the root
+        while (!waiting.isEmpty() && i < v.length) {
+            Node parent = waiting.remove();
+            while (i < v.length && v[i] != null) {        // this parent's children...
+                Node c = new Node(v[i++]);
+                parent.children.add(c);
+                waiting.add(c);
+            }
+            i++;                                          // ...up to the null separator
+        }
+        return root;
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        Integer[] v = {1, null, 3, 2, 4, null, 5, 6};
+        System.out.println(show(fromLeetCode(v)));
+    }
 }
+// @endfold
 ```
 
 An empty child group appears as two `null`s in a row in the middle of the list: the first closes the previous group, the second closes an empty one.
@@ -393,25 +544,65 @@ Any N-ary tree can be stored as a binary tree with two pointers per node:
 This is the **left-child right-sibling** (LCRS) representation, also called first-child next-sibling. A node's children become a linked list: start at `left`, then follow `right` pointers. The encoding is reversible, so *Encode N-ary Tree to Binary Tree* is solved by converting in each direction:
 
 ```java
-static TreeNode toBinary(Node n) {
-    if (n == null) return null;
-    TreeNode b = new TreeNode(n.val);
-    TreeNode prev = null;
-    for (Node c : n.children) {
-        TreeNode cb = toBinary(c);
-        if (prev == null) b.left = cb;                // first child goes left
-        else prev.right = cb;                         // later children chain right
-        prev = cb;
-    }
-    return b;
-}
+// @fold imports and class
+import java.util.*;
 
-static Node fromBinary(TreeNode b) {
-    if (b == null) return null;
-    Node n = new Node(b.val);
-    for (TreeNode c = b.left; c != null; c = c.right) n.children.add(fromBinary(c));
-    return n;
+public class NaryBinaryCodec {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
+    }
+    static class Node {
+        int val;
+        List<Node> children = new ArrayList<>();
+        Node(int val) { this.val = val; }
+        Node(int val, Node... kids) { this(val); children.addAll(List.of(kids)); }
+    }
+    static String show(Node n) {
+        if (n.children.isEmpty()) return String.valueOf(n.val);
+        StringJoiner j = new StringJoiner(" ", n.val + "[", "]");
+        for (Node c : n.children) j.add(show(c));
+        return j.toString();
+    }
+    static String showB(TreeNode n) {
+        if (n == null) return "#";
+        if (n.left == null && n.right == null) return String.valueOf(n.val);
+        return n.val + "(" + showB(n.left) + "," + showB(n.right) + ")";
+    }
+// @endfold
+    static TreeNode toBinary(Node n) {
+        if (n == null) return null;
+        TreeNode b = new TreeNode(n.val);
+        TreeNode prev = null;
+        for (Node c : n.children) {
+            TreeNode cb = toBinary(c);
+            if (prev == null) b.left = cb;                // first child goes left
+            else prev.right = cb;                         // later children chain right
+            prev = cb;
+        }
+        return b;
+    }
+
+    static Node fromBinary(TreeNode b) {
+        if (b == null) return null;
+        Node n = new Node(b.val);
+        for (TreeNode c = b.left; c != null; c = c.right) n.children.add(fromBinary(c));
+        return n;
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        Node root = new Node(1, new Node(3, new Node(5), new Node(6)), new Node(2), new Node(4));
+        TreeNode b = toBinary(root);
+        System.out.println("binary: " + showB(b));
+        System.out.println("back:   " + show(fromBinary(b)));
+    }
 }
+// @endfold
 ```
 
 For the example tree, `1`'s left pointer goes to `3`; `3`'s right pointer goes to its sibling `2`, and `2`'s right pointer to `4`; `3`'s left pointer goes to its first child `5`, whose right pointer goes to `6`. The root's right pointer is empty because the root has no siblings.

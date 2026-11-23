@@ -286,12 +286,25 @@ Negative answers come out right with no special handling because the loop covers
 **The constant-factor version.** A well-known refinement keeps two masks, `ones` and `twos`, which together act as a 2-bit counter per position that wraps at 3. It processes the array in a single pass:
 
 ```java
-int ones = 0, twos = 0;
-for (int x : nums) {
-    ones = (ones ^ x) & ~twos;   // bits seen once (mod 3)
-    twos = (twos ^ x) & ~ones;   // bits seen twice (mod 3)
+// @fold imports and class
+public class SingleIIBits {
+    static int singleNumber(int[] nums) {
+// @endfold
+        int ones = 0, twos = 0;
+        for (int x : nums) {
+            ones = (ones ^ x) & ~twos;   // bits seen once (mod 3)
+            twos = (twos ^ x) & ~ones;   // bits seen twice (mod 3)
+        }
+        return ones;
+    // @fold print the result
+    }
+
+    public static void main(String[] args) {
+        System.out.println(singleNumber(new int[]{2, 2, 3, 2}));          // 3
+        System.out.println(singleNumber(new int[]{0, 1, 0, 1, 0, 1, 99})); // 99
+    }
 }
-return ones;
+// @endfold
 ```
 
 It gives the same answers as the counting version (both were checked on twenty thousand random arrays with negative values and MIN_VALUE), but it is harder to derive under pressure. In an interview, the bit-count version with a clear explanation is the stronger answer; mention the state-machine version as an optimisation.

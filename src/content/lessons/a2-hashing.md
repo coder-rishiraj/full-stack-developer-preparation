@@ -131,13 +131,25 @@ The entry is still in the map — `size()` is 1 — but nothing can find it. `ge
 The simplest use is a `HashSet` of values seen so far. **Contains Duplicate** asks whether any value appears twice. Sorting and comparing neighbours is O(n log n); a set makes it O(n):
 
 ```java
-static boolean containsDuplicate(int[] nums) {
-    Set<Integer> seen = new HashSet<>();
-    for (int x : nums) {
-        if (!seen.add(x)) return true;   // add returns false if x was already present
+// @fold imports and class
+import java.util.*;
+
+public class ContainsDuplicate {
+// @endfold
+    static boolean containsDuplicate(int[] nums) {
+        Set<Integer> seen = new HashSet<>();
+        for (int x : nums) {
+            if (!seen.add(x)) return true;   // add returns false if x was already present
+        }
+        return false;
     }
-    return false;
+    // @fold main method
+    public static void main(String[] args) {
+        System.out.println(containsDuplicate(new int[]{1, 2, 3, 1}));
+        System.out.println(containsDuplicate(new int[]{1, 2, 3, 4}));
+    }
 }
+// @endfold
 ```
 
 `Set.add` returning a `boolean` lets one call both check and insert. The same idea detects cycles in sequences of states — "Happy Number" repeatedly replaces a number with the sum of the squares of its digits and stops when a value repeats.
@@ -194,15 +206,27 @@ The complement idea generalises: "pairs with difference `k`" looks up `x - k` an
 Storing an index instead of a count answers questions about distance. **Contains Duplicate II** asks whether two equal values occur at most `k` positions apart. Keep each value's most recent index; when a value reappears, compare the gap.
 
 ```java
-static boolean containsNearbyDuplicate(int[] nums, int k) {
-    Map<Integer, Integer> lastIndex = new HashMap<>();
-    for (int i = 0; i < nums.length; i++) {
-        Integer prev = lastIndex.put(nums[i], i);   // put returns the previous value, or null
-        if (prev != null && i - prev <= k) return true;
+// @fold imports and class
+import java.util.*;
+
+public class NearbyDuplicate {
+// @endfold
+    static boolean containsNearbyDuplicate(int[] nums, int k) {
+        Map<Integer, Integer> lastIndex = new HashMap<>();
+        for (int i = 0; i < nums.length; i++) {
+            Integer prev = lastIndex.put(nums[i], i);   // put returns the previous value, or null
+            if (prev != null && i - prev <= k) return true;
+        }
+        return false;
     }
-    return false;
+    // [1, 2, 3, 1], k = 3 -> true;   [1, 2, 3, 1, 2, 3], k = 2 -> false
+    // @fold main method
+    public static void main(String[] args) {
+        System.out.println(containsNearbyDuplicate(new int[]{1, 2, 3, 1}, 3));
+        System.out.println(containsNearbyDuplicate(new int[]{1, 2, 3, 1, 2, 3}, 2));
+    }
 }
-// [1, 2, 3, 1], k = 3 -> true;   [1, 2, 3, 1, 2, 3], k = 2 -> false
+// @endfold
 ```
 
 Only the *most recent* index matters: if the latest occurrence is too far away, every older one is farther still. The same value-to-last-index map powers the "jump" version of Longest Substring Without Repeating Characters in [[a2-sliding-window]].

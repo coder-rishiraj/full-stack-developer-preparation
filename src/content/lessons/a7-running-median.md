@@ -203,12 +203,34 @@ Check the last row against a sort: `1 3 5 7 8 15` has middle values 5 and 7, med
 Some people prefer to route the new value directly and then rebalance:
 
 ```java
-void addNum(int x) {
-    if (low.isEmpty() || x <= low.peek()) low.offer(x);   // belongs in the lower half
-    else high.offer(x);                                    // belongs in the upper half
-    if (low.size() > high.size() + 1) high.offer(low.poll());
-    else if (high.size() > low.size()) low.offer(high.poll());
+// @fold imports, class and heaps
+import java.util.*;
+
+public class TwoHeapAddDemo {
+    PriorityQueue<Integer> low = new PriorityQueue<>(Collections.reverseOrder());  // max heap
+    PriorityQueue<Integer> high = new PriorityQueue<>();                           // min heap
+// @endfold
+
+    void addNum(int x) {
+        if (low.isEmpty() || x <= low.peek()) low.offer(x);   // belongs in the lower half
+        else high.offer(x);                                    // belongs in the upper half
+        if (low.size() > high.size() + 1) high.offer(low.poll());
+        else if (high.size() > low.size()) low.offer(high.poll());
+    }
+    // @fold print the result
+    double median() {
+        return low.size() > high.size() ? low.peek() : (low.peek() + high.peek()) / 2.0;
+    }
+
+    public static void main(String[] args) {
+        TwoHeapAddDemo m = new TwoHeapAddDemo();
+        for (int x : new int[]{5, 2, 8, 1, 9}) {
+            m.addNum(x);
+            System.out.println("add " + x + " -> median " + m.median());
+        }
+    }
 }
+// @endfold
 ```
 
 Routing by comparison with `low.peek()` preserves ordering directly; the rebalance then moves at most one root across, which keeps ordering for the same reason as step 3 above. This version does fewer heap operations on average (often a single offer), at the cost of more branches to get right. Both versions were checked against a sort-based median on thousands of random streams with duplicates and negative numbers. Pick whichever you can explain clearly.

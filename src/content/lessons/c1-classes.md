@@ -932,8 +932,21 @@ Without the override in `SmartPhone`, the compiler reports "class SmartPhone inh
 "Program to an interface, not an implementation" means declaring variables, parameters, fields and return types with the interface type wherever the specific class does not matter:
 
 ```java
-List<String> names = new ArrayList<>();      // not ArrayList<String> names
-Map<String, Integer> counts = new HashMap<>();
+// @fold imports and class
+import java.util.*;
+
+public class DeclareByInterface {
+    public static void main(String[] args) {
+// @endfold
+        List<String> names = new ArrayList<>();      // not ArrayList<String> names
+        Map<String, Integer> counts = new HashMap<>();
+        // @fold print the result
+        names.add("Ana");
+        counts.put("Ana", 1);
+        System.out.println(names + " " + counts);
+    }
+}
+// @endfold
 ```
 
 The concrete class appears only where the object is created. If you later need a `LinkedList` or a `TreeMap`, you change one line. The same idea applied to your own classes is the basis of dependency injection: a service declares that it needs a `PaymentGateway` (an interface) in its constructor, and production code passes a real gateway while tests pass a fake. Spring's entire wiring model is built on this ([[c5-di]]).

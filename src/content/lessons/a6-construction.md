@@ -71,17 +71,44 @@ And the distinctness assumption matters. If inorder is `1 1 1`, the root value `
 The intuition translates straight into code: take the first preorder value as the root, find it in inorder, cut both arrays, and recurse.
 
 ```java
-static TreeNode buildNaive(int[] pre, int[] in) {
-    if (pre.length == 0) return null;
-    TreeNode root = new TreeNode(pre[0]);
-    int mid = 0;
-    while (in[mid] != pre[0]) mid++;                       // linear search
-    root.left = buildNaive(Arrays.copyOfRange(pre, 1, mid + 1),
-                           Arrays.copyOfRange(in, 0, mid));
-    root.right = buildNaive(Arrays.copyOfRange(pre, mid + 1, pre.length),
-                            Arrays.copyOfRange(in, mid + 1, in.length));
-    return root;
+// @fold imports and class
+import java.util.*;
+
+public class BuildNaive {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
+    }
+    static String show(TreeNode n) {
+        if (n == null) return "#";
+        if (n.left == null && n.right == null) return String.valueOf(n.val);
+        return n.val + "(" + show(n.left) + "," + show(n.right) + ")";
+    }
+// @endfold
+    static TreeNode buildNaive(int[] pre, int[] in) {
+        if (pre.length == 0) return null;
+        TreeNode root = new TreeNode(pre[0]);
+        int mid = 0;
+        while (in[mid] != pre[0]) mid++;                       // linear search
+        root.left = buildNaive(Arrays.copyOfRange(pre, 1, mid + 1),
+                               Arrays.copyOfRange(in, 0, mid));
+        root.right = buildNaive(Arrays.copyOfRange(pre, mid + 1, pre.length),
+                                Arrays.copyOfRange(in, mid + 1, in.length));
+        return root;
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        int[] pre = {3, 9, 20, 15, 7};
+        int[] in = {9, 3, 15, 20, 7};
+        System.out.println(show(buildNaive(pre, in)));
+    }
 }
+// @endfold
 ```
 
 The slicing is the heart of it. If the root is at inorder index `mid`, the left subtree has `mid` nodes. So its preorder is the `mid` values after the root, `pre[1 .. mid]`, and its inorder is `in[0 .. mid - 1]`. The right subtree gets everything after: `pre[mid + 1 ..]` and `in[mid + 1 ..]`.
@@ -99,23 +126,50 @@ Both costs can be eliminated.
 What about the preorder side? Here is a neat observation. If the recursion always builds the root first, then the whole left subtree, then the whole right subtree, it creates nodes **in exactly preorder**. So the next root it needs is always the next unused value in the preorder array. A single pointer `preIdx` that advances by one every time a node is created is all the preorder bookkeeping required — no preorder ranges at all.
 
 ```java
-static int preIdx;
+// @fold imports and class
+import java.util.*;
 
-static TreeNode buildFromPreIn(int[] pre, int[] in) {
-    Map<Integer, Integer> pos = new HashMap<>();
-    for (int i = 0; i < in.length; i++) pos.put(in[i], i);  // value -> inorder index
-    preIdx = 0;
-    return buildPre(pre, pos, 0, in.length - 1);
-}
+public class BuildPreIn {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
+    }
+    static String show(TreeNode n) {
+        if (n == null) return "#";
+        if (n.left == null && n.right == null) return String.valueOf(n.val);
+        return n.val + "(" + show(n.left) + "," + show(n.right) + ")";
+    }
+// @endfold
+    static int preIdx;
 
-static TreeNode buildPre(int[] pre, Map<Integer, Integer> pos, int lo, int hi) {
-    if (lo > hi) return null;                     // empty inorder range: no subtree
-    TreeNode root = new TreeNode(pre[preIdx++]);  // next unused preorder value
-    int mid = pos.get(root.val);
-    root.left = buildPre(pre, pos, lo, mid - 1);  // left first: preorder order
-    root.right = buildPre(pre, pos, mid + 1, hi);
-    return root;
+    static TreeNode buildFromPreIn(int[] pre, int[] in) {
+        Map<Integer, Integer> pos = new HashMap<>();
+        for (int i = 0; i < in.length; i++) pos.put(in[i], i);  // value -> inorder index
+        preIdx = 0;
+        return buildPre(pre, pos, 0, in.length - 1);
+    }
+
+    static TreeNode buildPre(int[] pre, Map<Integer, Integer> pos, int lo, int hi) {
+        if (lo > hi) return null;                     // empty inorder range: no subtree
+        TreeNode root = new TreeNode(pre[preIdx++]);  // next unused preorder value
+        int mid = pos.get(root.val);
+        root.left = buildPre(pre, pos, lo, mid - 1);  // left first: preorder order
+        root.right = buildPre(pre, pos, mid + 1, hi);
+        return root;
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        int[] pre = {3, 9, 20, 15, 7};
+        int[] in = {9, 3, 15, 20, 7};
+        System.out.println(show(buildFromPreIn(pre, in)));
+    }
 }
+// @endfold
 ```
 
 Why is it safe to consume the preorder value *before* knowing whether the subtree is non-empty? Because the check `lo > hi` comes first: a call only takes a value when its inorder range is non-empty, which means the subtree has at least one node, and its root is the next preorder value. Empty subtrees take nothing.
@@ -142,16 +196,46 @@ The "Root created" column reads `3, 9, 20, 15, 7` — the preorder sequence — 
 Postorder lists the root last, after both subtrees. Read it **backwards** and you get root, right subtree, left subtree — a mirror image of preorder. So the same algorithm works with two changes: the pointer starts at the end and moves left, and the recursion builds the **right** subtree first.
 
 ```java
-static int postIdx;
+// @fold imports and class
+import java.util.*;
 
-static TreeNode buildPost(int[] post, Map<Integer, Integer> pos, int lo, int hi) {
-    if (lo > hi) return null;
-    TreeNode root = new TreeNode(post[postIdx--]);  // roots appear from the end
-    int mid = pos.get(root.val);
-    root.right = buildPost(post, pos, mid + 1, hi); // right first: reversed postorder
-    root.left = buildPost(post, pos, lo, mid - 1);
-    return root;
+public class BuildPostIn {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
+    }
+    static String show(TreeNode n) {
+        if (n == null) return "#";
+        if (n.left == null && n.right == null) return String.valueOf(n.val);
+        return n.val + "(" + show(n.left) + "," + show(n.right) + ")";
+    }
+// @endfold
+    static int postIdx;
+
+    static TreeNode buildPost(int[] post, Map<Integer, Integer> pos, int lo, int hi) {
+        if (lo > hi) return null;
+        TreeNode root = new TreeNode(post[postIdx--]);  // roots appear from the end
+        int mid = pos.get(root.val);
+        root.right = buildPost(post, pos, mid + 1, hi); // right first: reversed postorder
+        root.left = buildPost(post, pos, lo, mid - 1);
+        return root;
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        int[] post = {9, 15, 7, 20, 3};
+        int[] in = {9, 3, 15, 20, 7};
+        Map<Integer, Integer> pos = new HashMap<>();
+        for (int i = 0; i < in.length; i++) pos.put(in[i], i);
+        postIdx = post.length - 1;
+        System.out.println(show(buildPost(post, pos, 0, in.length - 1)));
+    }
 }
+// @endfold
 ```
 
 Building left first here is the classic bug: the values just before the root in postorder belong to the right subtree, and the left subtree would consume them.
@@ -300,15 +384,46 @@ The pointers `preIdx` and `postIdx` are `static` fields reset by the entry metho
 *Construct Binary Tree from Preorder and Postorder Traversal* gives both sequences and asks for *any* tree that matches — an admission that the answer is not unique in general. The trick is to find the size of the left subtree without inorder. After the root, the next preorder value `pre[i]` is the root of the left subtree (if the node has any children). In postorder, a subtree's root comes **last** among that subtree's values, so the position of `pre[i]` in postorder marks the end of the left subtree's block. Everything after it, up to just before the parent, is the right subtree.
 
 ```java
-static TreeNode prePost(int[] pre, Map<Integer, Integer> postPos, int lo, int hi) {
-    if (lo > hi) return null;
-    TreeNode root = new TreeNode(pre[preI++]);
-    if (lo == hi) return root;                       // a leaf
-    int leftEnd = postPos.get(pre[preI]);            // left child's root ends its block
-    root.left = prePost(pre, postPos, lo, leftEnd);
-    root.right = prePost(pre, postPos, leftEnd + 1, hi - 1);
-    return root;
+// @fold imports and class
+import java.util.*;
+
+public class BuildPrePost {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
+    }
+    static int preI;
+    static String show(TreeNode n) {
+        if (n == null) return "#";
+        if (n.left == null && n.right == null) return String.valueOf(n.val);
+        return n.val + "(" + show(n.left) + "," + show(n.right) + ")";
+    }
+// @endfold
+    static TreeNode prePost(int[] pre, Map<Integer, Integer> postPos, int lo, int hi) {
+        if (lo > hi) return null;
+        TreeNode root = new TreeNode(pre[preI++]);
+        if (lo == hi) return root;                       // a leaf
+        int leftEnd = postPos.get(pre[preI]);            // left child's root ends its block
+        root.left = prePost(pre, postPos, lo, leftEnd);
+        root.right = prePost(pre, postPos, leftEnd + 1, hi - 1);
+        return root;
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        int[] pre = {1, 2, 4, 5, 3, 6, 7};
+        int[] post = {4, 5, 2, 6, 7, 3, 1};
+        Map<Integer, Integer> postPos = new HashMap<>();
+        for (int i = 0; i < post.length; i++) postPos.put(post[i], i);
+        preI = 0;
+        System.out.println(show(prePost(pre, postPos, 0, post.length - 1)));
+    }
 }
+// @endfold
 ```
 
 Here `[lo, hi]` is a range of the *postorder* array, and the root sits at `post[hi]`, which is why the right subtree ends at `hi - 1`. When a node has one child, this code always makes it the left child — one valid answer among several. For a full binary tree, the answer is unique and this code finds it.
@@ -320,13 +435,41 @@ Here `[lo, hi]` is a range of the *postorder* array, and the root sits at `post[
 The O(n) solution passes an **upper bound** down. A call builds the subtree that may contain only values below `bound`. If the next preorder value exceeds the bound, it belongs to some ancestor's right side, so this subtree is empty and the value is left for a higher call. Otherwise, take it as the root; its left subtree contains values below the root, and its right subtree contains values between the root and the inherited bound.
 
 ```java
-static TreeNode bst(int[] pre, int bound) {
-    if (i == pre.length || pre[i] > bound) return null;  // value belongs higher up
-    TreeNode root = new TreeNode(pre[i++]);
-    root.left = bst(pre, root.val);       // left subtree: values below root
-    root.right = bst(pre, bound);         // right subtree: up to the inherited bound
-    return root;
+// @fold imports and class
+import java.util.*;
+
+public class BuildBstPre {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
+    }
+    static int i;
+    static String show(TreeNode n) {
+        if (n == null) return "#";
+        if (n.left == null && n.right == null) return String.valueOf(n.val);
+        return n.val + "(" + show(n.left) + "," + show(n.right) + ")";
+    }
+// @endfold
+    static TreeNode bst(int[] pre, int bound) {
+        if (i == pre.length || pre[i] > bound) return null;  // value belongs higher up
+        TreeNode root = new TreeNode(pre[i++]);
+        root.left = bst(pre, root.val);       // left subtree: values below root
+        root.right = bst(pre, bound);         // right subtree: up to the inherited bound
+        return root;
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        int[] pre = {8, 5, 1, 7, 10, 12};
+        i = 0;
+        System.out.println(show(bst(pre, Integer.MAX_VALUE)));
+    }
 }
+// @endfold
 ```
 
 Why is the lower bound not needed? Because preorder guarantees it. By the time a call is building a right subtree, every value smaller than its parent has already been consumed by the left subtree. Each value is consumed exactly once and each call does O(1) work, so this is O(n) time and O(h) stack.
@@ -344,18 +487,43 @@ Trace `[8, 5, 1, 7, 10, 12]`. The root is `8`. Its left call has bound 8: it tak
 A **monotonic stack** ([[a5-monotonic-stack]]) builds it in O(n). Scan left to right, keeping a stack of nodes with decreasing values from bottom to top — the "right spine" of the tree built so far. For each new value `x`, pop every node smaller than `x`; the last one popped becomes `x`'s left child, because those nodes form the run of smaller values just before `x`. Then `x` becomes the right child of whatever is now on top of the stack, if anything, because that node is the nearest larger value to its left.
 
 ```java
-static TreeNode maximumTree(int[] a) {
-    Deque<TreeNode> stack = new ArrayDeque<>();     // values decrease bottom to top
-    for (int x : a) {
-        TreeNode node = new TreeNode(x);
-        TreeNode last = null;
-        while (!stack.isEmpty() && stack.peek().val < x) last = stack.pop();
-        node.left = last;                            // smaller run to the left
-        if (!stack.isEmpty()) stack.peek().right = node;
-        stack.push(node);
+// @fold imports and class
+import java.util.*;
+
+public class MaximumTree {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
     }
-    return stack.peekLast();                         // the bottom is the maximum
+    static String show(TreeNode n) {
+        if (n == null) return "#";
+        if (n.left == null && n.right == null) return String.valueOf(n.val);
+        return n.val + "(" + show(n.left) + "," + show(n.right) + ")";
+    }
+// @endfold
+    static TreeNode maximumTree(int[] a) {
+        Deque<TreeNode> stack = new ArrayDeque<>();     // values decrease bottom to top
+        for (int x : a) {
+            TreeNode node = new TreeNode(x);
+            TreeNode last = null;
+            while (!stack.isEmpty() && stack.peek().val < x) last = stack.pop();
+            node.left = last;                            // smaller run to the left
+            if (!stack.isEmpty()) stack.peek().right = node;
+            stack.push(node);
+        }
+        return stack.peekLast();                         // the bottom is the maximum
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        System.out.println(show(maximumTree(new int[] {3, 2, 1, 6, 0, 5})));
+    }
 }
+// @endfold
 ```
 
 Each node is pushed and popped at most once, so the loop is O(n) overall. The resulting structure — a heap by value, with inorder equal to the array order — is called a **Cartesian tree**, and it appears in range-minimum-query algorithms.

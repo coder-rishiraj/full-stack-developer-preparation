@@ -63,7 +63,18 @@ The range formula breaks when the block is 32 bits wide, because `1 << 32` is `1
 To set bit `k` of `n` — make it 1 whatever it was — OR with the mask:
 
 ```java
-int setBit(int n, int k) { return n | (1 << k); }
+// @fold imports and class
+public class SetBitDemo {
+// @endfold
+    int setBit(int n, int k) { return n | (1 << k); }
+    // @fold print the result
+    public static void main(String[] args) {
+        SetBitDemo d = new SetBitDemo();
+        int r = d.setBit(0b1001, 2);
+        System.out.println(Integer.toBinaryString(r) + " = " + r);   // 1101 = 13
+    }
+}
+// @endfold
 ```
 
 Column by column: at position `k` the mask has 1, and `anything | 1 == 1`. Everywhere else the mask has 0, and `x | 0 == x`. So bit `k` becomes 1 and every other bit is unchanged. Setting a bit that is already set does nothing, which is exactly what "grant admin" should do when the user is already an admin. Setting is **idempotent**.

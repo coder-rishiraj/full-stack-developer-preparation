@@ -42,12 +42,56 @@ The analogy is accurate in one important way and misleading in another. It is ac
 ### The algorithm and its invariant
 
 ```java
-ListNode slow = head, fast = head;
-while (fast != null && fast.next != null) {
-    slow = slow.next;
-    fast = fast.next.next;
+// @fold imports and class
+import java.util.*;
+
+public class MiddleDemo {
+// @endfold
+    // @fold list node and helpers
+    static class ListNode {
+        int val;
+        ListNode next;
+        ListNode(int val) { this.val = val; }
+        ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+    }
+
+    static ListNode build(int... values) {
+        ListNode dummy = new ListNode(0), t = dummy;
+        for (int v : values) { t.next = new ListNode(v); t = t.next; }
+        return dummy.next;
+    }
+
+    static ListNode cyclic(int pos, int... values) {   // last node links back to index pos
+        ListNode head = build(values), entry = null, t = head;
+        for (int i = 0; t.next != null; i++, t = t.next) if (i == pos) entry = t;
+        t.next = (pos == values.length - 1) ? t : entry;
+        return head;
+    }
+
+    static String show(ListNode head) {
+        StringBuilder sb = new StringBuilder("[");
+        for (ListNode c = head; c != null; c = c.next) sb.append(sb.length() > 1 ? ", " : "").append(c.val);
+        return sb.append("]").toString();
+    }
+    // @endfold
+    // @fold method header
+    static ListNode middle(ListNode head) {
+    // @endfold
+        ListNode slow = head, fast = head;
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        return slow;
+    // @fold print the result
+    }
+
+    public static void main(String[] args) {
+        System.out.println(middle(build(1, 2, 3, 4, 5)).val);
+        System.out.println(middle(build(1, 2, 3, 4, 5, 6)).val);
+    }
 }
-return slow;
+// @endfold
 ```
 
 The reasoning is a simple invariant: **after `k` iterations, `slow` is at position `k` and `fast` is at position `2k`** (counting the head as position 0). The loop stops when the fast pointer cannot take another double step — when `fast` is `null` (it fell off the end) or `fast.next` is `null` (it is on the last node). At that moment `2k` is about `n`, so `k` is about `n / 2`.
@@ -91,12 +135,56 @@ Result: `4`. An even-length list has two middles, `3` and `4`, and this version 
 Some problems need the *first* middle — usually because you are about to split the list and want `slow` to be the last node of the first half, so you can cut with `slow.next = null`. Change the guard so the fast pointer stops one double step earlier:
 
 ```java
-ListNode slow = head, fast = head;
-while (fast.next != null && fast.next.next != null) {   // head must not be null
-    slow = slow.next;
-    fast = fast.next.next;
+// @fold imports and class
+import java.util.*;
+
+public class FirstHalfEndDemo {
+// @endfold
+    // @fold list node and helpers
+    static class ListNode {
+        int val;
+        ListNode next;
+        ListNode(int val) { this.val = val; }
+        ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+    }
+
+    static ListNode build(int... values) {
+        ListNode dummy = new ListNode(0), t = dummy;
+        for (int v : values) { t.next = new ListNode(v); t = t.next; }
+        return dummy.next;
+    }
+
+    static ListNode cyclic(int pos, int... values) {   // last node links back to index pos
+        ListNode head = build(values), entry = null, t = head;
+        for (int i = 0; t.next != null; i++, t = t.next) if (i == pos) entry = t;
+        t.next = (pos == values.length - 1) ? t : entry;
+        return head;
+    }
+
+    static String show(ListNode head) {
+        StringBuilder sb = new StringBuilder("[");
+        for (ListNode c = head; c != null; c = c.next) sb.append(sb.length() > 1 ? ", " : "").append(c.val);
+        return sb.append("]").toString();
+    }
+    // @endfold
+    // @fold method header
+    static ListNode endOfFirstHalf(ListNode head) {
+    // @endfold
+        ListNode slow = head, fast = head;
+        while (fast.next != null && fast.next.next != null) {   // head must not be null
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        return slow;   // last node of the first half
+    // @fold print the result
+    }
+
+    public static void main(String[] args) {
+        System.out.println(endOfFirstHalf(build(1, 2, 3, 4, 5)).val);
+        System.out.println(endOfFirstHalf(build(1, 2, 3, 4, 5, 6)).val);
+    }
 }
-return slow;   // last node of the first half
+// @endfold
 ```
 
 On `1 … 6` this stops at `3`; on `1 … 5` it still returns `3`. With an odd length, the middle node belongs to the first half, so the second half is never longer than the first — a property the palindrome check below relies on.
@@ -123,17 +211,56 @@ If the **lead** pointer is `n + 1` links ahead of the **trail** pointer and both
 Starting both pointers at a dummy node in front of the head makes this work even when the node to remove *is* the head: then `trail` stays on the dummy, and the dummy's `next` is rewired.
 
 ```java
-static ListNode removeNthFromEnd(ListNode head, int n) {   // 1 <= n <= length
-    ListNode dummy = new ListNode(0, head);
-    ListNode lead = dummy, trail = dummy;
-    for (int i = 0; i <= n; i++) lead = lead.next;   // gap of n + 1 links
-    while (lead != null) {
-        lead = lead.next;
-        trail = trail.next;
+// @fold imports and class
+import java.util.*;
+
+public class RemoveNthDemo {
+// @endfold
+    // @fold list node and helpers
+    static class ListNode {
+        int val;
+        ListNode next;
+        ListNode(int val) { this.val = val; }
+        ListNode(int val, ListNode next) { this.val = val; this.next = next; }
     }
-    trail.next = trail.next.next;                    // trail is just before the target
-    return dummy.next;
+
+    static ListNode build(int... values) {
+        ListNode dummy = new ListNode(0), t = dummy;
+        for (int v : values) { t.next = new ListNode(v); t = t.next; }
+        return dummy.next;
+    }
+
+    static ListNode cyclic(int pos, int... values) {   // last node links back to index pos
+        ListNode head = build(values), entry = null, t = head;
+        for (int i = 0; t.next != null; i++, t = t.next) if (i == pos) entry = t;
+        t.next = (pos == values.length - 1) ? t : entry;
+        return head;
+    }
+
+    static String show(ListNode head) {
+        StringBuilder sb = new StringBuilder("[");
+        for (ListNode c = head; c != null; c = c.next) sb.append(sb.length() > 1 ? ", " : "").append(c.val);
+        return sb.append("]").toString();
+    }
+    // @endfold
+    static ListNode removeNthFromEnd(ListNode head, int n) {   // 1 <= n <= length
+        ListNode dummy = new ListNode(0, head);
+        ListNode lead = dummy, trail = dummy;
+        for (int i = 0; i <= n; i++) lead = lead.next;   // gap of n + 1 links
+        while (lead != null) {
+            lead = lead.next;
+            trail = trail.next;
+        }
+        trail.next = trail.next.next;                    // trail is just before the target
+        return dummy.next;
+    }
+    // @fold print the result
+    public static void main(String[] args) {
+        System.out.println(show(removeNthFromEnd(build(1, 2, 3, 4, 5), 2)));
+        System.out.println(show(removeNthFromEnd(build(1), 1)));
+    }
 }
+// @endfold
 ```
 
 ### Dry run
@@ -287,15 +414,54 @@ Trace `isPalindrome(1 → 2 → 2 → 1)`: `endOfFirstHalf` returns the first `2
 If a list's last node points back to an earlier node instead of `null`, the list has a **cycle**, and an ordinary traversal never ends. Run the middle-finding loop on such a list and the guard never becomes false, because `fast` never reaches `null`. Add one check inside the loop and the pointers become a cycle detector:
 
 ```java
-static boolean hasCycle(ListNode head) {
-    ListNode slow = head, fast = head;
-    while (fast != null && fast.next != null) {
-        slow = slow.next;
-        fast = fast.next.next;
-        if (slow == fast) return true;   // same node object, not equal values
+// @fold imports and class
+import java.util.*;
+
+public class HasCycleDemo {
+// @endfold
+    // @fold list node and helpers
+    static class ListNode {
+        int val;
+        ListNode next;
+        ListNode(int val) { this.val = val; }
+        ListNode(int val, ListNode next) { this.val = val; this.next = next; }
     }
-    return false;                        // fast reached the end: no cycle
+
+    static ListNode build(int... values) {
+        ListNode dummy = new ListNode(0), t = dummy;
+        for (int v : values) { t.next = new ListNode(v); t = t.next; }
+        return dummy.next;
+    }
+
+    static ListNode cyclic(int pos, int... values) {   // last node links back to index pos
+        ListNode head = build(values), entry = null, t = head;
+        for (int i = 0; t.next != null; i++, t = t.next) if (i == pos) entry = t;
+        t.next = (pos == values.length - 1) ? t : entry;
+        return head;
+    }
+
+    static String show(ListNode head) {
+        StringBuilder sb = new StringBuilder("[");
+        for (ListNode c = head; c != null; c = c.next) sb.append(sb.length() > 1 ? ", " : "").append(c.val);
+        return sb.append("]").toString();
+    }
+    // @endfold
+    static boolean hasCycle(ListNode head) {
+        ListNode slow = head, fast = head;
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+            if (slow == fast) return true;   // same node object, not equal values
+        }
+        return false;                        // fast reached the end: no cycle
+    }
+    // @fold print the result
+    public static void main(String[] args) {
+        System.out.println(hasCycle(build(1, 2, 3)));
+        System.out.println(hasCycle(cyclic(0, 1, 2, 3)));
+    }
 }
+// @endfold
 ```
 
 Why must they meet, and why can the fast pointer not skip over the slow one? Once both are inside the cycle, measure the distance from `fast` forward to `slow`. Each iteration, `slow` moves away by one and `fast` closes in by two, so the distance shrinks by exactly **one** per iteration. A distance that decreases one at a time must pass through zero, so the pointers land on the same node — they cannot jump past each other. With speeds 1 and 3 the gap would shrink by two per step, and whether it hits zero would depend on parity; that is why 1 and 2 is the standard choice.

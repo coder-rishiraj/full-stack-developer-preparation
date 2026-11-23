@@ -37,22 +37,60 @@ Two parts of that picture become two parts of the code: "compare the fronts, sen
 The output list grows at its end, so we need a reference to its **last** node, called `tail`, to attach each new node in O(1). The first attachment is a problem, though: before anything is attached there is no last node, and the head of the result is not yet known. A **dummy node** solves both. The result begins as the dummy alone; `tail` starts on it; every attachment is `tail.next = node; tail = node;` with no special case for the first one; and at the end the real result is `dummy.next`.
 
 ```java
-static ListNode mergeTwo(ListNode a, ListNode b) {
-    ListNode dummy = new ListNode(0);
-    ListNode tail = dummy;                 // last node of the merged result so far
-    while (a != null && b != null) {
-        if (a.val <= b.val) {              // <= keeps equal values in input order
-            tail.next = a;
-            a = a.next;
-        } else {
-            tail.next = b;
-            b = b.next;
-        }
-        tail = tail.next;
+// @fold imports and class
+import java.util.*;
+
+public class MergeTwoDemo {
+// @endfold
+    // @fold list node and helpers
+    static class ListNode {
+        int val;
+        ListNode next;
+        ListNode(int val) { this.val = val; }
+        ListNode(int val, ListNode next) { this.val = val; this.next = next; }
     }
-    tail.next = (a != null) ? a : b;       // one list is exhausted; attach the other
-    return dummy.next;
+
+    static ListNode build(int... values) {
+        ListNode dummy = new ListNode(0), t = dummy;
+        for (int v : values) { t.next = new ListNode(v); t = t.next; }
+        return dummy.next;
+    }
+
+    static ListNode cyclic(int pos, int... values) {   // last node links back to index pos
+        ListNode head = build(values), entry = null, t = head;
+        for (int i = 0; t.next != null; i++, t = t.next) if (i == pos) entry = t;
+        t.next = (pos == values.length - 1) ? t : entry;
+        return head;
+    }
+
+    static String show(ListNode head) {
+        StringBuilder sb = new StringBuilder("[");
+        for (ListNode c = head; c != null; c = c.next) sb.append(sb.length() > 1 ? ", " : "").append(c.val);
+        return sb.append("]").toString();
+    }
+    // @endfold
+    static ListNode mergeTwo(ListNode a, ListNode b) {
+        ListNode dummy = new ListNode(0);
+        ListNode tail = dummy;                 // last node of the merged result so far
+        while (a != null && b != null) {
+            if (a.val <= b.val) {              // <= keeps equal values in input order
+                tail.next = a;
+                a = a.next;
+            } else {
+                tail.next = b;
+                b = b.next;
+            }
+            tail = tail.next;
+        }
+        tail.next = (a != null) ? a : b;       // one list is exhausted; attach the other
+        return dummy.next;
+    }
+    // @fold print the result
+    public static void main(String[] args) {
+        System.out.println(show(mergeTwo(build(1, 3, 5), build(2, 3, 4))));
+    }
 }
+// @endfold
 ```
 
 ### The invariant
@@ -89,16 +127,54 @@ The condition `a.val <= b.val` takes from `a` on ties, so equal elements from th
 ### The recursive version
 
 ```java
-static ListNode mergeTwoRecursive(ListNode a, ListNode b) {
-    if (a == null) return b;
-    if (b == null) return a;
-    if (a.val <= b.val) {
-        a.next = mergeTwoRecursive(a.next, b);
-        return a;
+// @fold imports and class
+import java.util.*;
+
+public class MergeRecursiveDemo {
+// @endfold
+    // @fold list node and helpers
+    static class ListNode {
+        int val;
+        ListNode next;
+        ListNode(int val) { this.val = val; }
+        ListNode(int val, ListNode next) { this.val = val; this.next = next; }
     }
-    b.next = mergeTwoRecursive(a, b.next);
-    return b;
+
+    static ListNode build(int... values) {
+        ListNode dummy = new ListNode(0), t = dummy;
+        for (int v : values) { t.next = new ListNode(v); t = t.next; }
+        return dummy.next;
+    }
+
+    static ListNode cyclic(int pos, int... values) {   // last node links back to index pos
+        ListNode head = build(values), entry = null, t = head;
+        for (int i = 0; t.next != null; i++, t = t.next) if (i == pos) entry = t;
+        t.next = (pos == values.length - 1) ? t : entry;
+        return head;
+    }
+
+    static String show(ListNode head) {
+        StringBuilder sb = new StringBuilder("[");
+        for (ListNode c = head; c != null; c = c.next) sb.append(sb.length() > 1 ? ", " : "").append(c.val);
+        return sb.append("]").toString();
+    }
+    // @endfold
+    static ListNode mergeTwoRecursive(ListNode a, ListNode b) {
+        if (a == null) return b;
+        if (b == null) return a;
+        if (a.val <= b.val) {
+            a.next = mergeTwoRecursive(a.next, b);
+            return a;
+        }
+        b.next = mergeTwoRecursive(a, b.next);
+        return b;
+    }
+    // @fold print the result
+    public static void main(String[] args) {
+        System.out.println(show(mergeTwoRecursive(build(1, 3, 5), build(2, 3, 4))));
+    }
 }
+// @endfold
 ```
 
 It reads like the definition: the merged list starts with the smaller head, followed by the merge of everything else. The base cases replace the "attach the remainder" step. It is short and correct, but it uses one stack frame per node placed — O(n + m) stack — and in Java that risks `StackOverflowError` on lists with tens of thousands of nodes or more. Offer it as an alternative; write the iterative one by default.
@@ -116,16 +192,59 @@ Merge list 1 with list 2, then the result with list 3, and so on. It is correct,
 Generalise the two-list idea: the smallest remaining node is at the front of *some* list, so keep all `k` fronts in a **min-heap** (Java's `PriorityQueue`), which returns the smallest in O(log k). Repeatedly poll the smallest node, attach it to the result, and offer its successor (if any) to the heap — that successor is the new front of its list.
 
 ```java
-PriorityQueue<ListNode> heap = new PriorityQueue<>((x, y) -> Integer.compare(x.val, y.val));
-for (ListNode head : lists) if (head != null) heap.offer(head);
-ListNode dummy = new ListNode(0), tail = dummy;
-while (!heap.isEmpty()) {
-    ListNode smallest = heap.poll();
-    tail.next = smallest;
-    tail = smallest;
-    if (smallest.next != null) heap.offer(smallest.next);  // its successor competes next
+// @fold imports and class
+import java.util.*;
+
+public class MergeKHeapDemo {
+// @endfold
+    // @fold list node and helpers
+    static class ListNode {
+        int val;
+        ListNode next;
+        ListNode(int val) { this.val = val; }
+        ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+    }
+
+    static ListNode build(int... values) {
+        ListNode dummy = new ListNode(0), t = dummy;
+        for (int v : values) { t.next = new ListNode(v); t = t.next; }
+        return dummy.next;
+    }
+
+    static ListNode cyclic(int pos, int... values) {   // last node links back to index pos
+        ListNode head = build(values), entry = null, t = head;
+        for (int i = 0; t.next != null; i++, t = t.next) if (i == pos) entry = t;
+        t.next = (pos == values.length - 1) ? t : entry;
+        return head;
+    }
+
+    static String show(ListNode head) {
+        StringBuilder sb = new StringBuilder("[");
+        for (ListNode c = head; c != null; c = c.next) sb.append(sb.length() > 1 ? ", " : "").append(c.val);
+        return sb.append("]").toString();
+    }
+    // @endfold
+    // @fold method header
+    static ListNode mergeK(ListNode[] lists) {
+    // @endfold
+        PriorityQueue<ListNode> heap = new PriorityQueue<>((x, y) -> Integer.compare(x.val, y.val));
+        for (ListNode head : lists) if (head != null) heap.offer(head);
+        ListNode dummy = new ListNode(0), tail = dummy;
+        while (!heap.isEmpty()) {
+            ListNode smallest = heap.poll();
+            tail.next = smallest;
+            tail = smallest;
+            if (smallest.next != null) heap.offer(smallest.next);  // its successor competes next
+        }
+        return dummy.next;
+    // @fold print the result
+    }
+
+    public static void main(String[] args) {
+        System.out.println(show(mergeK(new ListNode[]{build(1, 4, 5), build(1, 3, 4), build(2, 6), null})));
+    }
 }
-return dummy.next;
+// @endfold
 ```
 
 The heap never holds more than `k` nodes — at most one front per list. Each of the `N` nodes is offered once and polled once, each costing O(log k), so time is **O(N log k)** and extra space is **O(k)** for the heap. Two details: `null` lists must be skipped when filling the heap, and the comparator uses `Integer.compare` rather than `x.val - y.val`, because subtraction overflows for values far apart (for example `Integer.MIN_VALUE - 1` wraps to a large positive number and the heap orders those two values backwards). The heap approach is the standard k-way merge, taught generally in [[a7-k-way-merge]].
@@ -135,15 +254,63 @@ The heap never holds more than `k` nodes — at most one front per list. Each of
 Pair the lists up and merge each pair, halving the number of lists; repeat until one list remains — exactly the combine phase of merge sort, with whole lists as the elements.
 
 ```java
-static ListNode mergeKDivide(ListNode[] lists) {
-    if (lists.length == 0) return null;
-    for (int step = 1; step < lists.length; step *= 2) {        // pair lists step apart
-        for (int i = 0; i + step < lists.length; i += 2 * step) {
-            lists[i] = mergeTwo(lists[i], lists[i + step]);
-        }
+// @fold imports and class
+import java.util.*;
+
+public class MergeKDivideDemo {
+// @endfold
+    // @fold list node and helpers
+    static class ListNode {
+        int val;
+        ListNode next;
+        ListNode(int val) { this.val = val; }
+        ListNode(int val, ListNode next) { this.val = val; this.next = next; }
     }
-    return lists[0];
+
+    static ListNode build(int... values) {
+        ListNode dummy = new ListNode(0), t = dummy;
+        for (int v : values) { t.next = new ListNode(v); t = t.next; }
+        return dummy.next;
+    }
+
+    static ListNode cyclic(int pos, int... values) {   // last node links back to index pos
+        ListNode head = build(values), entry = null, t = head;
+        for (int i = 0; t.next != null; i++, t = t.next) if (i == pos) entry = t;
+        t.next = (pos == values.length - 1) ? t : entry;
+        return head;
+    }
+
+    static String show(ListNode head) {
+        StringBuilder sb = new StringBuilder("[");
+        for (ListNode c = head; c != null; c = c.next) sb.append(sb.length() > 1 ? ", " : "").append(c.val);
+        return sb.append("]").toString();
+    }
+
+    static ListNode mergeTwo(ListNode a, ListNode b) {
+        ListNode dummy = new ListNode(0), tail = dummy;
+        while (a != null && b != null) {
+            if (a.val <= b.val) { tail.next = a; a = a.next; } else { tail.next = b; b = b.next; }
+            tail = tail.next;
+        }
+        tail.next = (a != null) ? a : b;
+        return dummy.next;
+    }
+    // @endfold
+    static ListNode mergeKDivide(ListNode[] lists) {
+        if (lists.length == 0) return null;
+        for (int step = 1; step < lists.length; step *= 2) {        // pair lists step apart
+            for (int i = 0; i + step < lists.length; i += 2 * step) {
+                lists[i] = mergeTwo(lists[i], lists[i + step]);
+            }
+        }
+        return lists[0];
+    }
+    // @fold print the result
+    public static void main(String[] args) {
+        System.out.println(show(mergeKDivide(new ListNode[]{build(1, 4, 5), build(1, 3, 4), build(2, 6)})));
+    }
 }
+// @endfold
 ```
 
 With `step = 1` it merges lists 0+1, 2+3, 4+5…; with `step = 2` it merges 0+2, 4+6…; and so on, accumulating the result in `lists[0]`. There are about `log₂ k` rounds, and in each round every node takes part in exactly one two-list merge, so each round costs O(N). Total time is **O(N log k)** — the same as the heap — with **O(1)** extra space beyond the array of heads (the iterative loop needs no recursion stack). It overwrites entries of the input array, which is acceptable here but worth saying aloud.
@@ -174,13 +341,26 @@ A closely related problem gives you `nums1` with length `m + n`, whose first `m`
 Merging from the front fails: writing the smallest value into `nums1[0]` overwrites a value of `nums1` that has not been read yet. The fix is to **merge from the back**, placing the *largest* remaining value into the last empty slot. The write position starts at `m + n − 1`, which is always at or beyond the next unread `nums1` value, so nothing unread is ever overwritten.
 
 ```java
-static void mergeArrays(int[] nums1, int m, int[] nums2, int n) {
-    int i = m - 1, j = n - 1, write = m + n - 1;
-    while (j >= 0) {                                          // once nums2 is used up, done
-        if (i >= 0 && nums1[i] > nums2[j]) nums1[write--] = nums1[i--];
-        else nums1[write--] = nums2[j--];
+// @fold imports and class
+import java.util.*;
+
+public class MergeArraysDemo {
+// @endfold
+    static void mergeArrays(int[] nums1, int m, int[] nums2, int n) {
+        int i = m - 1, j = n - 1, write = m + n - 1;
+        while (j >= 0) {                                          // once nums2 is used up, done
+            if (i >= 0 && nums1[i] > nums2[j]) nums1[write--] = nums1[i--];
+            else nums1[write--] = nums2[j--];
+        }
+    }
+    // @fold print the result
+    public static void main(String[] args) {
+        int[] nums1 = {1, 2, 3, 0, 0, 0};
+        mergeArrays(nums1, 3, new int[]{2, 5, 6}, 3);
+        System.out.println(Arrays.toString(nums1));
     }
 }
+// @endfold
 ```
 
 The loop runs only while `nums2` has values left. Once `nums2` is exhausted, any remaining `nums1` values are already in their final positions at the front — the array version of "attach the remainder", and it costs nothing. If instead `nums1` runs out first (`i < 0`), the `else` branch copies the rest of `nums2`. Time O(m + n), extra space O(1). The difference from the linked-list merge is instructive: arrays must move values into slots, so the direction of writing matters; linked lists only rewire references, so there is no overwriting problem at all.
@@ -195,17 +375,65 @@ Merging is the engine of the standard algorithm for sorting a linked list in O(n
 4. Merge the two sorted halves.
 
 ```java
-static ListNode sortList(ListNode head) {
-    if (head == null || head.next == null) return head;
-    ListNode slow = head, fast = head;                        // find end of first half
-    while (fast.next != null && fast.next.next != null) {
-        slow = slow.next;
-        fast = fast.next.next;
+// @fold imports and class
+import java.util.*;
+
+public class SortListDemo {
+// @endfold
+    // @fold list node and helpers
+    static class ListNode {
+        int val;
+        ListNode next;
+        ListNode(int val) { this.val = val; }
+        ListNode(int val, ListNode next) { this.val = val; this.next = next; }
     }
-    ListNode second = slow.next;
-    slow.next = null;                                         // cut into two lists
-    return mergeTwo(sortList(head), sortList(second));
+
+    static ListNode build(int... values) {
+        ListNode dummy = new ListNode(0), t = dummy;
+        for (int v : values) { t.next = new ListNode(v); t = t.next; }
+        return dummy.next;
+    }
+
+    static ListNode cyclic(int pos, int... values) {   // last node links back to index pos
+        ListNode head = build(values), entry = null, t = head;
+        for (int i = 0; t.next != null; i++, t = t.next) if (i == pos) entry = t;
+        t.next = (pos == values.length - 1) ? t : entry;
+        return head;
+    }
+
+    static String show(ListNode head) {
+        StringBuilder sb = new StringBuilder("[");
+        for (ListNode c = head; c != null; c = c.next) sb.append(sb.length() > 1 ? ", " : "").append(c.val);
+        return sb.append("]").toString();
+    }
+
+    static ListNode mergeTwo(ListNode a, ListNode b) {
+        ListNode dummy = new ListNode(0), tail = dummy;
+        while (a != null && b != null) {
+            if (a.val <= b.val) { tail.next = a; a = a.next; } else { tail.next = b; b = b.next; }
+            tail = tail.next;
+        }
+        tail.next = (a != null) ? a : b;
+        return dummy.next;
+    }
+    // @endfold
+    static ListNode sortList(ListNode head) {
+        if (head == null || head.next == null) return head;
+        ListNode slow = head, fast = head;                        // find end of first half
+        while (fast.next != null && fast.next.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        ListNode second = slow.next;
+        slow.next = null;                                         // cut into two lists
+        return mergeTwo(sortList(head), sortList(second));
+    }
+    // @fold print the result
+    public static void main(String[] args) {
+        System.out.println(show(sortList(build(4, 2, 1, 3, 5))));
+    }
 }
+// @endfold
 ```
 
 The first-middle variant matters here. With the second-middle variant, a two-node list would "split" into two nodes and zero nodes, and the recursion would never shrink the problem — a `StackOverflowError`. The recursion is `log₂ n` levels deep and each level merges O(n) nodes in total, giving **O(n log n)** time. Space is O(log n) for the recursion stack; a bottom-up version that merges runs of size 1, 2, 4, … iteratively achieves O(1). Merge sort suits linked lists better than quicksort because it never needs random access and the merge needs no extra buffer — on arrays, merge sort needs an O(n) buffer; on linked lists it does not.

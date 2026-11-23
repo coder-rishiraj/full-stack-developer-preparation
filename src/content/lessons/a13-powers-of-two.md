@@ -43,11 +43,21 @@ So the question "is `n` a power of two?" is really "**does `n` have exactly one 
 Keep dividing by 2 while the number is even. If you end at 1, every factor was a 2:
 
 ```java
-static boolean isPowerOfTwoLoop(int n) {
-    if (n <= 0) return false;
-    while (n % 2 == 0) n /= 2;
-    return n == 1;
+// @fold imports and class
+public class PowerOfTwoLoop {
+// @endfold
+    static boolean isPowerOfTwoLoop(int n) {
+        if (n <= 0) return false;
+        while (n % 2 == 0) n /= 2;
+        return n == 1;
+    }
+    // @fold print the result
+    public static void main(String[] args) {
+        for (int n : new int[]{0, 1, 6, 8, 1024, -8})
+            System.out.println(n + " -> " + isPowerOfTwoLoop(n));
+    }
 }
+// @endfold
 ```
 
 This is correct, but takes one iteration per factor of two — up to 30 for an `int`, O(log n) in general. A precomputed set of the 31 positive powers of two also works but needs memory and a lookup. Both are fine; the bit trick is shorter, faster and expected in interviews.

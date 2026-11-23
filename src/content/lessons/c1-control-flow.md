@@ -334,16 +334,28 @@ Java evaluates the selector once, jumps to the matching label (or to `default` i
 Fall-through is occasionally useful, most often to give several labels the same code:
 
 ```java
-switch (month) {
-    case 4: case 6: case 9: case 11:
-        days = 30;
-        break;
-    case 2:
-        days = leap ? 29 : 28;
-        break;
-    default:
-        days = 31;
+// @fold class and sample data
+public class DaysInMonth {
+    public static void main(String[] args) {
+        int month = 2;
+        boolean leap = true;
+        int days;
+// @endfold
+        switch (month) {
+            case 4: case 6: case 9: case 11:
+                days = 30;
+                break;
+            case 2:
+                days = leap ? 29 : 28;
+                break;
+            default:
+                days = 31;
+        }
+        // @fold print the result
+        System.out.println("days = " + days);
+    }
 }
+// @endfold
 ```
 
 But an accidental missing `break` is one of the most common bugs in C-family languages, which is the main reason the newer arrow form exists.
@@ -640,13 +652,23 @@ The order of the three header parts trips up beginners, so here is `for (int i =
 The condition is tested four times for three iterations, and the update runs after the last body. A `for` loop is exactly equivalent to this `while` loop, apart from the scope of `i` and the behaviour of `continue` covered later:
 
 ```java
-{
-    int i = 1;
-    while (i <= 3) {
-        sum += i;
-        i++;
+// @fold class and sample data
+public class BlockScope {
+    public static void main(String[] args) {
+        int sum = 0;
+// @endfold
+        {
+            int i = 1;
+            while (i <= 3) {
+                sum += i;
+                i++;
+            }
+        }
+        // @fold print the result
+        System.out.println("sum = " + sum);
     }
 }
+// @endfold
 ```
 
 ### Choosing a loop

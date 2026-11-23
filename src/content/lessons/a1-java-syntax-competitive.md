@@ -487,7 +487,17 @@ public class BulkPrint {
 Many problems ask for an answer "modulo 1,000,000,007", because the true answer — a count of paths, a large factorial — is far too big for any primitive type. Contest code names that number once, as a class-level constant:
 
 ```java
-static final int MOD = 1_000_000_007;
+// @fold imports and class
+public class ModConstant {
+// @endfold
+    static final int MOD = 1_000_000_007;
+    // @fold main method
+    public static void main(String[] args) {
+        long x = 123_456_789L * 987_654_321L % MOD;
+        System.out.println("MOD = " + MOD + ", 123456789 * 987654321 % MOD = " + x);
+    }
+}
+// @endfold
 ```
 
 The two keywords do different jobs, and it is worth separating them.
@@ -859,11 +869,23 @@ Shortest-path algorithms start with a distance of `0` at the source and "unreach
 `Integer.MAX_VALUE` is a poor choice, as you saw: the first time the algorithm computes `dist[u] + w` from an unreachable `u`, the sum wraps to a large negative number, which then looks like an excellent distance. Use a `long` that is far above any real answer but still leaves headroom below `Long.MAX_VALUE`, for example:
 
 ```java
-static final long INF = 4_000_000_000_000_000_000L;   // 4e18; INF + INF still fits
+// @fold imports and class
+public class InfDistances {
+// @endfold
+    static final long INF = 4_000_000_000_000_000_000L;   // 4e18; INF + INF still fits
+    // @fold main method
+    public static void main(String[] args) {
+        int n = 4, source = 0;
+    // @endfold
 
-long[] dist = new long[n];
-java.util.Arrays.fill(dist, INF);
-dist[source] = 0;
+        long[] dist = new long[n];
+        java.util.Arrays.fill(dist, INF);
+        dist[source] = 0;
+        // @fold print the result
+        System.out.println(java.util.Arrays.toString(dist) + ", INF + INF = " + (INF + INF));
+    }
+}
+// @endfold
 ```
 
 The `L` suffix is required. Then relax an edge only when `dist[u] != INF`, so the sentinel never takes part in arithmetic. Shortest paths themselves are taught in [[a8-dijkstra]].
@@ -976,10 +998,26 @@ Inside each case, `sum` and `max` are declared fresh. That is deliberate. A clas
 Two input conventions come up so often that they belong next to this template. Graph problems usually number nodes from 1, while Java arrays start at 0, so subtract one as you read: `int u = nextInt() - 1;`. And prefix sums should be stored in a `long[]` — 10⁵ values of 10⁵ already total 10¹⁰:
 
 ```java
-long[] pref = new long[n + 1];           // pref[i] = sum of the first i values
-for (int i = 0; i < n; i++) {
-    pref[i + 1] = pref[i] + nextInt();
+// @fold imports and class
+import java.util.*;
+
+public class PrefixRead {
+    static int[] input = {3, 1, 4, 1, 5};   // stands in for the values read from stdin
+    static int at = 0;
+    static int nextInt() { return input[at++]; }
+
+    public static void main(String[] args) {
+        int n = input.length;
+// @endfold
+        long[] pref = new long[n + 1];           // pref[i] = sum of the first i values
+        for (int i = 0; i < n; i++) {
+            pref[i + 1] = pref[i] + nextInt();
+        }
+        // @fold print the result
+        System.out.println(Arrays.toString(pref));
+    }
 }
+// @endfold
 ```
 
 ## Debugging without breaking the answer

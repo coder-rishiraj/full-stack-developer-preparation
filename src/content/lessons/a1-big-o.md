@@ -216,46 +216,115 @@ The pattern in the table is worth internalising. **Dividing** the problem size (
 For each snippet, the reasoning matters more than the answer.
 
 ```java
-// (1)
-for (int i = 0; i < n; i++)
-    for (int j = 0; j < 100; j++)
-        work();
+// @fold imports and class
+public class LoopOne {
+    static int calls = 0;
+    static void work() { calls++; }
+
+    public static void main(String[] args) {
+// @endfold
+        // @fold sample data
+        int n = 16;
+        // @endfold
+        // (1)
+        for (int i = 0; i < n; i++)
+            for (int j = 0; j < 100; j++)
+                work();
+        // @fold print the result
+        System.out.println("n = " + n + ", work() calls = " + calls);
+    }
+}
+// @endfold
 ```
 
 The inner loop runs exactly 100 times regardless of `n`. The total is 100n calls, which is **Θ(n)**. A nested loop is quadratic only when *both* bounds grow with the input.
 
 ```java
-// (2)
-for (int i = 1; i < n; i *= 2)
-    for (int j = 0; j < i; j++)
-        work();
+// @fold imports and class
+public class LoopTwo {
+    static int calls = 0;
+    static void work() { calls++; }
+
+    public static void main(String[] args) {
+// @endfold
+        // @fold sample data
+        int n = 16;
+        // @endfold
+        // (2)
+        for (int i = 1; i < n; i *= 2)
+            for (int j = 0; j < i; j++)
+                work();
+        // @fold print the result
+        System.out.println("n = " + n + ", work() calls = " + calls);
+    }
+}
+// @endfold
 ```
 
 The outer loop is a doubling loop, so it runs about log₂ n times — but the inner loop's length changes. It runs 1, 2, 4, …, up to less than `n` times. That geometric sum is less than `2n`, so the total is **Θ(n)**, not O(n log n). Multiplying "log n iterations" by "up to n each" gives a correct upper bound, O(n log n), but not a tight one.
 
 ```java
-// (3)
-for (int i = 0; i < n; i++)
-    for (int j = 1; j < n; j *= 2)
-        work();
+// @fold imports and class
+public class LoopThree {
+    static int calls = 0;
+    static void work() { calls++; }
+
+    public static void main(String[] args) {
+// @endfold
+        // @fold sample data
+        int n = 16;
+        // @endfold
+        // (3)
+        for (int i = 0; i < n; i++)
+            for (int j = 1; j < n; j *= 2)
+                work();
+        // @fold print the result
+        System.out.println("n = " + n + ", work() calls = " + calls);
+    }
+}
+// @endfold
 ```
 
 Now the outer loop is linear and the inner loop is a full doubling loop every time, so the total is n · log₂ n, which is **Θ(n log n)**.
 
 ```java
-// (4)
-for (int i = 0; i * i < n; i++)
-    work();
+// @fold imports and class
+public class LoopFour {
+    static int calls = 0;
+    static void work() { calls++; }
+
+    public static void main(String[] args) {
+// @endfold
+        // @fold sample data
+        int n = 16;
+        // @endfold
+        // (4)
+        for (int i = 0; i * i < n; i++)
+            work();
+        // @fold print the result
+        System.out.println("n = " + n + ", work() calls = " + calls);
+    }
+}
+// @endfold
 ```
 
 The loop stops once `i²` reaches `n`, that is, after about √n iterations: **Θ(√n)**. This shape appears in primality testing, where you only need to try divisors up to √n.
 
 ```java
-// (5)
-static int count(int n) {
-    if (n <= 1) return 1;
-    return count(n - 1) + count(n - 1);
+// @fold imports and class
+public class RecursionFive {
+// @endfold
+    // (5)
+    static int count(int n) {
+        if (n <= 1) return 1;
+        return count(n - 1) + count(n - 1);
+    }
+    // @fold main method
+    public static void main(String[] args) {
+        for (int n = 1; n <= 5; n++) System.out.println("count(" + n + ") = " + count(n));
+    }
 }
+// @endfold
 ```
 
 Each call makes two calls on `n - 1`, so `T(n) = 2T(n − 1) + O(1)`, which is **Θ(2ⁿ)**. Replacing the two identical calls with one call stored in a variable gives `T(n) = T(n − 1) + O(1)`, which is Θ(n). The difference between those two versions — repeating work versus reusing it — is the entire idea behind dynamic programming ([[a11-memoization]]).

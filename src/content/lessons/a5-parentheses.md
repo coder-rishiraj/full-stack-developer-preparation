@@ -43,14 +43,25 @@ The pile of notes is the stack, a door in is an opener, and a door out is a clos
 If the only brackets are `(` and `)`, the stack would contain nothing but `(` characters. A stack of identical items carries no information beyond its size, so a single integer does the same job: add one for `(`, subtract one for `)`.
 
 ```java title="ValidParens.java (single type)"
-static boolean isValidRound(String s) {
-    int open = 0;
-    for (char c : s.toCharArray()) {
-        open += (c == '(') ? 1 : -1;
-        if (open < 0) return false;                // a ')' with nothing to close
+// @fold imports and class
+public class ValidParensRound {
+// @endfold
+    static boolean isValidRound(String s) {
+        int open = 0;
+        for (char c : s.toCharArray()) {
+            open += (c == '(') ? 1 : -1;
+            if (open < 0) return false;                // a ')' with nothing to close
+        }
+        return open == 0;
     }
-    return open == 0;
+    // @fold main with sample inputs
+
+    public static void main(String[] args) {
+        for (String s : new String[]{"(())()", "())(", "(()"})
+            System.out.println(s + " -> " + isValidRound(s));
+    }
 }
+// @endfold
 ```
 
 Both checks are needed. `open < 0` during the scan catches a closer arriving before its opener — `())(` has a final count of 0 but is invalid, because the count dips to −1 at the third character. `open == 0` at the end catches unclosed openers. This uses O(1) space instead of O(n).
@@ -326,20 +337,33 @@ Some problems assign a number to a bracket string. **Score of Parentheses** defi
 This method and the wildcard check in the next section are static methods of a class `ParenMisc` that imports `java.util.ArrayDeque` and `java.util.Deque`.
 
 ```java title="ParenMisc.java (score)"
-static int scoreOfParentheses(String s) {
-    Deque<Integer> st = new ArrayDeque<>();
-    st.push(0);                                    // score of the current (outermost) level
-    for (char c : s.toCharArray()) {
-        if (c == '(') {
-            st.push(0);                            // start a new inner level
-        } else {
-            int inner = st.pop();
-            int value = (inner == 0) ? 1 : 2 * inner;   // "()" or "(A)"
-            st.push(st.pop() + value);             // add to the enclosing level
+// @fold imports and class
+import java.util.ArrayDeque;
+import java.util.Deque;
+public class ParenScore {
+// @endfold
+    static int scoreOfParentheses(String s) {
+        Deque<Integer> st = new ArrayDeque<>();
+        st.push(0);                                    // score of the current (outermost) level
+        for (char c : s.toCharArray()) {
+            if (c == '(') {
+                st.push(0);                            // start a new inner level
+            } else {
+                int inner = st.pop();
+                int value = (inner == 0) ? 1 : 2 * inner;   // "()" or "(A)"
+                st.push(st.pop() + value);             // add to the enclosing level
+            }
         }
+        return st.pop();
     }
-    return st.pop();
+    // @fold main with sample inputs
+
+    public static void main(String[] args) {
+        for (String s : new String[]{"()", "(())", "()()", "(()(()))"})
+            System.out.println(s + " -> " + scoreOfParentheses(s));
+    }
 }
+// @endfold
 ```
 
 For `"()"`, `"(())"`, `"()()"` and `"(()(()))"` this returns 1, 2, 2 and 6. The last one is `2 × (1 + 2 × 1)`. The same "one accumulator per open level" pattern solves *Maximum Nesting Depth* (track the stack size, or just a counter) and is the core of the calculators in the next section.
@@ -351,17 +375,29 @@ For `"()"`, `"(())"`, `"()()"` and `"(()(()))"` this returns 1, 2, 2 and 6. The 
 Trying all three options for every `*` is O(3ᵏ). Instead, track the **range** of possible unmatched-open counts. `lo` is the fewest possible, `hi` the most. `(` raises both; `)` lowers both; `*` lowers `lo` (treat it as `)`) and raises `hi` (treat it as `(`). If `hi` drops below zero, even the most generous choice has too many `)` — fail. Clamp `lo` at zero, because a real count never goes negative (choices that would make it negative are simply discarded). At the end, valid if `lo == 0`, meaning some choice closes everything.
 
 ```java title="ParenMisc.java (wildcards)"
-static boolean checkValidString(String s) {
-    int lo = 0, hi = 0;                            // fewest and most unmatched '(' possible
-    for (char c : s.toCharArray()) {
-        if (c == '(') { lo++; hi++; }
-        else if (c == ')') { lo--; hi--; }
-        else { lo--; hi++; }                       // '*' as ')' lowers, as '(' raises
-        if (hi < 0) return false;                  // even treating every '*' as '(' fails
-        lo = Math.max(lo, 0);                      // open count can never go below zero
+// @fold imports and class
+import java.util.*;
+public class ParenWildcards {
+// @endfold
+    static boolean checkValidString(String s) {
+        int lo = 0, hi = 0;                            // fewest and most unmatched '(' possible
+        for (char c : s.toCharArray()) {
+            if (c == '(') { lo++; hi++; }
+            else if (c == ')') { lo--; hi--; }
+            else { lo--; hi++; }                       // '*' as ')' lowers, as '(' raises
+            if (hi < 0) return false;                  // even treating every '*' as '(' fails
+            lo = Math.max(lo, 0);                      // open count can never go below zero
+        }
+        return lo == 0;                                // some choice closes everything
     }
-    return lo == 0;                                // some choice closes everything
+    // @fold main with sample inputs
+
+    public static void main(String[] args) {
+        for (String s : new String[]{"(*)", "(*))", "((*", "*)("})
+            System.out.println(s + " -> " + checkValidString(s));
+    }
 }
+// @endfold
 ```
 
 For `"(*)"`, `"(*))"`, `"((*"` and `"*)("` it returns `true`, `true`, `false`, `false`. Every count between `lo` and `hi` is achievable by some assignment of the stars, which is why the range is enough. This O(n), O(1)-space greedy is a good example of replacing a stack with counters once you understand what the stack would contain.

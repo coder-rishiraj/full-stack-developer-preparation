@@ -282,8 +282,22 @@ Iterating over a `PriorityQueue` or printing it shows the internal array — the
 For a heap of objects or pairs, pass a comparator that orders by the key you want at the top:
 
 ```java
-// min heap of {distance, node} pairs ordered by distance
-PriorityQueue<int[]> pq = new PriorityQueue<>((p, q) -> Integer.compare(p[0], q[0]));
+// @fold imports and class
+import java.util.*;
+
+public class PairHeapDemo {
+    public static void main(String[] args) {
+// @endfold
+        // min heap of {distance, node} pairs ordered by distance
+        PriorityQueue<int[]> pq = new PriorityQueue<>((p, q) -> Integer.compare(p[0], q[0]));
+        // @fold print the result
+        pq.offer(new int[]{7, 1});
+        pq.offer(new int[]{2, 2});
+        pq.offer(new int[]{5, 3});
+        while (!pq.isEmpty()) System.out.println(Arrays.toString(pq.poll()));
+    }
+}
+// @endfold
 ```
 
 Use `Integer.compare`, not `p[0] - q[0]`; the next section shows the subtraction bug in action.

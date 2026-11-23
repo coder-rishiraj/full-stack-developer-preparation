@@ -68,17 +68,28 @@ The most common mistake is to skip step 3. If the condition is not monotonic, bi
 The answer is the capacity `c`. The check is: with capacity `c`, how many days does it take if each day we load packages in order until the next one would overflow?
 
 ```java
-static boolean canShip(int[] weights, int days, int capacity) {
-    int daysUsed = 1, load = 0;
-    for (int w : weights) {
-        if (load + w > capacity) {   // this package does not fit today
-            daysUsed++;              // so it starts tomorrow's load
-            load = 0;
+// @fold imports and class
+public class CanShip {
+// @endfold
+    static boolean canShip(int[] weights, int days, int capacity) {
+        int daysUsed = 1, load = 0;
+        for (int w : weights) {
+            if (load + w > capacity) {   // this package does not fit today
+                daysUsed++;              // so it starts tomorrow's load
+                load = 0;
+            }
+            load += w;
         }
-        load += w;
+        return daysUsed <= days;
     }
-    return daysUsed <= days;
+    // @fold main method
+    public static void main(String[] args) {
+        int[] weights = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+        System.out.println("capacity 15: " + canShip(weights, 5, 15));
+        System.out.println("capacity 14: " + canShip(weights, 5, 14));
+    }
 }
+// @endfold
 ```
 
 This check assumes every single package fits on the ship (`capacity >= w` for every `w`). If one did not, the code would happily put it on a new day with `load > capacity`. The bounds in step 4 guarantee this assumption, which is a good example of the check and the bounds depending on each other.

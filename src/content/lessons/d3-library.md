@@ -482,23 +482,42 @@ Q: Alice returns the only copy of a title while Bob and Carol are in the reserva
 Members find titles before they borrow, so the catalogue needs search. For an interview, an in-memory **inverted index** — a map from each word to the ISBNs whose title or author contains it — shows the idea:
 
 ```java
-// word (lower case) -> ISBNs whose title or author contains it
-Map<String, Set<String>> index = new HashMap<>();
+// @fold imports and class
+import java.util.*;
 
-void indexBook(Book b) {
-    for (String word : (b.title() + " " + b.author()).toLowerCase().split("\\W+")) {
-        index.computeIfAbsent(word, k -> new HashSet<>()).add(b.isbn());
+public class SearchIndex {
+    record Book(String isbn, String title, String author) {}
+
+// @endfold
+    // word (lower case) -> ISBNs whose title or author contains it
+    Map<String, Set<String>> index = new HashMap<>();
+
+    void indexBook(Book b) {
+        for (String word : (b.title() + " " + b.author()).toLowerCase().split("\\W+")) {
+            index.computeIfAbsent(word, k -> new HashSet<>()).add(b.isbn());
+        }
+    }
+
+    Set<String> search(String query) {             // books containing every query word
+        Set<String> result = null;
+        for (String word : query.toLowerCase().split("\\W+")) {
+            Set<String> hits = index.getOrDefault(word, Set.of());
+            if (result == null) result = new HashSet<>(hits); else result.retainAll(hits);
+        }
+        return result == null ? Set.of() : result;
+    }
+    // @fold main method
+    public static void main(String[] args) {
+        SearchIndex s = new SearchIndex();
+        s.indexBook(new Book("111", "Clean Code", "Robert Martin"));
+        s.indexBook(new Book("222", "Clean Architecture", "Robert Martin"));
+        s.indexBook(new Book("333", "Refactoring", "Martin Fowler"));
+        System.out.println(new TreeSet<>(s.search("clean martin")));
+        System.out.println(new TreeSet<>(s.search("martin")));
+        System.out.println(new TreeSet<>(s.search("fowler code")));
     }
 }
-
-Set<String> search(String query) {             // books containing every query word
-    Set<String> result = null;
-    for (String word : query.toLowerCase().split("\\W+")) {
-        Set<String> hits = index.getOrDefault(word, Set.of());
-        if (result == null) result = new HashSet<>(hits); else result.retainAll(hits);
-    }
-    return result == null ? Set.of() : result;
-}
+// @endfold
 ```
 
 Searching for "martin code" intersects the ISBNs containing "martin" with those containing "code" and finds *Clean Code*. This is exactly the structure full-text search engines use, with many refinements: stemming ("refactor" matches "refactoring"), ranking, typo tolerance. In production you would not build it yourself — PostgreSQL's built-in full-text search or a dedicated engine such as Elasticsearch or OpenSearch provides it. In the interview, say so, and keep `Catalog` behind an interface so the implementation can change.

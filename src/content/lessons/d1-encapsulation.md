@@ -182,7 +182,11 @@ Anemic models are not always wrong. An object that only carries data across a bo
 The most common way encapsulation fails is not a missing `private`. It is a method that hands out a reference to something mutable inside the object. In Java, objects are passed by reference, so returning a field that holds a list returns the *same* list, not a copy.
 
 ```java
-public class Course {
+// @fold imports
+import java.util.*;
+
+// @endfold
+class Course {
     private final List<String> students = new ArrayList<>();
     private final int capacity = 2;
 
@@ -193,6 +197,17 @@ public class Course {
 
     public List<String> getStudents() { return students; }   // leak
 }
+// @fold main class
+public class CourseLeak {
+    public static void main(String[] args) {
+        Course c = new Course();
+        c.enrol("Ana");
+        c.enrol("Ben");
+        c.getStudents().add("Cat");   // bypasses the capacity check
+        System.out.println(c.getStudents());
+    }
+}
+// @endfold
 ```
 
 `enrol` carefully enforces the capacity, but any caller can write `course.getStudents().add("Mallory")` and skip the check entirely. The `private` modifier protected the *variable*; it did nothing to protect the *object the variable points to*.

@@ -57,12 +57,36 @@ At the root `1`, the left subtree has height 4 (path `2 → 3 → 5 → 7`) and 
 The definition leads straight to a naive algorithm: visit every node, compute the heights of its two subtrees with a height function, and keep the largest sum.
 
 ```java
-static int diameterNaive(TreeNode node) {
-    if (node == null) return 0;
-    int throughHere = height(node.left) + height(node.right);
-    return Math.max(throughHere, Math.max(diameterNaive(node.left),
-                                          diameterNaive(node.right)));
+// @fold imports and class
+import java.util.*;
+
+public class DiameterNaive {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
+    }
+    static int height(TreeNode n) {
+        return n == null ? 0 : 1 + Math.max(height(n.left), height(n.right));
+    }
+// @endfold
+    static int diameterNaive(TreeNode node) {
+        if (node == null) return 0;
+        int throughHere = height(node.left) + height(node.right);
+        return Math.max(throughHere, Math.max(diameterNaive(node.left),
+                                              diameterNaive(node.right)));
+    }
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        TreeNode root = new TreeNode(1, new TreeNode(2, new TreeNode(4), new TreeNode(5)), new TreeNode(3));
+        System.out.println("diameter: " + diameterNaive(root));
+    }
 }
+// @endfold
 ```
 
 It is correct, but each call to `height` walks the whole subtree, and `height` is called at every node, so each node is measured once for each of its ancestors. The total work is the sum of all node depths — O(n · h). That is O(n log n) on a balanced tree and O(n²) on a chain, where depths add up to about `n² / 2`.
@@ -70,16 +94,39 @@ It is correct, but each call to `height` walks the whole subtree, and `height` i
 The waste is that the heights a parent needs are exactly the heights its children already computed. A postorder DFS that **returns** the height of each subtree gives every node both children's heights for free. At that moment, the node can compute `L + R`, the best path bending at itself, in O(1). It records that in a running maximum, then returns `1 + max(L, R)` — its own height — to its parent.
 
 ```java
-int best = 0;                                   // longest path seen so far, in edges
+// @fold imports and class
+import java.util.*;
 
-int height(TreeNode node) {                     // returns height in nodes
-    if (node == null) return 0;
-    int left = height(node.left);
-    int right = height(node.right);
-    best = Math.max(best, left + right);        // record: best path bending here
-    return 1 + Math.max(left, right);           // return: best path going up
+public class DiameterOnePass {
+    static class TreeNode {
+        int val;
+        TreeNode left, right;
+        TreeNode(int val) { this.val = val; }
+        TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
+    }
+// @endfold
+    int best = 0;                                   // longest path seen so far, in edges
+
+    int height(TreeNode node) {                     // returns height in nodes
+        if (node == null) return 0;
+        int left = height(node.left);
+        int right = height(node.right);
+        best = Math.max(best, left + right);        // record: best path bending here
+        return 1 + Math.max(left, right);           // return: best path going up
+    }
+    // height(root); answer = best
+
+    // @fold main with sample tree
+    public static void main(String[] args) {
+        TreeNode root = new TreeNode(1, new TreeNode(2, new TreeNode(4), new TreeNode(5)), new TreeNode(3));
+        DiameterOnePass d = new DiameterOnePass();
+        d.height(root);
+        System.out.println("diameter: " + d.best);
+    }
 }
-// height(root); answer = best
+// @endfold
 ```
 
 Two different quantities live in this function, and keeping them apart is the whole lesson:

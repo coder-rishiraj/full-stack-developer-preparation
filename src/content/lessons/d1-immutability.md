@@ -54,9 +54,20 @@ Java 16+ **records** take care of rules 1 to 4 automatically: a record's fields 
 The most common misunderstanding is that `final` makes an object immutable. `final` makes a *variable* (or field) impossible to reassign. It says nothing about the object the variable refers to.
 
 ```java
-final List<String> names = new ArrayList<>();
-names.add("Ana");          // allowed: the list changed, the variable did not
-// names = new ArrayList<>();  // compile error: the variable is final
+// @fold imports and class
+import java.util.*;
+
+public class FinalReference {
+    public static void main(String[] args) {
+// @endfold
+        final List<String> names = new ArrayList<>();
+        names.add("Ana");          // allowed: the list changed, the variable did not
+        // names = new ArrayList<>();  // compile error: the variable is final
+        // @fold print the result
+        System.out.println(names);
+    }
+}
+// @endfold
 ```
 
 A class whose fields are all `final` but refer to mutable objects is only **shallowly immutable**. To be **deeply immutable**, everything reachable from the object must be immutable too.
@@ -265,6 +276,15 @@ For records with several fields, the usual way to "change" one field is a **with
 record Address(String street, String city, String postcode) {
     Address withCity(String newCity) { return new Address(street, newCity, postcode); }
 }
+// @fold main class
+public class WitherDemo {
+    public static void main(String[] args) {
+        Address a = new Address("1 High St", "Leeds", "LS1 1AA");
+        System.out.println(a);
+        System.out.println(a.withCity("York"));
+    }
+}
+// @endfold
 ```
 
 Java 21 records do not generate these automatically; you write them by hand, or use a library such as Lombok (`@With`). For objects with many optional fields, a **builder** collects values in a mutable helper and then constructs the immutable object in one step; the constructor copies any collections, so reusing or mutating the builder afterwards cannot affect objects already built. See [[d2-builder]].

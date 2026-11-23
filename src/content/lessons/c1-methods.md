@@ -43,9 +43,18 @@ The analogy also captures the most important rule about inputs. When you insert 
 A method declaration has a **header** and a **body**:
 
 ```java
-static double area(double width, double height) {
-    return width * height;
+// @fold class
+public class AreaDemo {
+// @endfold
+    static double area(double width, double height) {
+        return width * height;
+    }
+    // @fold main method
+    public static void main(String[] args) {
+        System.out.println(area(3, 4.5));
+    }
 }
+// @endfold
 ```
 
 Reading the header from left to right: `static` is a **modifier** saying the method belongs to the class; other modifiers include access levels such as `public` and `private`. `double` is the **return type**, the type of the value the method hands back; `void` means it returns nothing. `area` is the **name**, by convention a verb or verb phrase in `camelCase` (`calculateTotal`, `isEmpty`, `sendEmail`). Inside the parentheses is the **parameter list**: zero or more declarations separated by commas, each with a type and a name. The body, in braces, contains the statements that run on each call.
@@ -328,13 +337,23 @@ Different parameter names do not help either, since names are not part of the si
 Because Java lacks default parameter values, the standard idiom is a short overload that fills in the default and delegates to the full version:
 
 ```java
-static String format(long cents) {
-    return format(cents, "$");                // the default currency symbol
-}
+// @fold class
+public class OverloadDemo {
+// @endfold
+    static String format(long cents) {
+        return format(cents, "$");                // the default currency symbol
+    }
 
-static String format(long cents, String symbol) {
-    return symbol + (cents / 100) + "." + String.format("%02d", cents % 100);
+    static String format(long cents, String symbol) {
+        return symbol + (cents / 100) + "." + String.format("%02d", cents % 100);
+    }
+    // @fold main method
+    public static void main(String[] args) {
+        System.out.println(format(1299));
+        System.out.println(format(505, "€"));
+    }
 }
+// @endfold
 ```
 
 All the real logic lives in one method, so there is nothing to keep in sync. The same pattern appears in constructors ([[c1-constructors]]).
