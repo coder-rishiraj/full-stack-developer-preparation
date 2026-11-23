@@ -143,7 +143,7 @@ export function QuizBlock({
           return (
             <li key={q.prompt} className="space-y-2">
               <p className="prose-content font-semibold text-[var(--text)]">
-                {qi + 1}. <RichText text={q.prompt} />
+                <RichText text={q.prompt} />
               </p>
               <div className="space-y-1.5">
                 {q.options.map((opt, oi) => {
