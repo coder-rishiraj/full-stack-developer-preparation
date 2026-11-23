@@ -3,7 +3,7 @@
   "summary": "Java's Collections Framework gives you ready-made lists, sets, maps, queues and heaps. You will learn how each one works inside, what every common operation costs, and how to choose the right one from the question your algorithm keeps asking — the skill behind almost every efficient interview solution.",
   "difficulty": "beginner",
   "minutes": 120,
-  "words": 13424,
+  "words": 13437,
   "concepts": [
    "a1-hashmap",
    "a1-hashset",
@@ -17,14 +17,14 @@
   "summary": "Big-O notation is the precise language for describing how fast a cost grows, with constant factors and small terms deliberately removed. You will learn what O, Ω and Θ actually claim, how to simplify any cost expression correctly, how to read common recurrences, and when an asymptotic ranking can mislead you on real inputs.",
   "difficulty": "beginner",
   "minutes": 45,
-  "words": 4118,
+  "words": 4213,
   "concepts": []
  },
  "a1-comparable-comparator": {
   "summary": "Sorting, TreeMap, TreeSet and PriorityQueue all depend on one question — which of two objects comes first? You will learn how Java's Comparable and Comparator answer it, how to write comparisons that are correct for every input, and why a wrong comparator silently breaks sorts, trees and heaps.",
   "difficulty": "beginner",
   "minutes": 40,
-  "words": 3396,
+  "words": 3701,
   "concepts": []
  },
  "a1-custom-classes": {
@@ -38,14 +38,14 @@
   "summary": "Java streams describe a computation over a collection as a pipeline of steps — filter, transform, group, collect — instead of a hand-written loop. You will learn how a pipeline actually executes, the handful of operations and collectors that cover most interview tasks, what streams cost, and when a plain loop is the better choice.",
   "difficulty": "intermediate",
   "minutes": 45,
-  "words": 3746,
+  "words": 3808,
   "concepts": []
  },
  "a1-java-syntax-competitive": {
   "summary": "The small slice of Java you need to solve problems on an online judge or in a coding interview — the program skeleton, reading input, choosing int or long, printing efficiently and doing arithmetic modulo a prime. Getting these right means your time goes into the algorithm instead of fighting the language.",
   "difficulty": "beginner",
   "minutes": 50,
-  "words": 8969,
+  "words": 9023,
   "concepts": []
  },
  "a1-recursion": {
@@ -59,14 +59,14 @@
   "summary": "Java strings cannot be changed after they are created, which makes them safe to share and hash but turns careless concatenation in a loop into an O(n²) bug. You will learn how String and StringBuilder work, how to read, compare and build text correctly, and the counting and two-pointer techniques behind most string interview problems.",
   "difficulty": "beginner",
   "minutes": 45,
-  "words": 3166,
+  "words": 3179,
   "concepts": []
  },
  "a1-time-complexity": {
   "summary": "Time complexity describes how the number of steps an algorithm performs grows as its input grows, and space complexity does the same for the extra memory it uses. You will learn to count both from code, account for hidden library costs, and use a problem's constraints to decide which solutions can possibly pass before you write them.",
   "difficulty": "beginner",
   "minutes": 55,
-  "words": 5576,
+  "words": 5631,
   "concepts": [
    "a1-space-complexity"
   ]
@@ -110,7 +110,7 @@
   "summary": "Some problems cannot be described by one index, because the answer depends on two things at once — positions in two strings, a row and a column, or an item and a remaining capacity. You will learn how to spot the second dimension, derive a two-index recurrence from the choices in the problem, pick a fill order from the dependency arrows, and shrink the table to one or two rows.",
   "difficulty": "intermediate",
   "minutes": 60,
-  "words": 6656,
+  "words": 6667,
   "concepts": []
  },
  "a11-bitmask-dp": {
@@ -131,7 +131,7 @@
   "summary": "Knapsack problems ask you to choose items under a capacity limit, and a surprising number of interview problems are knapsacks in disguise. You will derive the 0/1 knapsack DP from a take-or-skip recursion, compress it to one array and prove why the loop direction matters, and then adapt the same state to unbounded items, subset sum, counting problems and limited copies.",
   "difficulty": "intermediate",
   "minutes": 60,
-  "words": 6792,
+  "words": 6812,
   "concepts": []
  },
  "a11-lcs": {
@@ -152,7 +152,7 @@
   "summary": "Dynamic programming makes slow recursive searches fast by solving each distinct subproblem once. You will learn to spot repeated work, derive a DP from a problem through five decisions — state, recurrence, base cases, order of computation and answer — and implement it either top-down with memoization or bottom-up with tabulation, knowing when each is the better choice.",
   "difficulty": "intermediate",
   "minutes": 60,
-  "words": 6118,
+  "words": 6130,
   "concepts": [
    "a11-tabulation"
   ]
@@ -189,7 +189,7 @@
   "summary": "A Fenwick tree (binary indexed tree) keeps prefix sums of a changing array in a single array of n + 1 numbers, answering prefix sums and point updates in O(log n) with a few lines of code. You will learn what each cell stores, why `i & -i` drives both loops, and how to extend it to range updates, inversion counting and order statistics.",
   "difficulty": "advanced",
   "minutes": 45,
-  "words": 3290,
+  "words": 3351,
   "concepts": []
  },
  "a12-prefix-matching": {
@@ -238,14 +238,14 @@
   "summary": "A power of two is a number with exactly one bit set, and that one fact gives O(1) tests, fast rounding, cheap modulo and integer logarithms. You will learn why n > 0 && (n & (n - 1)) == 0 works, how to round to the neighbouring powers of two, and why hash tables and many data structures size themselves in powers of two.",
   "difficulty": "beginner",
   "minutes": 35,
-  "words": 2737,
+  "words": 2752,
   "concepts": []
  },
  "a13-set-bit": {
   "summary": "Setting, clearing, toggling and testing a single bit are the four basic moves of bit manipulation. You will learn to build the one-bit mask `1 << k`, why each move uses the operator it does, the lowest-set-bit tricks `n & (n - 1)` and `n & -n`, and the overflow and precedence traps that break these one-liners in Java.",
   "difficulty": "beginner",
   "minutes": 45,
-  "words": 3612,
+  "words": 3628,
   "concepts": [
    "a13-unset-bit",
    "a13-check-bit"
@@ -255,7 +255,7 @@
   "summary": "XOR cancels equal values, so a whole array can be folded into one number in which every paired element has disappeared. You will learn the algebra behind that, and use it to solve Single Number I, II and III, Missing Number, range XOR and subarray-XOR counting in linear time with constant or small extra space.",
   "difficulty": "intermediate",
   "minutes": 45,
-  "words": 3630,
+  "words": 3646,
   "concepts": []
  },
  "a14-brute-force-first": {
@@ -304,7 +304,7 @@
   "summary": "In most coding interviews there is no test runner and no debugger, so you verify code by executing it in your head. You will learn how to choose a handful of inputs that expose bugs, compute their expected answers independently, trace loops and recursion with a variable table, and fix what you find without breaking what already worked.",
   "difficulty": "beginner",
   "minutes": 40,
-  "words": 3152,
+  "words": 3163,
   "concepts": []
  },
  "a14-responding-to-hints": {
@@ -334,7 +334,7 @@
   "summary": "Almost every array and string problem is solved by walking the data in a deliberate order while keeping a little state. You will learn the core traversal patterns — single pass, backward pass, read/write compaction, reversal and parse-while-scanning — and how to choose between them so your solutions stay O(n).",
   "difficulty": "beginner",
   "minutes": 45,
-  "words": 4070,
+  "words": 4120,
   "concepts": []
  },
  "a2-difference-arrays": {
@@ -348,14 +348,14 @@
   "summary": "Frequency counting answers \"how many of each?\" by tallying elements into an array or hash map in one pass, which turns comparisons that would otherwise need sorting or nested loops into O(n) work. You will learn how to choose the counting container, the standard counting idioms in Java, and the classic problems built on them — anagrams, first unique character, grouping, top-k and majority voting.",
   "difficulty": "beginner",
   "minutes": 45,
-  "words": 3197,
+  "words": 3230,
   "concepts": []
  },
  "a2-hashing": {
   "summary": "Hashing lets a program answer \"have I seen this before?\" and \"where did I see it?\" in constant average time, which turns many O(n²) search problems into a single O(n) pass. You will learn how a hash table works inside Java's HashMap, what makes a good key, and the core hashing patterns — membership, complement lookup, last-seen index, prefix sums with counts and sequence building.",
   "difficulty": "intermediate",
   "minutes": 60,
-  "words": 3784,
+  "words": 3810,
   "concepts": []
  },
  "a2-intervals": {
@@ -383,14 +383,14 @@
   "summary": "Prefix and suffix techniques precompute what lies to the left and to the right of every index in one or two linear passes, so questions that would need a fresh scan for each index — range sums, \"everything except me\", water trapped between walls — are answered in O(1) each. You will learn to build these tables, combine them correctly at the boundaries, and recognise when a problem is asking for them.",
   "difficulty": "beginner",
   "minutes": 45,
-  "words": 3672,
+  "words": 3684,
   "concepts": []
  },
  "a2-sliding-window": {
   "summary": "A sliding window keeps a contiguous range of an array or string and updates a small summary of it as the range moves, so you can find the best subarray or substring under a constraint in O(n) instead of checking all O(n²) ranges. You will learn fixed and variable windows, the monotonicity condition that makes shrinking safe, and the standard variations interviewers build on.",
   "difficulty": "intermediate",
   "minutes": 60,
-  "words": 3988,
+  "words": 4001,
   "concepts": []
  },
  "a2-sorting-based": {
@@ -404,28 +404,28 @@
   "summary": "The two-pointer technique keeps two indices into a sequence and moves them by a rule that provably discards impossible candidates, turning many O(n²) pair-checking problems into a single O(n) pass. You will learn the three families — converging, same-direction and two-sequence pointers — how to prove each move is safe, and how to recognise the pattern in new problems.",
   "difficulty": "intermediate",
   "minutes": 50,
-  "words": 3938,
+  "words": 3951,
   "concepts": []
  },
  "a3-binary-search-on-answer": {
   "summary": "Binary search on the answer solves \"find the smallest (or largest) value that works\" problems by guessing a value, checking whether it works, and halving the range of guesses. You will learn to spot these problems, prove the monotonic property they rely on, write the feasibility check, and get the search boundaries right for both minimising and maximising.",
   "difficulty": "intermediate",
   "minutes": 50,
-  "words": 4507,
+  "words": 4524,
   "concepts": []
  },
  "a3-binary-search": {
   "summary": "Binary search finds a value in sorted data by discarding half of the remaining candidates with every comparison. You will learn why sorted order makes that possible, how to write the loop so it is provably correct, and how to recognise binary-search problems that do not look like searching at all.",
   "difficulty": "beginner",
   "minutes": 45,
-  "words": 3832,
+  "words": 3858,
   "concepts": []
  },
  "a3-comparator-sorting": {
   "summary": "Comparator-based sorting lets you sort anything — records, intervals, strings, indices — by rules you define, using the library's O(n log n) sort. You will learn the comparator contract and why breaking it produces wrong results, how to build multi-key orderings safely in Java, and how a well-chosen ordering turns problems such as Largest Number and meeting-room scheduling into a sort plus a scan.",
   "difficulty": "intermediate",
   "minutes": 40,
-  "words": 3651,
+  "words": 3678,
   "concepts": []
  },
  "a3-counting-sort": {
@@ -441,7 +441,7 @@
   "summary": "Lower and upper bounds are the binary-search variants that find boundaries instead of matches — the first element at least x, the first element greater than x. You will learn to derive both from one invariant and use them for first and last occurrences, counts, insertion points, floor and ceiling queries.",
   "difficulty": "intermediate",
   "minutes": 40,
-  "words": 4281,
+  "words": 4302,
   "concepts": []
  },
  "a3-merge-sort": {
@@ -469,49 +469,49 @@
   "summary": "A linked list has a cycle when following next pointers never reaches null because some node points back to an earlier one. You will learn to detect a cycle with a hash set and then with Floyd's tortoise-and-hare in O(1) space, to prove why the second phase finds the exact node where the cycle begins, and to spot the same structure hiding in number sequences and arrays.",
   "difficulty": "intermediate",
   "minutes": 50,
-  "words": 3909,
+  "words": 4153,
   "concepts": []
  },
  "a4-fast-slow-pointers": {
   "summary": "Fast/slow pointers walk a linked list with two references moving at different speeds, or with a fixed gap between them, so that one pass reveals positions you could otherwise find only by measuring the list first. You will learn why the technique works, how to get its loop guards exactly right, and how to recognise it in middle-of-list, nth-from-end, palindrome and cycle problems.",
   "difficulty": "beginner",
   "minutes": 40,
-  "words": 3394,
+  "words": 3660,
   "concepts": []
  },
  "a4-intersection": {
   "summary": "Two singly linked lists intersect when, from some node onwards, they share the very same nodes — a Y shape. You will learn why the shared part must run all the way to the end, how to find the first shared node with a hash set, by aligning lengths, or with the elegant pointer-switching trick, and why the comparison must be on node identity rather than value.",
   "difficulty": "beginner",
   "minutes": 35,
-  "words": 3212,
+  "words": 3451,
   "concepts": []
  },
  "a4-lru-style": {
   "summary": "An LRU cache keeps a bounded number of entries and, when full, evicts the one used least recently — with every lookup, insert and eviction in O(1). You will learn why neither a hash map nor a list can do this alone, how a hash map pointing into a doubly linked list with sentinels does it, and how the same move-to-front manipulation extends to LinkedHashMap, LFU caches and production cache design.",
   "difficulty": "intermediate",
   "minutes": 50,
-  "words": 3324,
+  "words": 3367,
   "concepts": []
  },
  "a4-merge-lists": {
   "summary": "Merging combines sorted linked lists into one sorted list by repeatedly taking the smaller front node, rewiring existing nodes instead of copying them. You will learn the two-list merge with a dummy and a tail pointer, why it is linear, how to keep it stable, and how to scale it to k lists with a heap or with divide and conquer — plus the array and merge-sort variants built on the same idea.",
   "difficulty": "beginner",
   "minutes": 45,
-  "words": 3445,
+  "words": 3822,
   "concepts": []
  },
  "a4-reversal": {
   "summary": "Reversing a linked list means turning every next pointer around so the last node becomes the head, using only a few local references. You will learn the iterative three-pointer method and the invariant that makes it correct, the recursive version and its stack cost, and how to reverse only part of a list — the building block behind sublist, k-group, palindrome and reorder problems.",
   "difficulty": "beginner",
   "minutes": 45,
-  "words": 3492,
+  "words": 3681,
   "concepts": []
  },
  "a4-singly-linked-lists": {
   "summary": "A linked list stores a sequence as a chain of separate nodes joined by references instead of one contiguous block of memory. You will learn how singly and doubly linked lists are built, what each operation really costs, and the pointer habits — save before you rewire, use a dummy node — that make every later linked-list problem manageable.",
   "difficulty": "beginner",
   "minutes": 50,
-  "words": 4865,
+  "words": 5293,
   "concepts": [
    "a4-doubly-linked-lists"
   ]
@@ -541,14 +541,14 @@
   "summary": "Next and previous greater or smaller element problems ask, for every position, where the nearest larger or smaller value is. You will learn the four variants, how a monotonic stack answers each in O(n), how to handle ties, circular arrays and online input, and how to recognise these problems behind stories about temperatures and stock prices.",
   "difficulty": "intermediate",
   "minutes": 45,
-  "words": 3121,
+  "words": 3189,
   "concepts": []
  },
  "a5-parentheses": {
   "summary": "Bracket and expression problems are where stacks earn their reputation. You will learn to validate, repair, measure and generate parenthesised strings, and then to evaluate arithmetic expressions — postfix, infix with precedence, parentheses and unary minus — using stacks, the shunting-yard algorithm and recursive descent.",
   "difficulty": "intermediate",
   "minutes": 70,
-  "words": 5447,
+  "words": 5492,
   "concepts": [
    "a5-expression"
   ]
@@ -571,7 +571,7 @@
   "summary": "Breadth-first search visits a tree one level at a time, using a queue to remember which nodes are waiting. You will learn why a queue produces level order, how to process each level separately, and how to shape the output for level-order, zigzag, bottom-up and per-level summary problems.",
   "difficulty": "intermediate",
   "minutes": 55,
-  "words": 4102,
+  "words": 4200,
   "concepts": [
    "a6-level-order"
   ]
@@ -580,77 +580,77 @@
   "summary": "A binary tree stores data as a hierarchy in which every node has at most two children. You will learn the vocabulary and shapes of binary trees, how to represent and build them in Java, and the recursive way of thinking that solves almost every tree problem in a few lines.",
   "difficulty": "beginner",
   "minutes": 55,
-  "words": 5033,
+  "words": 5051,
   "concepts": []
  },
  "a6-bst": {
   "summary": "A binary search tree keeps its keys ordered so that every comparison discards a whole subtree, giving fast search, insertion and deletion on data that keeps changing. You will learn the ordering rule and why it makes inorder traversal sorted, implement every core operation, validate a tree correctly, and see why balance decides whether operations cost O(log n) or O(n).",
   "difficulty": "intermediate",
   "minutes": 65,
-  "words": 4642,
+  "words": 4713,
   "concepts": []
  },
  "a6-construction": {
   "summary": "Tree construction rebuilds a binary tree from a description of it — usually two traversal orders, sometimes one traversal plus an ordering rule. You will learn which descriptions determine a tree uniquely, how preorder and inorder combine to rebuild it in O(n), and the related constructions interviews ask for, from BSTs out of preorder to maximum binary trees with a monotonic stack.",
   "difficulty": "intermediate",
   "minutes": 55,
-  "words": 4582,
+  "words": 4827,
   "concepts": []
  },
  "a6-dfs": {
   "summary": "Depth-first search walks a tree by going as deep as possible along one branch before backing up. You will learn the three depth-first orders, how to pass information down and up a tree, how to collect root-to-leaf paths with backtracking, and how to write every traversal iteratively when recursion is not an option.",
   "difficulty": "intermediate",
   "minutes": 60,
-  "words": 4345,
+  "words": 4434,
   "concepts": []
  },
  "a6-diameter": {
   "summary": "The diameter of a tree is the longest path between any two nodes, and that path need not pass through the root. You will learn to find it in one O(n) pass by returning heights while recording the best path at each node, and to reuse the same pattern for maximum path sum, longest univalue path and diameters of general trees.",
   "difficulty": "intermediate",
   "minutes": 50,
-  "words": 3568,
+  "words": 3630,
   "concepts": []
  },
  "a6-height-depth": {
   "summary": "Height and depth measure how tall a tree is and how far down a node sits, and they decide the cost of nearly every tree operation. You will learn both definitions and their edge-versus-node conventions, compute maximum and minimum depth correctly, and check whether a tree is balanced in a single O(n) pass.",
   "difficulty": "beginner",
   "minutes": 45,
-  "words": 3378,
+  "words": 3615,
   "concepts": []
  },
  "a6-lca": {
   "summary": "The lowest common ancestor of two nodes is the deepest node that has both of them in its subtree. You will learn the five-line postorder solution and exactly why it works, the variants that interviews build on it (parent pointers, missing nodes, BSTs, distances), and how binary lifting answers many queries in O(log n) each.",
   "difficulty": "intermediate",
   "minutes": 55,
-  "words": 5671,
+  "words": 6009,
   "concepts": []
  },
  "a6-nary-trees": {
   "summary": "An N-ary tree lets each node have any number of children, which is how file systems, the DOM, organisation charts and JSON documents are shaped. You will learn how to represent one in Java, how every binary-tree traversal generalises by looping over children, and how to serialise N-ary trees or convert them to binary trees with the left-child right-sibling trick.",
   "difficulty": "intermediate",
   "minutes": 45,
-  "words": 4203,
+  "words": 4457,
   "concepts": []
  },
  "a6-path-problems": {
   "summary": "Tree path problems ask about sums, counts or sequences along paths, and almost all of them fall into four families depending on where a path may start and end. You will learn to classify a path problem in one question, carry state down for root-to-leaf paths, count downward paths in O(n) with prefix sums, and handle paths that bend or run in any direction.",
   "difficulty": "intermediate",
   "minutes": 55,
-  "words": 5136,
+  "words": 5271,
   "concepts": []
  },
  "a6-serialization": {
   "summary": "Serialisation turns a tree of objects into a flat string or byte sequence that can be stored or sent, and deserialisation rebuilds the identical tree from it. You will learn why null markers make a single preorder sequence enough, how to write and test a codec in both preorder and level-order styles, and how the same encoding solves problems such as finding duplicate subtrees.",
   "difficulty": "intermediate",
   "minutes": 50,
-  "words": 4107,
+  "words": 4219,
   "concepts": []
  },
  "a6-tree-views": {
   "summary": "Tree view problems ask which nodes you would see when looking at a drawn tree from one side — from the right, from above, from below, or column by column. You will learn to give every node a row and a column, and to solve right and left views, top and bottom views, vertical order, boundary traversal and maximum width as small variations of BFS or DFS over those coordinates.",
   "difficulty": "intermediate",
   "minutes": 45,
-  "words": 4205,
+  "words": 4481,
   "concepts": []
  },
  "a7-k-way-merge": {
@@ -664,7 +664,7 @@
   "summary": "A heap keeps the smallest (or largest) element permanently at the front while still allowing fast inserts and removals. You will learn how a min heap and a max heap are laid out in a plain array, how sift-up and sift-down restore order in O(log n), why building a heap from n values takes only O(n), and how to get either kind from Java's PriorityQueue without comparator bugs.",
   "difficulty": "intermediate",
   "minutes": 60,
-  "words": 4913,
+  "words": 4927,
   "concepts": [
    "a7-max-heap"
   ]
@@ -673,14 +673,14 @@
   "summary": "A priority queue hands out the most important waiting item next, not the oldest. You will learn the abstract operations, why a binary heap is the standard implementation, how to design comparators with tie-breakers in Java, how to \"change\" a priority with lazy deletion, and how to recognise scheduling and best-next problems that a priority queue solves.",
   "difficulty": "intermediate",
   "minutes": 55,
-  "words": 3499,
+  "words": 3552,
   "concepts": []
  },
  "a7-running-median": {
   "summary": "The running median is the middle value of a stream that keeps growing, available after every new number. You will learn why re-sorting is too slow, how splitting the numbers into a max heap of the lower half and a min heap of the upper half gives O(log n) inserts and O(1) median queries, and how to keep the two halves correctly ordered and balanced.",
   "difficulty": "intermediate",
   "minutes": 50,
-  "words": 2988,
+  "words": 3018,
   "concepts": []
  },
  "a7-top-k": {
@@ -712,7 +712,7 @@
   "summary": "Bellman-Ford finds shortest paths from one source even when some edges have negative weights, by relaxing every edge V − 1 times, and one more pass tells you whether a negative cycle makes shortest paths meaningless. You will learn why V − 1 passes are enough, how the extra pass detects negative cycles, and how the same relaxation idea solves \"at most K edges\" and constraint problems.",
   "difficulty": "intermediate",
   "minutes": 70,
-  "words": 5675,
+  "words": 5700,
   "concepts": [
    "a8-bellman-ford-relaxation",
    "a8-bellman-ford-negative-cycle"
@@ -722,7 +722,7 @@
   "summary": "Breadth-first search (BFS) and depth-first search (DFS) are the two ways to visit every vertex of a graph, and almost every graph algorithm is built on one of them. You will learn how each works and why, how BFS finds shortest paths in unweighted graphs, how to write DFS with and without recursion, how to choose between them, and how to deep-copy a graph — including one with shared nodes.",
   "difficulty": "intermediate",
   "minutes": 90,
-  "words": 9339,
+  "words": 9368,
   "concepts": [
    "a8-bfs-shortest-unweighted",
    "a8-dfs",
@@ -758,7 +758,7 @@
   "summary": "A connected component is a maximal group of vertices that can all reach one another. You will learn the one pattern that finds every component — an outer loop that starts a BFS or DFS from each unvisited vertex — and apply it to graphs, grids, largest regions, forests, and the sink questions that come up for directed graphs.",
   "difficulty": "intermediate",
   "minutes": 65,
-  "words": 7100,
+  "words": 7165,
   "concepts": [
    "a8-components-bfs",
    "a8-components-dfs",
@@ -797,7 +797,7 @@
   "summary": "Dijkstra's algorithm finds the cheapest route from one source to every vertex when no edge has a negative weight, by always finalising the closest vertex not yet finalised. You will learn why that greedy choice is correct, how to implement it with a priority queue, an ordered set or a plain array, how to print the path, why negative edges break it, and how to pick the right shortest-path algorithm — including Dial's bucket queue and the D'Esopo-Pape deque method.",
   "difficulty": "intermediate",
   "minutes": 80,
-  "words": 7071,
+  "words": 7099,
   "concepts": [
    "a8-dijkstra-priority-queue",
    "a8-dijkstra-set",
@@ -872,7 +872,7 @@
   "summary": "A graph is a set of things plus the connections between them, and before any graph algorithm can run you must choose how to store those connections in memory. You will learn the vocabulary of graphs, the three standard representations and their costs, how to pick one from a problem's constraints, and two classic representation problems — reachability for every pair (transitive closure) and building a graph from a list of degrees.",
   "difficulty": "beginner",
   "minutes": 75,
-  "words": 8837,
+  "words": 8861,
   "concepts": [
    "a8-graph-types",
    "a8-graph-terminology",
@@ -974,7 +974,7 @@
   "summary": "Union-Find (Disjoint Set Union) keeps elements in groups that can be merged, and answers \"are these two in the same group?\" in effectively constant time. You will learn how a forest of parent pointers represents the groups, why path compression and union by rank or size make it fast, and how to apply it to grids, streams of edges and offline connectivity queries.",
   "difficulty": "intermediate",
   "minutes": 70,
-  "words": 6849,
+  "words": 6918,
   "concepts": [
    "a8-dsu-path-compression",
    "a8-dsu-union-by-rank",
@@ -1036,7 +1036,7 @@
   "summary": "Generating every subset of a collection is the simplest backtracking problem and the template for most of the others. You will learn to see it as a tree of decisions, write it three different ways, handle duplicate values without producing repeated subsets, and explain exactly why it costs O(n · 2ⁿ).",
   "difficulty": "intermediate",
   "minutes": 50,
-  "words": 4504,
+  "words": 4528,
   "concepts": []
  },
  "b1-abort-controller-js": {
@@ -3213,11 +3213,80 @@
   "words": 1592,
   "concepts": []
  },
+ "b3-accessibility-tree": {
+  "summary": "The accessibility tree is the browser's second view of your page — a tree of roles, names, states and relationships that screen readers and other assistive technology read instead of the pixels. This lesson explains how the browser builds it from the DOM and CSS, how roles are chosen, and how every control gets its accessible name.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 4413,
+  "concepts": [
+   "b3-a11y-tree-construction",
+   "b3-a11y-roles",
+   "b3-a11y-name-description"
+  ]
+ },
  "b3-alert-prompt-confirm": {
   "summary": "alert, confirm and prompt open the browser's built-in modal dialogs and pause the page's script until the user answers. You will learn what each returns, why they block, where browsers suppress them, and how to build a non-blocking replacement with the native dialog element.",
   "difficulty": "beginner",
   "minutes": 25,
   "words": 1595,
+  "concepts": []
+ },
+ "b3-autocomplete": {
+  "summary": "The `autocomplete` attribute tells the browser and password managers what each field means, so they can fill names, addresses, cards, passwords and one-time codes correctly. You will learn the token grammar, the tokens that matter most, why `autocomplete=\"off\"` often does not do what people expect, and how autofill interacts with your scripts and styles.",
+  "difficulty": "beginner",
+  "minutes": 30,
+  "words": 1814,
+  "concepts": []
+ },
+ "b3-battery-api": {
+  "summary": "The Battery Status API reports whether the device is charging, its charge level and time estimates. You will learn how `navigator.getBattery()` and its events work, how to read the `Infinity` and `0` special values, and why privacy concerns led Firefox and Safari to drop or never ship it.",
+  "difficulty": "beginner",
+  "minutes": 20,
+  "words": 1118,
+  "concepts": []
+ },
+ "b3-bfcache": {
+  "summary": "The back/forward cache keeps a whole page alive in memory after you leave it, so Back and Forward can show it again instantly instead of reloading. You will learn how it works, how pages detect a restore, which features make a page ineligible, and how to test and fix eligibility.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2037,
+  "concepts": [
+   "b3-bfcache-blockers"
+  ]
+ },
+ "b3-blob-download": {
+  "summary": "Browsers have no \"save this data to disk\" function for page scripts, so downloading data generated or fetched by JavaScript is done by pointing a link at a Blob and clicking it. You will learn the standard pattern, the rules of the download attribute, when to let the server send the file instead, and how to avoid leaks and blocked downloads.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 1960,
+  "concepts": [
+   "b3-anchor-download"
+  ]
+ },
+ "b3-blob-file": {
+  "summary": "A Blob is the browser's object for an immutable chunk of raw bytes with a media type, and a File is a Blob with a name and a timestamp. You will learn how to build Blobs, read them with the modern promise methods and the older FileReader, and turn them into URLs that images, links and workers can load.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3795,
+  "concepts": [
+   "b3-blob-constructor",
+   "b3-file-object",
+   "b3-file-reader",
+   "b3-object-url"
+  ]
+ },
+ "b3-blob-streaming": {
+  "summary": "blob.stream() turns any Blob or File into a ReadableStream of byte chunks, so you can process files far larger than memory a piece at a time. You will learn to read the stream, decode text and lines safely across chunk boundaries, pipe through compression, and decide when streaming is worth it.",
+  "difficulty": "advanced",
+  "minutes": 35,
+  "words": 1916,
+  "concepts": []
+ },
+ "b3-blob-upload": {
+  "summary": "fetch can send a Blob or File as a request body, either raw or inside a multipart FormData. You will learn what each form puts on the wire and which headers it sets, how to report upload progress, and how to upload large files in resumable chunks or directly to object storage.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 1774,
   "concepts": []
  },
  "b3-blocking-vs-nonblocking": {
@@ -3232,6 +3301,13 @@
   "difficulty": "beginner",
   "minutes": 30,
   "words": 1837,
+  "concepts": []
+ },
+ "b3-broadcast-channel": {
+  "summary": "`BroadcastChannel` lets every tab, iframe and worker of the same origin publish and subscribe to named channels. You will learn its delivery rules, how it compares with the `storage` event and service workers, and how to use it for logout sync, cache invalidation and simple leader election.",
+  "difficulty": "intermediate",
+  "minutes": 30,
+  "words": 1342,
   "concepts": []
  },
  "b3-browser-event-loop": {
@@ -3261,6 +3337,13 @@
   "difficulty": "beginner",
   "minutes": 35,
   "words": 3216,
+  "concepts": []
+ },
+ "b3-browser-performance": {
+  "summary": "Browser performance is about how quickly a page becomes visible, how quickly it responds to input, and how stable it stays while it loads. You will learn the two kinds of slowness (loading and runtime), the resources that cause them, how engineers measure them, and the workflow for fixing them.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2222,
   "concepts": []
  },
  "b3-browser-processes": {
@@ -3302,6 +3385,13 @@
    "b3-worker-threads-browser"
   ]
  },
+ "b3-bundle-size": {
+  "summary": "Every kilobyte of JavaScript costs more than a kilobyte of image, because the browser must download, parse, compile and run it on the main thread. You will learn how to measure that cost, how tree shaking removes unused code and why it often fails, and the practical techniques teams use to keep bundles small.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2582,
+  "concepts": []
+ },
  "b3-cache-busting": {
   "summary": "Cache busting is how you get users onto new code after a deploy even though their browsers and CDNs were told to keep old files for a long time. You will learn why changing the URL is the only reliable way to do it, compare the common strategies, and see how build tools fingerprint assets with content hashes so files can be cached forever and still update instantly.",
   "difficulty": "intermediate",
@@ -3310,6 +3400,13 @@
   "concepts": [
    "b3-fingerprinting-assets"
   ]
+ },
+ "b3-channel-messaging": {
+  "summary": "`MessageChannel` creates a private, two-ended pipe whose ends (`MessagePort`s) can be handed to an iframe, a popup or a worker. You will learn how ports are created, transferred and started, why a dedicated channel is safer and simpler than window-level messages, and how to build request/response calls on top of one.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 1581,
+  "concepts": []
  },
  "b3-clickjacking": {
   "summary": "Clickjacking loads your page invisibly inside an attacker's page and tricks users into clicking it, so they perform real actions on your site without knowing. You will learn how the attack is built, why the browser allows it by default, and how to stop it with CSP frame-ancestors and X-Frame-Options — and why the older JavaScript frame-busting scripts are not enough.",
@@ -3320,6 +3417,23 @@
    "b3-x-frame-options",
    "b3-frame-busting"
   ]
+ },
+ "b3-clipboard-api": {
+  "summary": "The asynchronous Clipboard API lets a page copy and paste text and images through `navigator.clipboard`, under rules that stop a page from silently reading what you copied elsewhere. You will learn how reading and writing work, why they need a secure context and a user gesture, and how browsers differ in the permission model.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2901,
+  "concepts": [
+   "b3-clipboard-read-write",
+   "b3-clipboard-permissions"
+  ]
+ },
+ "b3-code-splitting-browser": {
+  "summary": "Code splitting breaks one large JavaScript bundle into chunks the browser loads only when they are needed. You will learn how dynamic `import()` creates split points, how bundlers turn them into chunks, how to split by route and by component, and how to avoid the request waterfalls and loading delays that naive splitting causes.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2250,
+  "concepts": []
  },
  "b3-compositing": {
   "summary": "Compositing is the final rendering stage, where the browser combines separately rasterized layers into the frame you see, applying each layer's transform, clip and opacity. You will learn how compositor layers are created, why the compositor thread and the GPU make transform and opacity animations smooth, and what layers cost.",
@@ -3351,6 +3465,13 @@
   "difficulty": "intermediate",
   "minutes": 30,
   "words": 1770,
+  "concepts": []
+ },
+ "b3-contenteditable": {
+  "summary": "The `contenteditable` attribute turns any element into an editable region where the browser handles typing, the caret and selection for you. You will learn what the browser does automatically, why its output is inconsistent, and how `beforeinput`, paste handling and sanitisation let you build a safe, predictable editor on top of it.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2189,
   "concepts": []
  },
  "b3-cookie-security-model": {
@@ -3393,6 +3514,18 @@
    "b3-cookie-samesite",
    "b3-cookie-domain-path",
    "b3-cookie-max-age-expires"
+  ]
+ },
+ "b3-core-web-vitals": {
+  "summary": "Core Web Vitals are three field metrics — Largest Contentful Paint, Interaction to Next Paint and Cumulative Layout Shift — that measure loading, responsiveness and visual stability as users experience them. You will learn exactly how each is defined and measured, what thresholds count as good, and how to diagnose and fix each one, along with the supporting metrics FCP and TTFB.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 3369,
+  "concepts": [
+   "b3-lcp",
+   "b3-inp",
+   "b3-cls",
+   "b3-fcp-ttfb"
   ]
  },
  "b3-cors-proxy": {
@@ -3439,6 +3572,13 @@
    "b3-render-tree",
    "b3-dom-cssom-merge"
   ]
+ },
+ "b3-cross-document-embedding": {
+  "summary": "Real products embed other documents everywhere — payment fields, video players, chat widgets, micro-frontends, sign-in popups. This lesson combines iframes, `postMessage`, ports and security headers into the patterns teams actually ship, with the trade-offs of each.",
+  "difficulty": "advanced",
+  "minutes": 45,
+  "words": 1883,
+  "concepts": []
  },
  "b3-cross-origin-isolation": {
   "summary": "Cross-origin isolation is an opt-in state in which a page promises that nothing cross-origin shares its process unless that content agreed to it. You will learn why Spectre made it necessary, how the COOP and COEP headers turn it on, and what it unlocks, such as SharedArrayBuffer and precise timers.",
@@ -3492,6 +3632,72 @@
   "concepts": [
    "b3-customevent-constructor",
    "b3-dispatch-event"
+  ]
+ },
+ "b3-device-orientation": {
+  "summary": "The `deviceorientation` and `devicemotion` events let a page read how a phone is tilted and how it is moving. This lesson explains what the numbers mean, how to get permission on every browser, and how to turn noisy readings into a usable interface.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2467,
+  "concepts": []
+ },
+ "b3-devtools-application": {
+  "summary": "The Application panel shows everything a page stores and installs in the browser — cookies, Web Storage, IndexedDB, Cache Storage, service workers and the web app manifest. You will learn to inspect and edit that state, clear it precisely, and debug service worker lifecycles and offline behaviour.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2678,
+  "concepts": [
+   "b3-devtools-storage-inspector",
+   "b3-devtools-service-workers"
+  ]
+ },
+ "b3-devtools-console": {
+  "summary": "The Console panel is both a log viewer and a JavaScript prompt running inside the page. You will learn how messages reach it, how to filter them by level and source, how to evaluate code against the live page, and how Live Expressions watch values without logging.",
+  "difficulty": "beginner",
+  "minutes": 40,
+  "words": 2337,
+  "concepts": [
+   "b3-console-logging-levels",
+   "b3-console-live-expressions"
+  ]
+ },
+ "b3-devtools-elements": {
+  "summary": "The Elements panel shows the live DOM and every CSS rule that applies to each node. You will learn to inspect and edit elements, read the Styles cascade, use Computed and Layout tools to explain an element's final size and position, and find the event listeners attached to it.",
+  "difficulty": "beginner",
+  "minutes": 45,
+  "words": 3004,
+  "concepts": [
+   "b3-devtools-dom-inspector",
+   "b3-devtools-computed-layout",
+   "b3-devtools-event-listeners"
+  ]
+ },
+ "b3-devtools-network": {
+  "summary": "The Network panel records every request a page makes, with headers, bodies, timing and the code that caused it. You will learn to read the request table and waterfall, throttle the connection to test realistic conditions, and trace a request back through its initiator chain.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3235,
+  "concepts": [
+   "b3-network-waterfall",
+   "b3-network-throttling",
+   "b3-network-initiator"
+  ]
+ },
+ "b3-devtools-overview": {
+  "summary": "Browser DevTools are the instruments built into every modern browser for looking inside a running page. You will learn what each panel is for, how DevTools connects to the page, and a repeatable way to pick the right panel for a bug.",
+  "difficulty": "beginner",
+  "minutes": 30,
+  "words": 2238,
+  "concepts": []
+ },
+ "b3-devtools-performance": {
+  "summary": "The Performance panel records a timeline of everything the browser did — scripting, style, layout, paint, network and frames — so you can see why a page loads slowly or an interaction feels sluggish. You will learn to record a reliable profile, read the flame chart, and use the panel's insights and live metrics to go from symptom to cause.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 2827,
+  "concepts": [
+   "b3-devtools-record-profile",
+   "b3-devtools-performance-insights"
   ]
  },
  "b3-display-none-visibility": {
@@ -3632,6 +3838,16 @@
    "b3-dom-elements"
   ]
  },
+ "b3-drag-drop": {
+  "summary": "The HTML Drag and Drop API lets users drag elements, text and files within a page, between pages and in from the desktop. You will learn the event sequence, why drops are refused unless you cancel `dragover`, and how the `dataTransfer` object carries data and controls the cursor.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2569,
+  "concepts": [
+   "b3-drag-events-detail",
+   "b3-data-transfer"
+  ]
+ },
  "b3-event-bubbling": {
   "summary": "An event on a nested element is not delivered to that element alone — it travels down the DOM tree to its target and then back up. You will learn the capture, target and bubble phases, the exact order in which listeners run, which events skip bubbling, and how to use each phase on purpose.",
   "difficulty": "intermediate",
@@ -3739,6 +3955,25 @@
   "words": 1890,
   "concepts": []
  },
+ "b3-focus-management": {
+  "summary": "Focus decides which element receives keyboard input and what a screen reader announces. This lesson explains how the browser tracks focus, how `tabindex` shapes the tab order, how to move focus with `focus()` and `blur()`, how to trap it inside a dialog, and how `:focus-visible` shows it only when it helps.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 3940,
+  "concepts": [
+   "b3-tabindex",
+   "b3-focus-trap",
+   "b3-focus-visible",
+   "b3-programmatic-focus"
+  ]
+ },
+ "b3-font-loading-perf": {
+  "summary": "Web fonts are late-discovered, render-affecting resources, so a careless setup causes invisible text, layout shift or slow first paint. You will learn how the browser loads a font, what each `font-display` value does, and the techniques — preloading, subsetting, WOFF2, metric overrides and self-hosting — that make custom fonts fast.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2323,
+  "concepts": []
+ },
  "b3-font-loading-render": {
   "summary": "Web fonts are discovered late, downloaded separately, and can leave text invisible (FOIT) or make it change appearance when they arrive (FOUT). You will learn how the browser decides when to fetch a font and what to draw meanwhile, how font-display controls that decision, and how to load fonts quickly without hiding text or shifting the layout.",
   "difficulty": "intermediate",
@@ -3748,12 +3983,40 @@
    "b3-font-display"
   ]
  },
+ "b3-form-events-browser": {
+  "summary": "Forms tell your code what the user is doing through a handful of events — input, change, submit, reset and a few helpers. You will learn exactly when each one fires, which ones bubble or can be cancelled, and how to pick the right one for live validation, saving and submission.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2457,
+  "concepts": []
+ },
+ "b3-form-serialization": {
+  "summary": "Serialization turns what a user entered into a form into data you can send — a query string, a multipart body or JSON. You will learn the browser's own serialization rules, how the FormData API exposes them, and how to convert form data into URLSearchParams or JSON without losing repeated fields or files.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2054,
+  "concepts": [
+   "b3-formdata-api"
+  ]
+ },
  "b3-formdata-fetch": {
   "summary": "FormData collects form fields and files into a body that fetch sends as multipart/form-data. You will learn how to build FormData from a form or by hand, how the browser encodes it, why you must not set Content-Type yourself, and when JSON or URLSearchParams is the better body.",
   "difficulty": "intermediate",
   "minutes": 35,
   "words": 1861,
   "concepts": []
+ },
+ "b3-forms-browser": {
+  "summary": "An HTML form is a small program the browser already knows how to run — it collects named values, checks them, encodes them and sends them as an HTTP request. You will learn exactly how submission, built-in validation and the Constraint Validation API work, so you can rely on the platform instead of re-implementing it badly.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4460,
+  "concepts": [
+   "b3-form-submission",
+   "b3-form-validation",
+   "b3-constraint-validation",
+   "b3-checkvalidity-reportvalidity"
+  ]
  },
  "b3-frame-budget": {
   "summary": "At 60 frames per second the browser has about 16.67 ms to produce each frame, and your JavaScript shares that time with style, layout, paint and the browser's own work. You will learn where the number comes from, how the budget is spent, what happens when a frame misses it, and how to keep animations and scrolling smooth.",
@@ -3762,11 +4025,25 @@
   "words": 1373,
   "concepts": []
  },
+ "b3-geolocation": {
+  "summary": "The Geolocation API gives a page the user's position, with permission. You will learn how `getCurrentPosition()` and `watchPosition()` work, what the accuracy figure really means, how the timeout and caching options interact, and how to build location features that stay useful when location is slow, imprecise or refused.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 1735,
+  "concepts": []
+ },
  "b3-globalthis": {
   "summary": "globalThis is the standard, environment-independent name for JavaScript's global object, added in ES2020. You will learn why it was needed, what it points to in a page, a worker and Node, how it relates to window and modules, and when using it is — and is not — a good idea.",
   "difficulty": "beginner",
   "minutes": 25,
   "words": 1541,
+  "concepts": []
+ },
+ "b3-hard-vs-soft-nav": {
+  "summary": "A hard navigation loads a new document; a soft navigation changes the URL and content inside the document you already have. You will learn exactly what each one does and costs, how they affect memory, performance metrics, analytics and accessibility, and how to choose between them.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 1974,
   "concepts": []
  },
  "b3-history-api": {
@@ -3887,6 +4164,28 @@
   "words": 1518,
   "concepts": []
  },
+ "b3-iframes": {
+  "summary": "An iframe embeds a whole second document, with its own window, history and origin, inside your page. You will learn how that nested document relates to its parent, what each origin can and cannot touch, how to restrict an embed with `sandbox`, how iframes load, and which attacks they enable or prevent.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 3794,
+  "concepts": [
+   "b3-iframe-sandbox",
+   "b3-iframe-loading",
+   "b3-iframe-security"
+  ]
+ },
+ "b3-image-optimization": {
+  "summary": "Images are usually the heaviest part of a web page and often its Largest Contentful Paint element. You will learn how to serve each device an image of the right size and format with `srcset`, `sizes` and `<picture>`, how WebP and AVIF compare with JPEG and PNG, and which loading attributes make images fast without layout shift.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 2872,
+  "concepts": [
+   "b3-srcset-sizes",
+   "b3-picture-element",
+   "b3-modern-image-formats"
+  ]
+ },
  "b3-indexeddb": {
   "summary": "IndexedDB is the browser's built-in transactional database for structured data. You will learn how databases, object stores, indexes, transactions and cursors fit together, how schema versions are upgraded, and how to write IndexedDB code that does not lose data or hit the classic transaction-lifetime bugs.",
   "difficulty": "intermediate",
@@ -3913,6 +4212,28 @@
   "words": 1436,
   "concepts": []
  },
+ "b3-input-types": {
+  "summary": "The `type` attribute turns one `<input>` element into more than twenty different controls, each with its own keyboard, picker, value format and validation. You will learn what each type really stores, how dates, files and numbers behave, and when a plain text field with the right hints is the better choice.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3274,
+  "concepts": [
+   "b3-input-date-time",
+   "b3-input-file",
+   "b3-input-number-range"
+  ]
+ },
+ "b3-intersection-observer": {
+  "summary": "IntersectionObserver lets the browser tell you when an element enters, leaves or crosses a chosen fraction of a viewport or scroll container, without you reading layout on every scroll event. You will learn how its geometry and timing work, how root, rootMargin and threshold shape it, and how to build lazy loading and infinite scroll on top of it correctly.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4608,
+  "concepts": [
+   "b3-io-root-margin",
+   "b3-io-lazy-loading",
+   "b3-io-infinite-scroll"
+  ]
+ },
  "b3-javascript-engine-browser": {
   "summary": "A browser does not \"run JavaScript\" by itself — it embeds a JavaScript engine such as V8, SpiderMonkey or JavaScriptCore inside each renderer process and connects it to the DOM, the event loop and the network. You will learn where the engine lives, what it owns and what the browser owns, how code goes from source text to optimised machine code, and why all of this shares one main thread with rendering.",
   "difficulty": "intermediate",
@@ -3926,6 +4247,15 @@
   "minutes": 25,
   "words": 1189,
   "concepts": []
+ },
+ "b3-keyboard-navigation": {
+  "summary": "Many people use the web without a mouse — with a keyboard, a switch device or voice control that emulates keys. This lesson explains the keyboard conventions browsers and users expect, how to make custom controls keyboard-operable, and how composite widgets like tabs, menus and toolbars use roving tabindex to stay one tab stop.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2505,
+  "concepts": [
+   "b3-roving-tabindex"
+  ]
  },
  "b3-layer-promotion": {
   "summary": "Layer promotion is the browser's decision to paint part of the page into its own compositor layer so it can be moved, faded or scrolled on the GPU without repainting. You will learn what triggers promotion and demotion, why layers make animations smooth, and why too many layers make pages slower and memory-hungry.",
@@ -3955,6 +4285,30 @@
    "b3-layout-flex-grid"
   ]
  },
+ "b3-lazy-loading": {
+  "summary": "Lazy loading postpones downloading images, iframes and code until the user is about to need them. You will learn how native `loading=\"lazy\"` decides when to fetch, how to build the same behaviour with IntersectionObserver, and why lazy-loading the wrong element makes a page slower.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2586,
+  "concepts": [
+   "b3-lazy-loading-images",
+   "b3-lazy-loading-iframes"
+  ]
+ },
+ "b3-live-regions": {
+  "summary": "Live regions let a page tell screen reader users about changes that happen away from their focus — \"3 results found\", \"Saved\", \"Connection lost\". This lesson explains how `aria-live` and the live region roles work in the browser, why announcements so often fail, and how to build a reliable announcer.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2007,
+  "concepts": []
+ },
+ "b3-loading-performance": {
+  "summary": "Loading performance is how quickly a page goes from a click or URL to visible, usable content. You will learn the stages of a page load, why round trips and request chains matter more than raw bandwidth, and how to speed each stage up with server and CDN caching, fewer render-blocking resources, early discovery and prioritisation, smaller bytes and smart caching.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 2161,
+  "concepts": []
+ },
  "b3-location": {
   "summary": "The location object is the live, writable view of the current page's URL. You will learn how a URL breaks into href, origin, pathname, search and hash, which changes reload the page and which do not, and when to use assign, replace or reload — including how to redirect safely.",
   "difficulty": "beginner",
@@ -3975,6 +4329,15 @@
    "b3-main-thread-blocking"
   ]
  },
+ "b3-media-devices": {
+  "summary": "`navigator.mediaDevices` is the browser's entry point to cameras, microphones and screens. You will learn how to list devices, ask for a camera or microphone stream with `getUserMedia()`, express requirements as constraints, show and stop the stream, and handle every way it can fail.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2136,
+  "concepts": [
+   "b3-getusermedia"
+  ]
+ },
  "b3-memory-disk-cache": {
   "summary": "Browsers keep cached resources in two tiers, a fast in-memory cache tied to the page and a persistent disk-backed HTTP cache, and since 2020–2021 they also split the cache by the site you are visiting. You will learn what each tier holds, why DevTools shows \"(memory cache)\" or \"(disk cache)\", and how cache partitioning changed the economics of shared CDNs.",
   "difficulty": "intermediate",
@@ -3991,6 +4354,16 @@
   "words": 3007,
   "concepts": []
  },
+ "b3-mutation-observer": {
+  "summary": "MutationObserver tells you, shortly after the fact, that part of the DOM changed — nodes added or removed, attributes changed, or text edited. You will learn exactly what it reports and when, how to configure it narrowly, and the real situations where watching the DOM is the right answer.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2924,
+  "concepts": [
+   "b3-mo-observe-options",
+   "b3-mo-use-cases"
+  ]
+ },
  "b3-navigator": {
   "summary": "The navigator object describes the browser and device a page runs in, and is also the doorway to many capabilities — clipboard, service workers, geolocation, permissions. You will learn which navigator properties are trustworthy, how User-Agent Client Hints are replacing the user-agent string, how to use language and online status correctly, and the basics of the async Clipboard API.",
   "difficulty": "intermediate",
@@ -4003,12 +4376,29 @@
    "b3-navigator-clipboard"
   ]
  },
+ "b3-notifications-api": {
+  "summary": "The Notifications API lets a web app show system-level notifications outside the page. You will learn how notification permission works, how to show notifications from a page and from a service worker, what options like `tag` and `requireInteraction` do, and how to handle clicks — plus the platform rules that make page-created notifications fail on mobile.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 1581,
+  "concepts": []
+ },
  "b3-open-redirect": {
   "summary": "An open redirect is an endpoint that sends users to whatever URL a parameter names, letting attackers borrow your trusted domain to reach theirs. You will learn why that matters for phishing, OAuth token theft and XSS, why prefix and substring checks fail, and how to validate redirect targets correctly with the URL API.",
   "difficulty": "intermediate",
   "minutes": 30,
   "words": 1550,
   "concepts": []
+ },
+ "b3-page-lifecycle": {
+  "summary": "Browsers hide, throttle, freeze and sometimes discard pages to save battery and memory, and they rarely ask first. The Page Lifecycle API describes those states and the events that announce them. You will learn which events are reliable, what to do in each, and why `unload` is the wrong place for your last-chance code.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2035,
+  "concepts": [
+   "b3-page-visibility",
+   "b3-freeze-resume"
+  ]
  },
  "b3-page-load-events": {
   "summary": "A page goes through a fixed sequence of lifecycle events from the first byte to the moment the user leaves. You will learn what DOMContentLoaded, load, beforeunload, unload and their modern replacements actually wait for, the exact order they fire in, and which one to use for each job.",
@@ -4029,6 +4419,58 @@
   "concepts": [
    "b3-paint-layers",
    "b3-paint-optimization"
+  ]
+ },
+ "b3-perf-devtools": {
+  "summary": "The Chrome DevTools Performance panel records everything the browser did while a page loaded or responded to input, and shows it as tracks of network activity, frames and main-thread work. You will learn how to record a trustworthy profile, read a flame chart, analyse main-thread tasks, and turn what you see into a specific fix.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 2608,
+  "concepts": [
+   "b3-flame-chart",
+   "b3-main-thread-analysis"
+  ]
+ },
+ "b3-performance-api": {
+  "summary": "The Performance API is the set of browser interfaces that expose high-resolution timestamps and timing entries for navigations, resources, paints, user interactions and your own code. You will learn its shared entry model, how to read it with PerformanceObserver, and how to use performance.now(), Navigation Timing, Resource Timing and User Timing to measure real users.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 2483,
+  "concepts": [
+   "b3-performance-now",
+   "b3-performance-timing",
+   "b3-resource-timing",
+   "b3-user-timing"
+  ]
+ },
+ "b3-performance-observer": {
+  "summary": "PerformanceObserver subscribes your code to the browser's performance timeline — navigation and resource timings, paints, layout shifts, long tasks, interactions and your own marks. You will learn how to observe each entry type, how buffering works, and how to measure the Core Web Vitals from real users correctly.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3108,
+  "concepts": [
+   "b3-po-entry-types",
+   "b3-po-web-vitals-observe"
+  ]
+ },
+ "b3-permissions-api": {
+  "summary": "Powerful browser features such as location, camera and notifications are gated behind user permission. You will learn how the Permissions API reports a permission's state without prompting, how permission decisions are made, stored and revoked, and how to design UI that asks at the right moment.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2994,
+  "concepts": [
+   "b3-permission-query",
+   "b3-permission-lifecycle"
+  ]
+ },
+ "b3-postmessage": {
+  "summary": "`postMessage` is the browser's sanctioned way for windows, iframes, popups and workers from different origins to exchange data. You will learn its exact signature and delivery rules, how to verify who sent a message, and what the structured clone algorithm can and cannot copy.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 2550,
+  "concepts": [
+   "b3-postmessage-origin-check",
+   "b3-postmessage-structured-clone"
   ]
  },
  "b3-race-conditions-fetch": {
@@ -4092,11 +4534,39 @@
   "words": 2926,
   "concepts": []
  },
+ "b3-resize-observer": {
+  "summary": "ResizeObserver reports when an element's own size changes, whatever caused it — a window resize, a sidebar collapsing, content loading or a font swap. You will learn which box it measures, when in the frame it runs, how to read its entries, and how to avoid the resize loop that its design guards against.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2244,
+  "concepts": [
+   "b3-ro-element-resize"
+  ]
+ },
+ "b3-resource-hints": {
+  "summary": "Resource hints are small `<link>` tags that tell the browser about work it will need to do before it discovers that work on its own. You will learn what preload, prefetch, preconnect, dns-prefetch and modulepreload each do, when each one helps, and how each one can quietly make a page slower.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 3475,
+  "concepts": [
+   "b3-preload",
+   "b3-prefetch",
+   "b3-preconnect",
+   "b3-modulepreload"
+  ]
+ },
  "b3-resource-priority": {
   "summary": "Browsers do not fetch a page's resources in the order they appear; they assign each request a priority based on its type and position, and schedule bandwidth accordingly. You will learn how those priorities are chosen, how to read them in DevTools, and how to adjust them with fetchpriority, preload and loading attributes.",
   "difficulty": "intermediate",
   "minutes": 35,
   "words": 1605,
+  "concepts": []
+ },
+ "b3-runtime-performance": {
+  "summary": "Runtime performance is how responsive and smooth a page stays after it has loaded. You will learn why the main thread is the bottleneck, and how to keep it free by breaking up long tasks, avoiding forced layouts, reducing rendering work, choosing compositor-friendly animations, moving work off the thread and controlling memory.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 2283,
   "concepts": []
  },
  "b3-same-origin": {
@@ -4119,6 +4589,13 @@
   "words": 1377,
   "concepts": []
  },
+ "b3-screen-reader-browser": {
+  "summary": "A screen reader does not just read a page aloud — it builds its own model of the page from the browser's accessibility tree and gives the user navigation commands over it. This lesson explains how screen readers and browsers interact, browse versus focus mode, why key events sometimes never reach your page, and how to test with real screen readers.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 1979,
+  "concepts": []
+ },
  "b3-screen": {
   "summary": "The `screen` object describes the display the browser window is on — its size, the space left after taskbars, its colour depth and its orientation. You will learn what each property measures, how it differs from the window and viewport sizes, and why responsive layouts should rarely read it.",
   "difficulty": "beginner",
@@ -4138,6 +4615,15 @@
    "b3-script-dynamic-import"
   ]
  },
+ "b3-scroll-restoration": {
+  "summary": "Scroll restoration is the browser putting you back where you were when you press Back. You will learn when browsers do this automatically, why it often fails in single-page apps, and how to take control with history.scrollRestoration and a per-entry position store.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 1986,
+  "concepts": [
+   "b3-history-scroll-restoration"
+  ]
+ },
  "b3-security-headers": {
   "summary": "Security headers are HTTP response headers that switch on stricter browser behaviour for your site — forcing HTTPS, limiting what leaks in the Referer, disabling powerful features, blocking framing and MIME sniffing. You will learn what each important header does, how HSTS, Referrer-Policy and Permissions-Policy work in detail, and how to roll out a sensible baseline without breaking your site.",
   "difficulty": "intermediate",
@@ -4147,6 +4633,16 @@
    "b3-hsts",
    "b3-referrer-policy",
    "b3-permissions-policy"
+  ]
+ },
+ "b3-selection-api": {
+  "summary": "The Selection API describes what the user has highlighted on the page, and the Range interface describes any stretch of the DOM between two boundary points. You will learn how to read and change the selection, how ranges are positioned with containers and offsets, and how editors, highlighters and \"share this quote\" buttons use them.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2285,
+  "concepts": [
+   "b3-window-getselection",
+   "b3-selection-ranges"
   ]
  },
  "b3-service-worker-cache": {
@@ -4179,6 +4675,17 @@
   "concepts": [
    "b3-origin-keyed-processes",
    "b3-cross-site-iframes"
+  ]
+ },
+ "b3-spa-navigation": {
+  "summary": "A single-page application (SPA) changes what is on screen and what is in the address bar without asking the server for a new document. You will learn how the browser's session history, the History API and the URL fragment make that possible, how a client-side router is built on top of them, and which browser duties the app takes over when it does.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 3224,
+  "concepts": [
+   "b3-client-side-routing",
+   "b3-history-api-spa",
+   "b3-hash-routing"
   ]
  },
  "b3-sse-use-cases": {
@@ -4301,6 +4808,30 @@
   "words": 1978,
   "concepts": []
  },
+ "b3-url-api": {
+  "summary": "The URL class gives JavaScript the browser's own URL parser as an object with live, writable components, URLSearchParams handles query strings correctly, and the base argument resolves relative references exactly as links do. You will learn to build, read, modify and resolve URLs without string concatenation.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 1813,
+  "concepts": [
+   "b3-urlsearchparams",
+   "b3-url-base-relative"
+  ]
+ },
+ "b3-url-canparse": {
+  "summary": "URL.canParse() answers \"would new URL() accept this?\" without throwing, and its sibling URL.parse() returns a URL or null. You will learn what they check, what they do not check, which runtimes support them, and how to use them for clean input validation.",
+  "difficulty": "beginner",
+  "minutes": 25,
+  "words": 965,
+  "concepts": []
+ },
+ "b3-url-fragment-directives": {
+  "summary": "Fragment directives are instructions placed after `:~:` in a URL fragment and read only by the browser. The one in use today, the text fragment, scrolls to and highlights a quoted passage on a page that has no anchor there. You will learn the syntax, how browsers match and hide it, its privacy restrictions, and how to style or opt out of it.",
+  "difficulty": "intermediate",
+  "minutes": 30,
+  "words": 1332,
+  "concepts": []
+ },
  "b3-url-navigation": {
   "summary": "Pressing Enter in the address bar sets off a precise sequence — URL handling, DNS lookup, TCP and TLS handshakes, an HTTP exchange, choosing a renderer process, and streaming the document into the HTML parser. You will learn each step, who performs it, what it costs in round trips, and how to measure it.",
   "difficulty": "intermediate",
@@ -4312,6 +4843,37 @@
    "b3-http-request-response",
    "b3-document-download"
   ]
+ },
+ "b3-url-parsing": {
+  "summary": "A URL is a structured string with precise parsing rules, and browsers follow the WHATWG URL Standard to turn text into scheme, host, port, path, query and fragment. You will learn what each part means, how the parser normalises messy input, and how percent-encoding keeps data from being mistaken for structure.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 2590,
+  "concepts": [
+   "b3-url-components",
+   "b3-url-encoding"
+  ]
+ },
+ "b3-url-security": {
+  "summary": "Some URL schemes do more than locate a resource — `javascript:` runs code and `data:` carries a whole document — so a URL taken from user input can become cross-site scripting or phishing. You will learn exactly which contexts execute which schemes, why blocklists fail, and how to defend with parsing, protocol allowlists, CSP, Trusted Types and framework protections.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 1822,
+  "concepts": []
+ },
+ "b3-vibration-api": {
+  "summary": "`navigator.vibrate()` makes a phone's vibration motor buzz in a pattern you choose. You will learn the pattern format, how browsers normalise and cancel patterns, the user-activation rule that silently blocks most calls, and why support is limited to Chromium-based browsers on Android.",
+  "difficulty": "beginner",
+  "minutes": 20,
+  "words": 1154,
+  "concepts": []
+ },
+ "b3-web-bluetooth-usb": {
+  "summary": "Web Bluetooth and WebUSB let a web page talk directly to nearby hardware — heart-rate straps, microcontrollers, printers — after the user picks the device in a browser chooser. This overview explains the connection model, the security design and where the APIs are (and are not) available.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 1942,
+  "concepts": []
  },
  "b3-web-storage": {
   "summary": "The Web Storage API gives every origin two small key-value stores in the browser, localStorage and sessionStorage. You will learn how they are scoped, how long their data lives, exactly what each method does, and why the API's synchronous, string-only design shapes how you should use it.",
@@ -4366,6 +4928,15 @@
    "b3-window-global-scope",
    "b3-window-properties",
    "b3-window-open-close"
+  ]
+ },
+ "b3-window-opener": {
+  "summary": "A page opened in a new tab can get a live reference back to the page that opened it, through `window.opener`. You will learn what that reference allows, how attackers abuse it to swap your tab for a phishing page, and how `rel=\"noopener\"`, modern browser defaults and Cross-Origin-Opener-Policy close the hole.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 1735,
+  "concepts": [
+   "b3-rel-noopener"
   ]
  },
  "b3-worker-limitations": {
@@ -4512,7 +5083,7 @@
   "summary": "A class describes a kind of object — its fields, constructors and methods — and an interface describes a contract that many classes can fulfil. You will learn how objects are created and initialised, how constructors and the this keyword work, how access modifiers control who can see what, and how interfaces with default, static and private methods let you write code that depends on what objects do rather than what they are.",
   "difficulty": "beginner",
   "minutes": 90,
-  "words": 7553,
+  "words": 7565,
   "concepts": [
    "c1-constructors",
    "c1-this-keyword",
@@ -4524,7 +5095,7 @@
   "summary": "Control flow decides which statements run, how many times, and when to stop. You will learn how Java's if/else, switch, loops, break and continue work, what the compiler checks about them, how they compile to jumps, and how to choose the clearest form for each decision or repetition.",
   "difficulty": "beginner",
   "minutes": 75,
-  "words": 7353,
+  "words": 7379,
   "concepts": [
    "c1-if-else",
    "c1-switch",
@@ -4543,7 +5114,7 @@
   "summary": "Inheritance lets one Java class extend another, reusing its fields and methods and replacing the behaviour that differs. You will learn exactly what a subclass inherits, the rules a valid override must follow, the order in which a subclass object is built, how super reaches the parent's code, and what every class inherits from java.lang.Object.",
   "difficulty": "beginner",
   "minutes": 70,
-  "words": 6704,
+  "words": 6718,
   "concepts": [
    "c1-super-keyword",
    "c1-object-class"
@@ -4553,7 +5124,7 @@
   "summary": "A method is a named, reusable block of code that takes inputs and can return a result. You will learn how to declare and call methods, exactly what Java copies when it passes arguments, how the compiler chooses between overloaded methods, where variables are visible, how recursion uses the call stack, and how varargs methods accept any number of arguments.",
   "difficulty": "beginner",
   "minutes": 70,
-  "words": 7351,
+  "words": 7367,
   "concepts": [
    "c1-method-parameters",
    "c1-method-overloading",
@@ -4609,7 +5180,7 @@
   "summary": "A Java program is plain text that the javac compiler turns into bytecode, which the Java Virtual Machine then loads and runs. You will learn the rules that text must follow, how a program starts at main(), how comments and packages organise code, and what happens between typing javac and seeing output.",
   "difficulty": "beginner",
   "minutes": 50,
-  "words": 5898,
+  "words": 5921,
   "concepts": [
    "c1-comments",
    "c1-main-method",
@@ -4620,7 +5191,7 @@
   "summary": "Every value in a Java program has a type that the compiler knows before the program runs. You will learn the eight primitive types and how they behave at their limits, how reference types point to objects, how values convert between types, and when var lets the compiler write the type for you.",
   "difficulty": "beginner",
   "minutes": 60,
-  "words": 7012,
+  "words": 7065,
   "concepts": [
    "c1-primitives",
    "c1-reference-types",
@@ -4632,7 +5203,7 @@
   "summary": "Scanner turns the raw characters a user types into numbers, words and lines your program can use. You will learn how it reads input token by token, why mixing nextInt and nextLine loses data, how to validate input without crashing, and when to switch to BufferedReader or other input sources.",
   "difficulty": "beginner",
   "minutes": 40,
-  "words": 4368,
+  "words": 4379,
   "concepts": []
  },
  "c1-wrappers": {
@@ -4659,7 +5230,7 @@
   "summary": "Every Java thread moves through a fixed set of states, from creation to termination, and the Thread API is the set of controls for moving it between them. You will learn the six thread states and what causes each transition, how to define and start work correctly, how to wait for and cancel threads, and how daemon status, uncaught-exception handlers and ThreadLocal affect a thread's life and clean-up.",
   "difficulty": "intermediate",
   "minutes": 75,
-  "words": 7693,
+  "words": 7723,
   "concepts": [
    "c3-thread-states",
    "c3-thread-vs-runnable",
@@ -4692,7 +5263,7 @@
   "summary": "Inheritance and composition are the two ways one class can reuse another — by extending it or by holding it and delegating to it. You will learn what each one really couples you to, why \"favour composition over inheritance\" became standard advice, and how to recognise the cases where inheritance is still the right tool.",
   "difficulty": "intermediate",
   "minutes": 45,
-  "words": 3606,
+  "words": 3620,
   "concepts": []
  },
  "d1-coupling-cohesion": {
@@ -4706,14 +5277,14 @@
   "summary": "Encapsulation keeps an object's data and the rules about that data in one place, behind a small public surface, so no outside code can put the object into an invalid state. You will learn how to design that surface, how internals leak out by accident, and why encapsulation is about protecting invariants rather than writing getters and setters.",
   "difficulty": "beginner",
   "minutes": 40,
-  "words": 4117,
+  "words": 4130,
   "concepts": []
  },
  "d1-immutability": {
   "summary": "An immutable object cannot change after it is created; to \"change\" it, you create a new one. You will learn why that single rule removes whole categories of bugs — shared-state surprises, broken hash keys, thread races, replay errors — how to build immutable types correctly in Java, and where immutability costs more than it gives.",
   "difficulty": "intermediate",
   "minutes": 50,
-  "words": 3370,
+  "words": 3390,
   "concepts": []
  },
  "d1-interfaces": {
@@ -4832,7 +5403,7 @@
   "summary": "A library management system is the classic low-level design problem about business rules — who may borrow what, for how long, and who gets a book when it comes back. You will learn the key modelling insight (a book title is not a physical copy), implement borrowing, renewals, fines and a reservation queue in runnable Java, and see how the same design maps to database tables and survives two members reaching for the last copy.",
   "difficulty": "intermediate",
   "minutes": 50,
-  "words": 4612,
+  "words": 4634,
   "concepts": []
  },
  "d3-parking-lot": {
@@ -4846,7 +5417,7 @@
   "summary": "Tic-tac-toe is the gateway game-design problem — small enough to finish in an interview, rich enough to show whether you can separate a board's rules from a game's turn order and plug in different kinds of player. You will build a complete N-by-N version in Java with constant-time win detection, undo and an unbeatable minimax player, and learn how the design stretches to bigger boards and online play.",
   "difficulty": "beginner",
   "minutes": 45,
-  "words": 4573,
+  "words": 4592,
   "concepts": []
  },
  "d3-vending-machine": {

@@ -10,11 +10,11 @@ them under an anchored heading.
 | Track | Name | Lessons | Done |
 |---|---|---|---|
 | A | DSA & Problem Solving | 125 / 125 | 100% |
-| B | Frontend Engineering | 401 / 647 | 62% |
+| B | Frontend Engineering | 465 / 647 | 72% |
 | C | Java & Backend Engineering | 18 / 329 | 5% |
 | D | LLD, System Design & Distributed Systems | 25 / 111 | 23% |
 | E | Applied AI Engineering | 15 / 77 | 19% |
-| | **All tracks** | **584 / 1289** | **45%** |
+| | **All tracks** | **648 / 1289** | **50%** |
 
 Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template only · ✗ no content
 
@@ -22,24 +22,24 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 
 #### A1 · Programming for Interviews — 9/9
 
-- [x] `a1-java-syntax-competitive` Java Syntax for Competitive Coding — ✅ lesson (8969 words)
-- [x] `a1-arraylist` Collections Framework — ✅ lesson (13424 words) · nested 6/6
-- [x] `a1-comparable-comparator` Comparable / Comparator — ✅ lesson (3396 words)
-- [x] `a1-strings-stringbuilder` Strings / StringBuilder — ✅ lesson (3166 words)
+- [x] `a1-java-syntax-competitive` Java Syntax for Competitive Coding — ✅ lesson (9023 words)
+- [x] `a1-arraylist` Collections Framework — ✅ lesson (13437 words) · nested 6/6
+- [x] `a1-comparable-comparator` Comparable / Comparator — ✅ lesson (3701 words)
+- [x] `a1-strings-stringbuilder` Strings / StringBuilder — ✅ lesson (3179 words)
 - [x] `a1-custom-classes` Custom Classes — ✅ lesson (3046 words)
 - [x] `a1-recursion` Recursion — ✅ lesson (3842 words)
-- [x] `a1-time-complexity` Time/Space Complexity — ✅ lesson (5576 words) · nested 1/1
-- [x] `a1-big-o` Big-O Analysis — ✅ lesson (4118 words)
-- [x] `a1-java-streams-interviews` Java Streams for Interviews — ✅ lesson (3746 words)
+- [x] `a1-time-complexity` Time/Space Complexity — ✅ lesson (5631 words) · nested 1/1
+- [x] `a1-big-o` Big-O Analysis — ✅ lesson (4213 words)
+- [x] `a1-java-streams-interviews` Java Streams for Interviews — ✅ lesson (3808 words)
 
 #### A2 · Arrays & Strings — 11/11
 
-- [x] `a2-array-string-traversal` Array/String Traversal and Manipulation — ✅ lesson (4070 words)
-- [x] `a2-prefix-suffix` Prefix/Suffix Techniques — ✅ lesson (3672 words)
-- [x] `a2-two-pointers` Two Pointers — ✅ lesson (3938 words)
-- [x] `a2-sliding-window` Sliding Window — ✅ lesson (3988 words)
-- [x] `a2-frequency-counting` Frequency Counting — ✅ lesson (3197 words)
-- [x] `a2-hashing` Hashing — ✅ lesson (3784 words)
+- [x] `a2-array-string-traversal` Array/String Traversal and Manipulation — ✅ lesson (4120 words)
+- [x] `a2-prefix-suffix` Prefix/Suffix Techniques — ✅ lesson (3684 words)
+- [x] `a2-two-pointers` Two Pointers — ✅ lesson (3951 words)
+- [x] `a2-sliding-window` Sliding Window — ✅ lesson (4001 words)
+- [x] `a2-frequency-counting` Frequency Counting — ✅ lesson (3230 words)
+- [x] `a2-hashing` Hashing — ✅ lesson (3810 words)
 - [x] `a2-sorting-based` Sorting-Based Problems — ✅ lesson (4579 words)
 - [x] `a2-matrix` Matrix Problems — ✅ lesson (4426 words)
 - [x] `a2-intervals` Interval Problems — ✅ lesson (4290 words)
@@ -48,24 +48,24 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 
 #### A3 · Searching & Sorting — 8/8
 
-- [x] `a3-binary-search` Binary Search — ✅ lesson (3832 words)
-- [x] `a3-binary-search-on-answer` Binary Search on Answer — ✅ lesson (4507 words)
-- [x] `a3-lower-upper-bounds` Lower/Upper Bounds — ✅ lesson (4281 words)
+- [x] `a3-binary-search` Binary Search — ✅ lesson (3858 words)
+- [x] `a3-binary-search-on-answer` Binary Search on Answer — ✅ lesson (4524 words)
+- [x] `a3-lower-upper-bounds` Lower/Upper Bounds — ✅ lesson (4302 words)
 - [x] `a3-merge-sort` Merge Sort — ✅ lesson (3965 words)
 - [x] `a3-quick-sort` Quick Sort Concepts — ✅ lesson (3872 words)
-- [x] `a3-comparator-sorting` Comparator-Based Sorting — ✅ lesson (3651 words)
+- [x] `a3-comparator-sorting` Comparator-Based Sorting — ✅ lesson (3678 words)
 - [x] `a3-quickselect` Quickselect — ✅ lesson (2975 words)
 - [x] `a3-counting-sort` Counting/Bucket Sorting Concepts — ✅ lesson (3975 words) · nested 1/1
 
 #### A4 · Linked Lists — 7/7
 
-- [x] `a4-singly-linked-lists` Singly/Doubly Linked Lists — ✅ lesson (4865 words) · nested 1/1
-- [x] `a4-fast-slow-pointers` Fast/Slow Pointers — ✅ lesson (3394 words)
-- [x] `a4-reversal` Linked List Reversal — ✅ lesson (3492 words)
-- [x] `a4-cycle-detection` Cycle Detection — ✅ lesson (3909 words)
-- [x] `a4-merge-lists` Merge Lists — ✅ lesson (3445 words)
-- [x] `a4-intersection` List Intersection — ✅ lesson (3212 words)
-- [x] `a4-lru-style` LRU-Style Linked-List Manipulation — ✅ lesson (3324 words)
+- [x] `a4-singly-linked-lists` Singly/Doubly Linked Lists — ✅ lesson (5293 words) · nested 1/1
+- [x] `a4-fast-slow-pointers` Fast/Slow Pointers — ✅ lesson (3660 words)
+- [x] `a4-reversal` Linked List Reversal — ✅ lesson (3681 words)
+- [x] `a4-cycle-detection` Cycle Detection — ✅ lesson (4153 words)
+- [x] `a4-merge-lists` Merge Lists — ✅ lesson (3822 words)
+- [x] `a4-intersection` List Intersection — ✅ lesson (3451 words)
+- [x] `a4-lru-style` LRU-Style Linked-List Manipulation — ✅ lesson (3367 words)
 
 #### A5 · Stack & Queue — 7/7
 
@@ -74,40 +74,40 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 - [x] `a5-deque` Deque — ✅ lesson (3006 words)
 - [x] `a5-monotonic-stack` Monotonic Stack — ✅ lesson (3711 words)
 - [x] `a5-monotonic-queue` Monotonic Queue — ✅ lesson (3330 words)
-- [x] `a5-next-greater-smaller` Next Greater/Smaller Element — ✅ lesson (3121 words)
-- [x] `a5-parentheses` Parentheses/Expression Problems — ✅ lesson (5447 words) · nested 1/1
+- [x] `a5-next-greater-smaller` Next Greater/Smaller Element — ✅ lesson (3189 words)
+- [x] `a5-parentheses` Parentheses/Expression Problems — ✅ lesson (5492 words) · nested 1/1
 
 #### A6 · Trees — 12/12
 
-- [x] `a6-binary-trees` Binary Trees — ✅ lesson (5033 words)
-- [x] `a6-dfs` Tree DFS — ✅ lesson (4345 words)
-- [x] `a6-bfs` Tree BFS/Level-Order Traversal — ✅ lesson (4102 words) · nested 1/1
-- [x] `a6-bst` Binary Search Trees — ✅ lesson (4642 words)
-- [x] `a6-height-depth` Tree Height/Depth — ✅ lesson (3378 words)
-- [x] `a6-diameter` Tree Diameter — ✅ lesson (3568 words)
-- [x] `a6-lca` Lowest Common Ancestor — ✅ lesson (5671 words)
-- [x] `a6-path-problems` Tree Path Problems — ✅ lesson (5136 words)
-- [x] `a6-construction` Tree Construction — ✅ lesson (4582 words)
-- [x] `a6-serialization` Serialization/Deserialization — ✅ lesson (4107 words)
-- [x] `a6-tree-views` Tree Views — ✅ lesson (4205 words)
-- [x] `a6-nary-trees` N-ary Trees — ✅ lesson (4203 words)
+- [x] `a6-binary-trees` Binary Trees — ✅ lesson (5051 words)
+- [x] `a6-dfs` Tree DFS — ✅ lesson (4434 words)
+- [x] `a6-bfs` Tree BFS/Level-Order Traversal — ✅ lesson (4200 words) · nested 1/1
+- [x] `a6-bst` Binary Search Trees — ✅ lesson (4713 words)
+- [x] `a6-height-depth` Tree Height/Depth — ✅ lesson (3615 words)
+- [x] `a6-diameter` Tree Diameter — ✅ lesson (3630 words)
+- [x] `a6-lca` Lowest Common Ancestor — ✅ lesson (6009 words)
+- [x] `a6-path-problems` Tree Path Problems — ✅ lesson (5271 words)
+- [x] `a6-construction` Tree Construction — ✅ lesson (4827 words)
+- [x] `a6-serialization` Serialization/Deserialization — ✅ lesson (4219 words)
+- [x] `a6-tree-views` Tree Views — ✅ lesson (4481 words)
+- [x] `a6-nary-trees` N-ary Trees — ✅ lesson (4457 words)
 
 #### A7 · Heaps — 6/6
 
-- [x] `a7-min-heap` Min/Max Heap — ✅ lesson (4913 words) · nested 1/1
-- [x] `a7-priority-queues` Priority Queues — ✅ lesson (3499 words)
+- [x] `a7-min-heap` Min/Max Heap — ✅ lesson (4927 words) · nested 1/1
+- [x] `a7-priority-queues` Priority Queues — ✅ lesson (3552 words)
 - [x] `a7-top-k` Top-K Problems — ✅ lesson (3519 words)
 - [x] `a7-k-way-merge` K-way Merge — ✅ lesson (3397 words)
-- [x] `a7-running-median` Running Median — ✅ lesson (2988 words)
+- [x] `a7-running-median` Running Median — ✅ lesson (3018 words)
 - [x] `a7-two-heap-pattern` Two-Heap Pattern — ✅ lesson (3370 words)
 
 #### A8.1 · Graph Foundations & Representations — 1/1
 
-- [x] `a8-graph-representation` Graph Representation — ✅ lesson (8837 words) · nested 8/8
+- [x] `a8-graph-representation` Graph Representation — ✅ lesson (8861 words) · nested 8/8
 
 #### A8.2 · BFS & DFS Traversal — 1/1
 
-- [x] `a8-bfs` BFS (Breadth-First Search) — ✅ lesson (9339 words) · nested 6/6
+- [x] `a8-bfs` BFS (Breadth-First Search) — ✅ lesson (9368 words) · nested 6/6
 
 #### A8.3 · Grid Graphs & Pattern BFS — 1/1
 
@@ -131,19 +131,19 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 
 #### A8.8 · Connected Components — 1/1
 
-- [x] `a8-connected-components` Connected Components — ✅ lesson (7100 words) · nested 6/6
+- [x] `a8-connected-components` Connected Components — ✅ lesson (7165 words) · nested 6/6
 
 #### A8.9 · Disjoint Set Union (Union-Find) — 1/1
 
-- [x] `a8-union-find` Union-Find / DSU — ✅ lesson (6849 words) · nested 5/5
+- [x] `a8-union-find` Union-Find / DSU — ✅ lesson (6918 words) · nested 5/5
 
 #### A8.10 · Shortest Paths — Non-negative Weights — 1/1
 
-- [x] `a8-dijkstra` Dijkstra — ✅ lesson (7071 words) · nested 7/7
+- [x] `a8-dijkstra` Dijkstra — ✅ lesson (7099 words) · nested 7/7
 
 #### A8.11 · Shortest Paths — Negative Weights & All-Pairs — 2/2
 
-- [x] `a8-bellman-ford` Bellman-Ford — ✅ lesson (5675 words) · nested 2/2
+- [x] `a8-bellman-ford` Bellman-Ford — ✅ lesson (5700 words) · nested 2/2
 - [x] `a8-floyd-warshall` Floyd-Warshall — ✅ lesson (6820 words) · nested 5/5
 
 #### A8.12 · Minimum Spanning Trees — 1/1
@@ -175,7 +175,7 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 
 #### A9 · Recursion & Backtracking — 8/8
 
-- [x] `a9-subsets` Subsets — ✅ lesson (4504 words)
+- [x] `a9-subsets` Subsets — ✅ lesson (4528 words)
 - [x] `a9-permutations` Permutations — ✅ lesson (4053 words)
 - [x] `a9-combinations` Combinations — ✅ lesson (3202 words)
 - [x] `a9-combination-sum` Combination Sum — ✅ lesson (3279 words)
@@ -193,10 +193,10 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 
 #### A11 · Dynamic Programming — 12/12
 
-- [x] `a11-memoization` Memoization vs Tabulation — ✅ lesson (6118 words) · nested 1/1
+- [x] `a11-memoization` Memoization vs Tabulation — ✅ lesson (6130 words) · nested 1/1
 - [x] `a11-1d-dp` 1D DP — ✅ lesson (5564 words)
-- [x] `a11-2d-dp` 2D DP — ✅ lesson (6656 words)
-- [x] `a11-knapsack` Knapsack Patterns — ✅ lesson (6792 words)
+- [x] `a11-2d-dp` 2D DP — ✅ lesson (6667 words)
+- [x] `a11-knapsack` Knapsack Patterns — ✅ lesson (6812 words)
 - [x] `a11-subsequences` Subsequence Problems — ✅ lesson (5752 words)
 - [x] `a11-lis` Longest Increasing Subsequence — ✅ lesson (5339 words)
 - [x] `a11-lcs` Longest Common Subsequence — ✅ lesson (4996 words)
@@ -211,15 +211,15 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 - [x] `a12-trie` Trie — ✅ lesson (4323 words)
 - [x] `a12-prefix-matching` Prefix Matching — ✅ lesson (4553 words)
 - [x] `a12-segment-trees` Segment Trees — ✅ lesson (3943 words)
-- [x] `a12-fenwick` Fenwick Tree — ✅ lesson (3290 words)
+- [x] `a12-fenwick` Fenwick Tree — ✅ lesson (3351 words)
 - [x] `a12-sparse-tables` Sparse Tables — ✅ lesson (2681 words)
 
 #### A13 · Bit Manipulation — 5/5
 
 - [x] `a13-and-or-xor` AND / OR / XOR — ✅ lesson (3865 words)
-- [x] `a13-set-bit` Set/Unset/Check Bit — ✅ lesson (3612 words) · nested 2/2
-- [x] `a13-powers-of-two` Powers of Two — ✅ lesson (2737 words)
-- [x] `a13-xor-tricks` XOR Tricks — ✅ lesson (3630 words)
+- [x] `a13-set-bit` Set/Unset/Check Bit — ✅ lesson (3628 words) · nested 2/2
+- [x] `a13-powers-of-two` Powers of Two — ✅ lesson (2752 words)
+- [x] `a13-xor-tricks` XOR Tricks — ✅ lesson (3646 words)
 - [x] `a13-bitmasking` Bitmasking — ✅ lesson (3798 words)
 
 #### A14 · Coding Interview Execution — 10/10
@@ -229,7 +229,7 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 - [x] `a14-deriving-optimization` Deriving Optimized Solution — ✅ lesson (3206 words)
 - [x] `a14-thinking-aloud` Thinking Aloud — ✅ lesson (3266 words)
 - [x] `a14-clean-coding` Clean Coding Without IDE Assistance — ✅ lesson (3131 words)
-- [x] `a14-manual-testing` Manual Testing — ✅ lesson (3152 words)
+- [x] `a14-manual-testing` Manual Testing — ✅ lesson (3163 words)
 - [x] `a14-edge-cases` Edge-Case Identification — ✅ lesson (3935 words)
 - [x] `a14-complexity-in-interview` Complexity Analysis in Interviews — ✅ lesson (4487 words)
 - [x] `a14-responding-to-hints` Responding to Interviewer Hints — ✅ lesson (3692 words)
@@ -938,105 +938,105 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 - [x] `b3-sse-vs-polling` SSE vs Long Polling — ✅ lesson (1412 words)
 - [x] `b3-sse-use-cases` SSE Use Cases — ✅ lesson (1396 words)
 
-#### B3.25 · Observer APIs — 0/4
+#### B3.25 · Observer APIs — 4/4
 
-- [ ] `b3-intersection-observer` Intersection Observer — ◐ condensed notes · nested 0/3
-- [ ] `b3-mutation-observer` Mutation Observer — ◐ condensed notes · nested 0/2
-- [ ] `b3-resize-observer` Resize Observer — ◐ condensed notes · nested 0/1
-- [ ] `b3-performance-observer` Performance Observer — ◐ condensed notes · nested 0/2
+- [x] `b3-intersection-observer` Intersection Observer — ✅ lesson (4608 words) · nested 3/3
+- [x] `b3-mutation-observer` Mutation Observer — ✅ lesson (2924 words) · nested 2/2
+- [x] `b3-resize-observer` Resize Observer — ✅ lesson (2244 words) · nested 1/1
+- [x] `b3-performance-observer` Performance Observer — ✅ lesson (3108 words) · nested 2/2
 
-#### B3.26 · Blob & File APIs — 0/4
+#### B3.26 · Blob & File APIs — 4/4
 
-- [ ] `b3-blob-file` Blob & File API — ◐ condensed notes · nested 0/4
-- [ ] `b3-blob-download` Downloading Blobs — ◐ condensed notes · nested 0/1
-- [ ] `b3-blob-upload` Uploading Blobs via Fetch — ◐ condensed notes
-- [ ] `b3-blob-streaming` Blob Streaming — ◐ condensed notes
+- [x] `b3-blob-file` Blob & File API — ✅ lesson (3795 words) · nested 4/4
+- [x] `b3-blob-download` Downloading Blobs — ✅ lesson (1960 words) · nested 1/1
+- [x] `b3-blob-upload` Uploading Blobs via Fetch — ✅ lesson (1774 words)
+- [x] `b3-blob-streaming` Blob Streaming — ✅ lesson (1916 words)
 
-#### B3.27 · Browser Performance — 0/6
+#### B3.27 · Browser Performance — 6/6
 
-- [ ] `b3-browser-performance` Browser Performance — ◐ condensed notes
-- [ ] `b3-core-web-vitals` Core Web Vitals — ◐ condensed notes · nested 0/4
-- [ ] `b3-performance-api` Performance API — ◐ condensed notes · nested 0/4
-- [ ] `b3-perf-devtools` Performance Profiling with DevTools — ◐ condensed notes · nested 0/2
-- [ ] `b3-runtime-performance` Runtime Performance Optimization — ◐ condensed notes
-- [ ] `b3-loading-performance` Loading Performance Optimization — ◐ condensed notes
+- [x] `b3-browser-performance` Browser Performance — ✅ lesson (2222 words)
+- [x] `b3-core-web-vitals` Core Web Vitals — ✅ lesson (3369 words) · nested 4/4
+- [x] `b3-performance-api` Performance API — ✅ lesson (2483 words) · nested 4/4
+- [x] `b3-perf-devtools` Performance Profiling with DevTools — ✅ lesson (2608 words) · nested 2/2
+- [x] `b3-runtime-performance` Runtime Performance Optimization — ✅ lesson (2283 words)
+- [x] `b3-loading-performance` Loading Performance Optimization — ✅ lesson (2161 words)
 
-#### B3.28 · Resource Loading & Performance — 0/6
+#### B3.28 · Resource Loading & Performance — 6/6
 
-- [ ] `b3-resource-hints` Resource Hints — ◐ condensed notes · nested 0/4
-- [ ] `b3-lazy-loading` Lazy Loading — ◐ condensed notes · nested 0/2
-- [ ] `b3-image-optimization` Image Optimization in Browser — ◐ condensed notes · nested 0/3
-- [ ] `b3-font-loading-perf` Font Loading Performance — ◐ condensed notes
-- [ ] `b3-code-splitting-browser` Code Splitting in the Browser — ◐ condensed notes
-- [ ] `b3-bundle-size` Bundle Size & Tree Shaking Impact — ◐ condensed notes
+- [x] `b3-resource-hints` Resource Hints — ✅ lesson (3475 words) · nested 4/4
+- [x] `b3-lazy-loading` Lazy Loading — ✅ lesson (2586 words) · nested 2/2
+- [x] `b3-image-optimization` Image Optimization in Browser — ✅ lesson (2872 words) · nested 3/3
+- [x] `b3-font-loading-perf` Font Loading Performance — ✅ lesson (2323 words)
+- [x] `b3-code-splitting-browser` Code Splitting in the Browser — ✅ lesson (2250 words)
+- [x] `b3-bundle-size` Bundle Size & Tree Shaking Impact — ✅ lesson (2582 words)
 
-#### B3.29 · Navigation & SPA Browser Behavior — 0/5
+#### B3.29 · Navigation & SPA Browser Behavior — 5/5
 
-- [ ] `b3-spa-navigation` SPA Navigation in the Browser — ◐ condensed notes · nested 0/3
-- [ ] `b3-scroll-restoration` Scroll Restoration — ◐ condensed notes · nested 0/1
-- [ ] `b3-page-lifecycle` Page Lifecycle API — ◐ condensed notes · nested 0/2
-- [ ] `b3-bfcache` Back/Forward Cache (bfcache) — ◐ condensed notes · nested 0/1
-- [ ] `b3-hard-vs-soft-nav` Hard Navigation vs Soft Navigation — ◐ condensed notes
+- [x] `b3-spa-navigation` SPA Navigation in the Browser — ✅ lesson (3224 words) · nested 3/3
+- [x] `b3-scroll-restoration` Scroll Restoration — ✅ lesson (1986 words) · nested 1/1
+- [x] `b3-page-lifecycle` Page Lifecycle API — ✅ lesson (2035 words) · nested 2/2
+- [x] `b3-bfcache` Back/Forward Cache (bfcache) — ✅ lesson (2037 words) · nested 1/1
+- [x] `b3-hard-vs-soft-nav` Hard Navigation vs Soft Navigation — ✅ lesson (1974 words)
 
-#### B3.30 · iframe & Cross-Document Communication — 0/6
+#### B3.30 · iframe & Cross-Document Communication — 6/6
 
-- [ ] `b3-iframes` iframe Fundamentals — ◐ condensed notes · nested 0/3
-- [ ] `b3-postmessage` postMessage API — ◐ condensed notes · nested 0/2
-- [ ] `b3-window-opener` window.opener Security — ◐ condensed notes · nested 0/1
-- [ ] `b3-channel-messaging` MessageChannel — ◐ condensed notes
-- [ ] `b3-broadcast-channel` BroadcastChannel — ◐ condensed notes
-- [ ] `b3-cross-document-embedding` Cross-Document Embedding Patterns — ◐ condensed notes
+- [x] `b3-iframes` iframe Fundamentals — ✅ lesson (3794 words) · nested 3/3
+- [x] `b3-postmessage` postMessage API — ✅ lesson (2550 words) · nested 2/2
+- [x] `b3-window-opener` window.opener Security — ✅ lesson (1735 words) · nested 1/1
+- [x] `b3-channel-messaging` MessageChannel — ✅ lesson (1581 words)
+- [x] `b3-broadcast-channel` BroadcastChannel — ✅ lesson (1342 words)
+- [x] `b3-cross-document-embedding` Cross-Document Embedding Patterns — ✅ lesson (1883 words)
 
-#### B3.31 · URL & URL APIs — 0/5
+#### B3.31 · URL & URL APIs — 5/5
 
-- [ ] `b3-url-parsing` URL Parsing & Structure — ◐ condensed notes · nested 0/2
-- [ ] `b3-url-api` URL API — ◐ condensed notes · nested 0/2
-- [ ] `b3-url-canparse` URL.canParse() — ◐ condensed notes
-- [ ] `b3-url-fragment-directives` URL Fragment Directives — ◐ condensed notes
-- [ ] `b3-url-security` URL Security (javascript: / data: URLs) — ◐ condensed notes
+- [x] `b3-url-parsing` URL Parsing & Structure — ✅ lesson (2590 words) · nested 2/2
+- [x] `b3-url-api` URL API — ✅ lesson (1813 words) · nested 2/2
+- [x] `b3-url-canparse` URL.canParse() — ✅ lesson (965 words)
+- [x] `b3-url-fragment-directives` URL Fragment Directives — ✅ lesson (1332 words)
+- [x] `b3-url-security` URL Security (javascript: / data: URLs) — ✅ lesson (1822 words)
 
-#### B3.32 · Forms & Browser Input — 0/5
+#### B3.32 · Forms & Browser Input — 5/5
 
-- [ ] `b3-forms-browser` Forms in the Browser — ◐ condensed notes · nested 0/4
-- [ ] `b3-input-types` Input Types & Browser Behavior — ◐ condensed notes · nested 0/3
-- [ ] `b3-form-events-browser` Form Events (submit / reset / input / change) — ◐ condensed notes
-- [ ] `b3-autocomplete` autocomplete Attribute — ◐ condensed notes
-- [ ] `b3-form-serialization` Form Serialization — ◐ condensed notes · nested 0/1
+- [x] `b3-forms-browser` Forms in the Browser — ✅ lesson (4460 words) · nested 4/4
+- [x] `b3-input-types` Input Types & Browser Behavior — ✅ lesson (3274 words) · nested 3/3
+- [x] `b3-form-events-browser` Form Events (submit / reset / input / change) — ✅ lesson (2457 words)
+- [x] `b3-autocomplete` autocomplete Attribute — ✅ lesson (1814 words)
+- [x] `b3-form-serialization` Form Serialization — ✅ lesson (2054 words) · nested 1/1
 
-#### B3.33 · Clipboard, Drag & Drop, Selection — 0/4
+#### B3.33 · Clipboard, Drag & Drop, Selection — 4/4
 
-- [ ] `b3-clipboard-api` Clipboard API — ◐ condensed notes · nested 0/2
-- [ ] `b3-drag-drop` Drag & Drop API — ◐ condensed notes · nested 0/2
-- [ ] `b3-selection-api` Selection API — ◐ condensed notes · nested 0/2
-- [ ] `b3-contenteditable` contenteditable — ◐ condensed notes
+- [x] `b3-clipboard-api` Clipboard API — ✅ lesson (2901 words) · nested 2/2
+- [x] `b3-drag-drop` Drag & Drop API — ✅ lesson (2569 words) · nested 2/2
+- [x] `b3-selection-api` Selection API — ✅ lesson (2285 words) · nested 2/2
+- [x] `b3-contenteditable` contenteditable — ✅ lesson (2189 words)
 
-#### B3.34 · Permissions & Device APIs — 0/8
+#### B3.34 · Permissions & Device APIs — 8/8
 
-- [ ] `b3-permissions-api` Permissions API — ◐ condensed notes · nested 0/2
-- [ ] `b3-geolocation` Geolocation API — ◐ condensed notes
-- [ ] `b3-media-devices` MediaDevices (Camera / Microphone) — ◐ condensed notes · nested 0/1
-- [ ] `b3-notifications-api` Notifications API — ◐ condensed notes
-- [ ] `b3-vibration-api` Vibration API — ◐ condensed notes
-- [ ] `b3-battery-api` Battery Status API — ◐ condensed notes
-- [ ] `b3-device-orientation` Device Orientation / Motion — ◐ condensed notes
-- [ ] `b3-web-bluetooth-usb` Web Bluetooth / USB (Overview) — ◐ condensed notes
+- [x] `b3-permissions-api` Permissions API — ✅ lesson (2994 words) · nested 2/2
+- [x] `b3-geolocation` Geolocation API — ✅ lesson (1735 words)
+- [x] `b3-media-devices` MediaDevices (Camera / Microphone) — ✅ lesson (2136 words) · nested 1/1
+- [x] `b3-notifications-api` Notifications API — ✅ lesson (1581 words)
+- [x] `b3-vibration-api` Vibration API — ✅ lesson (1154 words)
+- [x] `b3-battery-api` Battery Status API — ✅ lesson (1118 words)
+- [x] `b3-device-orientation` Device Orientation / Motion — ✅ lesson (2467 words)
+- [x] `b3-web-bluetooth-usb` Web Bluetooth / USB (Overview) — ✅ lesson (1942 words)
 
-#### B3.35 · Accessibility Tree & Focus — 0/5
+#### B3.35 · Accessibility Tree & Focus — 5/5
 
-- [ ] `b3-accessibility-tree` Accessibility Tree — ◐ condensed notes · nested 0/3
-- [ ] `b3-focus-management` Focus Management — ◐ condensed notes · nested 0/4
-- [ ] `b3-keyboard-navigation` Keyboard Navigation — ◐ condensed notes · nested 0/1
-- [ ] `b3-live-regions` Live Regions (aria-live) — ◐ condensed notes
-- [ ] `b3-screen-reader-browser` Screen Reader Browser Interaction — ◐ condensed notes
+- [x] `b3-accessibility-tree` Accessibility Tree — ✅ lesson (4413 words) · nested 3/3
+- [x] `b3-focus-management` Focus Management — ✅ lesson (3940 words) · nested 4/4
+- [x] `b3-keyboard-navigation` Keyboard Navigation — ✅ lesson (2505 words) · nested 1/1
+- [x] `b3-live-regions` Live Regions (aria-live) — ✅ lesson (2007 words)
+- [x] `b3-screen-reader-browser` Screen Reader Browser Interaction — ✅ lesson (1979 words)
 
-#### B3.36 · Browser Developer Tools — 0/9
+#### B3.36 · Browser Developer Tools — 6/9
 
-- [ ] `b3-devtools-overview` Browser DevTools Overview — ◐ condensed notes
-- [ ] `b3-devtools-elements` Elements Panel — ◐ condensed notes · nested 0/3
-- [ ] `b3-devtools-console` Console Panel — ◐ condensed notes · nested 0/2
-- [ ] `b3-devtools-network` Network Panel — ◐ condensed notes · nested 0/3
-- [ ] `b3-devtools-performance` Performance Panel — ◐ condensed notes · nested 0/2
-- [ ] `b3-devtools-application` Application Panel — ◐ condensed notes · nested 0/2
+- [x] `b3-devtools-overview` Browser DevTools Overview — ✅ lesson (2238 words)
+- [x] `b3-devtools-elements` Elements Panel — ✅ lesson (3004 words) · nested 3/3
+- [x] `b3-devtools-console` Console Panel — ✅ lesson (2337 words) · nested 2/2
+- [x] `b3-devtools-network` Network Panel — ✅ lesson (3235 words) · nested 3/3
+- [x] `b3-devtools-performance` Performance Panel — ✅ lesson (2827 words) · nested 2/2
+- [x] `b3-devtools-application` Application Panel — ✅ lesson (2678 words) · nested 2/2
 - [ ] `b3-devtools-sources` Sources Panel & Debugging — ◐ condensed notes · nested 0/2
 - [ ] `b3-devtools-lighthouse` Lighthouse in DevTools — ◐ condensed notes
 - [ ] `b3-devtools-memory` Memory Panel — ◐ condensed notes · nested 0/1
@@ -1383,19 +1383,19 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 
 #### C1.1 · Syntax & Types — 3/3
 
-- [x] `c1-syntax` Language Syntax & Compilation — ✅ lesson (5898 words) · nested 3/3
-- [x] `c1-types` Data Types & Variables — ✅ lesson (7012 words) · nested 4/4
-- [x] `c1-user-input` Scanner & User Input — ✅ lesson (4368 words)
+- [x] `c1-syntax` Language Syntax & Compilation — ✅ lesson (5921 words) · nested 3/3
+- [x] `c1-types` Data Types & Variables — ✅ lesson (7065 words) · nested 4/4
+- [x] `c1-user-input` Scanner & User Input — ✅ lesson (4379 words)
 
 #### C1.2 · Operators & Control Flow — 2/2
 
 - [x] `c1-operators` Operators — ✅ lesson (7370 words) · nested 4/4
-- [x] `c1-control-flow` Control Flow — ✅ lesson (7353 words) · nested 4/4
+- [x] `c1-control-flow` Control Flow — ✅ lesson (7379 words) · nested 4/4
 
 #### C1.3 · Arrays & Methods — 2/2
 
 - [x] `c1-arrays` Arrays — ✅ lesson (5791 words) · nested 2/2
-- [x] `c1-methods` Methods — ✅ lesson (7351 words) · nested 5/5
+- [x] `c1-methods` Methods — ✅ lesson (7367 words) · nested 5/5
 
 #### C1.4 · Strings & Wrappers — 2/2
 
@@ -1406,11 +1406,11 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 
 - [x] `c1-oop` OOP — ✅ lesson (5367 words) · nested 1/1
 - [x] `c1-encapsulation` Encapsulation — ✅ lesson (4680 words)
-- [x] `c1-classes` Classes/Interfaces — ✅ lesson (7553 words) · nested 4/4
+- [x] `c1-classes` Classes/Interfaces — ✅ lesson (7565 words) · nested 4/4
 
 #### C1.6 · Inheritance & Polymorphism — 3/3
 
-- [x] `c1-inheritance` Inheritance — ✅ lesson (6704 words) · nested 2/2
+- [x] `c1-inheritance` Inheritance — ✅ lesson (6718 words) · nested 2/2
 - [x] `c1-polymorphism` Polymorphism — ✅ lesson (5250 words) · nested 3/3
 - [x] `c1-abstract-classes` Abstract Classes — ✅ lesson (4846 words) · nested 1/1
 
@@ -1530,7 +1530,7 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 
 #### C3.2 · Thread API & Lifecycle — 1/1
 
-- [x] `c3-thread-lifecycle` Thread Lifecycle — ✅ lesson (7693 words) · nested 8/8
+- [x] `c3-thread-lifecycle` Thread Lifecycle — ✅ lesson (7723 words) · nested 8/8
 
 #### C3.3 · Race Conditions & Safe State — 0/1
 
@@ -2479,13 +2479,13 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 
 #### D1 · Object-Oriented Design — 7/7
 
-- [x] `d1-encapsulation` Encapsulation — ✅ lesson (4117 words)
+- [x] `d1-encapsulation` Encapsulation — ✅ lesson (4130 words)
 - [x] `d1-abstraction` Abstraction — ✅ lesson (3516 words)
-- [x] `d1-composition-vs-inheritance` Composition vs Inheritance — ✅ lesson (3606 words)
+- [x] `d1-composition-vs-inheritance` Composition vs Inheritance — ✅ lesson (3620 words)
 - [x] `d1-solid` SOLID — ✅ lesson (3907 words)
 - [x] `d1-coupling-cohesion` Coupling/Cohesion — ✅ lesson (3482 words)
 - [x] `d1-interfaces` Interfaces (Design) — ✅ lesson (3580 words)
-- [x] `d1-immutability` Immutability (Design) — ✅ lesson (3370 words)
+- [x] `d1-immutability` Immutability (Design) — ✅ lesson (3390 words)
 
 #### D2 · Design Patterns — 13/13
 
@@ -2507,9 +2507,9 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 
 - [x] `d3-parking-lot` Parking Lot — ✅ lesson (5696 words)
 - [x] `d3-elevator` Elevator — ✅ lesson (5215 words)
-- [x] `d3-library` Library — ✅ lesson (4612 words)
+- [x] `d3-library` Library — ✅ lesson (4634 words)
 - [x] `d3-vending-machine` Vending Machine — ✅ lesson (4668 words)
-- [x] `d3-tic-tac-toe` Tic-Tac-Toe — ✅ lesson (4573 words)
+- [x] `d3-tic-tac-toe` Tic-Tac-Toe — ✅ lesson (4592 words)
 - [ ] `d3-chess` Chess — ◐ condensed notes
 - [ ] `d3-splitwise` Splitwise — ◐ condensed notes
 - [ ] `d3-atm` ATM — ◐ condensed notes

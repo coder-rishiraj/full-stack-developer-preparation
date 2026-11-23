@@ -2166,11 +2166,6 @@
         "env": "node"
       },
       {
-        "hash": "6f564fc2",
-        "lang": "js",
-        "env": "node"
-      },
-      {
         "hash": "9f9315a3",
         "lang": "js",
         "env": "node"
@@ -2698,6 +2693,11 @@
       }
     ],
     "b1-debounce": [
+      {
+        "hash": "47ff69fe",
+        "lang": "js",
+        "env": "node"
+      },
       {
         "hash": "02a4b4a0",
         "lang": "js",
@@ -5225,6 +5225,11 @@
     ],
     "b1-long-tasks": [
       {
+        "hash": "086d41c1",
+        "lang": "js",
+        "env": "node"
+      },
+      {
         "hash": "5fe625a1",
         "lang": "js",
         "env": "node"
@@ -6853,6 +6858,11 @@
       }
     ],
     "b1-promise-combinators": [
+      {
+        "hash": "4880211e",
+        "lang": "js",
+        "env": "node"
+      },
       {
         "hash": "bdb276f7",
         "lang": "js",
@@ -15064,6 +15074,110 @@
         "env": "page"
       }
     ],
+    "b3-accessibility-tree": [
+      {
+        "hash": "3ae8937b",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-battery-api": [
+      {
+        "hash": "f1e9a0af",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-bfcache": [
+      {
+        "hash": "9b96e238",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "06fa5b03",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "a243385a",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-blob-download": [
+      {
+        "hash": "17146fad",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-blob-file": [
+      {
+        "hash": "440ea1f7",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "3021b135",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "1ad65525",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "1a8e4465",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "6ffbd9b8",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-blob-streaming": [
+      {
+        "hash": "27f86fec",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "3f03c91e",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-blob-upload": [
+      {
+        "hash": "5eb13043",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "3355c93b",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "6d75699c",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "c1de9681",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "e5737659",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
     "b3-blocking-vs-nonblocking": [
       {
         "hash": "252b3cff",
@@ -15076,6 +15190,13 @@
         "hash": "21042672",
         "lang": "js",
         "env": "page"
+      }
+    ],
+    "b3-broadcast-channel": [
+      {
+        "hash": "1165cf0f",
+        "lang": "js",
+        "env": "node"
       }
     ],
     "b3-browser-event-loop": [
@@ -15124,6 +15245,13 @@
         "env": "node"
       }
     ],
+    "b3-browser-performance": [
+      {
+        "hash": "6794fd87",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
     "b3-browser-processes": [
       {
         "hash": "c7a98e82",
@@ -15155,6 +15283,94 @@
         "env": "node"
       }
     ],
+    "b3-bundle-size": [
+      {
+        "hash": "040a9bf4",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "a26e6a4a",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "03101b8f",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "9fe71c6f",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "ffec04ef",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "6bdd9618",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-channel-messaging": [
+      {
+        "hash": "12aba551",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "c8a4192c",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "f3bc0609",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-clipboard-api": [
+      {
+        "hash": "4b790cd4",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "d835e8f7",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "04a7b1bf",
+        "lang": "js",
+        "env": "page"
+      }
+    ],
+    "b3-code-splitting-browser": [
+      {
+        "hash": "cccdc266",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "e498111b",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "a33dec46",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "a3438fd6",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
     "b3-console-browser": [
       {
         "hash": "ab06a275",
@@ -15182,6 +15398,13 @@
         "hash": "52891a20",
         "lang": "js",
         "env": "page"
+      }
+    ],
+    "b3-contenteditable": [
+      {
+        "hash": "7410a75d",
+        "lang": "js",
+        "env": "node"
       }
     ],
     "b3-cookie-size-limits": [
@@ -15237,6 +15460,18 @@
         "env": "node"
       }
     ],
+    "b3-core-web-vitals": [
+      {
+        "hash": "22fd625d",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "aeffbff6",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
     "b3-cors": [
       {
         "hash": "1d52d076",
@@ -15263,6 +15498,23 @@
         "env": "node"
       }
     ],
+    "b3-cross-document-embedding": [
+      {
+        "hash": "deca1bf7",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "c92099d1",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "d2191667",
+        "lang": "js",
+        "env": "page"
+      }
+    ],
     "b3-cross-origin-isolation": [
       {
         "hash": "f55dd774",
@@ -15278,11 +15530,6 @@
     "b3-csp": [
       {
         "hash": "2dd805c8",
-        "lang": "js",
-        "env": "node"
-      },
-      {
-        "hash": "a5e1f664",
         "lang": "js",
         "env": "node"
       },
@@ -15334,6 +15581,69 @@
       },
       {
         "hash": "b11a6a11",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-device-orientation": [
+      {
+        "hash": "d736258c",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "55406deb",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "b408b223",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "b148d0a7",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "6328d171",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "7c9cf53c",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-devtools-console": [
+      {
+        "hash": "14c2dd97",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-devtools-elements": [
+      {
+        "hash": "478c9881",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "9df34af2",
+        "lang": "js",
+        "env": "page"
+      }
+    ],
+    "b3-devtools-performance": [
+      {
+        "hash": "4623b466",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "9dd30e2a",
         "lang": "js",
         "env": "node"
       }
@@ -15413,11 +15723,45 @@
         "env": "node"
       }
     ],
+    "b3-dom-manipulation": [
+      {
+        "hash": "af7f022b",
+        "lang": "js",
+        "env": "page"
+      }
+    ],
     "b3-dom-selecting": [
       {
         "hash": "0bd22309",
         "lang": "ts",
         "env": "page"
+      }
+    ],
+    "b3-drag-drop": [
+      {
+        "hash": "0cd56844",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "229d1273",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "bb4c243e",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "8fd4bb5c",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "ba3856d9",
+        "lang": "js",
+        "env": "node"
       }
     ],
     "b3-event-loop-rendering-sync": [
@@ -15586,9 +15930,58 @@
         "env": "node"
       }
     ],
+    "b3-focus-management": [
+      {
+        "hash": "d140a6c4",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "7741888e",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "5d4bcdbb",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "1966cc73",
+        "lang": "js",
+        "env": "page"
+      }
+    ],
     "b3-font-loading-render": [
       {
         "hash": "21ceee6e",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-form-serialization": [
+      {
+        "hash": "69c8a94b",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "f29a0970",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "0d5b974f",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "9c5149ff",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "7c78dea5",
         "lang": "js",
         "env": "node"
       }
@@ -15615,9 +16008,23 @@
         "env": "node"
       }
     ],
+    "b3-forms-browser": [
+      {
+        "hash": "613b9497",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
     "b3-frame-budget": [
       {
         "hash": "f07700a8",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-geolocation": [
+      {
+        "hash": "9506f698",
         "lang": "js",
         "env": "node"
       }
@@ -15646,6 +16053,13 @@
       {
         "hash": "da3fa466",
         "lang": "ts",
+        "env": "node"
+      }
+    ],
+    "b3-hard-vs-soft-nav": [
+      {
+        "hash": "96399315",
+        "lang": "js",
         "env": "node"
       }
     ],
@@ -15808,6 +16222,20 @@
         "env": "node"
       }
     ],
+    "b3-iframes": [
+      {
+        "hash": "76537465",
+        "lang": "js",
+        "env": "page"
+      }
+    ],
+    "b3-image-optimization": [
+      {
+        "hash": "66cb1c47",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
     "b3-indexeddb": [
       {
         "hash": "2a10dce2",
@@ -15874,6 +16302,25 @@
         "env": "node"
       }
     ],
+    "b3-input-types": [
+      {
+        "hash": "736f7088",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "f046d275",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-intersection-observer": [
+      {
+        "hash": "d3d24962",
+        "lang": "js",
+        "env": "page"
+      }
+    ],
     "b3-javascript-engine-browser": [
       {
         "hash": "59e1bb2b",
@@ -15913,6 +16360,13 @@
         "env": "node"
       }
     ],
+    "b3-keyboard-navigation": [
+      {
+        "hash": "facf328e",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
     "b3-layer-promotion": [
       {
         "hash": "89a0f257",
@@ -15942,6 +16396,27 @@
         "hash": "f71a1533",
         "lang": "js",
         "env": "page"
+      }
+    ],
+    "b3-lazy-loading": [
+      {
+        "hash": "4f09d0e0",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-live-regions": [
+      {
+        "hash": "e2a78a80",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-loading-performance": [
+      {
+        "hash": "4a1c2d98",
+        "lang": "js",
+        "env": "node"
       }
     ],
     "b3-location": [
@@ -15983,6 +16458,23 @@
         "env": "node"
       }
     ],
+    "b3-media-devices": [
+      {
+        "hash": "0c6410f3",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "650890dd",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "900bdc39",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
     "b3-memory-disk-cache": [
       {
         "hash": "2c5c20a0",
@@ -15995,6 +16487,28 @@
         "hash": "e84a4ff7",
         "lang": "js",
         "env": "node"
+      }
+    ],
+    "b3-mutation-observer": [
+      {
+        "hash": "cfc6959f",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "12aa5053",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "6eb7614b",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "0b164c67",
+        "lang": "js",
+        "env": "page"
       }
     ],
     "b3-navigator": [
@@ -16019,6 +16533,13 @@
         "env": "page"
       }
     ],
+    "b3-notifications-api": [
+      {
+        "hash": "49ac2ca0",
+        "lang": "js",
+        "env": "page"
+      }
+    ],
     "b3-open-redirect": [
       {
         "hash": "2ff1efae",
@@ -16029,6 +16550,23 @@
         "hash": "13f828b4",
         "lang": "js",
         "env": "node"
+      }
+    ],
+    "b3-page-lifecycle": [
+      {
+        "hash": "d90cb16f",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "337466d1",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "d14a150c",
+        "lang": "js",
+        "env": "page"
       }
     ],
     "b3-page-load-events": [
@@ -16051,6 +16589,59 @@
         "hash": "3467196b",
         "lang": "js",
         "env": "page"
+      }
+    ],
+    "b3-perf-devtools": [
+      {
+        "hash": "1b102156",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-performance-api": [
+      {
+        "hash": "f8a06746",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-permissions-api": [
+      {
+        "hash": "8baaac82",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "f1a6759d",
+        "lang": "js",
+        "env": "page"
+      }
+    ],
+    "b3-postmessage": [
+      {
+        "hash": "d258d5ca",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "447905c7",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "bcd14e13",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "434f902f",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "d99704a0",
+        "lang": "js",
+        "env": "node"
       }
     ],
     "b3-race-conditions-fetch": [
@@ -16160,6 +16751,67 @@
         "env": "page"
       }
     ],
+    "b3-resize-observer": [
+      {
+        "hash": "1ed2f079",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "74efb70d",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "530ad309",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "c3996eb9",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "c4c64f3a",
+        "lang": "js",
+        "env": "page"
+      }
+    ],
+    "b3-resource-hints": [
+      {
+        "hash": "79c0c047",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-runtime-performance": [
+      {
+        "hash": "6120d6e0",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "af4930a2",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "3978421a",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "02d5ad9f",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "0c8b1e6f",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
     "b3-same-origin": [
       {
         "hash": "3a281054",
@@ -16223,11 +16875,65 @@
         "env": "node"
       }
     ],
+    "b3-scroll-restoration": [
+      {
+        "hash": "0392ff3e",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "89677eb0",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "28237b35",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "b9213ea6",
+        "lang": "js",
+        "env": "page"
+      }
+    ],
     "b3-security-headers": [
       {
         "hash": "665abca7",
         "lang": "js",
         "env": "node"
+      }
+    ],
+    "b3-selection-api": [
+      {
+        "hash": "f2ab4807",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "18a330b2",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "5838887e",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "2df65a5d",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "bc8a4aba",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "b087157f",
+        "lang": "js",
+        "env": "page"
       }
     ],
     "b3-service-worker-cache": [
@@ -16284,6 +16990,23 @@
         "hash": "c193ab1f",
         "lang": "js",
         "env": "page"
+      }
+    ],
+    "b3-spa-navigation": [
+      {
+        "hash": "4238f727",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "94bda43b",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "c78bc87b",
+        "lang": "js",
+        "env": "node"
       }
     ],
     "b3-sse": [
@@ -16423,12 +17146,103 @@
         "env": "node"
       },
       {
+        "hash": "40216f26",
+        "lang": "js",
+        "env": "node"
+      },
+      {
         "hash": "a20d15b0",
         "lang": "js",
         "env": "node"
       },
       {
         "hash": "fe94d8f3",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-url-api": [
+      {
+        "hash": "31314147",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "7c08055f",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "bad13a2d",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "25c1fbe1",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "d4dfc05b",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "767a68f5",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "349bbebd",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "4ef5cebd",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "96171115",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-url-canparse": [
+      {
+        "hash": "4f456c5f",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "50d5b741",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "cbffce75",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "42bb5746",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "6b5e8df6",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-url-fragment-directives": [
+      {
+        "hash": "91e51d0b",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "cd1107b8",
         "lang": "js",
         "env": "node"
       }
@@ -16446,6 +17260,79 @@
       },
       {
         "hash": "6269d45d",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-url-parsing": [
+      {
+        "hash": "28830298",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "95cb2357",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "0eb48129",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "f9dbb23c",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "b91df3b5",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "92632681",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-url-security": [
+      {
+        "hash": "c3236026",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "0496b835",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "b26a2e2a",
+        "lang": "js",
+        "env": "page"
+      }
+    ],
+    "b3-vibration-api": [
+      {
+        "hash": "8c2294f2",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-web-bluetooth-usb": [
+      {
+        "hash": "0afb56e7",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "5456c48d",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "effc0aa0",
         "lang": "js",
         "env": "node"
       }
@@ -16514,6 +17401,23 @@
         "hash": "a931f87c",
         "lang": "js",
         "env": "node"
+      }
+    ],
+    "b3-window-opener": [
+      {
+        "hash": "1468d5b8",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "bc8374c9",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "e449a342",
+        "lang": "js",
+        "env": "page"
       }
     ],
     "b3-worker-limitations": [
@@ -16845,6 +17749,15 @@
         "reason": "fails in the runner: Error: Cannot find module 'node:fs' (the browser runner has no Node modules or files)"
       }
     ],
+    "b1-concurrency-limiting": [
+      {
+        "hash": "6f564fc2",
+        "title": "batches.mjs",
+        "lang": "js",
+        "env": "node",
+        "reason": "prints different output (line 5: Node \"batches took ~ 200 ms\", runner \"batches took ~ 250 ms\")"
+      }
+    ],
     "b1-copying-arrays": [
       {
         "hash": "f63bf66a",
@@ -16879,18 +17792,11 @@
     ],
     "b1-debounce": [
       {
-        "hash": "47ff69fe",
-        "title": "debounce-basic.mjs",
-        "lang": "js",
-        "env": "node",
-        "reason": "prints different output (line 1: Node \"621 ms: search \\\"react\\\"\", runner \"625 ms: search \\\"react\\\"\")"
-      },
-      {
         "hash": "113f4c87",
         "title": "debounce.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 2: Node \"7 ms: both     0\", runner \"3 ms: both     0\")"
+        "reason": "prints different output (line 1: Node \"2 ms: leading  0\", runner \"5 ms: leading  0\")"
       },
       {
         "hash": "ade6ea8b",
@@ -16904,7 +17810,7 @@
         "title": "compare.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"  1 ms  throttle handled event @0\", runner \"  2 ms  throttle handled event @0\")"
+        "reason": "prints different output (line 1: Node \"  0 ms  throttle handled event @0\", runner \"  3 ms  throttle handled event @0\")"
       }
     ],
     "b1-devtools": [
@@ -17350,7 +18256,7 @@
         "title": "reuse.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"toLocaleDateString 3625 ms\", runner \"toLocaleDateString 3573 ms\")"
+        "reason": "prints different output (line 1: Node \"toLocaleDateString 3485 ms\", runner \"toLocaleDateString 3559 ms\")"
       }
     ],
     "b1-js-engine": [
@@ -17375,21 +18281,14 @@
         "title": "blocking.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"busy work finished at 200 ms\", runner \"busy work finished at 201 ms\")"
+        "reason": "prints different output (line 2: Node \"timer due at 10 ms ran at 207 ms\", runner \"timer due at 10 ms ran at 221 ms\")"
       },
       {
         "hash": "026ada25",
         "title": "chunked.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"timer due at 10 ms ran at 20 ms\", runner \"timer due at 10 ms ran at 260 ms\")"
-      },
-      {
-        "hash": "086d41c1",
-        "title": "await-does-not-yield.mjs",
-        "lang": "js",
-        "env": "node",
-        "reason": "prints different output (line 1: Node \"work finished at 204 ms\", runner \"work finished at 214 ms\")"
+        "reason": "prints different output (line 1: Node \"timer due at 10 ms ran at 26 ms\", runner \"timer due at 10 ms ran at 280 ms\")"
       },
       {
         "hash": "e09d2c0e",
@@ -17535,13 +18434,6 @@
     ],
     "b1-promise-combinators": [
       {
-        "hash": "4880211e",
-        "title": "all-order.mjs",
-        "lang": "js",
-        "env": "node",
-        "reason": "prints different output (line 1: Node \"[ 'slow', 'fast', 42 ] after 60 ms\", runner \"[ 'slow', 'fast', 42 ] after 70 ms\")"
-      },
-      {
         "hash": "431e1689",
         "title": "race.mjs",
         "lang": "js",
@@ -17553,7 +18445,7 @@
         "title": "dashboard.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"required ready at 30 ms: user data + permissions data\", runner \"required ready at 40 ms: user data + permissions data\")"
+        "reason": "prints different output (line 1: Node \"required ready at 40 ms: user data + permissions data\", runner \"required ready at 30 ms: user data + permissions data\")"
       }
     ],
     "b1-prototype-pollution": [
@@ -17571,7 +18463,7 @@
         "title": "backtracking.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"20 35 ms\", runner \"20 76 ms\")"
+        "reason": "prints different output (line 1: Node \"20 105 ms\", runner \"20 51 ms\")"
       }
     ],
     "b1-requestanimationframe-js": [
@@ -17651,14 +18543,14 @@
         "title": "overrun.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 2: Node \"run 2 started at 134 ms\", runner \"run 2 started at 182 ms\")"
+        "reason": "prints different output (line 2: Node \"run 2 started at 133 ms\", runner \"run 2 started at 181 ms\")"
       },
       {
         "hash": "17aacffa",
         "title": "drift.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"tick 5: 3.9 ms behind schedule\", runner \"tick 5: 4.2 ms behind schedule\")"
+        "reason": "prints different output (line 1: Node \"tick 5: 5.8 ms behind schedule\", runner \"tick 5: 2.5 ms behind schedule\")"
       }
     ],
     "b1-settimeout": [
@@ -17667,14 +18559,14 @@
         "title": "late-timer.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 2: Node \"asked for 10 ms, ran after 204 ms\", runner \"asked for 10 ms, ran after 210 ms\")"
+        "reason": "prints different output (line 2: Node \"asked for 10 ms, ran after 202 ms\", runner \"asked for 10 ms, ran after 210 ms\")"
       },
       {
         "hash": "70ce8421",
         "title": "nested-zero.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"1.3  1.2  1.2  1.2  1.2  1.2  1.2  1.4  1.5  1.4\", runner \"1.7  1.2  1.4  1.1  1.1  1.1  1.1  1.1  1.3  1.1\")"
+        "reason": "prints different output (line 1: Node \"1.3  1.3  0.5  1.2  1.2  1.4  1.7  1.5  1.4  1.4\", runner \"1.5  1.2  1.4  1.1  1.1  1.1  1.1  1.1  1.4  1.1\")"
       }
     ],
     "b1-source-maps": [
@@ -17777,7 +18669,7 @@
         "title": "detect.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"Temporal not available; falling back to Date 2026-11-23T14:05:09.678Z\", runner \"Temporal not available; falling back to Date 2026-11-23T14:05:09.701Z\")"
+        "reason": "prints different output (line 1: Node \"Temporal not available; falling back to Date 2026-11-23T19:56:16.448Z\", runner \"Temporal not available; falling back to Date 2026-11-23T19:56:16.475Z\")"
       }
     ],
     "b1-ternary": [
@@ -17795,14 +18687,14 @@
         "title": "throttle-timestamp.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"0 ms: scrollY = 0\", runner \"2 ms: scrollY = 0\")"
+        "reason": "prints different output (line 1: Node \"2 ms: scrollY = 0\", runner \"3 ms: scrollY = 0\")"
       },
       {
         "hash": "a1b1aa65",
         "title": "throttle.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"0 ms: scrollY = 0\", runner \"2 ms: scrollY = 0\")"
+        "reason": "prints different output (line 1: Node \"3 ms: scrollY = 0\", runner \"5 ms: scrollY = 0\")"
       }
     ],
     "b1-tostringtag": [
@@ -18455,6 +19347,58 @@
         "reason": "needs a web page: ReferenceError: alert is not defined"
       }
     ],
+    "b3-battery-api": [
+      {
+        "hash": "bdd104b9",
+        "title": "",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: navigator.getBattery is not a function"
+      },
+      {
+        "hash": "ad79ebfa",
+        "title": "",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: navigator.getBattery is not a function"
+      }
+    ],
+    "b3-bfcache": [
+      {
+        "hash": "dc20df26",
+        "title": "not-restored-reasons.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "throws a different error (Node \"TypeError: Cannot read properties of undefined (reading 'type')\", runner \"TypeError: performance.getEntriesByType is not a function or its return value is\")"
+      }
+    ],
+    "b3-blob-download": [
+      {
+        "hash": "a2dddb64",
+        "title": "download-blob.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: URL.createObjectURL is not a function"
+      }
+    ],
+    "b3-blob-file": [
+      {
+        "hash": "464dece1",
+        "title": "preview.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'addEventListener')"
+      }
+    ],
+    "b3-blob-streaming": [
+      {
+        "hash": "15ac4bff",
+        "title": "gzip-blob.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "prints different output (line 1: Node \"120000 true\", runner \"\")"
+      }
+    ],
     "b3-bom": [
       {
         "hash": "a778b4c2",
@@ -18462,6 +19406,15 @@
         "lang": "js",
         "env": "page",
         "reason": "fails in the preview: TypeError: Cannot set properties of null (setting 'innerHTML')"
+      }
+    ],
+    "b3-broadcast-channel": [
+      {
+        "hash": "f8b94b0c",
+        "title": "session-sync.js (browser)",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: BroadcastChannel is not defined"
       }
     ],
     "b3-browser-event-loop": [
@@ -18512,6 +19465,22 @@
         "reason": "needs a web page: ReferenceError: self is not defined"
       }
     ],
+    "b3-bundle-size": [
+      {
+        "hash": "64cb81a4",
+        "title": "main.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/Users/rishi/Desktop/Personal/Full Stack Developer"
+      },
+      {
+        "hash": "fa10568e",
+        "title": "components/index.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/Users/rishi/Desktop/Personal/Full Stack Developer"
+      }
+    ],
     "b3-cache-busting": [
       {
         "hash": "5ad5127f",
@@ -18519,6 +19488,38 @@
         "lang": "js",
         "env": "node",
         "reason": "prints different output (line 1: Node \"release 1: { 'app.js': 'app.bee07646.js', 'app.css': 'app.20077037.css\", runner \"\")"
+      }
+    ],
+    "b3-clipboard-api": [
+      {
+        "hash": "aa6ca098",
+        "title": "paste-button.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'addEventListener')"
+      },
+      {
+        "hash": "2316a015",
+        "title": "copy-chart.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: button is not defined"
+      }
+    ],
+    "b3-code-splitting-browser": [
+      {
+        "hash": "442d6f53",
+        "title": "",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/Users/rishi/Desktop/Personal/Full Stack Developer"
+      },
+      {
+        "hash": "5d686d01",
+        "title": "routes.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'react-router-dom' (the preview provides react, react-dom, zod and lodash)"
       }
     ],
     "b3-compositing": [
@@ -18543,7 +19544,30 @@
         "title": "timing.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"sort: 89.908ms\", runner \"sort: 121.133ms\")"
+        "reason": "prints different output (line 1: Node \"sort: 126.931ms\", runner \"sort: 166.701ms\")"
+      }
+    ],
+    "b3-contenteditable": [
+      {
+        "hash": "0c0a07b2",
+        "title": "is-editable.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'querySelector')"
+      },
+      {
+        "hash": "16803d09",
+        "title": "controlled-editor.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'addEventListener')"
+      },
+      {
+        "hash": "329123af",
+        "title": "paste-plain.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: editor is not defined"
       }
     ],
     "b3-cookie-security-model": [
@@ -18552,7 +19576,7 @@
         "title": "signed-cookie.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 3: Node \"null\", runner \"\")"
+        "reason": "prints different output (line 2: Node \"uid=42\", runner \"\")"
       }
     ],
     "b3-cookie-storage-api": [
@@ -18569,6 +19593,29 @@
         "lang": "js",
         "env": "node",
         "reason": "needs a web page: ReferenceError: self is not defined"
+      }
+    ],
+    "b3-core-web-vitals": [
+      {
+        "hash": "dbc50b76",
+        "title": "observe-lcp.js (browser only, not run here)",
+        "lang": "js",
+        "env": "node",
+        "reason": "uses PerformanceObserver, which the browser runner does not have"
+      },
+      {
+        "hash": "ce3c181c",
+        "title": "observe-interactions.js (browser only, not run here)",
+        "lang": "js",
+        "env": "node",
+        "reason": "uses PerformanceObserver, which the browser runner does not have"
+      },
+      {
+        "hash": "02b0d696",
+        "title": "ttfb.js (browser only, not run here)",
+        "lang": "js",
+        "env": "node",
+        "reason": "throws a different error (Node \"TypeError: Cannot read properties of undefined (reading 'responseStart')\", runner \"TypeError: performance.getEntriesByType is not a function or its return value is\")"
       }
     ],
     "b3-cors": [
@@ -18651,6 +19698,13 @@
         "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'textContent')"
       },
       {
+        "hash": "a5e1f664",
+        "title": "csp-hash.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "prints different output (line 2: Node \"'sha256-6ezK3o1dDnHbyd9ZgBLo9XVYdu9J/kMTm1lpwAycDHo='\", runner \"\")"
+      },
+      {
         "hash": "f30a6b56",
         "title": "",
         "lang": "js",
@@ -18688,6 +19742,58 @@
         "lang": "js",
         "env": "page",
         "reason": "the preview did not finish (about:blank:456)"
+      }
+    ],
+    "b3-device-orientation": [
+      {
+        "hash": "a838a270",
+        "title": "enable-sensors.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'addEventListener')"
+      },
+      {
+        "hash": "ad17f9a9",
+        "title": "game-loop.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: jsdom: Uncaught [ReferenceError: velocity is not defined]"
+      }
+    ],
+    "b3-devtools-application": [
+      {
+        "hash": "d1c77d3d",
+        "title": "Console (browser, not run here)",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: DOMException [SecurityError]: localStorage is not available for opaque origins"
+      }
+    ],
+    "b3-devtools-console": [
+      {
+        "hash": "aaa7c2ef",
+        "title": "levels.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "prints different output (line 3: Node \"│ (index) │ id │ status   │\", runner \"│ (index) │ id │  status  │\")"
+      }
+    ],
+    "b3-devtools-elements": [
+      {
+        "hash": "ae884e45",
+        "title": "Console (browser, not run here)",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: getEventListeners is not defined"
+      }
+    ],
+    "b3-devtools-performance": [
+      {
+        "hash": "ba8b9e80",
+        "title": "marks.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "fails in the runner: TypeError: performance.mark is not a function"
       }
     ],
     "b3-document-domain-legacy": [
@@ -18929,13 +20035,6 @@
       }
     ],
     "b3-dom-manipulation": [
-      {
-        "hash": "af7f022b",
-        "title": "create.js",
-        "lang": "js",
-        "env": "page",
-        "reason": "the preview did not finish (/Users/rishi/Desktop/Personal/Full Stack Developer Website/node_modules/jsdom/lib/jsdom/browser/Window.js:384)"
-      },
       {
         "hash": "8b60c9ec",
         "title": "text-node-safety.js",
@@ -19218,6 +20317,22 @@
         "reason": "the preview did not finish (about:blank:456)"
       }
     ],
+    "b3-drag-drop": [
+      {
+        "hash": "01333714",
+        "title": "drop-zone.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'addEventListener')"
+      },
+      {
+        "hash": "361b57ae",
+        "title": "sortable.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'addEventListener')"
+      }
+    ],
     "b3-event-bubbling": [
       {
         "hash": "60414395",
@@ -19439,6 +20554,24 @@
         "reason": "uses PerformanceObserver, which the browser runner does not have"
       }
     ],
+    "b3-focus-management": [
+      {
+        "hash": "cc8334fe",
+        "title": "Detecting focus leaving a container",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'addEventListener')"
+      }
+    ],
+    "b3-font-loading-perf": [
+      {
+        "hash": "a2e76d47",
+        "title": "fonts.js (browser)",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of undefined (reading 'load')"
+      }
+    ],
     "b3-font-loading-render": [
       {
         "hash": "883a97ce",
@@ -19446,6 +20579,66 @@
         "lang": "js",
         "env": "page",
         "reason": "fails in the preview: TypeError: Cannot read properties of undefined (reading 'ready')"
+      }
+    ],
+    "b3-form-events-browser": [
+      {
+        "hash": "100dda53",
+        "title": "counter.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "the preview did not finish (about:blank:456)"
+      },
+      {
+        "hash": "adc20a0a",
+        "title": "script-change.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "the preview did not finish (about:blank:456)"
+      },
+      {
+        "hash": "fa43e38a",
+        "title": "submitter.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "the preview did not finish (about:blank:456)"
+      },
+      {
+        "hash": "b0d5943b",
+        "title": "reset.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "the preview did not finish (about:blank:456)"
+      },
+      {
+        "hash": "12fb42fa",
+        "title": "delegated.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "the preview did not finish (about:blank:456)"
+      }
+    ],
+    "b3-form-serialization": [
+      {
+        "hash": "2ad75c64",
+        "title": "from-form.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "the preview did not finish (about:blank:456)"
+      },
+      {
+        "hash": "782d3c6e",
+        "title": "formdata-event.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "the preview did not finish (about:blank:456)"
+      },
+      {
+        "hash": "a1af8116",
+        "title": "submit-handler.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "the preview did not finish (about:blank:456)"
       }
     ],
     "b3-formdata-fetch": [
@@ -19457,6 +20650,43 @@
         "reason": "throws a different error (Node \"ReferenceError: formData is not defined\", runner \"ReferenceError: fetch is not defined\")"
       }
     ],
+    "b3-forms-browser": [
+      {
+        "hash": "1e5f0be2",
+        "title": "confirm-password.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "the preview did not finish (about:blank:456)"
+      },
+      {
+        "hash": "54d58e46",
+        "title": "messages.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "the preview did not finish (about:blank:456)"
+      },
+      {
+        "hash": "1ac4f4c0",
+        "title": "custom-ui.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "the preview did not finish (about:blank:456)"
+      },
+      {
+        "hash": "d51e60b6",
+        "title": "wizard-step.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "the preview did not finish (about:blank:456)"
+      },
+      {
+        "hash": "3f210e76",
+        "title": "signup.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "the preview did not finish (about:blank:456)"
+      }
+    ],
     "b3-frame-budget": [
       {
         "hash": "d5e81dac",
@@ -19464,6 +20694,29 @@
         "lang": "js",
         "env": "page",
         "reason": "fails in the preview: jsdom: Uncaught [TypeError: Cannot read properties of null (reading 'style')]"
+      }
+    ],
+    "b3-geolocation": [
+      {
+        "hash": "e1967e2c",
+        "title": "",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of undefined (reading 'getCurrentPosition')"
+      },
+      {
+        "hash": "f790b8ff",
+        "title": "",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: SyntaxError: await is only valid in async functions and the top level bodies of modules"
+      },
+      {
+        "hash": "5a34da9e",
+        "title": "",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of undefined (reading 'watchPosition')"
       }
     ],
     "b3-history": [
@@ -19562,6 +20815,15 @@
         "reason": "fails in the preview: DOMException [SecurityError]: localStorage is not available for opaque origins"
       }
     ],
+    "b3-iframes": [
+      {
+        "hash": "2715c930",
+        "title": "parent.js (browser)",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'addEventListener')"
+      }
+    ],
     "b3-indexeddb": [
       {
         "hash": "40518041",
@@ -19606,6 +20868,61 @@
         "lang": "js",
         "env": "node",
         "reason": "uses PerformanceObserver, which the browser runner does not have"
+      }
+    ],
+    "b3-input-types": [
+      {
+        "hash": "d9270971",
+        "title": "date-values.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "the preview did not finish (about:blank:456)"
+      },
+      {
+        "hash": "4bfc41a7",
+        "title": "file-list.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "the preview did not finish (about:blank:456)"
+      },
+      {
+        "hash": "15c65afb",
+        "title": "number-value.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "the preview did not finish (about:blank:456)"
+      }
+    ],
+    "b3-intersection-observer": [
+      {
+        "hash": "8e8f4a6e",
+        "title": "basic-observer.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: IntersectionObserver is not defined"
+      },
+      {
+        "hash": "5e14da58",
+        "title": "carousel-root.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: IntersectionObserver is not defined"
+      },
+      {
+        "hash": "11f9979c",
+        "title": "infinite-scroll.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: IntersectionObserver is not defined"
+      }
+    ],
+    "b3-keyboard-navigation": [
+      {
+        "hash": "5ff68194",
+        "title": "roving-toolbar.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'querySelectorAll')"
       }
     ],
     "b3-layer-promotion": [
@@ -19653,7 +20970,51 @@
         "title": "yield-by-deadline.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 2: Node \"yields: 4 (depends on how fast this machine is)\", runner \"yields: 10 (depends on how fast this machine is)\")"
+        "reason": "prints different output (line 2: Node \"yields: 2 (depends on how fast this machine is)\", runner \"yields: 9 (depends on how fast this machine is)\")"
+      }
+    ],
+    "b3-media-devices": [
+      {
+        "hash": "555c9198",
+        "title": "",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of undefined (reading 'enumerateDevices')"
+      },
+      {
+        "hash": "cf7c70c4",
+        "title": "",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of undefined (reading 'addEventListener')"
+      },
+      {
+        "hash": "f16ee5af",
+        "title": "",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of undefined (reading 'getUserMedia')"
+      },
+      {
+        "hash": "e0974907",
+        "title": "",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of undefined (reading 'getUserMedia')"
+      },
+      {
+        "hash": "48f6f74a",
+        "title": "",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: stream is not defined"
+      },
+      {
+        "hash": "224eeda2",
+        "title": "",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot set properties of null (setting 'onclick')"
       }
     ],
     "b3-multi-tab-architecture": [
@@ -19695,6 +21056,38 @@
         "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'addEventListener')"
       }
     ],
+    "b3-notifications-api": [
+      {
+        "hash": "2c0c5e17",
+        "title": "",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'addEventListener')"
+      },
+      {
+        "hash": "e1310c51",
+        "title": "",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: Notification is not defined"
+      },
+      {
+        "hash": "8b8058f6",
+        "title": "",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of undefined (reading 'ready')"
+      }
+    ],
+    "b3-page-lifecycle": [
+      {
+        "hash": "85fb85a0",
+        "title": "visibility.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: refreshInbox is not defined"
+      }
+    ],
     "b3-page-load-events": [
       {
         "hash": "37322cfe",
@@ -19702,6 +21095,126 @@
         "lang": "js",
         "env": "page",
         "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'addEventListener')"
+      }
+    ],
+    "b3-performance-api": [
+      {
+        "hash": "9a72a601",
+        "title": "observer.js (browser only, not run here)",
+        "lang": "js",
+        "env": "node",
+        "reason": "uses PerformanceObserver, which the browser runner does not have"
+      },
+      {
+        "hash": "c089ecd0",
+        "title": "nav-timing.js (browser only, not run here)",
+        "lang": "js",
+        "env": "node",
+        "reason": "throws a different error (Node \"TypeError: Cannot read properties of undefined (reading 'redirectEnd')\", runner \"TypeError: performance.getEntriesByType is not a function or its return value is\")"
+      },
+      {
+        "hash": "7c46f94c",
+        "title": "resources.js (browser only, not run here)",
+        "lang": "js",
+        "env": "node",
+        "reason": "fails in the runner: TypeError: performance.getEntriesByType is not a function"
+      },
+      {
+        "hash": "32a5fa66",
+        "title": "user-timing.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "fails in the runner: TypeError: performance.mark is not a function"
+      },
+      {
+        "hash": "05b0bea1",
+        "title": "report-measures.js (browser only, not run here)",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: PerformanceObserver is not defined"
+      }
+    ],
+    "b3-performance-observer": [
+      {
+        "hash": "ab8e07c9",
+        "title": "observe-measures.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "uses PerformanceObserver, which the browser runner does not have"
+      },
+      {
+        "hash": "e52e6261",
+        "title": "buffered.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "fails in the runner: TypeError: performance.mark is not a function"
+      },
+      {
+        "hash": "3e6860f6",
+        "title": "supported.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "uses PerformanceObserver, which the browser runner does not have"
+      },
+      {
+        "hash": "8bc59033",
+        "title": "observe-lcp.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: PerformanceObserver is not defined"
+      },
+      {
+        "hash": "44129b08",
+        "title": "observe-cls.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "uses PerformanceObserver, which the browser runner does not have"
+      },
+      {
+        "hash": "c89501b1",
+        "title": "report-vitals.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'web-vitals' (the preview provides react, react-dom, zod and lodash)"
+      }
+    ],
+    "b3-permissions-api": [
+      {
+        "hash": "cbf3895b",
+        "title": "",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of undefined (reading 'query')"
+      },
+      {
+        "hash": "72cc041d",
+        "title": "",
+        "lang": "js",
+        "env": "page",
+        "reason": "the preview did not finish (<anonymous_script>:15)"
+      },
+      {
+        "hash": "ce5882a4",
+        "title": "",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of undefined (reading 'query')"
+      }
+    ],
+    "b3-postmessage": [
+      {
+        "hash": "22262df1",
+        "title": "clone-types.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "prints different output (line 1: Node \"true 1970-01-01T00:00:00.000Z\", runner \"false 1970-01-01T00:00:00.000Z\")"
+      },
+      {
+        "hash": "e8042be1",
+        "title": "clone-limits.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "prints different output (line 5: Node \"true too big\", runner \"false too big\")"
       }
     ],
     "b3-race-conditions-fetch": [
@@ -19831,6 +21344,22 @@
         "reason": "fails in the runner: Error: Cannot find module 'data:text/javascript,%0A%20%20console.log('chart%20module%20evaluated')%3B%0A%20%20export%20d"
       }
     ],
+    "b3-selection-api": [
+      {
+        "hash": "ad22ce4a",
+        "title": "range-basics.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'firstChild')"
+      },
+      {
+        "hash": "624d57c0",
+        "title": "highlight.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Failed to execute 'selectNodeContents' on 'Range': parameter 1 is not of type 'Node'."
+      }
+    ],
     "b3-service-worker-cache": [
       {
         "hash": "27c1eae4",
@@ -19924,6 +21453,22 @@
         "lang": "js",
         "env": "page",
         "reason": "fails in the preview: TypeError: Cannot read properties of undefined (reading 'register')"
+      }
+    ],
+    "b3-spa-navigation": [
+      {
+        "hash": "91da12a0",
+        "title": "mini-router.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: match is not defined"
+      },
+      {
+        "hash": "fa77a606",
+        "title": "hash-router.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: match is not defined"
       }
     ],
     "b3-sse": [
@@ -20056,13 +21601,6 @@
     ],
     "b3-timers-browser": [
       {
-        "hash": "40216f26",
-        "title": "timer-basics.js",
-        "lang": "js",
-        "env": "node",
-        "reason": "prints different output (line 3: Node \"Hello, Ravi!\", runner \"tick 3\")"
-      },
-      {
         "hash": "0d78c1cc",
         "title": "polling.js",
         "lang": "js",
@@ -20084,6 +21622,31 @@
         "lang": "js",
         "env": "node",
         "reason": "throws a different error (Node \"TypeError: Cannot read properties of undefined (reading 'redirectEnd')\", runner \"TypeError: performance.getEntriesByType is not a function or its return value is\")"
+      }
+    ],
+    "b3-vibration-api": [
+      {
+        "hash": "33aebb80",
+        "title": "",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: navigator.vibrate is not a function"
+      },
+      {
+        "hash": "ba27a297",
+        "title": "",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'addEventListener')"
+      }
+    ],
+    "b3-web-bluetooth-usb": [
+      {
+        "hash": "cefb4232",
+        "title": "heart-rate.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'addEventListener')"
       }
     ],
     "b3-web-storage": [
@@ -20213,6 +21776,15 @@
         "lang": "js",
         "env": "page",
         "reason": "fails in the preview: ReferenceError: button is not defined"
+      }
+    ],
+    "b3-window-opener": [
+      {
+        "hash": "3c6522b9",
+        "title": "auth.example.com/callback.js (browser)",
+        "lang": "js",
+        "env": "page",
+        "reason": "the preview did not finish (about:blank:456)"
       }
     ],
     "b3-worker-limitations": [
@@ -20551,7 +22123,7 @@
         "title": "fnDecorators.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 2: Node \"getPrice(MUG) took 2ms\", runner \"getPrice(MUG) took 0ms\")"
+        "reason": "prints different output (line 2: Node \"getPrice(MUG) took 3ms\", runner \"getPrice(MUG) took 1ms\")"
       }
     ]
   }
