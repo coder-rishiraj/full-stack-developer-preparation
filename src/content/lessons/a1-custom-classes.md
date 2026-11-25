@@ -248,13 +248,72 @@ The object is still in the set, yet it cannot be found by its new value or its o
 
 ## Static nested classes for nodes
 
-Linked structures need objects whose fields *do* change: a tree node gains children, a linked-list node's `next` is rewired. These are not keys, so mutability is fine. The usual home for such a class in a single-file solution is a **nested class** declared inside your main class — and it should be declared **`static`**.
+This section covers three ideas: why node objects must be changeable, what a nested class is, and why it should be `static`.
 
-A nested class without `static` is an **inner class**. Every inner-class object secretly stores a reference to an instance of the enclosing class, so it can only be created from an instance context. From the `static` `main` method, there is no enclosing instance, and the code does not compile:
+### Why nodes must be changeable
+
+A linked-list node holds a value and a link to the next node:
+
+```java
+class Node {
+    int data;
+    Node next;
+}
+```
+
+Say the list is `A(10) → B(20) → C(30)`, and you want to put a new node with 15 between A and B:
+
+```java
+Node newNode = new Node();
+newNode.data = 15;
+newNode.next = a.next;   // new node points to B
+a.next = newNode;        // A now points to the new node
+```
+
+```mermaid
+flowchart LR
+    A["A: 10"] --> N["New: 15"] --> B["B: 20"] --> C["C: 30"]
+```
+
+To do this you had to **change** `a.next`, a field of a node that already existed. Linked structures work this way: list nodes change `next`, tree nodes change `left` and `right`, graph nodes add neighbours. So their fields cannot be `final`.
+
+That is fine, because nodes are not used as `HashMap` keys or `HashSet` elements. The "do not change keys" rule from the previous section does not apply to them.
+
+### What a nested class is
+
+A **nested class** is a class written inside another class:
 
 ```java
 public class Main {
-    class Node { int val; Node next; }          // inner class: needs a Main instance
+    static class Node {        // Node lives inside Main
+        int data;
+        Node next;
+    }
+
+    public static void main(String[] args) {
+        Node a = new Node();
+    }
+}
+```
+
+`Node` is only used by this one solution, so keeping it inside `Main` puts everything in one file. You don't need a separate `Node.java`.
+
+### Why `static` matters
+
+Java has two kinds of nested class:
+
+| You write | Name | Needs a `Main` object first? |
+|---|---|---|
+| `static class Node` | static nested class | No |
+| `class Node` | inner class | Yes |
+
+An **inner class** (no `static`) belongs to one particular `Main` object. Every `Node` you create is tied to a `Main` object and keeps a hidden link to it. So Java will only create a `Node` when there is a `Main` object to tie it to.
+
+`main` is a `static` method. It runs without any `Main` object, so there is nothing to tie the `Node` to, and the code does not compile:
+
+```java
+public class Main {
+    class Node { int val; Node next; }          // no static: inner class
 
     public static void main(String[] args) {
         Node n = new Node();   // error: non-static variable this cannot be referenced
@@ -262,7 +321,15 @@ public class Main {
 }
 ```
 
-Even where it does compile (inside instance methods), every node carries that hidden extra reference — memory you did not ask for — and keeps the outer object alive. A **static nested class** has no hidden reference; it is an ordinary class that happens to be declared inside another for convenience. Write `static class Node`, and the problem disappears. See [[c1-static-nested]] and [[c1-inner-classes]] for the full rules.
+You *could* get around it by first making a `Main` object (`new Main().new Node()`), but there is no reason to. Every node would also carry a hidden link it never uses, which wastes memory.
+
+A **static nested class** has no hidden link and needs no `Main` object. It is a normal class that just happens to be written inside `Main`. Add `static` and the error goes away:
+
+```java
+static class Node { int val; Node next; }   // new Node() now works inside main
+```
+
+**Rule for DSA:** always write `static class Node`, `static class TreeNode` and so on. The one thing you lose is that a static nested class cannot read `Main`'s non-static fields directly, and node classes never need them. See [[c1-static-nested]] and [[c1-inner-classes]] for the full rules.
 
 ### Worked example: a trie node
 
