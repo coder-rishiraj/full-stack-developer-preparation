@@ -26,7 +26,7 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 - [x] `a1-arraylist` Collections Framework — ✅ lesson (13437 words) · nested 6/6
 - [x] `a1-comparable-comparator` Comparable / Comparator — ✅ lesson (3701 words)
 - [x] `a1-strings-stringbuilder` Strings / StringBuilder — ✅ lesson (3463 words)
-- [x] `a1-custom-classes` Custom Classes — ✅ lesson (3046 words)
+- [x] `a1-custom-classes` Custom Classes — ✅ lesson (3124 words)
 - [x] `a1-recursion` Recursion — ✅ lesson (3842 words)
 - [x] `a1-time-complexity` Time/Space Complexity — ✅ lesson (5631 words) · nested 1/1
 - [x] `a1-big-o` Big-O Analysis — ✅ lesson (4213 words)

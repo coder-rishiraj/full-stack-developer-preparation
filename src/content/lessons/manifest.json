@@ -31,7 +31,7 @@
   "summary": "Small custom types — a grid cell, an edge, an interval, a tree or trie node — make solutions readable and are required whenever an object becomes a map key or a heap element. You will learn when to write one, how records and static nested classes work, and the equals/hashCode and ordering rules that decide whether collections treat your objects correctly.",
   "difficulty": "beginner",
   "minutes": 45,
-  "words": 3046,
+  "words": 3124,
   "concepts": []
  },
  "a1-java-streams-interviews": {

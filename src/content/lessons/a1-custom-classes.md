@@ -12,7 +12,13 @@ objectives:
 
 ## Introduction
 
-Problems hand you bundles of related values. A grid search moves between cells that each have a row and a column. A weighted graph has edges with two endpoints and a weight. Dijkstra's algorithm keeps pairs of node and distance in a heap. You can store each bundle in an `int[]` — `new int[]{node, dist}` — and many solutions do. But six lines later, `cur[0]` and `cur[1]` are easy to swap, and nothing in the code says which slot means what.
+In many problems, a few values always travel together:
+
+- A grid cell has a **row** and a **column**.
+- A graph edge has a **from** node, a **to** node and a **weight**.
+- In Dijkstra's algorithm, the heap holds a **node** together with its **distance**.
+
+A quick way to keep them together is an array: `int[] cur = new int[]{node, dist}`. Many solutions do this. The problem is that the array has no names. You read the values back as `cur[0]` and `cur[1]`, and you have to remember that `0` means node and `1` means distance. If you write `cur[1]` where you meant `cur[0]`, the code still compiles and runs. It just gives a wrong answer, and the bug is hard to spot because `cur[0]` and `cur[1]` look almost the same.
 
 A small **custom class** names the fields: `cur.node()` and `cur.dist()` cannot be confused. That is the readability argument, and in a long interview solution it alone is worth a few lines. There is also a correctness argument, which is the real reason this topic matters. As soon as your object is used as a **`HashMap` key** or a **`HashSet` element**, Java needs to know when two objects count as equal — and the default answer, "only if they are the same object", is almost never what you want. As soon as it goes into a **`PriorityQueue`** or a **`TreeSet`**, Java needs to know which of two objects comes first. Get either wrong and collections silently misbehave: visited cells are revisited, lookups miss, elements vanish.
 
@@ -26,7 +32,9 @@ This lesson shows how to write these types with the least ceremony — Java **re
 
 ## The intuition: labelled boxes
 
-An `int[]` is a row of unlabelled boxes; you must remember that box 0 holds the row and box 1 the column. A custom type is the same boxes with labels printed on them. The labels cost nothing at run time worth worrying about in an interview, and they let the compiler catch mistakes such as passing a column where a row was expected.
+Think of an `int[]` as a row of boxes with **no labels**. Box 0 and box 1 look the same, so you must remember what is inside each one: for a grid cell, box 0 is the row and box 1 is the column.
+
+A custom type is the same boxes **with labels written on them**. Instead of `cell[0]` you write `cell.row()`, and instead of `cell[1]` you write `cell.col()`. Now the code tells you what each value means, so a mix-up is easy to see. The labels cost almost nothing in speed or memory.
 
 Collections need two more things that labels alone do not give: a rule for "are these two boxes the same?" (`equals` and `hashCode`) and, sometimes, a rule for "which box comes first?" (`compareTo` or a `Comparator`). A record supplies the first rule automatically; ordering is always your decision.
 
