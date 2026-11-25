@@ -59,7 +59,7 @@
   "summary": "Java strings cannot be changed after they are created, which makes them safe to share and hash but turns careless concatenation in a loop into an O(n²) bug. You will learn how String and StringBuilder work, how to read, compare and build text correctly, and the counting and two-pointer techniques behind most string interview problems.",
   "difficulty": "beginner",
   "minutes": 45,
-  "words": 3179,
+  "words": 3463,
   "concepts": []
  },
  "a1-time-complexity": {

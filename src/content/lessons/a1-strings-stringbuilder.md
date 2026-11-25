@@ -386,7 +386,9 @@ public class CodePoints {
 
 ## Splitting and parsing
 
-`s.split(regex)` breaks a string around matches of a **regular expression**, which causes two surprises. Characters like `.`, `|`, `+` and `*` are special in regular expressions, and trailing empty strings are dropped:
+`s.split(x)` cuts a string at every place where `x` matches. The matched part is removed, and the pieces come back as a `String[]`. So `"apple,banana,mango".split(",")` gives `[apple, banana, mango]`.
+
+The catch: `x` is a **regular expression (regex)**, not plain text. That causes the surprises below.
 
 ```java title="SplitTraps.java"
 import java.util.Arrays;
@@ -396,6 +398,7 @@ public class SplitTraps {
         System.out.println("a.b.c".split(".").length);                 // "." matches anything
         System.out.println(Arrays.toString("a.b.c".split("\\.")));     // escaped dot
         System.out.println(Arrays.toString("a,,b,,".split(",")));      // trailing empties dropped
+        System.out.println(Arrays.toString("a,,b,,".split(",", -1)));  // -1 keeps them
         System.out.println(Arrays.toString("  two   spaces ".trim().split("\\s+")));
     }
 }
@@ -405,10 +408,61 @@ public class SplitTraps {
 0
 [a, b, c]
 [a, , b]
+[a, , b, , ]
 [two, spaces]
 ```
 
-Escape special characters (`"\\."`, `"\\|"`), use `split("\\s+")` on a trimmed string for "one or more whitespace", and pass a negative limit, `split(",", -1)`, to keep trailing empty strings. Converting is `Integer.parseInt(s)` one way and `String.valueOf(x)` or `Integer.toString(x)` the other. For large inputs, `split` allocates many small strings; the fast input techniques in [[a1-java-syntax-competitive]] avoid that.
+### 1. Special characters need escaping
+
+In regex, some characters have a special meaning:
+
+| Character | Meaning in regex |
+|---|---|
+| `.` | any one character |
+| `*` | zero or more times |
+| `+` | one or more times |
+| `\|` | OR |
+
+So `"a.b.c".split(".")` treats **every** character as a separator. All pieces are empty, empty pieces at the end are dropped, and you get an array of length `0`.
+
+To split on a real dot, escape it: `split("\\.")`. Why two backslashes? Java turns `"\\."` into `\.`, and regex reads `\.` as "a real dot". The same goes for `"\\|"`, `"\\+"` and `"\\*"`.
+
+### 2. Empty pieces at the end are dropped
+
+`"a,,b,,".split(",")` first makes five pieces: `a`, empty, `b`, empty, empty. Java then removes the empty pieces **at the end only**, so you get `[a, , b]`. The empty piece in the middle stays.
+
+To keep them, pass a second argument called `limit`:
+
+| `limit` | What happens |
+|---|---|
+| `0` (default) | Split everywhere, drop empty pieces at the end |
+| negative, like `-1` | Split everywhere, keep every piece |
+| positive `n` | At most `n` pieces; the last piece holds the rest |
+
+Use `split(",", -1)` when an empty last field matters, for example in CSV data.
+
+### 3. Splitting on spaces
+
+`"  two   spaces ".trim().split("\\s+")` gives `[two, spaces]`:
+
+- `trim()` removes spaces at the start and end only, not between words.
+- `\\s` means "any whitespace" (space, tab, newline) and `+` means "one or more". So three spaces in a row count as **one** separator.
+
+Without `trim()`, the leading spaces would give you an empty first piece: `["", "two", "spaces"]`.
+
+### 4. Converting between text and numbers
+
+| You have | You want | Use |
+|---|---|---|
+| `"123"` | `int` 123 | `Integer.parseInt(s)` |
+| `"123"` | `Integer` object | `Integer.valueOf(s)` |
+| `123` | `"123"` | `String.valueOf(x)` or `Integer.toString(x)` |
+
+`Integer.parseInt` accepts `"-45"`, but throws `NumberFormatException` for text like `"12.5"` or `"abc"`.
+
+### 5. Large inputs
+
+`split` creates a new `String` for every piece, plus an array to hold them. With a million numbers, that is a lot of extra objects and time. For big inputs, read with `BufferedReader` and take tokens one at a time with `StringTokenizer`, as shown in [[a1-java-syntax-competitive]].
 
 ## In real systems
 

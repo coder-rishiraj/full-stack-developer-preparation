@@ -1,6 +1,6 @@
 {
   "chunks": {
-    "lessons-a1": "c658b05fee1d9868",
+    "lessons-a1": "1553a470e95e4197",
     "lessons-a10": "a42e512841127a2f",
     "lessons-a11": "f9a6672ddb0c2009",
     "lessons-a12": "a3557716e30ef2e4",
@@ -555,7 +555,7 @@
         {
           "key": "a1-strings-stringbuilder#10",
           "title": "SplitTraps.java",
-          "hash": "d0a63d4d",
+          "hash": "1de7018a",
           "stdin": false
         }
       ]
