@@ -1,6 +1,6 @@
 {
   "chunks": {
-    "lessons-a1": "734ae2c67c831a04",
+    "lessons-a1": "e8eaa79e12f53565",
     "lessons-a10": "a42e512841127a2f",
     "lessons-a11": "f9a6672ddb0c2009",
     "lessons-a12": "a3557716e30ef2e4",
@@ -326,6 +326,12 @@
           "key": "a1-custom-classes#9",
           "title": "DijkstraState.java",
           "hash": "ef9d8310",
+          "stdin": false
+        },
+        {
+          "key": "a1-custom-classes#10",
+          "title": "RecordCatches.java",
+          "hash": "34c82a4a",
           "stdin": false
         }
       ]

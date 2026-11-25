@@ -461,9 +461,80 @@ public class DijkstraState {
 
 ## How it works internally
 
-Every Java object carries a **header** — on a typical 64-bit JVM about 12 bytes with compressed pointers — holding identity hash and locking information and a pointer to its class. Fields follow, padded to a multiple of 8 bytes. A `Pos(int r, int c)` record therefore occupies about 24 bytes, and an `int[2]` about the same (its header also stores the length). Neither is free compared with two raw `int`s, which is why tight inner loops of contest solutions sometimes encode a cell as a single `int`, `r * cols + c`, and use arrays instead of sets.
+This section covers two things: how much memory a small object uses, and how a record decides that two objects are equal.
 
-A record's generated `equals` compares each component (with `==` for primitives and `equals` for references), and its `hashCode` combines the components' hash codes. The exact formula is unspecified, but it is guaranteed to agree with `equals`. Because components are `final`, a record is shallowly immutable — but a component that is itself a mutable object (a `List` or an array) can still be changed through the reference, and an array component still uses identity in the generated `equals`. Keep key components primitive, `String`, or other immutable types.
+### How much memory an object uses
+
+Every object Java creates has two parts:
+
+- A **header**: extra information Java needs to manage the object, such as which class it belongs to and data for hashing and locking. It is not your data. On a normal 64-bit JVM it is about **12 bytes**.
+- Your **fields**, stored right after the header.
+
+Java also rounds every object's size up to a multiple of 8 bytes. The extra space added is called **padding**.
+
+| Object | Header | Data | Padding | Total (about) |
+|---|---|---|---|---|
+| `new Pos(2, 3)` | 12 B | `r` 4 B + `c` 4 B | 4 B | **24 B** |
+| `new int[]{2, 3}` | 16 B (an array also stores its length) | 4 B + 4 B | 0 | **24 B** |
+
+So storing one cell as an object costs about 24 bytes, while the two `int`s inside it are only 8. These numbers are typical estimates, not a rule of the Java language, and they can differ between JVMs.
+
+### Saving memory: one `int` per cell
+
+On a big grid, a BFS can put a million cells into its queue. Making a `Pos` or `int[]` for each one means a million small objects. A common trick is to pack the row and column into **one `int`**:
+
+```java
+int cell = r * cols + c;   // pack:   (5, 7) with cols = 100 → 507
+int r = cell / cols;       // unpack: 507 / 100 = 5
+int c = cell % cols;       // unpack: 507 % 100 = 7
+```
+
+Each cell gets a different number, so the two values can always be recovered. Now the queue can be a plain `int[]`, and "visited" can be a `boolean[rows * cols]`, with no objects at all. Use `long` instead if `rows * cols` is too big for an `int`.
+
+### How a record checks equality
+
+For `record Pos(int r, int c)`, Java writes `equals` and `hashCode` for you:
+
+- **`equals`** compares each field. For `int` and other primitives it uses `==`. For objects it calls that object's own `equals`. So `new Pos(2, 3).equals(new Pos(2, 3))` is `true`, even though they are two different objects.
+- **`hashCode`** is built from the same fields. The exact formula is not fixed, but Java promises that two equal records always get the same hash code. That is the rule `HashSet` and `HashMap` depend on.
+
+### "Shallowly immutable": the catch
+
+Record fields are `final`, so you cannot point a field at something else after the record is made. But `final` only locks the **reference**, not the object it points to. If a field holds a `List` or an array, you can still change what is inside it. That is what "shallowly immutable" means: the outer layer is locked, but what it points to is not.
+
+Arrays have one more problem. An array's `equals` only checks whether it is the **same array**, not whether it holds the same values. So a record with an array field almost never equals another one:
+
+```java title="RecordCatches.java"
+import java.util.*;
+
+public class RecordCatches {
+    record Pos(int r, int c) {}
+    record Path(List<String> steps) {}
+    record Box(int[] xy) {}
+
+    public static void main(String[] args) {
+        System.out.println(new Pos(2, 3).equals(new Pos(2, 3)));      // fields compared
+
+        Path p = new Path(new ArrayList<>(List.of("up")));
+        p.steps().add("left");                                         // list inside still changes
+        System.out.println(p);
+
+        System.out.println(new Box(new int[]{2, 3}).equals(new Box(new int[]{2, 3})));  // arrays: same object?
+
+        int cols = 100, cell = 5 * cols + 7;
+        System.out.println(cell + " -> (" + cell / cols + ", " + cell % cols + ")");
+    }
+}
+```
+
+```output
+true
+Path[steps=[up, left]]
+false
+507 -> (5, 7)
+```
+
+**Rule:** for anything used as a `HashMap` key or a `HashSet` element, give the record only primitive, `String` or other unchangeable fields. If you put a list in a record and later change the list, the record's hash code changes too, and the set will no longer find it.
 
 ## In real systems
 
