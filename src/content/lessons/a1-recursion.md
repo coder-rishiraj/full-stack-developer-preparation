@@ -204,10 +204,10 @@ The three methods differ only in their combine step: add one, take a maximum, ad
 
 ## Analysing recursive methods
 
-Recursive cost is easiest to see by drawing a **recursion tree**: one box per call, with each call's children being the calls it makes. Then:
+To find the cost of a recursive method, draw a **recursion tree**. Each call is one box. Under each box, draw the calls it makes. Then two simple rules give the answer:
 
-- **Time** = the total work across all boxes (the work done in each call, excluding its children, summed over the tree).
-- **Space** = the longest root-to-leaf path in the tree (the maximum depth), times the space per frame, plus any data structures you allocate.
+- **Time = add up the work of every box.** Count only the work a call does itself (a comparison, an addition, a loop), not the work of the calls below it. Those are counted in their own boxes.
+- **Space = the height of the tree.** Calls that are still running wait on the call stack, one frame each. The most frames waiting at once is the longest path from the top box down to a bottom box. Add any arrays or lists you create.
 
 Some common shapes:
 
@@ -219,6 +219,20 @@ Some common shapes:
 | Merge sort | 2 halves | O(n) merge | log n | O(n log n) | O(log n) + O(n) buffer |
 | Naive Fibonacci `f(n−1) + f(n−2)` | 2 | O(1) | n | O(2ⁿ) | O(n) |
 | Subsets: include or exclude each item | 2 | O(1), O(n) at leaves to copy | n | O(n · 2ⁿ) | O(n) |
+
+Here is how each row is worked out.
+
+**`factorial(n)`.** Each call makes one smaller call: `factorial(n)` calls `factorial(n − 1)`, which calls `factorial(n − 2)`, and so on down to 1. The tree is a single straight line of `n` boxes. Each box does one multiplication, so time is `n × O(1)` = **O(n)**. All `n` calls wait on the stack at the same time, so space is **O(n)**.
+
+**Binary search.** Each call looks at the middle and makes one call on half of the range. The range goes `n → n/2 → n/4 → … → 1`, which takes about `log n` halvings. So the tree is a straight line of `log n` boxes, each doing O(1) work. Time and space are both **O(log n)**.
+
+**Tree traversal.** Each call visits one node and calls itself on the left and right child. There is exactly one box per node, so `n` nodes give `n` boxes and time is **O(n)**. The stack only holds the path from the root to the current node, so space is the tree's height `h`: **O(log n)** for a balanced tree and **O(n)** for a tree shaped like a line.
+
+**Merge sort.** Each call splits the array into two halves, sorts each half, then merges them in O(size) work. Look at the tree one level at a time. The top level merges `n` items. The next level has two calls of `n/2` each, which is still `n` in total. Every level adds up to `n`, and there are `log n` levels, so time is **O(n log n)**. The stack is `log n` frames deep, and the merge needs an extra O(n) array, so space is **O(n)** overall.
+
+**Naive Fibonacci.** Each call makes two more calls, `f(n − 1)` and `f(n − 2)`. The number of boxes roughly doubles at each level, so there are about `2ⁿ` boxes and time is **O(2ⁿ)**. But the calls run one path at a time. The longest path is `f(n) → f(n − 1) → … → f(1)`, so space is only **O(n)**. Time grows with the number of boxes; space grows only with the height.
+
+**Subsets.** For each item, you make two calls: one that **includes** the item and one that **excludes** it. After `n` items, there are `2ⁿ` bottom boxes, one per subset. Each bottom box copies its subset (up to `n` items) into the answer, so time is **O(n · 2ⁿ)**. The depth is `n` (one level per item), so stack space is **O(n)**, not counting the output.
 
 The naive Fibonacci row is worth a closer look, because it shows the one way recursion goes badly wrong.
 
