@@ -505,9 +505,73 @@ A third option, common in competitive programming, is to run the recursive solut
 
 ## How it works internally
 
-A stack frame stores the method's parameters and local variables, intermediate values of expressions being evaluated, and the return address. Its size is fixed when the method is compiled, so a method with many locals or large expressions uses bigger frames and overflows at a smaller depth. The just-in-time compiler may inline small methods and shrink frames, which is one reason the maximum depth varies between runs and machines — never design around an exact number.
+### What a stack frame holds
 
-Because frames are private to each call, every recursive call gets independent copies of its parameters and locals. State that must be *shared* across calls — the `path` list, the `memo` array, a result list — is passed as a parameter that refers to the same object, or kept in a `static` field. Primitive parameters, by contrast, are copied: incrementing `depth` inside a call does not change the caller's `depth`. That is why "undo" is needed for a shared `path` but not for an index `i` passed as `i + 1`.
+Every time a method is called, Java gives that call its own small block of memory on the call stack, called a **stack frame**. A frame holds:
+
+- the method's **parameters** and **local variables**,
+- half-finished values, such as the left side of `a + b` while `b` is still being worked out,
+- the **return address**: the place in the calling method where execution continues when this call ends.
+
+The frame's size is fixed when the method is compiled. A method with more local variables has bigger frames, so fewer of them fit on the stack, and it hits `StackOverflowError` at a smaller depth. The JVM may also optimise some methods while the program runs, which changes frame sizes. So the maximum depth changes between runs and machines. Never rely on an exact number like "10,000 calls is safe".
+
+### Each call gets its own copies
+
+Because each call has its own frame, each call has **its own copy** of every parameter and local variable. What happens next depends on what the variable holds:
+
+- A **primitive** (`int`, `boolean`, …) is copied by value. If a call changes its copy, the caller's copy stays the same.
+- An **object** (a `List`, an array) is not copied. Only the **reference**, the arrow pointing to it, is copied. Every call's arrow points to the **same** object, so a change made by one call is seen by all of them.
+
+```mermaid
+flowchart LR
+    subgraph S["Call stack"]
+        F0["go(0)<br/>i = 0<br/>path → ●"]
+        F1["go(1)<br/>i = 1<br/>path → ●"]
+        F2["go(2) ← top<br/>i = 2<br/>path → ●"]
+    end
+    L[("one shared list<br/>[a, b]")]
+    F2 --> L
+    F1 --> L
+    F0 --> L
+```
+
+Each frame has its own `i` (0, 1, 2), but all three `path` arrows point to the same list.
+
+### Why `path` needs an undo but `i` does not
+
+This is the reason backtracking code removes items from `path` but never "un-adds" `i + 1`:
+
+- `i + 1` creates a **new number** for the next call. The current call's `i` never changes, so there is nothing to undo.
+- `path.add(x)` changes the **shared list**. When the call returns, the item is still there. If you don't remove it, the next branch starts with an extra item it should not have.
+
+```java title="FrameCopies.java"
+import java.util.*;
+
+public class FrameCopies {
+    static void go(int depth, List<Integer> path) {
+        depth++;                 // changes only this call's copy
+        path.add(depth);         // changes the one shared list
+    }
+
+    public static void main(String[] args) {
+        int depth = 0;
+        List<Integer> path = new ArrayList<>();
+        go(depth, path);
+        go(depth, path);
+        System.out.println("depth = " + depth);   // still 0
+        System.out.println("path  = " + path);    // both calls added to it
+    }
+}
+```
+
+```output
+depth = 0
+path  = [1, 1]
+```
+
+`depth` is still `0` in `main`, because each call only changed its own copy. `path` holds two items, because both calls changed the same list.
+
+So for data that every call must share, such as the current path, a memo array or the list of results, pass the same object down as a parameter (or keep it in a `static` field). Undo any change to it before you try the next choice.
 
 ## In real systems
 

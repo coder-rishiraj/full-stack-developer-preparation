@@ -1,6 +1,6 @@
 {
   "chunks": {
-    "lessons-a1": "e8eaa79e12f53565",
+    "lessons-a1": "6716a129e72343fb",
     "lessons-a10": "a42e512841127a2f",
     "lessons-a11": "f9a6672ddb0c2009",
     "lessons-a12": "a3557716e30ef2e4",
@@ -509,6 +509,12 @@
           "key": "a1-recursion#8",
           "title": "IterativeDfs.java",
           "hash": "29ebfe95",
+          "stdin": false
+        },
+        {
+          "key": "a1-recursion#9",
+          "title": "FrameCopies.java",
+          "hash": "dac6bdae",
           "stdin": false
         }
       ]
