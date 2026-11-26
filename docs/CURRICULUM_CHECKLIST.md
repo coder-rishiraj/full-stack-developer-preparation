@@ -27,7 +27,7 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 - [x] `a1-comparable-comparator` Comparable / Comparator — ✅ lesson (3701 words)
 - [x] `a1-strings-stringbuilder` Strings / StringBuilder — ✅ lesson (3463 words)
 - [x] `a1-custom-classes` Custom Classes — ✅ lesson (3724 words)
-- [x] `a1-recursion` Recursion — ✅ lesson (4309 words)
+- [x] `a1-recursion` Recursion — ✅ lesson (4519 words)
 - [x] `a1-time-complexity` Time/Space Complexity — ✅ lesson (5631 words) · nested 1/1
 - [x] `a1-big-o` Big-O Analysis — ✅ lesson (4213 words)
 - [x] `a1-java-streams-interviews` Java Streams for Interviews — ✅ lesson (3808 words)

@@ -232,7 +232,53 @@ Here is how each row is worked out.
 
 **Naive Fibonacci.** Each call makes two more calls, `f(n − 1)` and `f(n − 2)`. The number of boxes roughly doubles at each level, so there are about `2ⁿ` boxes and time is **O(2ⁿ)**. But the calls run one path at a time. The longest path is `f(n) → f(n − 1) → … → f(1)`, so space is only **O(n)**. Time grows with the number of boxes; space grows only with the height.
 
-**Subsets.** For each item, you make two calls: one that **includes** the item and one that **excludes** it. After `n` items, there are `2ⁿ` bottom boxes, one per subset. Each bottom box copies its subset (up to `n` items) into the answer, so time is **O(n · 2ⁿ)**. The depth is `n` (one level per item), so stack space is **O(n)**, not counting the output.
+**Subsets.** For each item, you make two calls: one that **includes** the item and one that **excludes** it. Here is the tree for the items `a, b, c`. The list in each box is the subset built so far:
+
+```mermaid
+flowchart TD
+    R["[ ]"] -->|"take a"| A["[a]"]
+    R -->|"skip a"| N["[ ]"]
+    A -->|"take b"| AB["[a, b]"]
+    A -->|"skip b"| A2["[a]"]
+    N -->|"take b"| B["[b]"]
+    N -->|"skip b"| N2["[ ]"]
+    AB -->|"take c"| ABC["[a, b, c]"]
+    AB -->|"skip c"| AB2["[a, b]"]
+    A2 -->|"take c"| AC["[a, c]"]
+    A2 -->|"skip c"| A3["[a]"]
+    B -->|"take c"| BC["[b, c]"]
+    B -->|"skip c"| B2["[b]"]
+    N2 -->|"take c"| C["[c]"]
+    N2 -->|"skip c"| E["[ ]"]
+```
+
+The tree has one level per item, so after 3 items there are `2 × 2 × 2 = 8` bottom boxes. Each one is a different subset. With `n` items there are `2ⁿ` bottom boxes.
+
+**Why the bottom boxes must copy.** All the calls share **one** list, `cur`. Going down, a call adds an item. Coming back up, it removes it again so the next branch starts clean. That one list keeps changing the whole time:
+
+```java
+void build(int i, List<Integer> cur, List<List<Integer>> answer) {
+    if (i == items.length) {
+        answer.add(new ArrayList<>(cur));   // bottom box: copy cur
+        return;
+    }
+    cur.add(items[i]);                       // take item i
+    build(i + 1, cur, answer);
+    cur.remove(cur.size() - 1);              // undo before the other branch
+    build(i + 1, cur, answer);               // skip item i
+}
+```
+
+If a bottom box did `answer.add(cur)` without copying, all 8 entries in `answer` would point to the **same** list. When the recursion finished, that list would be empty, so you would get `[[], [], [], [], [], [], [], []]`. So each bottom box takes a snapshot with `new ArrayList<>(cur)`.
+
+**Why the copy decides the time.** Making a copy means touching every item in `cur`, and `cur` holds up to `n` items. So each bottom box does up to O(n) work. All the other boxes only add or remove one item, which is O(1).
+
+| Boxes | How many | Work in each | Total |
+|---|---|---|---|
+| Bottom boxes (copy) | 2ⁿ | up to n | O(n · 2ⁿ) |
+| Other boxes (add/remove) | about 2ⁿ | 1 | O(2ⁿ) |
+
+The copies cost the most, so time is **O(n · 2ⁿ)**. The tree is `n` levels deep (one per item), so stack space is **O(n)**, not counting the answer list itself.
 
 The naive Fibonacci row is worth a closer look, because it shows the one way recursion goes badly wrong.
 

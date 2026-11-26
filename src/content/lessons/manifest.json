@@ -52,7 +52,7 @@
   "summary": "Recursion solves a problem by solving smaller copies of the same problem until one is small enough to answer directly. You will learn how to design a recursive method, what the call stack does while it runs, how to analyse its time and space, and how the same idea grows into tree traversal, backtracking and memoized dynamic programming.",
   "difficulty": "beginner",
   "minutes": 55,
-  "words": 4309,
+  "words": 4519,
   "concepts": []
  },
  "a1-strings-stringbuilder": {
