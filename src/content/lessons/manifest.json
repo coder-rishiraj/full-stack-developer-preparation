@@ -3672,6 +3672,22 @@
    "b3-devtools-event-listeners"
   ]
  },
+ "b3-devtools-lighthouse": {
+  "summary": "Lighthouse is an automated auditor built into Chrome DevTools that loads a page under controlled conditions and scores its performance, accessibility, best practices and SEO. You will learn how it measures, how the performance score is calculated, why scores vary between runs, and how to turn a report into fixes.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2534,
+  "concepts": []
+ },
+ "b3-devtools-memory": {
+  "summary": "The Memory panel shows what is living in a page's JavaScript heap and why it is still alive. You will learn the panel's profiling types, how to read a heap snapshot's sizes and retainer paths, and a repeatable method for finding memory leaks such as detached DOM nodes and forgotten listeners.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 2546,
+  "concepts": [
+   "b3-devtools-heap-snapshot"
+  ]
+ },
  "b3-devtools-network": {
   "summary": "The Network panel records every request a page makes, with headers, bodies, timing and the code that caused it. You will learn to read the request table and waterfall, throttle the connection to test realistic conditions, and trace a request back through its initiator chain.",
   "difficulty": "intermediate",
@@ -3698,6 +3714,16 @@
   "concepts": [
    "b3-devtools-record-profile",
    "b3-devtools-performance-insights"
+  ]
+ },
+ "b3-devtools-sources": {
+  "summary": "The Sources panel is where you stop running JavaScript, look at its state and walk through it one line at a time. You will learn the panel's layout, every kind of breakpoint and when to use each, how stepping and scopes work, and how source maps let you debug the code you wrote instead of the code the browser runs.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4249,
+  "concepts": [
+   "b3-devtools-breakpoints",
+   "b3-devtools-source-maps"
   ]
  },
  "b3-display-none-visibility": {
@@ -4233,6 +4259,146 @@
    "b3-io-lazy-loading",
    "b3-io-infinite-scroll"
   ]
+ },
+ "b3-interview-browser-architecture": {
+  "summary": "A modern browser is not one program but a group of cooperating processes — browser, renderers, GPU, network and more — each with its own threads. You will learn what each process does, why the split exists (stability, security, performance), how site isolation decides which pages share a process, and how this explains everyday frontend behaviour.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 2940,
+  "concepts": []
+ },
+ "b3-interview-cookies-vs-storage": {
+  "summary": "Cookies, localStorage and sessionStorage all keep small amounts of data in the browser, but they differ in who can read them, how long they live, whether they travel to the server, and how they fail under attack. You will learn to compare them precisely and choose the right one — especially for authentication tokens.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2172,
+  "concepts": []
+ },
+ "b3-interview-core-web-vitals": {
+  "summary": "Core Web Vitals turn \"the page feels slow\" into three numbers — LCP for loading, INP for responsiveness and CLS for visual stability. You will learn what each one measures inside the browser, how to find which part of the pipeline is hurting it, and how to answer the classic interview prompt \"this page has bad vitals, fix it\".",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2794,
+  "concepts": []
+ },
+ "b3-interview-cors": {
+  "summary": "Cross-Origin Resource Sharing (CORS) is how a server tells the browser that a page from another origin may read its responses. You will follow a cross-origin request end to end — simple requests, preflights, credentials and errors — and learn to explain what CORS protects, what it does not, and how to fix it correctly.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 1998,
+  "concepts": []
+ },
+ "b3-interview-csp-design": {
+  "summary": "A Content Security Policy (CSP) tells the browser which scripts, styles, connections and frames a page may use, so an injected script cannot run. You will design a real policy for a single-page application step by step, choose between nonces, hashes and allowlists, and roll it out without breaking production.",
+  "difficulty": "advanced",
+  "minutes": 45,
+  "words": 2716,
+  "concepts": []
+ },
+ "b3-interview-debounce-raf": {
+  "summary": "Debounce, throttle, setTimeout and requestAnimationFrame all \"run something later\", but they answer different questions — wait until the user stops, run at most this often, run after a delay, or run right before the next frame. You will learn how each is scheduled by the browser and how to pick the right one for search boxes, scroll handlers and animations.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 1952,
+  "concepts": []
+ },
+ "b3-interview-event-loop": {
+  "summary": "The browser event loop decides when your JavaScript runs and when the page gets a chance to render. You will learn how tasks, microtasks, requestAnimationFrame and the rendering step fit into one loop iteration, predict the output of ordering puzzles, and explain why a busy main thread freezes the page.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2010,
+  "concepts": []
+ },
+ "b3-interview-fetch-abort": {
+  "summary": "When several requests are in flight, their responses can arrive in any order, and the UI can end up showing an answer to a question the user no longer asked. You will learn how AbortController cancels fetches, how to prevent out-of-order responses from overwriting newer state, and how to combine timeouts and cancellation cleanly.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 1779,
+  "concepts": []
+ },
+ "b3-interview-http-caching": {
+  "summary": "HTTP caching decides whether a browser or CDN may reuse a response without asking the server, and getting it wrong means either slow pages or users stuck on old code. You will learn how freshness and revalidation work and how to design a caching strategy for HTML, hashed assets, APIs and private data.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2323,
+  "concepts": []
+ },
+ "b3-interview-layout-thrashing": {
+  "summary": "Layout thrashing happens when JavaScript alternates between changing the page and reading its geometry, forcing the browser to recalculate layout again and again inside one task. You will learn why the browser has to do this, how to spot it in the Performance panel, and the patterns — batching, rAF, transforms, observers — that remove it.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 1781,
+  "concepts": []
+ },
+ "b3-interview-observers": {
+  "summary": "The browser offers four main observer APIs — Intersection, Resize, Mutation and Performance — that replace polling and scroll or resize handlers with efficient, batched callbacks. You will learn what each one watches, when its callback runs, and how to pick the right one for lazy loading, responsive components, DOM change tracking and performance monitoring.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 2034,
+  "concepts": []
+ },
+ "b3-interview-postmessage-security": {
+  "summary": "postMessage is the browser's sanctioned way for windows and iframes from different origins to talk, and it is also a common source of cross-site vulnerabilities. You will learn the two checks every message needs — who may receive it and who sent it — plus how to validate data, use private channels and design a safe parent–iframe protocol.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 1698,
+  "concepts": []
+ },
+ "b3-interview-reflow-repaint": {
+  "summary": "After the first paint, every change to the page makes the browser redo part of its rendering pipeline. You will learn which changes cost a reflow (layout), which only a repaint, and which can skip both and run on the compositor — and how to avoid forcing layout from JavaScript.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 1826,
+  "concepts": []
+ },
+ "b3-interview-rendering-path": {
+  "summary": "The critical rendering path is the chain of work a browser must finish before it can show the first pixels of a page — HTML to DOM, CSS to CSSOM, render tree, layout, paint and composite. You will learn to explain each step, say exactly what blocks it, and answer the interview question with a structured, accurate story.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2858,
+  "concepts": []
+ },
+ "b3-interview-same-origin": {
+  "summary": "The same-origin policy is the browser's basic security boundary — it lets pages embed content from anywhere but stops them reading or scripting content from other origins. You will learn to decide whether two URLs share an origin, predict what a page can and cannot do across origins in common scenarios, and explain the safe ways to cross that boundary.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 1926,
+  "concepts": []
+ },
+ "b3-interview-script-loading": {
+  "summary": "How a script tag is written decides whether it stops the HTML parser, when it downloads, when it runs and in what order. You will learn exactly what plain, async, defer and module scripts do, how they interact with DOMContentLoaded and stylesheets, and how to choose a loading strategy for a real page.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 1862,
+  "concepts": []
+ },
+ "b3-interview-spa-navigation": {
+  "summary": "A single-page app replaces the browser's own navigation with JavaScript, which means it must re-create everything the browser used to do for free — URLs, history, scroll, focus, cancellation. The back/forward cache is the opposite trick, where the browser keeps a whole page alive in memory. You will learn how both work and how to make them cooperate.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2201,
+  "concepts": []
+ },
+ "b3-interview-web-workers": {
+  "summary": "Web Workers and Service Workers both run JavaScript off the page's main thread, but they solve different problems — one keeps heavy computation from freezing the UI, the other sits between your app and the network. You will learn what each can and cannot do, how data moves between threads, and how to choose in an interview design question.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2220,
+  "concepts": []
+ },
+ "b3-interview-websockets-sse": {
+  "summary": "Real-time features such as chat, live dashboards and notifications need the server to send data without waiting for the user to ask. You will learn how short polling, long polling, Server-Sent Events and WebSockets work on the wire, what each costs, and how to choose and harden one for a production feature.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2379,
+  "concepts": []
+ },
+ "b3-interview-xss-csrf": {
+  "summary": "Cross-site scripting (XSS) and cross-site request forgery (CSRF) are the two browser attacks interviewers ask about most, and they are constantly confused. You will learn exactly what each attacker can and cannot do, why the defences differ, and how to design layered prevention for a real application.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 3159,
+  "concepts": []
  },
  "b3-javascript-engine-browser": {
   "summary": "A browser does not \"run JavaScript\" by itself — it embeds a JavaScript engine such as V8, SpiderMonkey or JavaScriptCore inside each renderer process and connects it to the DOM, the event loop and the network. You will learn where the engine lives, what it owns and what the browser owns, how code goes from source text to optimised machine code, and why all of this shares one main thread with rendering.",
@@ -4996,6 +5162,288 @@
    "b3-xss-prevention"
   ]
  },
+ "b4-actions": {
+  "summary": "Actions are React 19's model for mutations — functions run inside a transition that may be async, with pending state, results, optimistic updates and errors handled by React. You will learn how async transitions work and how useActionState, useOptimistic, use and useFormStatus build on them.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 4052,
+  "concepts": [
+   "b4-async-actions",
+   "b4-use-action-state",
+   "b4-use-optimistic",
+   "b4-use-hook",
+   "b4-use-form-status"
+  ]
+ },
+ "b4-async-error-handling": {
+  "summary": "Errors from event handlers, timers and network requests happen outside React's rendering, so error boundaries never see them. You will learn how to catch them correctly, turn them into UI state, route them to a boundary when that is the better experience, and how Suspense, use() and transitions change the picture in React 19.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2641,
+  "concepts": [
+   "b4-suspense-errors"
+  ]
+ },
+ "b4-async-testing": {
+  "summary": "Most real components wait for something — a network response, a timer, a lazy chunk. You will learn how React Testing Library waits for asynchronous UI with findBy and waitFor, how to test loading, error and empty states, and how to fake the network either by stubbing fetch or by intercepting requests with Mock Service Worker.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 3117,
+  "concepts": [
+   "b4-wait-for",
+   "b4-test-loading-errors",
+   "b4-mocking-api",
+   "b4-msw"
+  ]
+ },
+ "b4-async-ui-states": {
+  "summary": "Every screen that waits on the network passes through states — nothing yet, loading, loaded, empty, failed, refreshing — and good UI designs each one deliberately. You will learn to model these states explicitly, design loading and error UI that users trust, understand how streaming sends a page in pieces, and build a mental model of how React renders while data is still arriving.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3380,
+  "concepts": [
+   "b4-loading-states",
+   "b4-error-states",
+   "b4-streaming-concepts",
+   "b4-async-rendering-model"
+  ]
+ },
+ "b4-bundle-optimization": {
+  "summary": "Every kilobyte of JavaScript must be downloaded, parsed, compiled and executed before a React app becomes interactive. You will learn how bundlers shrink that cost with tree shaking, minification, compression, chunking and caching, how to measure a bundle before cutting it, and how images and other resources fit into the same budget.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2535,
+  "concepts": [
+   "b4-resource-optimization"
+  ]
+ },
+ "b4-class-lifecycle": {
+  "summary": "Class components react to being mounted, updated and removed through lifecycle methods that React calls at fixed moments. You will learn what each method is for, the exact order React calls them in, how to skip renders with shouldComponentUpdate and PureComponent, and how error boundaries catch crashes — the knowledge needed to maintain and migrate legacy React code.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4118,
+  "concepts": [
+   "b4-component-did-mount",
+   "b4-component-did-update",
+   "b4-component-will-unmount",
+   "b4-should-component-update",
+   "b4-pure-component",
+   "b4-error-lifecycle"
+  ]
+ },
+ "b4-code-splitting": {
+  "summary": "Code splitting breaks one large JavaScript bundle into chunks that load when needed, so the first page downloads and runs only the code it uses. You will learn how dynamic `import()` creates chunks, how `React.lazy` and `Suspense` load components on demand, and how bundlers decide what goes in each chunk.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 2995,
+  "concepts": [
+   "b4-dynamic-imports",
+   "b4-lazy-loading",
+   "b4-bundle-splitting"
+  ]
+ },
+ "b4-component-boundaries": {
+  "summary": "A component boundary is a deliberate line that decides what a piece of UI owns — its state, its effects, its data and its failures — and what it is allowed to know about. You will learn how to draw those lines in a growing React codebase so that changes stay local, re-renders stay small and code stays easy to move and test.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 5026,
+  "concepts": [
+   "b4-feature-organization",
+   "b4-container-ui-separation",
+   "b4-custom-hook-architecture",
+   "b4-state-ownership",
+   "b4-dependency-direction"
+  ]
+ },
+ "b4-component-communication": {
+  "summary": "Components constantly need to pass information to each other — a page tells a list what to show, a button tells its form it was clicked, a filter tells a sibling table to narrow its rows. You will learn the three directions of communication in React, the mechanism each one uses, and how to design component interfaces so the data flow stays easy to follow.",
+  "difficulty": "beginner",
+  "minutes": 45,
+  "words": 2648,
+  "concepts": [
+   "b4-parent-child-data",
+   "b4-child-parent-callbacks",
+   "b4-sibling-communication"
+  ]
+ },
+ "b4-component-model": {
+  "summary": "React's component model says a user interface is a function of data. You will learn what React is and what problem it solves, why describing the UI declaratively beats editing the DOM by hand, how an app is split into components, and why data flows in only one direction.",
+  "difficulty": "beginner",
+  "minutes": 45,
+  "words": 3180,
+  "concepts": [
+   "b4-what-is-react",
+   "b4-declarative-vs-imperative",
+   "b4-component-architecture",
+   "b4-one-way-data-flow"
+  ]
+ },
+ "b4-component-patterns": {
+  "summary": "Reusable components are shaped by a small set of patterns, each answering a different question about who owns state, where data comes from and how callers customise output. You will learn the controlled component pattern, the provider pattern, the container/presentational split, composition over inheritance, and the principles that make a component API pleasant to reuse.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4160,
+  "concepts": [
+   "b4-controlled-component-pattern",
+   "b4-provider-pattern",
+   "b4-container-presentational",
+   "b4-composition-over-inheritance",
+   "b4-reusable-api-design"
+  ]
+ },
+ "b4-component-types": {
+  "summary": "React components come in two forms - plain functions, which are the modern standard, and ES classes, which you will still meet in older code and in error boundaries. You will learn how each kind receives props, holds state and handles lifecycle, how they map to each other, and how to choose and convert between them.",
+  "difficulty": "beginner",
+  "minutes": 40,
+  "words": 2670,
+  "concepts": [
+   "b4-function-components",
+   "b4-class-components-foundations",
+   "b4-function-vs-class"
+  ]
+ },
+ "b4-composition": {
+  "summary": "Composition is how React reuses UI - by putting components inside other components rather than extending them. You will learn the `children` prop, named slots, passing components and render functions as props, how composition reduces prop drilling, and how it compares with inheritance, higher-order components and custom hooks.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2300,
+  "concepts": [
+   "b4-children-prop",
+   "b4-components-as-props"
+  ]
+ },
+ "b4-compound-components": {
+  "summary": "Compound components are a set of components that work together as one widget, such as `Tabs`, `Tabs.List`, `Tabs.Tab` and `Tabs.Panel`, sharing state through context so the caller controls structure and layout. You will learn why this API beats a single component with many props, how to build one with context, and how to make it accessible, controllable and safe to misuse.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2411,
+  "concepts": []
+ },
+ "b4-concurrent-rendering": {
+  "summary": "Concurrent rendering lets React prepare a new version of the UI in the background, pause it, and throw it away if something more urgent happens. You will learn what \"concurrent\" really means in React 18 and 19, how interruptible rendering and update priorities work, and how to decide which of your updates are urgent.",
+  "difficulty": "advanced",
+  "minutes": 45,
+  "words": 3776,
+  "concepts": [
+   "b4-interruptible-rendering",
+   "b4-update-priorities",
+   "b4-urgent-vs-nonurgent"
+  ]
+ },
+ "b4-concurrent-suspense": {
+  "summary": "Suspense decides what to show while part of the tree is waiting; concurrent rendering decides whether waiting is allowed to replace what the user already sees. You will learn how transitions and deferred values stop Suspense from hiding revealed content, how React reveals nested boundaries, and how to design loading sequences that feel intentional.",
+  "difficulty": "advanced",
+  "minutes": 40,
+  "words": 2185,
+  "concepts": []
+ },
+ "b4-context-api": {
+  "summary": "Context lets a component make a value available to every component below it without passing props through each layer. You will learn how to create a context, provide a value, read it, how React finds the nearest provider, and when context is the right tool compared with props or a state-management library.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 3195,
+  "concepts": [
+   "b4-create-context",
+   "b4-context-provider",
+   "b4-consuming-context",
+   "b4-context-vs-props",
+   "b4-context-vs-state-management"
+  ]
+ },
+ "b4-context-performance": {
+  "summary": "Every component that reads a context re-renders when the provider's value changes, so how you shape and provide that value decides how much of your app re-renders. You will learn exactly what triggers context re-renders, and how splitting contexts, memoizing values and the children pattern keep updates targeted.",
+  "difficulty": "advanced",
+  "minutes": 40,
+  "words": 2959,
+  "concepts": [
+   "b4-context-rerenders",
+   "b4-memo-context-values",
+   "b4-splitting-contexts",
+   "b4-context-pitfalls"
+  ]
+ },
+ "b4-controlled": {
+  "summary": "A form field can keep its value in React state (controlled) or let the browser's DOM keep it (uncontrolled). You will learn how each pattern works, why React warns when you mix them, and how to choose the right one for a real form.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 3137,
+  "concepts": [
+   "b4-uncontrolled"
+  ]
+ },
+ "b4-csr": {
+  "summary": "Client-side rendering sends the browser an almost empty HTML page and lets JavaScript build the whole interface. You will learn exactly what happens between the first request and the first useful pixel, why that makes CSR great for app-like products and weak for content pages, and how to make a CSR app load fast.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2580,
+  "concepts": []
+ },
+ "b4-custom-hooks": {
+  "summary": "A custom hook is a function whose name starts with `use` and that calls other hooks, letting several components share the same stateful logic without sharing state. You will learn how to extract one, why each caller gets its own state, how to design a hook's inputs and return value, and how to build larger hooks out of smaller ones.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4894,
+  "concepts": [
+   "b4-designing-custom-hooks",
+   "b4-hook-composition"
+  ]
+ },
+ "b4-data-fetching": {
+  "summary": "React has no built-in \"load this data\" primitive, so every app chooses a pattern for fetching remote data. You will learn the classic effect-based pattern, the bugs it invites (races, missing cancellation, tangled loading flags), how to fix each one, and why most production apps move to a dedicated server-state layer.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3903,
+  "concepts": [
+   "b4-fetching-in-effects",
+   "b4-effect-fetching-pitfalls",
+   "b4-data-loading-error-states",
+   "b4-request-cancellation",
+   "b4-request-race-conditions"
+  ]
+ },
+ "b4-derived-state": {
+  "summary": "Much of what a component shows can be calculated from data it already has — a filtered list, a total, a \"can submit\" flag. You will learn to compute those values during render instead of storing them, how to spot state that is redundant or contradictory, and how to restructure it so the UI cannot get out of sync.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2553,
+  "concepts": [
+   "b4-computed-state",
+   "b4-avoid-redundant-state"
+  ]
+ },
+ "b4-e2e-testing": {
+  "summary": "End-to-end tests drive your real application in a real browser the way a user would. You will learn how Playwright and Cypress work, how to write stable E2E tests with user-facing locators and automatic waiting, how to control data and the network, and how to keep a small E2E suite fast and trustworthy in CI.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2349,
+  "concepts": []
+ },
+ "b4-error-boundaries": {
+  "summary": "An error boundary is a component that catches errors thrown while React renders its children and shows a fallback instead of blanking the whole page. You will learn exactly which errors it catches and which it cannot see, how to design fallbacks and recovery, and how to report errors to a monitoring service.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 4388,
+  "concepts": [
+   "b4-error-boundary-catches",
+   "b4-error-boundary-misses",
+   "b4-error-fallback-ui",
+   "b4-error-recovery",
+   "b4-error-reporting"
+  ]
+ },
+ "b4-event-propagation": {
+  "summary": "A single click can trigger handlers on the clicked element and on every ancestor around it. You will learn how React events travel down in the capture phase and up in the bubble phase, how to stop that travel or cancel the browser's default action, and why events from a portal reach React ancestors that are nowhere near them in the DOM.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 2752,
+  "concepts": [
+   "b4-event-bubbling",
+   "b4-event-capturing",
+   "b4-prevent-default",
+   "b4-stop-propagation",
+   "b4-portal-events"
+  ]
+ },
  "b4-fiber": {
   "summary": "React Fiber is the engine inside React that does rendering work. It turns your component tree into a linked tree of \"fiber\" objects that React can walk one unit at a time, pause, resume or throw away. You will learn what a fiber holds, how the current and work-in-progress trees cooperate, and how the work loop turns a render into DOM changes while keeping the page responsive.",
   "difficulty": "advanced",
@@ -5004,6 +5452,130 @@
   "concepts": [
    "b4-fiber-tree",
    "b4-fiber-work-loop"
+  ]
+ },
+ "b4-form-actions": {
+  "summary": "React DOM 19 lets you pass a function to a form's action prop or a button's formAction prop, so React handles submission, pending state and reset for you. You will learn how function-based form actions work, how they differ from onSubmit, how one form can have several actions, and how to layer optimistic UI on top.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2743,
+  "concepts": [
+   "b4-form-action-prop",
+   "b4-formaction-prop",
+   "b4-optimistic-ui"
+  ]
+ },
+ "b4-form-controls": {
+  "summary": "Each kind of form control — text input, textarea, select, checkbox, radio button — exposes its value through a slightly different prop and event property in React. You will learn the exact contract for each one, the traps that come from HTML's own quirks, and one handler pattern that manages many fields at once.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3205,
+  "concepts": [
+   "b4-text-inputs",
+   "b4-textareas",
+   "b4-selects",
+   "b4-checkboxes",
+   "b4-radio-buttons",
+   "b4-multiple-inputs"
+  ]
+ },
+ "b4-form-state-architecture": {
+  "summary": "Beyond a handful of fields, a form needs more state than its values — touched fields, errors, dirtiness, submission status — and where that state lives decides how fast and how maintainable the form is. You will learn the parts of form state, how to structure them with a reducer, how to keep large forms fast, and what form libraries such as React Hook Form actually do for you.",
+  "difficulty": "advanced",
+  "minutes": 50,
+  "words": 2445,
+  "concepts": [
+   "b4-form-libraries"
+  ]
+ },
+ "b4-form-submission": {
+  "summary": "Submitting a form is a small state machine — check the input, send it, wait, then show success or a useful error — and most form bugs come from skipping a state. You will learn how React handles the submit event and React 19 form actions, how to validate at the right moments, and how to model pending, error and success states so users always know what is happening.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 3136,
+  "concepts": [
+   "b4-form-validation",
+   "b4-form-async-states"
+  ]
+ },
+ "b4-forms": {
+  "summary": "A form is where a user hands data to your application, and in React you must decide who holds each field's value while the user types — React state or the browser's DOM. You will learn how both approaches work, what React 19 adds to the native form element, and how to pick the right model for a real form.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 3052,
+  "concepts": [
+   "b4-controlled-forms",
+   "b4-uncontrolled-forms"
+  ]
+ },
+ "b4-fragments": {
+  "summary": "A Fragment lets a component return several elements without wrapping them in an extra DOM node. You will learn why the one-root rule exists, when a wrapper `div` breaks HTML or CSS, the difference between the `<>` shorthand and `<Fragment>`, and how keyed Fragments render several elements per list item.",
+  "difficulty": "beginner",
+  "minutes": 25,
+  "words": 1583,
+  "concepts": [
+   "b4-react-fragment"
+  ]
+ },
+ "b4-headless-components": {
+  "summary": "A headless component provides a widget's behaviour, state and accessibility but none of its markup or styling, so each product can make it look however it wants. You will learn the forms headless APIs take (hooks with prop getters, unstyled compound components, render functions), how to build one, and how to judge when the extra wiring is worth it.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2301,
+  "concepts": []
+ },
+ "b4-higher-order-components": {
+  "summary": "A higher-order component is a function that takes a component and returns a new component with extra behaviour. You will learn how to write one correctly, the conventions that keep it safe (passing props through, display names, refs, statics), why HOCs fell out of favour after hooks, and where you still meet them.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 2363,
+  "concepts": []
+ },
+ "b4-hooks-model": {
+  "summary": "Hooks are functions such as `useState` and `useEffect` that let a function component keep memory and connect to the outside world. You will learn why React added them, the two rules every hook call must follow, and the reason behind those rules — React identifies each hook by the order in which it is called.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 3324,
+  "concepts": [
+   "b4-why-hooks",
+   "b4-rules-of-hooks",
+   "b4-hook-call-order"
+  ]
+ },
+ "b4-hydration": {
+  "summary": "Hydration is how React takes over HTML that was rendered on the server or at build time, attaching event handlers without rebuilding the page. You will learn how it works, why server and client output must match, how streaming sends HTML in pieces, and how React hydrates parts of a page independently so users can interact sooner.",
+  "difficulty": "advanced",
+  "minutes": 55,
+  "words": 3468,
+  "concepts": [
+   "b4-hydration-mismatches",
+   "b4-streaming-ssr",
+   "b4-selective-hydration"
+  ]
+ },
+ "b4-imperative-apis": {
+  "summary": "Some UI work cannot be described as state — moving focus, reading an element's size, starting a video — and React lets components expose small imperative APIs for it. You will learn when such an API is the right design, how to measure DOM nodes without layout flicker, and how to manage focus so keyboard and screen-reader users are never lost.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 3147,
+  "concepts": [
+   "b4-appropriate-imperative-apis",
+   "b4-measuring-dom",
+   "b4-focus-management"
+  ]
+ },
+ "b4-jsx": {
+  "summary": "JSX is the HTML-like syntax React components are written in, and it is only a shorter way to write function calls that create elements. You will learn how to embed JavaScript expressions, how attributes and children work, every important difference from HTML, and exactly what the compiler turns JSX into with the automatic runtime and with `createElement`.",
+  "difficulty": "beginner",
+  "minutes": 55,
+  "words": 3337,
+  "concepts": [
+   "b4-jsx-expressions",
+   "b4-jsx-attributes",
+   "b4-jsx-children",
+   "b4-jsx-vs-html",
+   "b4-jsx-transformation",
+   "b4-create-element"
   ]
  },
  "b4-keys": {
@@ -5017,6 +5589,315 @@
    "b4-component-identity"
   ]
  },
+ "b4-large-react-apps": {
+  "summary": "A large React application is one where many people, many features and many years of change meet real users on real devices. You will learn the practices that keep such an app fast, observable and changeable — performance budgets, error monitoring, analytics and disciplined refactoring — and how they fit together into a feedback loop.",
+  "difficulty": "advanced",
+  "minutes": 65,
+  "words": 4702,
+  "concepts": [
+   "b4-performance-budgets",
+   "b4-react-observability",
+   "b4-analytics-integration",
+   "b4-react-maintainability"
+  ]
+ },
+ "b4-legacy-apis": {
+  "summary": "Old React codebases use APIs that have since been deprecated or removed — legacy context, componentWillMount and friends, string refs, ReactDOM.render. You will learn to recognise each one, understand why React moved away from it, know its status in React 19, and replace it safely during maintenance or an upgrade.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2526,
+  "concepts": [
+   "b4-legacy-context",
+   "b4-deprecated-lifecycles"
+  ]
+ },
+ "b4-legacy-classes": {
+  "summary": "Class components were how React apps held state for most of its history, and millions of lines of them are still in production. You will learn to read one confidently — `this.props`, `this.state`, `setState` and the constructor — and to predict what it does, so you can maintain, debug and migrate legacy code.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 3340,
+  "concepts": [
+   "b4-this-props",
+   "b4-this-state",
+   "b4-class-constructor"
+  ]
+ },
+ "b4-memoization-perf": {
+  "summary": "Memoization lets React reuse work — skipping a component's render, a calculation, or a new function — when the inputs have not changed. You will learn how `React.memo`, `useMemo` and `useCallback` decide \"unchanged\" through shallow comparison and referential equality, and how to tell the cases where they speed an app up from the ones where they only add cost.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 3832,
+  "concepts": [
+   "b4-react-memo",
+   "b4-shallow-comparison",
+   "b4-referential-equality",
+   "b4-when-memoization-helps",
+   "b4-when-not-memoize"
+  ]
+ },
+ "b4-modern-react-rules": {
+  "summary": "Modern React relies on a small set of rules — components and hooks are pure, React calls them, and hooks follow the Rules of Hooks — and React 19 removed the legacy APIs that worked against those rules. You will learn each rule, why concurrent rendering and the compiler depend on it, how to detect violations, and how to migrate every removed legacy API to its modern replacement.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3183,
+  "concepts": [
+   "b4-legacy-modern-replacements"
+  ]
+ },
+ "b4-modern-rendering": {
+  "summary": "Since React 18, rendering is no longer one uninterruptible pass. React batches updates automatically, ranks them by urgency, can pause and abandon low-priority renders, and coordinates loading with Suspense and streaming server rendering. You will learn how this model works, which APIs opt into it, and what it requires from your components.",
+  "difficulty": "advanced",
+  "minutes": 55,
+  "words": 2717,
+  "concepts": []
+ },
+ "b4-network-waterfalls": {
+  "summary": "A network waterfall is a chain of requests where each one cannot start until the previous one finishes, so their latencies add up. You will learn to spot waterfalls in a React app, tell real dependencies from accidental ones, and restructure fetching so independent work runs in parallel.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 3027,
+  "concepts": [
+   "b4-avoid-request-waterfalls"
+  ]
+ },
+ "b4-nextjs": {
+  "summary": "Next.js is a React framework that adds a server, file-based routing, data fetching, caching and deployment on top of React. You will learn how the App Router turns folders into routes, where code runs, how data is fetched, cached and changed, and how the pieces fit into a production architecture.",
+  "difficulty": "intermediate",
+  "minutes": 75,
+  "words": 7938,
+  "concepts": [
+   "b4-why-react-frameworks",
+   "b4-next-app-router",
+   "b4-next-layouts-pages",
+   "b4-next-routing",
+   "b4-next-loading-errors",
+   "b4-next-data-fetching",
+   "b4-next-cache-revalidation",
+   "b4-next-server-actions",
+   "b4-next-rendering-strategies",
+   "b4-next-middleware",
+   "b4-next-auth",
+   "b4-next-deployment"
+  ]
+ },
+ "b4-performance-measurement": {
+  "summary": "Performance work starts with measurement, because intuition about what is slow is usually wrong. You will learn the difference between lab and field data, which metrics describe loading and responsiveness, how to measure React rendering with the Profiler, and how to turn raw samples into percentiles you can act on.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 1850,
+  "concepts": []
+ },
+ "b4-performance-model": {
+  "summary": "A working mental model of where time goes in a React app — renders, commits and browser work — so you can explain exactly why a component re-rendered and decide, with evidence, whether that render was a problem worth fixing.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 3406,
+  "concepts": [
+   "b4-why-rerenders",
+   "b4-unnecessary-renders"
+  ]
+ },
+ "b4-portals": {
+  "summary": "A portal lets a React component render part of its output into a different DOM node, such as a modal mounted on `document.body`, while staying in the same place in the React tree. You will learn why modals and tooltips need this, how `createPortal` works, and why context, state and events still follow the React tree rather than the DOM.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 3908,
+  "concepts": [
+   "b4-portal-event-propagation"
+  ]
+ },
+ "b4-production-ui-architecture": {
+  "summary": "Production UI architecture is the set of cross-cutting systems every real React app needs beyond its components — a data layer, a consistent way to handle errors and loading, authentication, feature flags, configuration and a design system. You will learn what each system is for, how to build a simple version, and the decisions that keep it maintainable as the app grows.",
+  "difficulty": "advanced",
+  "minutes": 75,
+  "words": 5422,
+  "concepts": [
+   "b4-api-data-layer",
+   "b4-error-architecture",
+   "b4-loading-architecture",
+   "b4-auth-integration",
+   "b4-feature-flags",
+   "b4-environment-config",
+   "b4-design-system-integration"
+  ]
+ },
+ "b4-profiler": {
+  "summary": "The React Profiler measures how long each component takes to render and why it rendered, both in DevTools and in code through the `<Profiler>` component. You will learn to read its charts, use its timing values correctly, and follow a measure-fix-remeasure workflow that finds the real bottleneck.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2591,
+  "concepts": [
+   "b4-profiling-render-performance"
+  ]
+ },
+ "b4-props": {
+  "summary": "Props are the inputs a parent component passes to a child, the same way arguments are passed to a function. You will learn how props travel down the tree, how to read them cleanly with destructuring and defaults, why a child must never change them, and what really causes a child to re-render.",
+  "difficulty": "beginner",
+  "minutes": 45,
+  "words": 3577,
+  "concepts": [
+   "b4-props-destructuring",
+   "b4-prop-default-values",
+   "b4-props-immutability"
+  ]
+ },
+ "b4-protected-routes": {
+  "summary": "Protected routes stop users from reaching screens they are not allowed to see — redirecting visitors who are not logged in, and blocking signed-in users who lack a role. You will learn the guard-route pattern in React Router, how to handle the loading state and the return-after-login flow, how to check roles and permissions, and why client-side guards are a user-experience feature, not a security boundary.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2591,
+  "concepts": [
+   "b4-auth-routing"
+  ]
+ },
+ "b4-pure-rendering": {
+  "summary": "React assumes your components are pure functions of their props, state and context, so it can call them whenever, as often, and in whatever order it likes. You will learn exactly what \"pure\" means for a component, why React depends on it, and how to move side effects out of render into event handlers and effects.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2787,
+  "concepts": [
+   "b4-render-side-effects"
+  ]
+ },
+ "b4-query-libraries": {
+  "summary": "Server-state libraries package the caching, deduplication, revalidation and mutation patterns of a server cache into hooks. You will learn the core concepts of TanStack Query and SWR, how their APIs map onto those patterns, and how to choose a fetching architecture for a given app.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2674,
+  "concepts": [
+   "b4-tanstack-query",
+   "b4-swr",
+   "b4-fetching-architecture"
+  ]
+ },
+ "b4-react-19-platform": {
+  "summary": "React DOM 19 understands the document head — titles, meta tags, stylesheets, scripts and resource hints — so components can declare what they need and React places, orders and de-duplicates it. You will learn how metadata hoisting, stylesheet precedence, async script de-duplication and the preload APIs work, and when a framework's own APIs are still the better choice.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2665,
+  "concepts": [
+   "b4-document-metadata",
+   "b4-resource-handling"
+  ]
+ },
+ "b4-react-19": {
+  "summary": "React 19 is the release that turned async mutations, forms, document metadata and stylesheets into first-class React features, and removed a decade of legacy APIs. You will learn what changed, why each change exists, and how the pieces fit together so you can read and write modern React code with confidence.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2988,
+  "concepts": []
+ },
+ "b4-react-accessibility": {
+  "summary": "React renders ordinary DOM, so an accessible React app is one whose rendered HTML, focus behaviour and announcements work for keyboard and assistive-technology users. You will learn how to choose semantic elements in components, label forms, handle the keyboard, use ARIA correctly, build modals and custom widgets, use useId, announce route changes, and test all of it.",
+  "difficulty": "intermediate",
+  "minutes": 70,
+  "words": 7481,
+  "concepts": [
+   "b4-semantic-components",
+   "b4-accessible-forms",
+   "b4-keyboard-interactions",
+   "b4-aria-react",
+   "b4-accessible-modals",
+   "b4-accessible-widgets",
+   "b4-useid-accessibility",
+   "b4-route-accessibility",
+   "b4-accessibility-testing"
+  ]
+ },
+ "b4-react-antipatterns": {
+  "summary": "React anti-patterns are habits that look reasonable, often work in a demo, and then cause stale screens, lost input, extra renders or crashes as an app grows. You will learn the five most common — mutating state, misusing effects, unstable keys, conditional hooks and excessive global state — why each breaks, and the idiomatic fix.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 4665,
+  "concepts": [
+   "b4-direct-state-mutation",
+   "b4-effect-misuse",
+   "b4-bad-keys",
+   "b4-conditional-hooks",
+   "b4-excessive-global-state"
+  ]
+ },
+ "b4-react-compiler-performance": {
+  "summary": "React Compiler is a build-time tool that adds memoization to components and hooks automatically, so unchanged values and JSX are reused instead of recomputed. You will learn what it caches, how it decides, what it needs from your code, and how to measure whether it helped.",
+  "difficulty": "advanced",
+  "minutes": 40,
+  "words": 2040,
+  "concepts": []
+ },
+ "b4-react-compiler": {
+  "summary": "React Compiler is a build-time tool that rewrites your components and hooks so React reuses values, functions and JSX whose inputs have not changed. You will learn what the compiler is, how it decides what to memoize, how to set it up and adopt it gradually, and what your code must do for it to work.",
+  "difficulty": "advanced",
+  "minutes": 45,
+  "words": 2724,
+  "concepts": [
+   "b4-automatic-memoization"
+  ]
+ },
+ "b4-react-devtools": {
+  "summary": "React DevTools shows your app as React sees it — a tree of components with their props, state, hooks and owners — and lets you edit that state live, highlight renders and record performance. You will learn what each panel shows, how it gets that information, and a practical debugging workflow.",
+  "difficulty": "beginner",
+  "minutes": 30,
+  "words": 2257,
+  "concepts": []
+ },
+ "b4-react-dom": {
+  "summary": "React is split into two packages - `react`, which knows about components, and `react-dom`, which puts them on a web page. You will learn why the split exists, how `createRoot` connects React to the DOM, what a root's lifecycle looks like, and how a typical React project is laid out from `index.html` to `App`.",
+  "difficulty": "beginner",
+  "minutes": 35,
+  "words": 2544,
+  "concepts": [
+   "b4-react-root",
+   "b4-react-app-structure"
+  ]
+ },
+ "b4-react-events": {
+  "summary": "React lets you respond to clicks, typing and other user actions by attaching handler functions to JSX elements. You will learn how to write event handlers correctly, why you pass a function instead of calling one, how handlers read state and props, and how to pass handlers down as props so child components can report what happened to their parents.",
+  "difficulty": "beginner",
+  "minutes": 45,
+  "words": 2557,
+  "concepts": [
+   "b4-event-handlers",
+   "b4-passing-handlers"
+  ]
+ },
+ "b4-react-i18n": {
+  "summary": "Internationalization prepares a React app so it can be adapted to any language and region without code changes. You will learn how translation catalogs are structured, how the active locale is chosen and stored, how the built-in Intl APIs format numbers, dates, currency and plurals, how libraries like react-i18next and react-intl fit on top, and how to support right-to-left layouts and load translations lazily.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 5837,
+  "concepts": [
+   "b4-i18n-vs-l10n",
+   "b4-translation-architecture",
+   "b4-locale-management",
+   "b4-intl-react",
+   "b4-i18n-libraries",
+   "b4-locale-formatting",
+   "b4-pluralization",
+   "b4-rtl-layouts",
+   "b4-lazy-translations"
+  ]
+ },
+ "b4-react-router": {
+  "summary": "React Router is the standard library for mapping URLs to React components in a single-page application. You will learn what client-side routing actually does in the browser, how it differs from traditional server routing, and how React Router turns a URL into a tree of rendered components.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 3350,
+  "concepts": [
+   "b4-spa-routing",
+   "b4-client-vs-server-routing"
+  ]
+ },
+ "b4-react-values": {
+  "summary": "Three words get mixed up constantly in React - node, element and component. You will learn exactly what each one is (anything renderable, a plain description object, and the function that produces descriptions), how they relate during rendering, and why the distinction explains keys, props types and several common bugs.",
+  "difficulty": "beginner",
+  "minutes": 35,
+  "words": 2104,
+  "concepts": [
+   "b4-react-component",
+   "b4-react-element",
+   "b4-react-node"
+  ]
+ },
  "b4-reconciliation": {
   "summary": "Reconciliation is the process React uses to compare the UI your components return now with what they returned last time, and decide which DOM nodes and component instances to keep, update, move, create or destroy. You will learn the rules React follows, the heuristics that make it fast, and how those rules decide whether a component keeps or loses its state.",
   "difficulty": "intermediate",
@@ -5025,6 +5906,63 @@
   "concepts": [
    "b4-diffing"
   ]
+ },
+ "b4-redux-toolkit": {
+  "summary": "Redux Toolkit is the official, modern way to write Redux. You will learn how slices generate actions and reducers, how configureStore sets up a store with safe defaults, how components read and update it with useSelector and useDispatch, how createAsyncThunk and middleware handle async work, and how Redux DevTools lets you inspect every change.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 4652,
+  "concepts": [
+   "b4-redux-slices",
+   "b4-configure-store",
+   "b4-use-selector",
+   "b4-use-dispatch",
+   "b4-create-async-thunk",
+   "b4-redux-middleware",
+   "b4-redux-devtools"
+  ]
+ },
+ "b4-redux": {
+  "summary": "Redux keeps application state in one store that changes only when you dispatch an action through a pure reducer. You will build the whole loop in plain JavaScript — actions, reducers, store, dispatch, subscribe and selectors — so the library's rules and Redux Toolkit's shortcuts make sense.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3826,
+  "concepts": [
+   "b4-redux-architecture",
+   "b4-redux-actions",
+   "b4-redux-reducers",
+   "b4-redux-store",
+   "b4-redux-selectors"
+  ]
+ },
+ "b4-ref-forwarding": {
+  "summary": "Ref forwarding lets a parent get a ref to a DOM node that lives inside a child component, which is how reusable inputs, buttons and dialogs let callers focus or measure them. You will learn why refs do not pass through components by default, how React 19 made `ref` an ordinary prop, how the older forwardRef API works, and how to combine a forwarded ref with the child's own.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 2297,
+  "concepts": [
+   "b4-ref-as-prop",
+   "b4-forwardref"
+  ]
+ },
+ "b4-refs": {
+  "summary": "A ref is a small box React keeps for a component, holding a value that survives re-renders without causing them — most often a DOM node. You will learn exactly when React fills and clears that box, how callback refs give you a hook into attach and detach (including React 19 cleanup functions), and why useRef replaced createRef in function components.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 3569,
+  "concepts": [
+   "b4-ref-lifecycle",
+   "b4-callback-refs",
+   "b4-create-ref",
+   "b4-useref-vs-createref"
+  ]
+ },
+ "b4-render-props": {
+  "summary": "A render prop is a prop whose value is a function that returns UI, letting a component share its state or logic while the caller decides what to render. You will learn how render props and \"children as a function\" work, where they are still the best tool (list item renderers, headless components), and why hooks replaced them for most logic sharing.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 2359,
+  "concepts": []
  },
  "b4-rendering-lifecycle": {
   "summary": "Every screen update in React goes through the same three steps — something triggers an update, React renders (calls your components to work out what the UI should be), and React commits (changes the real DOM), after which effects run. You will learn exactly what happens in each step, what does and does not cause a render, and why render must be pure while commit is where side effects belong.",
@@ -5051,6 +5989,392 @@
    "b4-rendering-null"
   ]
  },
+ "b4-route-architecture": {
+  "summary": "Route architecture is how you organise an app's URLs, layouts, data loading, errors and access rules as a tree of routes. You will learn how nested, layout, index and pathless routes map to the UI, where to put loaders, guards and error boundaries, and how to structure route files so a growing app stays easy to change.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3251,
+  "concepts": []
+ },
+ "b4-route-configuration": {
+  "summary": "Route configuration is where you tell React Router which component to render for which URL. You will learn how Routes picks the best match, what each Route prop does, how nested routes and Outlet build shared layouts, how dynamic and splat segments capture values from the URL, and how to give unknown URLs a proper not-found page.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3194,
+  "concepts": [
+   "b4-routes-component",
+   "b4-route-component",
+   "b4-nested-routes",
+   "b4-dynamic-routes",
+   "b4-catch-all-route"
+  ]
+ },
+ "b4-route-lazy-loading": {
+  "summary": "Route-level lazy loading downloads the code for a page only when the user is about to visit it. You will learn how dynamic import, React.lazy and React Router's route `lazy` property split an app by route, how to avoid the code-then-data waterfall, and how to handle preloading, loading states and chunk failures after a deploy.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 4121,
+  "concepts": []
+ },
+ "b4-router-navigation": {
+  "summary": "Navigation is how users and code move between routes. You will learn when to use Link, NavLink, useNavigate and Navigate, how push and replace shape the Back button, how to read the current location, and how to redirect correctly after logins, form submissions and renamed URLs.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2755,
+  "concepts": [
+   "b4-link",
+   "b4-nav-link",
+   "b4-use-navigate",
+   "b4-use-location",
+   "b4-programmatic-navigation"
+  ]
+ },
+ "b4-router-params": {
+  "summary": "URLs carry data — which record to show, and how to filter, sort and page a list. You will learn how React Router exposes path parameters through useParams and query strings through useSearchParams, how to parse and validate them, and when a value belongs in the path, the query string, or neither.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2328,
+  "concepts": [
+   "b4-use-params",
+   "b4-use-search-params"
+  ]
+ },
+ "b4-router-types": {
+  "summary": "A React Router \"router\" is the component that connects your routes to a source of locations — the browser's address bar, the URL hash, or an in-memory list. You will learn how BrowserRouter, HashRouter and MemoryRouter each store the location, what that means for URLs, servers and tests, and how to choose between them.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 2415,
+  "concepts": [
+   "b4-browser-router",
+   "b4-hash-router",
+   "b4-memory-router"
+  ]
+ },
+ "b4-server-cache": {
+  "summary": "A server cache is a client-side store of data that belongs to the server, keyed by the request that produced it. You will learn how deduplication, caching, staleness, revalidation, optimistic updates and infinite queries work, and why together they replace hand-written fetching in most React apps.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 3689,
+  "concepts": [
+   "b4-request-deduplication",
+   "b4-data-caching",
+   "b4-stale-data",
+   "b4-revalidation",
+   "b4-optimistic-updates",
+   "b4-infinite-queries"
+  ]
+ },
+ "b4-server-components": {
+  "summary": "React Server Components run only on the server, can read data directly while rendering, and never ship their code to the browser; Client Components handle interactivity. You will learn how the two kinds fit together, what can cross the boundary between them, how data fetching, streaming and Server Actions work in this model, and what it does to bundle size.",
+  "difficulty": "advanced",
+  "minutes": 75,
+  "words": 5978,
+  "concepts": [
+   "b4-client-components",
+   "b4-server-vs-client-components",
+   "b4-use-client",
+   "b4-server-only-code",
+   "b4-server-actions",
+   "b4-rsc-serialization",
+   "b4-rsc-data-fetching",
+   "b4-rsc-suspense-streaming",
+   "b4-rsc-bundle-size"
+  ]
+ },
+ "b4-server-vs-client-state": {
+  "summary": "Server state is data the backend owns and your app only borrows a copy of; client state is data the browser owns outright. You will learn to tell them apart, why they need different tools, and how to avoid the bugs that come from storing one as if it were the other.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 2030,
+  "concepts": []
+ },
+ "b4-snapshot-testing": {
+  "summary": "A snapshot test saves a serialised copy of a component's output and fails when the output changes. You will learn how snapshots work in Vitest and Jest, why large snapshots become noise that teams approve without reading, and the narrow cases where small, inline snapshots are genuinely useful.",
+  "difficulty": "intermediate",
+  "minutes": 30,
+  "words": 1639,
+  "concepts": []
+ },
+ "b4-ssg": {
+  "summary": "Static site generation renders pages to HTML once, at build time, and serves those files from a CDN to everyone. You will learn how a build turns routes and data into files, how pages are kept fresh with incremental regeneration, and when static is the right choice and when it is not.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2023,
+  "concepts": []
+ },
+ "b4-ssr": {
+  "summary": "Server-side rendering runs your React components on the server for each request and sends real HTML, so users and crawlers see content before any JavaScript runs. You will learn the full request lifecycle, the React APIs that do the rendering, what it costs, and the bugs it introduces.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2229,
+  "concepts": []
+ },
+ "b4-state-identity": {
+  "summary": "React keeps a component's state for as long as the same component stays at the same place in the tree, and throws it away when that changes. You will learn the exact rules React uses, how to predict whether state survives a re-render, and how to keep or reset state on purpose with positions and keys.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 3423,
+  "concepts": [
+   "b4-preserving-state",
+   "b4-resetting-state",
+   "b4-keys-state-reset"
+  ]
+ },
+ "b4-state-immutability": {
+  "summary": "React notices a state change by comparing the old and new values by reference, so objects and arrays in state must be replaced, never edited in place. You will learn why mutation silently breaks updates, and the exact copy-and-change patterns for objects, nested objects and every common array operation.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2512,
+  "concepts": [
+   "b4-update-state-objects",
+   "b4-update-state-arrays"
+  ]
+ },
+ "b4-state-kinds": {
+  "summary": "Not all state is the same. You will learn to sort every piece of data in a React app into local, lifted, shared, global, URL or form state, so you can decide where it should live before choosing any library.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 4865,
+  "concepts": [
+   "b4-local-state",
+   "b4-lifted-state",
+   "b4-shared-state",
+   "b4-global-state",
+   "b4-url-state",
+   "b4-form-state"
+  ]
+ },
+ "b4-state-management-tradeoffs": {
+  "summary": "There is no best state-management library, only the simplest tool that fits the data. You will learn how context with a reducer, Redux Toolkit and Zustand differ in re-render behaviour, boilerplate and tooling, and how to keep global state small enough that you rarely need any of them.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3956,
+  "concepts": [
+   "b4-context-reducer",
+   "b4-context-redux-zustand",
+   "b4-avoid-global-state"
+  ]
+ },
+ "b4-state-placement": {
+  "summary": "Every piece of state has to live in some component, and that choice decides who can read it, who can change it and how much of the page re-renders when it changes. You will learn to keep state close to where it is used, lift it to a common parent when components must share it, keep one source of truth per fact, and recognise when passing props through many layers has become a problem.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 3149,
+  "concepts": [
+   "b4-lifting-state",
+   "b4-sharing-state",
+   "b4-state-colocation",
+   "b4-single-source-truth",
+   "b4-prop-drilling"
+  ]
+ },
+ "b4-state": {
+  "summary": "State is a component's memory — the data it owns that changes while the app runs, such as a counter, an open menu or the text in a search box. You will learn how `useState` stores it between renders, why calling a setter does not change the variable you are looking at, how React batches and queues updates, and when to use an updater function.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 4165,
+  "concepts": [
+   "b4-props-vs-state",
+   "b4-initial-state",
+   "b4-updating-state",
+   "b4-state-snapshots",
+   "b4-functional-state-updates",
+   "b4-state-update-batching",
+   "b4-scheduled-state-updates"
+  ]
+ },
+ "b4-strict-mode": {
+  "summary": "Strict Mode is a development-only wrapper that makes React deliberately re-run your components, effects and ref callbacks so that impure rendering and missing cleanup show up immediately. You will learn exactly what it double-invokes in React 19, why each check exists, and how to fix the bugs it reveals instead of switching it off.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2182,
+  "concepts": [
+   "b4-strict-mode-double-run"
+  ]
+ },
+ "b4-suspense": {
+  "summary": "Suspense lets a part of the React tree say \"I am not ready yet\" so that React shows a fallback for that region instead of making every component track its own loading flag. You will learn what suspending means, how boundaries and fallbacks are chosen, how nesting shapes the reveal order, and how Suspense works with React.lazy and with data through use() and Suspense-aware libraries.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4579,
+  "concepts": [
+   "b4-suspense-boundaries",
+   "b4-suspense-fallback",
+   "b4-nested-suspense",
+   "b4-suspense-lazy",
+   "b4-suspense-data"
+  ]
+ },
+ "b4-synthetic-events": {
+  "summary": "Every React event handler receives a synthetic event, a React-made wrapper around the browser's native event. You will learn what the wrapper contains, why React creates it, how it is dispatched from a single listener at the root, and exactly where it behaves differently from the native event you would get from addEventListener.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2275,
+  "concepts": [
+   "b4-native-vs-synthetic-events"
+  ]
+ },
+ "b4-testing-hooks": {
+  "summary": "Custom hooks can only run inside a component, so testing them needs a host. You will learn when to test a hook through a real component and when to test it directly with renderHook, how result.current, rerender and wrapper work, and what act does — why React needs it, when RTL already calls it for you, and how to read act warnings.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2263,
+  "concepts": [
+   "b4-render-hook",
+   "b4-act"
+  ]
+ },
+ "b4-testing-integrations": {
+  "summary": "Real components depend on context providers, a router and often a store. You will learn how to render components inside real providers in tests, how to drive and assert on routing with a memory router, and how to test Redux-connected components with a fresh real store per test — plus how to package all of it into one reusable render helper.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 2448,
+  "concepts": [
+   "b4-testing-context",
+   "b4-testing-router",
+   "b4-testing-redux"
+  ]
+ },
+ "b4-testing-library": {
+  "summary": "React Testing Library renders components into a simulated DOM and lets you find elements the way a user would — by role, label and text — then interact with them through userEvent. You will learn how rendering works in a test, which query to choose, how getBy, queryBy and findBy differ, and how to test forms end to end.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 3376,
+  "concepts": [
+   "b4-rendering-tests",
+   "b4-testing-queries",
+   "b4-query-variants",
+   "b4-role-queries",
+   "b4-user-event",
+   "b4-testing-interactions"
+  ]
+ },
+ "b4-testing-philosophy": {
+  "summary": "Good React tests check what a user can see and do, not how a component is built inside. You will learn what unit, integration and end-to-end tests each prove, how to balance them, and how to recognise and rewrite tests that break on every refactor.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2815,
+  "concepts": [
+   "b4-test-levels",
+   "b4-avoid-implementation-tests"
+  ]
+ },
+ "b4-transitions": {
+  "summary": "A transition marks a state update as non-urgent so React can render it in the background, keep the current screen interactive, and abandon it if newer input arrives. You will learn the two transition APIs, how pending state works, how React 19 extends transitions to async Actions, and the rules that make transitions behave predictably.",
+  "difficulty": "advanced",
+  "minutes": 45,
+  "words": 2985,
+  "concepts": [
+   "b4-start-transition",
+   "b4-use-transition",
+   "b4-transition-pending"
+  ]
+ },
+ "b4-use-deferred-value": {
+  "summary": "useDeferredValue gives you a copy of a value that is allowed to lag behind, so an expensive part of the screen can update in an interruptible background render while the rest stays responsive. You will learn how its two-pass rendering works, why it needs memoisation, how it interacts with Suspense, and when to choose it over useTransition.",
+  "difficulty": "advanced",
+  "minutes": 40,
+  "words": 2167,
+  "concepts": [
+   "b4-transition-vs-deferred"
+  ]
+ },
+ "b4-usecallback": {
+  "summary": "useCallback keeps the same function object across renders until its dependencies change. You will learn why a component creates new functions on every render, when that actually matters (memoized children and effect dependencies), how stale closures arise, and why wrapping every handler is a waste.",
+  "difficulty": "intermediate",
+  "minutes": 30,
+  "words": 1669,
+  "concepts": []
+ },
+ "b4-usecontext": {
+  "summary": "`useContext` lets a component read a value provided by an ancestor anywhere above it, without every component in between passing it down as a prop. You will learn how React finds the nearest provider, what happens without one, when consumers re-render, and how to build a safe, typed context with a custom hook.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2424,
+  "concepts": []
+ },
+ "b4-usedebugvalue": {
+  "summary": "useDebugValue adds a readable label to a custom hook in React DevTools, so you can see what a hook is doing without adding console logs. You will learn where the label appears, how the optional formatter defers expensive formatting, and why it belongs only in shared custom hooks.",
+  "difficulty": "beginner",
+  "minutes": 15,
+  "words": 977,
+  "concepts": []
+ },
+ "b4-useeffect": {
+  "summary": "`useEffect` lets a component keep something outside React — a connection, a timer, a browser API, a non-React widget — in sync with its props and state. You will learn exactly when effects run and clean up, how dependency arrays decide re-runs, how to avoid stale closures, infinite loops and fetch race conditions, and, just as important, when an effect is the wrong tool.",
+  "difficulty": "intermediate",
+  "minutes": 90,
+  "words": 5972,
+  "concepts": [
+   "b4-effect-lifecycle",
+   "b4-effect-dependencies",
+   "b4-effect-cleanup",
+   "b4-stale-closures",
+   "b4-infinite-effect-loops",
+   "b4-effect-race-conditions",
+   "b4-when-effects-needed",
+   "b4-when-not-effects",
+   "b4-events-vs-effects"
+  ]
+ },
+ "b4-useid": {
+  "summary": "useId generates a unique, stable ID for each component instance that is the same on the server and on the client. You will learn why hand-made IDs break with reusable components and server rendering, how React derives the ID from the component's position in the tree, and how to use it correctly for labels and ARIA attributes.",
+  "difficulty": "intermediate",
+  "minutes": 25,
+  "words": 1331,
+  "concepts": []
+ },
+ "b4-useimperativehandle": {
+  "summary": "useImperativeHandle lets a component decide what a parent receives through a ref, so the parent gets a small set of methods like focus() or scrollToBottom() instead of a raw DOM node. You will learn how it plugs into refs in React 19, how to design a narrow imperative API, and why most parent-child communication should still go through props.",
+  "difficulty": "intermediate",
+  "minutes": 30,
+  "words": 1588,
+  "concepts": []
+ },
+ "b4-uselayouteffect": {
+  "summary": "useLayoutEffect runs after React has updated the DOM but before the browser paints, so a component can measure layout and adjust what it renders without the user ever seeing the intermediate state. You will learn exactly where it sits in the commit sequence, the measuring pattern it exists for, and why it is the exception rather than the default.",
+  "difficulty": "intermediate",
+  "minutes": 30,
+  "words": 1687,
+  "concepts": []
+ },
+ "b4-usememo": {
+  "summary": "useMemo caches the result of a calculation between renders and recomputes it only when its dependencies change. You will learn how React decides whether to reuse the cached value, the two real reasons to use it — skipping expensive work and keeping object references stable — and why most code does not need it.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 2308,
+  "concepts": []
+ },
+ "b4-usereducer": {
+  "summary": "`useReducer` moves a component's state-update logic into a single pure function, the reducer, which takes the current state and an action describing what happened and returns the next state. You will learn how it works, when it beats `useState`, how to type and test reducers, and the patterns — state machines, normalised data, undo history — that keep complex state manageable.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 2982,
+  "concepts": [
+   "b4-reducer-patterns"
+  ]
+ },
+ "b4-useref": {
+  "summary": "`useRef` gives a component a box that survives between renders but does not cause a render when its contents change. You will learn how that differs from state, how to use refs to reach DOM elements for focus, scrolling and measurement, and how to keep mutable values such as timer ids and latest callbacks without stale closures.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 2968,
+  "concepts": [
+   "b4-ref-vs-state",
+   "b4-dom-refs-hook",
+   "b4-mutable-ref-values"
+  ]
+ },
+ "b4-usestate": {
+  "summary": "`useState` is the hook that gives a function component its own memory: a value React keeps between renders and a setter that replaces it and schedules a new render. This lesson is the reference for the hook itself — its signature, how the setter compares values, lazy initialisers, updater functions, typing and the common shapes of state.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2978,
+  "concepts": [
+   "b4-lazy-state-initialization",
+   "b4-usestate-functional-updates"
+  ]
+ },
  "b4-virtual-dom": {
   "summary": "The \"virtual DOM\" is React's in-memory description of the UI — a tree of plain JavaScript objects that your components return — which React compares between renders to decide what to change in the real DOM. You will learn what these objects look like, why React works this way, what it does and does not make faster, and where the approach runs out.",
   "difficulty": "intermediate",
@@ -5058,6 +6382,548 @@
   "words": 4082,
   "concepts": [
    "b4-virtual-dom-limitations"
+  ]
+ },
+ "b4-virtualization": {
+  "summary": "List virtualization renders only the rows the user can see, so a list of 10,000 items costs about as much as a list of 20. You will learn the arithmetic behind it, build a small virtualizer, use a library for real work, and compare it with pagination and infinite scrolling.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 2769,
+  "concepts": [
+   "b4-pagination-rendering",
+   "b4-infinite-scrolling-rendering"
+  ]
+ },
+ "b4-zustand": {
+  "summary": "Zustand is a small store library that gives React components selector-based subscriptions to shared state without providers, actions objects or reducers. You will learn how a Zustand store is built, how set and selectors decide what re-renders, how to avoid the selector pitfalls of version 5, and how middleware adds persistence and DevTools.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2856,
+  "concepts": []
+ },
+ "b5-accessibility": {
+  "summary": "Web accessibility means building interfaces that people with disabilities can perceive, operate and understand, using whatever device or assistive technology they rely on. You will learn the WCAG framework, the most common barriers and how CSS creates or removes them — especially visible focus and Windows forced-colors mode.",
+  "difficulty": "beginner",
+  "minutes": 45,
+  "words": 3011,
+  "concepts": [
+   "b5-focus-styles",
+   "b5-forced-colors"
+  ]
+ },
+ "b5-animations": {
+  "summary": "CSS animations run motion defined by `@keyframes`, with their own timeline, iteration count and direction, independent of any state change. You will learn how keyframes are interpolated, what each `animation-*` property controls, how fill modes and play state work, and how to respect users who ask for reduced motion.",
+  "difficulty": "beginner",
+  "minutes": 45,
+  "words": 2197,
+  "concepts": [
+   "b5-keyframes",
+   "b5-prefers-reduced-motion"
+  ]
+ },
+ "b5-aria": {
+  "summary": "ARIA is a set of HTML attributes that change how elements are described to assistive technology — their role, name, state and relationships — without changing how they look or behave. You will learn what ARIA can and cannot do, the attributes you will use most, how live regions announce updates, and why native HTML should be your first choice.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 3323,
+  "concepts": [
+   "b5-aria-when-not"
+  ]
+ },
+ "b5-bfc": {
+  "summary": "A block formatting context is an isolated region in which block boxes are laid out, floats are kept, and margins collapse. You will learn what creates one, the three behaviours it changes, and how to use `display: flow-root` to contain floats and stop margins leaking out of a component.",
+  "difficulty": "intermediate",
+  "minutes": 30,
+  "words": 2176,
+  "concepts": [
+   "b5-containing-floats"
+  ]
+ },
+ "b5-box-model": {
+  "summary": "Every element the browser lays out is a rectangle made of content, padding, border and margin. You will learn how those layers add up to the size you see, why `box-sizing` changes that arithmetic, when vertical margins merge, what happens to content that does not fit, and why flex and grid children refuse to shrink until you set `min-width: 0`.",
+  "difficulty": "beginner",
+  "minutes": 45,
+  "words": 4271,
+  "concepts": [
+   "b5-box-sizing",
+   "b5-margin-collapse",
+   "b5-overflow",
+   "b5-min-width-zero"
+  ]
+ },
+ "b5-cascade-layers": {
+  "summary": "Cascade layers (`@layer`) let you group CSS into named layers whose order you declare explicitly, so that resets, frameworks, components and overrides stop fighting through specificity. You will learn how layer order is set, how it interacts with specificity and `!important`, and how to structure a real stylesheet with it.",
+  "difficulty": "intermediate",
+  "minutes": 30,
+  "words": 1434,
+  "concepts": []
+ },
+ "b5-cascade": {
+  "summary": "The cascade is the algorithm a browser uses to pick one value for every property of every element when several CSS declarations disagree. You will learn the order of its steps, how inheritance fills in properties nobody set, and why `!important` behaves the way it does.",
+  "difficulty": "beginner",
+  "minutes": 40,
+  "words": 3362,
+  "concepts": [
+   "b5-cascade-origin-order",
+   "b5-inheritance",
+   "b5-important"
+  ]
+ },
+ "b5-color": {
+  "summary": "CSS can describe colour in several notations and colour spaces, and the one you choose affects how predictable your palette is, how gradients and mixes look, and whether text stays readable. You will learn the colour syntaxes from hex to oklch(), how to check contrast, and how to support light and dark themes with color-scheme and light-dark().",
+  "difficulty": "beginner",
+  "minutes": 40,
+  "words": 2507,
+  "concepts": [
+   "b5-color-scheme"
+  ]
+ },
+ "b5-container-queries": {
+  "summary": "Container queries let a component change its layout based on the size of the box it sits in, not the size of the whole screen. You will learn how to declare a query container, write `@container` rules and container units, why containment is required, and when to use container queries instead of media queries.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2253,
+  "concepts": []
+ },
+ "b5-css-architecture": {
+  "summary": "CSS architecture is the set of conventions and tools that keep styles predictable as a codebase and team grow. You will learn why global CSS breaks down, how layering (ITCSS and cascade layers) controls specificity, and how the four main approaches — BEM, CSS Modules, utility-first Tailwind and CSS-in-JS — solve scoping, with their real trade-offs.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 3093,
+  "concepts": [
+   "b5-bem",
+   "b5-css-modules",
+   "b5-tailwind",
+   "b5-css-in-js"
+  ]
+ },
+ "b5-custom-properties": {
+  "summary": "Custom properties (CSS variables) are values you define once and reuse, which the browser resolves at runtime through the cascade and inheritance. You will learn how `--name` and `var()` really work, the invalid-at-computed-value-time trap, how `@property` adds types and animation, how to build light and dark themes on them, and how they differ from Sass variables and design tokens.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 2978,
+  "concepts": [
+   "b5-theming",
+   "b5-tokens-vs-sass"
+  ]
+ },
+ "b5-design-systems": {
+  "summary": "A design system is the shared set of tokens, components, patterns and guidance that lets many teams build consistent, accessible interfaces quickly. You will learn what goes into one, how design tokens carry decisions from design files to code, how components and their APIs are designed, and how versioning and governance keep the system alive.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2096,
+  "concepts": [
+   "b5-design-tokens"
+  ]
+ },
+ "b5-display": {
+  "summary": "The `display` property decides what kind of box an element generates and how its children are laid out. You will learn the outer and inner parts of display, how block, inline and inline-block boxes behave, and the precise differences between hiding an element with `display: none`, `visibility: hidden` and `opacity: 0`.",
+  "difficulty": "beginner",
+  "minutes": 35,
+  "words": 2908,
+  "concepts": [
+   "b5-block-inline",
+   "b5-inline-block",
+   "b5-none-hidden-opacity"
+  ]
+ },
+ "b5-flexbox": {
+  "summary": "Flexbox lays items out in one direction and decides how to share the leftover space between them and how to align them across that direction. You will learn the main and cross axes, wrapping, how flex-grow, flex-shrink and flex-basis compute each item's size, the alignment properties, and when grid is the better tool.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 4253,
+  "concepts": [
+   "b5-flex-axis",
+   "b5-flex-wrap",
+   "b5-flex-grow-shrink",
+   "b5-flex-alignment",
+   "b5-flex-vs-grid"
+  ]
+ },
+ "b5-grid": {
+  "summary": "CSS Grid lays out content in rows and columns at the same time. You will learn how tracks, the fr unit, minmax(), named areas, auto-fit/auto-fill and subgrid work, so you can build page shells, card galleries and dashboards that adapt to their space without fighting the browser.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3998,
+  "concepts": [
+   "b5-grid-tracks",
+   "b5-minmax",
+   "b5-template-areas",
+   "b5-auto-fit-fill",
+   "b5-subgrid"
+  ]
+ },
+ "b5-logical-properties": {
+  "summary": "Logical properties describe spacing, sizing and position in terms of the direction text flows (start and end, inline and block) instead of left, right, top and bottom. You will learn how writing modes define those directions, how logical properties map to physical ones, and why using them makes layouts work in right-to-left and vertical languages without extra CSS.",
+  "difficulty": "beginner",
+  "minutes": 35,
+  "words": 2101,
+  "concepts": []
+ },
+ "b5-positioning": {
+  "summary": "The position property decides whether an element stays in normal flow and what its offsets are measured from. You will learn how containing blocks work, and how relative, absolute, fixed and sticky positioning behave, so you can build badges, dropdowns, overlays and sticky headers and debug them when they land in the wrong place.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 3384,
+  "concepts": [
+   "b5-containing-block",
+   "b5-relative-absolute",
+   "b5-fixed",
+   "b5-sticky"
+  ]
+ },
+ "b5-responsive": {
+  "summary": "Responsive design means one page that works on a 320-pixel phone and a 2560-pixel monitor. You will learn why the viewport meta tag exists, how to write mobile-first CSS with media queries, how to make type and spacing scale smoothly with `clamp()`, and how to keep layouts usable on touch screens.",
+  "difficulty": "beginner",
+  "minutes": 50,
+  "words": 3467,
+  "concepts": [
+   "b5-mobile-first",
+   "b5-media-queries",
+   "b5-fluid-type"
+  ]
+ },
+ "b5-semantic-html": {
+  "summary": "Semantic HTML means choosing elements for what they are rather than how they look, so browsers, screen readers and search engines can understand a page's structure and controls for free. You will learn how elements map to roles, how landmarks and headings make a page navigable, and how to build forms that every user can fill in.",
+  "difficulty": "beginner",
+  "minutes": 45,
+  "words": 3533,
+  "concepts": [
+   "b5-landmarks",
+   "b5-accessible-html-forms"
+  ]
+ },
+ "b5-specificity": {
+  "summary": "Specificity is the score the cascade uses to choose between conflicting rules from the same origin and layer. You will learn to calculate it exactly, use `:is()` and `:where()` to raise or zero it on purpose, and understand what the relational `:has()` selector adds.",
+  "difficulty": "beginner",
+  "minutes": 40,
+  "words": 2508,
+  "concepts": [
+   "b5-specificity-math",
+   "b5-is-where",
+   "b5-has-selector"
+  ]
+ },
+ "b5-stacking-context": {
+  "summary": "A stacking context is a group of elements that the browser layers as one unit along the z-axis. You will learn how z-index really works, the order in which the browser paints overlapping content, and which CSS properties create a new stacking context, so you can fix \"z-index 9999 does nothing\" bugs by reasoning instead of guessing.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 2475,
+  "concepts": [
+   "b5-z-index",
+   "b5-stacking-triggers"
+  ]
+ },
+ "b5-transitions": {
+  "summary": "A CSS transition animates a property from its old value to its new value whenever that value changes. You will learn the four transition properties, how the browser decides what to interpolate, which properties can be animated cheaply on the compositor, and how to avoid the classic bugs with `display`, `height: auto` and `transition: all`.",
+  "difficulty": "beginner",
+  "minutes": 40,
+  "words": 2412,
+  "concepts": [
+   "b5-compositor-safe-motion"
+  ]
+ },
+ "b5-typography": {
+  "summary": "Most of a web page is text, and how readable it is depends on a handful of CSS decisions — font stack, size, line height, line length and how fonts are loaded. You will learn how the browser lays out lines of text, how to set line height and measure for comfortable reading, and how to load web fonts without invisible text or layout shifts.",
+  "difficulty": "beginner",
+  "minutes": 40,
+  "words": 2760,
+  "concepts": [
+   "b5-line-height",
+   "b5-web-fonts"
+  ]
+ },
+ "b5-units": {
+  "summary": "CSS lengths come in absolute and relative flavours, and the unit you pick decides what a size follows when the user zooms, changes their default font size, or resizes the window. You will learn what px, em, rem, %, the viewport units and clamp() really resolve to, and how to choose between them.",
+  "difficulty": "beginner",
+  "minutes": 40,
+  "words": 3663,
+  "concepts": [
+   "b5-px-rem-em",
+   "b5-viewport-units",
+   "b5-clamp"
+  ]
+ },
+ "b6-a11y-sd": {
+  "summary": "Accessibility in a large single-page app is an architecture problem, not a checklist on each component. You will learn how to design focus ownership, route announcements, live-region policy, accessible primitives and CI checks so that an app built by many teams stays usable by keyboard and assistive technology.",
+  "difficulty": "advanced",
+  "minutes": 55,
+  "words": 4287,
+  "concepts": [
+   "b6-keyboard-scale",
+   "b6-a11y-perf"
+  ]
+ },
+ "b6-api-layer": {
+  "summary": "The API layer is the boundary between your UI components and the network. You will learn how to design it so screens call typed domain operations, errors arrive in one predictable shape, retries cannot duplicate side effects, and list endpoints page correctly, and how BFFs and the REST/GraphQL/RPC choice fit in.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4494,
+  "concepts": [
+   "b6-bff",
+   "b6-rest-gql-choice",
+   "b6-pagination-contracts",
+   "b6-error-envelopes"
+  ]
+ },
+ "b6-authentication": {
+  "summary": "Frontend authentication is about modelling identity as asynchronous, security-sensitive state. You will learn where credentials should live in the browser, how to gate routes without flashes or redirect loops, how to show only the actions a user may take, and how refresh, logout and expiry work without racing each other.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 3594,
+  "concepts": [
+   "b6-session-vs-token",
+   "b6-protected-routes-sd",
+   "b6-authorization-ui",
+   "b6-auth-refresh"
+  ]
+ },
+ "b6-caching": {
+  "summary": "Frontend caching keeps copies of server data and assets close to the user so screens appear instantly and the network is used less, while rules for freshness and invalidation stop those copies from lying. You will learn the layers — HTTP cache, API query cache, in-memory cache — and how to key, expire, deduplicate and invalidate each one.",
+  "difficulty": "advanced",
+  "minutes": 55,
+  "words": 3388,
+  "concepts": [
+   "b6-http-cache-strategy",
+   "b6-api-swr",
+   "b6-memory-cache"
+  ]
+ },
+ "b6-component-architecture": {
+  "summary": "Component architecture is how you split a frontend into pieces that each own one job, so that a change in one feature stays in one place. You will learn the boundaries that matter (primitives, feature components, controller hooks), the compound and headless patterns, and how to design the classic interview widgets from autocomplete to a rich text editor.",
+  "difficulty": "advanced",
+  "minutes": 90,
+  "words": 7722,
+  "concepts": [
+   "b6-composition-boundaries",
+   "b6-compound-headless",
+   "b6-shimmer-ui",
+   "b6-widget-autocomplete",
+   "b6-widget-dropdown",
+   "b6-widget-carousel",
+   "b6-widget-modal",
+   "b6-widget-data-table",
+   "b6-widget-poll",
+   "b6-widget-accordion",
+   "b6-widget-nested-comments",
+   "b6-widget-rich-text"
+  ]
+ },
+ "b6-design-systems-sd": {
+  "summary": "A design system is shared infrastructure for many frontend teams, with tokens as its stable API, components as implementations, and releases, governance and adoption as the hard parts. You will learn how to architect, version, distribute and govern a design system, and how to support overrides and multiple brands without losing consistency.",
+  "difficulty": "advanced",
+  "minutes": 50,
+  "words": 3344,
+  "concepts": [
+   "b6-token-governance",
+   "b6-ds-adoption"
+  ]
+ },
+ "b6-error-handling": {
+  "summary": "Frontend error handling decides, for every failure, how far the damage spreads, what the user can do next, and what engineers learn about it. You will learn to classify errors, place error boundaries at product edges, retry safely with timeouts and backoff, and design empty, partial and degraded states that keep the product usable.",
+  "difficulty": "advanced",
+  "minutes": 55,
+  "words": 3744,
+  "concepts": [
+   "b6-error-boundaries-sd",
+   "b6-retry-fallback",
+   "b6-empty-error-states"
+  ]
+ },
+ "b6-fe-security-architecture": {
+  "summary": "Frontend security architecture is the set of design decisions that decide whether one bug becomes a breach. You will learn how rendering, cookie and token choices create or remove XSS and CSRF, how headers, Subresource Integrity and iframes contain damage, how to govern third-party scripts, and how to show user-supplied HTML safely.",
+  "difficulty": "advanced",
+  "minutes": 70,
+  "words": 6315,
+  "concepts": [
+   "b6-xss-csrf-design",
+   "b6-security-headers-sd",
+   "b6-third-party-scripts",
+   "b6-untrusted-html"
+  ]
+ },
+ "b6-hld-practice": {
+  "summary": "Nineteen worked frontend system design cases, from an infinite social feed to a collaborative spreadsheet. Each one shows which decisions make that product hard on the client, so you can recognise the same patterns in a question you have never seen.",
+  "difficulty": "advanced",
+  "minutes": 120,
+  "words": 7088,
+  "concepts": [
+   "b6-practice-social-feed",
+   "b6-practice-google-docs",
+   "b6-practice-youtube",
+   "b6-practice-slack",
+   "b6-practice-gmail",
+   "b6-practice-uber",
+   "b6-practice-trading",
+   "b6-practice-pinterest",
+   "b6-practice-netflix",
+   "b6-practice-amazon",
+   "b6-practice-airbnb",
+   "b6-practice-instagram",
+   "b6-practice-spotify",
+   "b6-practice-zoom",
+   "b6-practice-sheets",
+   "b6-practice-figma",
+   "b6-practice-analytics",
+   "b6-practice-kanban",
+   "b6-practice-live-commentary"
+  ]
+ },
+ "b6-i18n": {
+  "summary": "Internationalization is the architecture that lets one frontend serve many languages and regions correctly. You will learn how to externalize messages, choose and route locales, load translations without flashes, format plurals, dates and numbers with ICU and Intl, and lay out right-to-left and long-text languages.",
+  "difficulty": "advanced",
+  "minutes": 55,
+  "words": 3497,
+  "concepts": [
+   "b6-rtl-sd",
+   "b6-icu-plurals"
+  ]
+ },
+ "b6-large-app-architecture": {
+  "summary": "Large frontend applications stay changeable only when they are cut along business capabilities, render each route with the strategy its users need, and keep dependencies pointing one way. You will learn how to choose between SPA and MPA, between CSR, SSR, SSG and streaming, how to draw feature boundaries in the folder structure, and when describing screens as data pays off.",
+  "difficulty": "advanced",
+  "minutes": 60,
+  "words": 4013,
+  "concepts": [
+   "b6-spa-vs-mpa",
+   "b6-rendering-strategy",
+   "b6-folder-feature",
+   "b6-config-driven-ui"
+  ]
+ },
+ "b6-micro-frontends": {
+  "summary": "Micro-frontends split one web product into parts that different teams build, test and deploy independently, then compose in the browser or on the server. You will learn how they are integrated, how shared dependencies and design systems are handled, and, just as important, when a well-structured single app is the better choice.",
+  "difficulty": "advanced",
+  "minutes": 50,
+  "words": 3441,
+  "concepts": [
+   "b6-mfe-when-not",
+   "b6-mfe-integration",
+   "b6-mfe-shared-deps"
+  ]
+ },
+ "b6-observability": {
+  "summary": "Frontend observability is how a team finds out what users actually experienced in their browsers, not what the servers think happened. You will learn how to collect real-user telemetry and errors that can be grouped and traced, how to alert on client failures without drowning in noise, and how to use session replay without recording what you must not.",
+  "difficulty": "advanced",
+  "minutes": 60,
+  "words": 5052,
+  "concepts": [
+   "b6-telemetry",
+   "b6-alerting-fe",
+   "b6-session-replay"
+  ]
+ },
+ "b6-offline-pwa": {
+  "summary": "An offline strategy decides what a web app can still do when the network is slow or gone — which screens load from a local cache, which actions are queued for later, and how the user is told. You will learn how service workers intercept requests, how to choose a caching strategy per resource, and how to build an offline outbox with sync and conflict handling.",
+  "difficulty": "advanced",
+  "minutes": 55,
+  "words": 3611,
+  "concepts": [
+   "b6-sw-strategy",
+   "b6-offline-queue"
+  ]
+ },
+ "b6-pagination": {
+  "summary": "Pagination shows a large ordered collection in bounded pieces. You will learn how to choose between numbered pages, load-more and infinite scrolling, why cursor pagination stays correct when data changes, and how windowing lets the browser display tens of thousands of rows without slowing down.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 2885,
+  "concepts": [
+   "b6-cursor-vs-offset",
+   "b6-infinite-scrolling",
+   "b6-virtualization-sd"
+  ]
+ },
+ "b6-performance": {
+  "summary": "Frontend performance is the discipline of controlling how much work — bytes, requests, CPU and rendering — stands between a user and a useful, responsive screen. You will learn to treat Core Web Vitals as design constraints, pick rendering patterns per route, make network and build choices deliberately, keep the main thread free for interactions, and hold the line with budgets and real-user monitoring.",
+  "difficulty": "advanced",
+  "minutes": 65,
+  "words": 4735,
+  "concepts": [
+   "b6-core-web-vitals-sd",
+   "b6-rendering-patterns-sd",
+   "b6-network-build-opt",
+   "b6-perf-budgets",
+   "b6-js-main-thread"
+  ]
+ },
+ "b6-radio-framework": {
+  "summary": "RADIO (Requirements, Architecture, Data model, Interface, Optimizations) is a five-step structure for answering frontend system design questions. You will learn what each step produces, why the order matters, and how to move through it out loud so an interviewer can follow and steer your design.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3410,
+  "concepts": [
+   "b6-radio-requirements",
+   "b6-radio-architecture",
+   "b6-radio-data",
+   "b6-radio-interface",
+   "b6-radio-optimizations"
+  ]
+ },
+ "b6-realtime-ui": {
+  "summary": "A real-time UI keeps a screen in step with changes made elsewhere — new messages, prices, presence — without the user reloading. You will learn how to choose a transport, model the stream as an unreliable channel of deltas on top of a snapshot, keep events ordered and gap-free, show presence and typing honestly, and reconnect without stampeding the server.",
+  "difficulty": "advanced",
+  "minutes": 60,
+  "words": 4784,
+  "concepts": [
+   "b6-polling-vs-push",
+   "b6-presence-typing",
+   "b6-event-ordering",
+   "b6-reconnect-backoff"
+  ]
+ },
+ "b6-sd-evaluation": {
+  "summary": "Frontend system design rounds are scored on a handful of recurring signals — problem exploration, architecture, technical depth, trade-off reasoning and communication — inside a tight time budget. You will learn what interviewers write down, the mistakes that cost candidates most, and how to split a 45-minute round so every signal gets shown.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 2104,
+  "concepts": [
+   "b6-sd-common-mistakes",
+   "b6-sd-time-split"
+  ]
+ },
+ "b6-sd-question-types": {
+  "summary": "Frontend system design questions come in two main shapes — design a whole application, or design one reusable component — plus hybrids that embed a widget inside a product. You will learn to recognise each type from the prompt, what interviewers expect from it, and how to spend your time differently.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2227,
+  "concepts": [
+   "b6-sd-app-hld",
+   "b6-sd-widget-lld",
+   "b6-sd-hybrid-question"
+  ]
+ },
+ "b6-search-architecture": {
+  "summary": "A search box looks simple but combines timing, networking, caching, ranking and accessibility. You will learn how to send the right number of requests, never show results for an old query, design results, empty and no-results states, and make typeahead feel instant with caching and prefetching.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3216,
+  "concepts": [
+   "b6-search-debounce",
+   "b6-search-ranking-ux",
+   "b6-search-prefetch"
+  ]
+ },
+ "b6-seo-architecture": {
+  "summary": "Search traffic and checkout conversion are often the two numbers a commercial frontend is judged by, and both are decided by architecture rather than by last-minute tweaks. You will learn how crawlers see your pages, how rendering, metadata and URLs affect indexing, and how to design forms and checkout flows that people finish.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2983,
+  "concepts": [
+   "b6-ssr-seo",
+   "b6-forms-checkout-ux"
+  ]
+ },
+ "b6-state-architecture": {
+  "summary": "State architecture decides where every piece of frontend state lives and who is allowed to change it. You will learn to separate server, URL, local and shared client state, draw store boundaries, design optimistic updates with rollback, and choose between derived and normalized data so the UI never shows two versions of the truth.",
+  "difficulty": "advanced",
+  "minutes": 70,
+  "words": 3692,
+  "concepts": [
+   "b6-client-server-url-state",
+   "b6-store-boundaries",
+   "b6-optimistic-sd",
+   "b6-derived-normalized"
   ]
  },
  "c1-abstract-classes": {

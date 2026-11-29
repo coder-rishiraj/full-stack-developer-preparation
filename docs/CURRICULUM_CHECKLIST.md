@@ -10,11 +10,11 @@ them under an anchored heading.
 | Track | Name | Lessons | Done |
 |---|---|---|---|
 | A | DSA & Problem Solving | 125 / 125 | 100% |
-| B | Frontend Engineering | 465 / 647 | 72% |
+| B | Frontend Engineering | 647 / 647 | 100% |
 | C | Java & Backend Engineering | 18 / 329 | 5% |
 | D | LLD, System Design & Distributed Systems | 25 / 111 | 23% |
 | E | Applied AI Engineering | 15 / 77 | 19% |
-| | **All tracks** | **648 / 1289** | **50%** |
+| | **All tracks** | **830 / 1289** | **64%** |
 
 Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template only · ✗ no content
 
@@ -1029,7 +1029,7 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 - [x] `b3-live-regions` Live Regions (aria-live) — ✅ lesson (2007 words)
 - [x] `b3-screen-reader-browser` Screen Reader Browser Interaction — ✅ lesson (1979 words)
 
-#### B3.36 · Browser Developer Tools — 6/9
+#### B3.36 · Browser Developer Tools — 9/9
 
 - [x] `b3-devtools-overview` Browser DevTools Overview — ✅ lesson (2238 words)
 - [x] `b3-devtools-elements` Elements Panel — ✅ lesson (3004 words) · nested 3/3
@@ -1037,55 +1037,55 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 - [x] `b3-devtools-network` Network Panel — ✅ lesson (3235 words) · nested 3/3
 - [x] `b3-devtools-performance` Performance Panel — ✅ lesson (2827 words) · nested 2/2
 - [x] `b3-devtools-application` Application Panel — ✅ lesson (2678 words) · nested 2/2
-- [ ] `b3-devtools-sources` Sources Panel & Debugging — ◐ condensed notes · nested 0/2
-- [ ] `b3-devtools-lighthouse` Lighthouse in DevTools — ◐ condensed notes
-- [ ] `b3-devtools-memory` Memory Panel — ◐ condensed notes · nested 0/1
+- [x] `b3-devtools-sources` Sources Panel & Debugging — ✅ lesson (4249 words) · nested 2/2
+- [x] `b3-devtools-lighthouse` Lighthouse in DevTools — ✅ lesson (2534 words)
+- [x] `b3-devtools-memory` Memory Panel — ✅ lesson (2546 words) · nested 1/1
 
-#### B3.37 · Browser Interview Scenarios — 0/20
+#### B3.37 · Browser Interview Scenarios — 20/20
 
-- [ ] `b3-interview-rendering-path` Explain the Critical Rendering Path — ◐ condensed notes
-- [ ] `b3-interview-reflow-repaint` What Triggers Reflow vs Repaint? — ◐ condensed notes
-- [ ] `b3-interview-event-loop` Browser Event Loop & Rendering — ◐ condensed notes
-- [ ] `b3-interview-cors` Explain CORS End-to-End — ◐ condensed notes
-- [ ] `b3-interview-same-origin` Same-Origin Policy Scenarios — ◐ condensed notes
-- [ ] `b3-interview-cookies-vs-storage` Cookies vs localStorage vs sessionStorage — ◐ condensed notes
-- [ ] `b3-interview-xss-csrf` XSS vs CSRF — Prevention — ◐ condensed notes
-- [ ] `b3-interview-http-caching` HTTP Caching Strategy Design — ◐ condensed notes
-- [ ] `b3-interview-fetch-abort` Fetch Cancellation & Race Conditions — ◐ condensed notes
-- [ ] `b3-interview-observers` When to Use Each Observer API — ◐ condensed notes
-- [ ] `b3-interview-web-workers` Web Workers vs Service Workers — ◐ condensed notes
-- [ ] `b3-interview-websockets-sse` WebSockets vs SSE vs Polling — ◐ condensed notes
-- [ ] `b3-interview-core-web-vitals` Improve LCP / INP / CLS — ◐ condensed notes
-- [ ] `b3-interview-spa-navigation` SPA Navigation & bfcache — ◐ condensed notes
-- [ ] `b3-interview-debounce-raf` Debounce vs rAF vs setTimeout — ◐ condensed notes
-- [ ] `b3-interview-postmessage-security` Secure postMessage Patterns — ◐ condensed notes
-- [ ] `b3-interview-layout-thrashing` Detect & Fix Layout Thrashing — ◐ condensed notes
-- [ ] `b3-interview-script-loading` async vs defer vs module — ◐ condensed notes
-- [ ] `b3-interview-csp-design` Design a CSP for a SPA — ◐ condensed notes
-- [ ] `b3-interview-browser-architecture` Browser Process Architecture — ◐ condensed notes
+- [x] `b3-interview-rendering-path` Explain the Critical Rendering Path — ✅ lesson (2858 words)
+- [x] `b3-interview-reflow-repaint` What Triggers Reflow vs Repaint? — ✅ lesson (1826 words)
+- [x] `b3-interview-event-loop` Browser Event Loop & Rendering — ✅ lesson (2010 words)
+- [x] `b3-interview-cors` Explain CORS End-to-End — ✅ lesson (1998 words)
+- [x] `b3-interview-same-origin` Same-Origin Policy Scenarios — ✅ lesson (1926 words)
+- [x] `b3-interview-cookies-vs-storage` Cookies vs localStorage vs sessionStorage — ✅ lesson (2172 words)
+- [x] `b3-interview-xss-csrf` XSS vs CSRF — Prevention — ✅ lesson (3159 words)
+- [x] `b3-interview-http-caching` HTTP Caching Strategy Design — ✅ lesson (2323 words)
+- [x] `b3-interview-fetch-abort` Fetch Cancellation & Race Conditions — ✅ lesson (1779 words)
+- [x] `b3-interview-observers` When to Use Each Observer API — ✅ lesson (2034 words)
+- [x] `b3-interview-web-workers` Web Workers vs Service Workers — ✅ lesson (2220 words)
+- [x] `b3-interview-websockets-sse` WebSockets vs SSE vs Polling — ✅ lesson (2379 words)
+- [x] `b3-interview-core-web-vitals` Improve LCP / INP / CLS — ✅ lesson (2794 words)
+- [x] `b3-interview-spa-navigation` SPA Navigation & bfcache — ✅ lesson (2201 words)
+- [x] `b3-interview-debounce-raf` Debounce vs rAF vs setTimeout — ✅ lesson (1952 words)
+- [x] `b3-interview-postmessage-security` Secure postMessage Patterns — ✅ lesson (1698 words)
+- [x] `b3-interview-layout-thrashing` Detect & Fix Layout Thrashing — ✅ lesson (1781 words)
+- [x] `b3-interview-script-loading` async vs defer vs module — ✅ lesson (1862 words)
+- [x] `b3-interview-csp-design` Design a CSP for a SPA — ✅ lesson (2716 words)
+- [x] `b3-interview-browser-architecture` Browser Process Architecture — ✅ lesson (2940 words)
 
-#### B4.1 · React Foundations — 0/7
+#### B4.1 · React Foundations — 7/7
 
-- [ ] `b4-component-model` React Component Model — ◐ condensed notes · nested 0/4
-- [ ] `b4-react-dom` React vs ReactDOM — ○ template only · nested 0/2
-- [ ] `b4-component-types` Function & Class Components — ○ template only · nested 0/3
-- [ ] `b4-react-values` React Node, Element & Component — ○ template only · nested 0/3
-- [ ] `b4-jsx` JSX — ○ template only · nested 0/6
-- [ ] `b4-fragments` Fragments — ○ template only · nested 0/1
-- [ ] `b4-composition` Component Composition — ◐ condensed notes · nested 0/2
+- [x] `b4-component-model` React Component Model — ✅ lesson (3180 words) · nested 4/4
+- [x] `b4-react-dom` React vs ReactDOM — ✅ lesson (2544 words) · nested 2/2
+- [x] `b4-component-types` Function & Class Components — ✅ lesson (2670 words) · nested 3/3
+- [x] `b4-react-values` React Node, Element & Component — ✅ lesson (2104 words) · nested 3/3
+- [x] `b4-jsx` JSX — ✅ lesson (3337 words) · nested 6/6
+- [x] `b4-fragments` Fragments — ✅ lesson (1583 words) · nested 1/1
+- [x] `b4-composition` Component Composition — ✅ lesson (2300 words) · nested 2/2
 
-#### B4.2 · Props, State & Data Flow — 0/8
+#### B4.2 · Props, State & Data Flow — 8/8
 
-- [ ] `b4-props` Props — ◐ condensed notes · nested 0/3
-- [ ] `b4-state` State — ◐ condensed notes · nested 0/7
-- [ ] `b4-state-immutability` State Immutability — ○ template only · nested 0/2
-- [ ] `b4-derived-state` Derived & Redundant State — ○ template only · nested 0/2
-- [ ] `b4-state-placement` State Placement & Ownership — ◐ condensed notes · nested 0/5
-- [ ] `b4-component-communication` Component Communication — ○ template only · nested 0/3
-- [ ] `b4-controlled` Controlled Components — ◐ condensed notes · nested 0/1
-- [ ] `b4-state-identity` Preserving & Resetting State — ○ template only · nested 0/3
+- [x] `b4-props` Props — ✅ lesson (3577 words) · nested 3/3
+- [x] `b4-state` State — ✅ lesson (4165 words) · nested 7/7
+- [x] `b4-state-immutability` State Immutability — ✅ lesson (2512 words) · nested 2/2
+- [x] `b4-derived-state` Derived & Redundant State — ✅ lesson (2553 words) · nested 2/2
+- [x] `b4-state-placement` State Placement & Ownership — ✅ lesson (3149 words) · nested 5/5
+- [x] `b4-component-communication` Component Communication — ✅ lesson (2648 words) · nested 3/3
+- [x] `b4-controlled` Controlled Components — ✅ lesson (3137 words) · nested 1/1
+- [x] `b4-state-identity` Preserving & Resetting State — ✅ lesson (3423 words) · nested 3/3
 
-#### B4.3 · Rendering & Reconciliation — 6/9
+#### B4.3 · Rendering & Reconciliation — 9/9
 
 - [x] `b4-rendering-lifecycle` Rendering Lifecycle — ✅ lesson (5948 words) · nested 5/5
 - [x] `b4-reconciliation` Reconciliation — ✅ lesson (4386 words) · nested 1/1
@@ -1093,291 +1093,291 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 - [x] `b4-fiber` React Fiber — ✅ lesson (5117 words) · nested 2/2
 - [x] `b4-keys` Keys & Component Identity — ✅ lesson (4209 words) · nested 3/3
 - [x] `b4-rendering-patterns` Rendering Patterns — ✅ lesson (4444 words) · nested 4/4
-- [ ] `b4-pure-rendering` Pure Rendering — ○ template only · nested 0/1
-- [ ] `b4-strict-mode` Strict Mode — ○ template only · nested 0/1
-- [ ] `b4-modern-rendering` Modern React Rendering Model — ◐ condensed notes
+- [x] `b4-pure-rendering` Pure Rendering — ✅ lesson (2787 words) · nested 1/1
+- [x] `b4-strict-mode` Strict Mode — ✅ lesson (2182 words) · nested 1/1
+- [x] `b4-modern-rendering` Modern React Rendering Model — ✅ lesson (2717 words)
 
-#### B4.4 · Events — 0/3
-
-- [ ] `b4-react-events` React Event Handling — ○ template only · nested 0/2
-- [ ] `b4-synthetic-events` Synthetic Events — ○ template only · nested 0/1
-- [ ] `b4-event-propagation` Event Propagation — ○ template only · nested 0/5
-
-#### B4.5 · Forms — 0/4
+#### B4.4 · Events — 3/3
+
+- [x] `b4-react-events` React Event Handling — ✅ lesson (2557 words) · nested 2/2
+- [x] `b4-synthetic-events` Synthetic Events — ✅ lesson (2275 words) · nested 1/1
+- [x] `b4-event-propagation` Event Propagation — ✅ lesson (2752 words) · nested 5/5
+
+#### B4.5 · Forms — 4/4
 
-- [ ] `b4-forms` Forms in React — ○ template only · nested 0/2
-- [ ] `b4-form-controls` Form Controls — ○ template only · nested 0/6
-- [ ] `b4-form-submission` Form Submission — ○ template only · nested 0/2
-- [ ] `b4-form-state-architecture` Form State Architecture — ○ template only · nested 0/1
-
-#### B4.6 · Hooks Fundamentals — 0/13
-
-- [ ] `b4-hooks-model` Hooks Mental Model — ○ template only · nested 0/3
-- [ ] `b4-usestate` useState — ◐ condensed notes · nested 0/2
-- [ ] `b4-useeffect` useEffect — ◐ condensed notes · nested 0/9
-- [ ] `b4-useref` useRef — ◐ condensed notes · nested 0/3
-- [ ] `b4-usecontext` useContext — ◐ condensed notes
-- [ ] `b4-usereducer` useReducer — ◐ condensed notes · nested 0/1
-- [ ] `b4-usememo` useMemo — ◐ condensed notes
-- [ ] `b4-usecallback` useCallback — ◐ condensed notes
-- [ ] `b4-uselayouteffect` useLayoutEffect — ○ template only
-- [ ] `b4-useimperativehandle` useImperativeHandle — ○ template only
-- [ ] `b4-useid` useId — ○ template only
-- [ ] `b4-usedebugvalue` useDebugValue — ○ template only
-- [ ] `b4-custom-hooks` Custom Hooks — ◐ condensed notes · nested 0/2
+- [x] `b4-forms` Forms in React — ✅ lesson (3052 words) · nested 2/2
+- [x] `b4-form-controls` Form Controls — ✅ lesson (3205 words) · nested 6/6
+- [x] `b4-form-submission` Form Submission — ✅ lesson (3136 words) · nested 2/2
+- [x] `b4-form-state-architecture` Form State Architecture — ✅ lesson (2445 words) · nested 1/1
+
+#### B4.6 · Hooks Fundamentals — 13/13
+
+- [x] `b4-hooks-model` Hooks Mental Model — ✅ lesson (3324 words) · nested 3/3
+- [x] `b4-usestate` useState — ✅ lesson (2978 words) · nested 2/2
+- [x] `b4-useeffect` useEffect — ✅ lesson (5972 words) · nested 9/9
+- [x] `b4-useref` useRef — ✅ lesson (2968 words) · nested 3/3
+- [x] `b4-usecontext` useContext — ✅ lesson (2424 words)
+- [x] `b4-usereducer` useReducer — ✅ lesson (2982 words) · nested 1/1
+- [x] `b4-usememo` useMemo — ✅ lesson (2308 words)
+- [x] `b4-usecallback` useCallback — ✅ lesson (1669 words)
+- [x] `b4-uselayouteffect` useLayoutEffect — ✅ lesson (1687 words)
+- [x] `b4-useimperativehandle` useImperativeHandle — ✅ lesson (1588 words)
+- [x] `b4-useid` useId — ✅ lesson (1331 words)
+- [x] `b4-usedebugvalue` useDebugValue — ✅ lesson (977 words)
+- [x] `b4-custom-hooks` Custom Hooks — ✅ lesson (4894 words) · nested 2/2
 
-#### B4.7 · Context — 0/2
+#### B4.7 · Context — 2/2
 
-- [ ] `b4-context-api` Context API — ○ template only · nested 0/5
-- [ ] `b4-context-performance` Context Performance — ○ template only · nested 0/4
-
-#### B4.8 · Refs & Imperative React — 0/3
-
-- [ ] `b4-refs` Refs — ○ template only · nested 0/4
-- [ ] `b4-ref-forwarding` Ref Forwarding — ○ template only · nested 0/2
-- [ ] `b4-imperative-apis` Imperative Component APIs — ○ template only · nested 0/3
+- [x] `b4-context-api` Context API — ✅ lesson (3195 words) · nested 5/5
+- [x] `b4-context-performance` Context Performance — ✅ lesson (2959 words) · nested 4/4
+
+#### B4.8 · Refs & Imperative React — 3/3
+
+- [x] `b4-refs` Refs — ✅ lesson (3569 words) · nested 4/4
+- [x] `b4-ref-forwarding` Ref Forwarding — ✅ lesson (2297 words) · nested 2/2
+- [x] `b4-imperative-apis` Imperative Component APIs — ✅ lesson (3147 words) · nested 3/3
 
-#### B4.9 · Portals & Advanced Component Patterns — 0/6
+#### B4.9 · Portals & Advanced Component Patterns — 6/6
 
-- [ ] `b4-portals` React Portals — ○ template only · nested 0/1
-- [ ] `b4-higher-order-components` Higher-Order Components — ○ template only
-- [ ] `b4-render-props` Render Props — ○ template only
-- [ ] `b4-compound-components` Compound Components — ○ template only
-- [ ] `b4-headless-components` Headless Components — ○ template only
-- [ ] `b4-component-patterns` Reusable Component Patterns — ○ template only · nested 0/5
+- [x] `b4-portals` React Portals — ✅ lesson (3908 words) · nested 1/1
+- [x] `b4-higher-order-components` Higher-Order Components — ✅ lesson (2363 words)
+- [x] `b4-render-props` Render Props — ✅ lesson (2359 words)
+- [x] `b4-compound-components` Compound Components — ✅ lesson (2411 words)
+- [x] `b4-headless-components` Headless Components — ✅ lesson (2301 words)
+- [x] `b4-component-patterns` Reusable Component Patterns — ✅ lesson (4160 words) · nested 5/5
 
-#### B4.10 · Error Handling — 0/2
+#### B4.10 · Error Handling — 2/2
 
-- [ ] `b4-error-boundaries` Error Boundaries — ◐ condensed notes · nested 0/5
-- [ ] `b4-async-error-handling` Async & Event-Handler Error Handling — ○ template only · nested 0/1
+- [x] `b4-error-boundaries` Error Boundaries — ✅ lesson (4388 words) · nested 5/5
+- [x] `b4-async-error-handling` Async & Event-Handler Error Handling — ✅ lesson (2641 words) · nested 1/1
 
-#### B4.11 · Suspense & Async UI — 0/2
+#### B4.11 · Suspense & Async UI — 2/2
 
-- [ ] `b4-suspense` Suspense — ◐ condensed notes · nested 0/5
-- [ ] `b4-async-ui-states` Async UI States — ○ template only · nested 0/4
+- [x] `b4-suspense` Suspense — ✅ lesson (4579 words) · nested 5/5
+- [x] `b4-async-ui-states` Async UI States — ✅ lesson (3380 words) · nested 4/4
 
-#### B4.12 · Performance Engineering — 0/10
+#### B4.12 · Performance Engineering — 10/10
 
-- [ ] `b4-performance-model` React Performance Mental Model — ○ template only · nested 0/2
-- [ ] `b4-react-devtools` React DevTools — ○ template only
-- [ ] `b4-profiler` React Profiler — ◐ condensed notes · nested 0/1
-- [ ] `b4-memoization-perf` Memoization for Performance — ◐ condensed notes · nested 0/5
-- [ ] `b4-virtualization` List Virtualization — ◐ condensed notes · nested 0/2
-- [ ] `b4-code-splitting` Code Splitting — ◐ condensed notes · nested 0/3
-- [ ] `b4-bundle-optimization` Bundle-Size Optimization — ◐ condensed notes · nested 0/1
-- [ ] `b4-network-waterfalls` Network Waterfalls — ◐ condensed notes · nested 0/1
-- [ ] `b4-performance-measurement` Performance Measurement — ○ template only
-- [ ] `b4-react-compiler-performance` React Compiler & Automatic Memoization — ○ template only
+- [x] `b4-performance-model` React Performance Mental Model — ✅ lesson (3406 words) · nested 2/2
+- [x] `b4-react-devtools` React DevTools — ✅ lesson (2257 words)
+- [x] `b4-profiler` React Profiler — ✅ lesson (2591 words) · nested 1/1
+- [x] `b4-memoization-perf` Memoization for Performance — ✅ lesson (3832 words) · nested 5/5
+- [x] `b4-virtualization` List Virtualization — ✅ lesson (2769 words) · nested 2/2
+- [x] `b4-code-splitting` Code Splitting — ✅ lesson (2995 words) · nested 3/3
+- [x] `b4-bundle-optimization` Bundle-Size Optimization — ✅ lesson (2535 words) · nested 1/1
+- [x] `b4-network-waterfalls` Network Waterfalls — ✅ lesson (3027 words) · nested 1/1
+- [x] `b4-performance-measurement` Performance Measurement — ✅ lesson (1850 words)
+- [x] `b4-react-compiler-performance` React Compiler & Automatic Memoization — ✅ lesson (2040 words)
 
-#### B4.13 · Concurrent React — 0/4
+#### B4.13 · Concurrent React — 4/4
 
-- [ ] `b4-concurrent-rendering` Concurrent Rendering — ○ template only · nested 0/3
-- [ ] `b4-transitions` Transitions — ○ template only · nested 0/3
-- [ ] `b4-use-deferred-value` useDeferredValue — ○ template only · nested 0/1
-- [ ] `b4-concurrent-suspense` Suspense with Concurrent Rendering — ○ template only
+- [x] `b4-concurrent-rendering` Concurrent Rendering — ✅ lesson (3776 words) · nested 3/3
+- [x] `b4-transitions` Transitions — ✅ lesson (2985 words) · nested 3/3
+- [x] `b4-use-deferred-value` useDeferredValue — ✅ lesson (2167 words) · nested 1/1
+- [x] `b4-concurrent-suspense` Suspense with Concurrent Rendering — ✅ lesson (2185 words)
 
-#### B4.14 · Data Fetching & Server State — 0/4
+#### B4.14 · Data Fetching & Server State — 4/4
 
-- [ ] `b4-data-fetching` Data-Fetching Patterns — ◐ condensed notes · nested 0/5
-- [ ] `b4-server-cache` Server Cache — ○ template only · nested 0/6
-- [ ] `b4-server-vs-client-state` Server vs Client State — ◐ condensed notes
-- [ ] `b4-query-libraries` Server-State Libraries — ○ template only · nested 0/3
+- [x] `b4-data-fetching` Data-Fetching Patterns — ✅ lesson (3903 words) · nested 5/5
+- [x] `b4-server-cache` Server Cache — ✅ lesson (3689 words) · nested 6/6
+- [x] `b4-server-vs-client-state` Server vs Client State — ✅ lesson (2030 words)
+- [x] `b4-query-libraries` Server-State Libraries — ✅ lesson (2674 words) · nested 3/3
 
-#### B4.15 · State Management — 0/5
+#### B4.15 · State Management — 5/5
 
-- [ ] `b4-state-kinds` Kinds of Application State — ○ template only · nested 0/6
-- [ ] `b4-state-management-tradeoffs` State-Management Trade-offs — ◐ condensed notes · nested 0/3
-- [ ] `b4-redux` Redux Fundamentals — ○ template only · nested 0/5
-- [ ] `b4-redux-toolkit` Redux Toolkit — ○ template only · nested 0/7
-- [ ] `b4-zustand` Zustand Concepts — ○ template only
+- [x] `b4-state-kinds` Kinds of Application State — ✅ lesson (4865 words) · nested 6/6
+- [x] `b4-state-management-tradeoffs` State-Management Trade-offs — ✅ lesson (3956 words) · nested 3/3
+- [x] `b4-redux` Redux Fundamentals — ✅ lesson (3826 words) · nested 5/5
+- [x] `b4-redux-toolkit` Redux Toolkit — ✅ lesson (4652 words) · nested 7/7
+- [x] `b4-zustand` Zustand Concepts — ✅ lesson (2856 words)
 
-#### B4.16 · React Router — 0/8
+#### B4.16 · React Router — 8/8
 
-- [ ] `b4-react-router` React Router — ○ template only · nested 0/2
-- [ ] `b4-router-types` Router Types — ○ template only · nested 0/3
-- [ ] `b4-route-configuration` Routes & Route Configuration — ○ template only · nested 0/5
-- [ ] `b4-router-navigation` Router Navigation — ○ template only · nested 0/5
-- [ ] `b4-router-params` Route & Search Parameters — ○ template only · nested 0/2
-- [ ] `b4-protected-routes` Protected Routes — ○ template only · nested 0/1
-- [ ] `b4-route-lazy-loading` Route-Level Lazy Loading — ○ template only
-- [ ] `b4-route-architecture` Route Architecture — ○ template only
+- [x] `b4-react-router` React Router — ✅ lesson (3350 words) · nested 2/2
+- [x] `b4-router-types` Router Types — ✅ lesson (2415 words) · nested 3/3
+- [x] `b4-route-configuration` Routes & Route Configuration — ✅ lesson (3194 words) · nested 5/5
+- [x] `b4-router-navigation` Router Navigation — ✅ lesson (2755 words) · nested 5/5
+- [x] `b4-router-params` Route & Search Parameters — ✅ lesson (2328 words) · nested 2/2
+- [x] `b4-protected-routes` Protected Routes — ✅ lesson (2591 words) · nested 1/1
+- [x] `b4-route-lazy-loading` Route-Level Lazy Loading — ✅ lesson (4121 words)
+- [x] `b4-route-architecture` Route Architecture — ✅ lesson (3251 words)
 
-#### B4.17 · React 19 & Modern React — 0/6
+#### B4.17 · React 19 & Modern React — 6/6
 
-- [ ] `b4-react-19` React 19 Overview — ○ template only
-- [ ] `b4-actions` Actions — ○ template only · nested 0/5
-- [ ] `b4-form-actions` Function-Based Form Actions — ○ template only · nested 0/3
-- [ ] `b4-react-19-platform` React 19 Platform Changes — ○ template only · nested 0/2
-- [ ] `b4-react-compiler` React Compiler — ○ template only · nested 0/1
-- [ ] `b4-modern-react-rules` Modern React Rules — ○ template only · nested 0/1
+- [x] `b4-react-19` React 19 Overview — ✅ lesson (2988 words)
+- [x] `b4-actions` Actions — ✅ lesson (4052 words) · nested 5/5
+- [x] `b4-form-actions` Function-Based Form Actions — ✅ lesson (2743 words) · nested 3/3
+- [x] `b4-react-19-platform` React 19 Platform Changes — ✅ lesson (2665 words) · nested 2/2
+- [x] `b4-react-compiler` React Compiler — ✅ lesson (2724 words) · nested 1/1
+- [x] `b4-modern-react-rules` Modern React Rules — ✅ lesson (3183 words) · nested 1/1
 
-#### B4.18 · Server Rendering & Server Components — 0/5
+#### B4.18 · Server Rendering & Server Components — 5/5
 
-- [ ] `b4-csr` Client-Side Rendering (CSR) — ◐ condensed notes
-- [ ] `b4-ssr` Server-Side Rendering (SSR) — ◐ condensed notes
-- [ ] `b4-ssg` Static Site Generation (SSG) — ◐ condensed notes
-- [ ] `b4-hydration` Hydration — ○ template only · nested 0/3
-- [ ] `b4-server-components` React Server Components — ◐ condensed notes · nested 0/9
+- [x] `b4-csr` Client-Side Rendering (CSR) — ✅ lesson (2580 words)
+- [x] `b4-ssr` Server-Side Rendering (SSR) — ✅ lesson (2229 words)
+- [x] `b4-ssg` Static Site Generation (SSG) — ✅ lesson (2023 words)
+- [x] `b4-hydration` Hydration — ✅ lesson (3468 words) · nested 3/3
+- [x] `b4-server-components` React Server Components — ✅ lesson (5978 words) · nested 9/9
 
-#### B4.19 · Next.js Integration — 0/1
+#### B4.19 · Next.js Integration — 1/1
 
-- [ ] `b4-nextjs` Next.js Architecture — ◐ condensed notes · nested 0/12
+- [x] `b4-nextjs` Next.js Architecture — ✅ lesson (7938 words) · nested 12/12
 
-#### B4.20 · React Testing — 0/7
+#### B4.20 · React Testing — 7/7
 
-- [ ] `b4-testing-philosophy` React Testing Philosophy — ○ template only · nested 0/2
-- [ ] `b4-testing-library` React Testing Library — ○ template only · nested 0/6
-- [ ] `b4-async-testing` Testing Async UI — ○ template only · nested 0/4
-- [ ] `b4-testing-integrations` Testing React Integrations — ○ template only · nested 0/3
-- [ ] `b4-testing-hooks` Testing Custom Hooks — ○ template only · nested 0/2
-- [ ] `b4-snapshot-testing` Snapshot Testing & Limitations — ○ template only
-- [ ] `b4-e2e-testing` E2E with Playwright / Cypress — ○ template only
+- [x] `b4-testing-philosophy` React Testing Philosophy — ✅ lesson (2815 words) · nested 2/2
+- [x] `b4-testing-library` React Testing Library — ✅ lesson (3376 words) · nested 6/6
+- [x] `b4-async-testing` Testing Async UI — ✅ lesson (3117 words) · nested 4/4
+- [x] `b4-testing-integrations` Testing React Integrations — ✅ lesson (2448 words) · nested 3/3
+- [x] `b4-testing-hooks` Testing Custom Hooks — ✅ lesson (2263 words) · nested 2/2
+- [x] `b4-snapshot-testing` Snapshot Testing & Limitations — ✅ lesson (1639 words)
+- [x] `b4-e2e-testing` E2E with Playwright / Cypress — ✅ lesson (2349 words)
 
-#### B4.21 · Accessibility in React — 0/1
+#### B4.21 · Accessibility in React — 1/1
 
-- [ ] `b4-react-accessibility` React Accessibility — ○ template only · nested 0/9
+- [x] `b4-react-accessibility` React Accessibility — ✅ lesson (7481 words) · nested 9/9
 
-#### B4.22 · Internationalization — 0/1
+#### B4.22 · Internationalization — 1/1
 
-- [ ] `b4-react-i18n` Internationalization in React — ○ template only · nested 0/9
+- [x] `b4-react-i18n` Internationalization in React — ✅ lesson (5837 words) · nested 9/9
 
-#### B4.23 · Legacy React & Existing Codebases — 0/3
+#### B4.23 · Legacy React & Existing Codebases — 3/3
 
-- [ ] `b4-legacy-classes` Reading Class Components — ○ template only · nested 0/3
-- [ ] `b4-class-lifecycle` Class Lifecycle Methods — ○ template only · nested 0/6
-- [ ] `b4-legacy-apis` Legacy & Deprecated APIs — ○ template only · nested 0/2
+- [x] `b4-legacy-classes` Reading Class Components — ✅ lesson (3340 words) · nested 3/3
+- [x] `b4-class-lifecycle` Class Lifecycle Methods — ✅ lesson (4118 words) · nested 6/6
+- [x] `b4-legacy-apis` Legacy & Deprecated APIs — ✅ lesson (2526 words) · nested 2/2
 
-#### B4.24 · React Architecture & Production Engineering — 0/4
+#### B4.24 · React Architecture & Production Engineering — 4/4
 
-- [ ] `b4-component-boundaries` Component Boundaries — ◐ condensed notes · nested 0/5
-- [ ] `b4-production-ui-architecture` Production UI Architecture — ○ template only · nested 0/7
-- [ ] `b4-large-react-apps` Large-Scale React Application Structure — ○ template only · nested 0/4
-- [ ] `b4-react-antipatterns` React Anti-Patterns — ○ template only · nested 0/5
+- [x] `b4-component-boundaries` Component Boundaries — ✅ lesson (5026 words) · nested 5/5
+- [x] `b4-production-ui-architecture` Production UI Architecture — ✅ lesson (5422 words) · nested 7/7
+- [x] `b4-large-react-apps` Large-Scale React Application Structure — ✅ lesson (4702 words) · nested 4/4
+- [x] `b4-react-antipatterns` React Anti-Patterns — ✅ lesson (4665 words) · nested 5/5
 
-#### B5.1 · Cascade & Selectors — 0/3
+#### B5.1 · Cascade & Selectors — 3/3
 
-- [ ] `b5-cascade` The Cascade — ○ template only · nested 0/3
-- [ ] `b5-specificity` Specificity — ◐ condensed notes · nested 0/3
-- [ ] `b5-cascade-layers` @layer Cascade Layers — ○ template only
+- [x] `b5-cascade` The Cascade — ✅ lesson (3362 words) · nested 3/3
+- [x] `b5-specificity` Specificity — ✅ lesson (2508 words) · nested 3/3
+- [x] `b5-cascade-layers` @layer Cascade Layers — ✅ lesson (1434 words)
 
-#### B5.2 · Box Model & Flow — 0/2
+#### B5.2 · Box Model & Flow — 2/2
 
-- [ ] `b5-box-model` Box Model — ◐ condensed notes · nested 0/4
-- [ ] `b5-bfc` Block Formatting Context — ○ template only · nested 0/1
+- [x] `b5-box-model` Box Model — ✅ lesson (4271 words) · nested 4/4
+- [x] `b5-bfc` Block Formatting Context — ✅ lesson (2176 words) · nested 1/1
 
-#### B5.3 · Display & Visibility — 0/1
+#### B5.3 · Display & Visibility — 1/1
 
-- [ ] `b5-display` The display Property — ○ template only · nested 0/3
+- [x] `b5-display` The display Property — ✅ lesson (2908 words) · nested 3/3
 
-#### B5.4 · Flexbox — 0/1
+#### B5.4 · Flexbox — 1/1
 
-- [ ] `b5-flexbox` Flexbox — ◐ condensed notes · nested 0/5
+- [x] `b5-flexbox` Flexbox — ✅ lesson (4253 words) · nested 5/5
 
-#### B5.5 · Grid — 0/1
+#### B5.5 · Grid — 1/1
 
-- [ ] `b5-grid` Grid — ◐ condensed notes · nested 0/5
+- [x] `b5-grid` Grid — ✅ lesson (3998 words) · nested 5/5
 
-#### B5.6 · Positioning & Stacking — 0/2
+#### B5.6 · Positioning & Stacking — 2/2
 
-- [ ] `b5-positioning` Positioning — ◐ condensed notes · nested 0/4
-- [ ] `b5-stacking-context` Stacking Context — ○ template only · nested 0/2
+- [x] `b5-positioning` Positioning — ✅ lesson (3384 words) · nested 4/4
+- [x] `b5-stacking-context` Stacking Context — ✅ lesson (2475 words) · nested 2/2
 
-#### B5.7 · Units, Color & Typography — 0/3
+#### B5.7 · Units, Color & Typography — 3/3
 
-- [ ] `b5-units` CSS Units — ○ template only · nested 0/3
-- [ ] `b5-typography` Typography — ○ template only · nested 0/2
-- [ ] `b5-color` Color — ○ template only · nested 0/1
+- [x] `b5-units` CSS Units — ✅ lesson (3663 words) · nested 3/3
+- [x] `b5-typography` Typography — ✅ lesson (2760 words) · nested 2/2
+- [x] `b5-color` Color — ✅ lesson (2507 words) · nested 1/1
 
-#### B5.8 · Responsive Design — 0/3
+#### B5.8 · Responsive Design — 3/3
 
-- [ ] `b5-responsive` Responsive Design — ◐ condensed notes · nested 0/3
-- [ ] `b5-container-queries` Container Queries — ○ template only
-- [ ] `b5-logical-properties` Logical Properties — ○ template only
+- [x] `b5-responsive` Responsive Design — ✅ lesson (3467 words) · nested 3/3
+- [x] `b5-container-queries` Container Queries — ✅ lesson (2253 words)
+- [x] `b5-logical-properties` Logical Properties — ✅ lesson (2101 words)
 
-#### B5.9 · Theming & Custom Properties — 0/1
+#### B5.9 · Theming & Custom Properties — 1/1
 
-- [ ] `b5-custom-properties` Custom Properties — ○ template only · nested 0/2
+- [x] `b5-custom-properties` Custom Properties — ✅ lesson (2978 words) · nested 2/2
 
-#### B5.10 · Motion — 0/2
+#### B5.10 · Motion — 2/2
 
-- [ ] `b5-transitions` Transitions — ○ template only · nested 0/1
-- [ ] `b5-animations` Animations — ○ template only · nested 0/2
+- [x] `b5-transitions` Transitions — ✅ lesson (2412 words) · nested 1/1
+- [x] `b5-animations` Animations — ✅ lesson (2197 words) · nested 2/2
 
-#### B5.11 · CSS Architecture — 0/2
+#### B5.11 · CSS Architecture — 2/2
 
-- [ ] `b5-css-architecture` CSS Architecture — ◐ condensed notes · nested 0/4
-- [ ] `b5-design-systems` Design Systems — ◐ condensed notes · nested 0/1
+- [x] `b5-css-architecture` CSS Architecture — ✅ lesson (3093 words) · nested 4/4
+- [x] `b5-design-systems` Design Systems — ✅ lesson (2096 words) · nested 1/1
 
-#### B5.12 · HTML & CSS Accessibility — 0/3
+#### B5.12 · HTML & CSS Accessibility — 3/3
 
-- [ ] `b5-semantic-html` Semantic HTML — ◐ condensed notes · nested 0/2
-- [ ] `b5-accessibility` Accessibility — ◐ condensed notes · nested 0/2
-- [ ] `b5-aria` ARIA Basics — ◐ condensed notes · nested 0/1
+- [x] `b5-semantic-html` Semantic HTML — ✅ lesson (3533 words) · nested 2/2
+- [x] `b5-accessibility` Accessibility — ✅ lesson (3011 words) · nested 2/2
+- [x] `b5-aria` ARIA Basics — ✅ lesson (3323 words) · nested 1/1
 
-#### B6.1 · Interview Method — 0/3
+#### B6.1 · Interview Method — 3/3
 
-- [ ] `b6-radio-framework` RADIO Framework — ○ template only · nested 0/5
-- [ ] `b6-sd-question-types` Question Types: Apps vs Widgets — ○ template only · nested 0/3
-- [ ] `b6-sd-evaluation` Evaluation Criteria & Timeboxing — ○ template only · nested 0/2
+- [x] `b6-radio-framework` RADIO Framework — ✅ lesson (3410 words) · nested 5/5
+- [x] `b6-sd-question-types` Question Types: Apps vs Widgets — ✅ lesson (2227 words) · nested 3/3
+- [x] `b6-sd-evaluation` Evaluation Criteria & Timeboxing — ✅ lesson (2104 words) · nested 2/2
 
-#### B6.2 · Application Architecture — 0/3
+#### B6.2 · Application Architecture — 3/3
 
-- [ ] `b6-large-app-architecture` Large-Application Architecture — ◐ condensed notes · nested 0/4
-- [ ] `b6-error-handling` Frontend Error Handling — ◐ condensed notes · nested 0/3
-- [ ] `b6-seo-architecture` SEO-Aware Frontend Architecture — ○ template only · nested 0/2
+- [x] `b6-large-app-architecture` Large-Application Architecture — ✅ lesson (4013 words) · nested 4/4
+- [x] `b6-error-handling` Frontend Error Handling — ✅ lesson (3744 words) · nested 3/3
+- [x] `b6-seo-architecture` SEO-Aware Frontend Architecture — ✅ lesson (2983 words) · nested 2/2
 
-#### B6.3 · Component & Widget LLD — 0/1
+#### B6.3 · Component & Widget LLD — 1/1
 
-- [ ] `b6-component-architecture` Component Architecture — ◐ condensed notes · nested 0/12
+- [x] `b6-component-architecture` Component Architecture — ✅ lesson (7722 words) · nested 12/12
 
-#### B6.4 · State Architecture — 0/1
+#### B6.4 · State Architecture — 1/1
 
-- [ ] `b6-state-architecture` State Architecture — ◐ condensed notes · nested 0/4
+- [x] `b6-state-architecture` State Architecture — ✅ lesson (3692 words) · nested 4/4
 
-#### B6.5 · API Layer — 0/1
+#### B6.5 · API Layer — 1/1
 
-- [ ] `b6-api-layer` API-Layer Design — ◐ condensed notes · nested 0/4
+- [x] `b6-api-layer` API-Layer Design — ✅ lesson (4494 words) · nested 4/4
 
-#### B6.6 · Frontend Authentication — 0/1
+#### B6.6 · Frontend Authentication — 1/1
 
-- [ ] `b6-authentication` Frontend Authentication — ◐ condensed notes · nested 0/4
+- [x] `b6-authentication` Frontend Authentication — ✅ lesson (3594 words) · nested 4/4
 
-#### B6.7 · Lists, Search & Pagination — 0/2
+#### B6.7 · Lists, Search & Pagination — 2/2
 
-- [ ] `b6-pagination` Pagination / Infinite Scrolling — ◐ condensed notes · nested 0/3
-- [ ] `b6-search-architecture` Search & Autocomplete Architecture — ○ template only · nested 0/3
+- [x] `b6-pagination` Pagination / Infinite Scrolling — ✅ lesson (2885 words) · nested 3/3
+- [x] `b6-search-architecture` Search & Autocomplete Architecture — ✅ lesson (3216 words) · nested 3/3
 
-#### B6.8 · Realtime UI — 0/1
+#### B6.8 · Realtime UI — 1/1
 
-- [ ] `b6-realtime-ui` Real-time UI — ◐ condensed notes · nested 0/4
+- [x] `b6-realtime-ui` Real-time UI — ✅ lesson (4784 words) · nested 4/4
 
-#### B6.9 · Frontend Performance — 0/1
+#### B6.9 · Frontend Performance — 1/1
 
-- [ ] `b6-performance` Frontend Performance — ◐ condensed notes · nested 0/5
+- [x] `b6-performance` Frontend Performance — ✅ lesson (4735 words) · nested 5/5
 
-#### B6.10 · Caching & Offline — 0/2
+#### B6.10 · Caching & Offline — 2/2
 
-- [ ] `b6-caching` Frontend Caching — ◐ condensed notes · nested 0/3
-- [ ] `b6-offline-pwa` Offline & PWA Strategy — ○ template only · nested 0/2
+- [x] `b6-caching` Frontend Caching — ✅ lesson (3388 words) · nested 3/3
+- [x] `b6-offline-pwa` Offline & PWA Strategy — ✅ lesson (3611 words) · nested 2/2
 
-#### B6.11 · Frontend Security Architecture — 0/1
+#### B6.11 · Frontend Security Architecture — 1/1
 
-- [ ] `b6-fe-security-architecture` Frontend Security Architecture — ○ template only · nested 0/4
+- [x] `b6-fe-security-architecture` Frontend Security Architecture — ✅ lesson (6315 words) · nested 4/4
 
-#### B6.12 · Observability — 0/1
+#### B6.12 · Observability — 1/1
 
-- [ ] `b6-observability` Frontend Observability — ◐ condensed notes · nested 0/3
+- [x] `b6-observability` Frontend Observability — ✅ lesson (5052 words) · nested 3/3
 
-#### B6.13 · A11y, i18n & Design Systems — 0/3
+#### B6.13 · A11y, i18n & Design Systems — 3/3
 
-- [ ] `b6-a11y-sd` Accessibility in Large Apps — ◐ condensed notes · nested 0/2
-- [ ] `b6-i18n` Internationalization — ◐ condensed notes · nested 0/2
-- [ ] `b6-design-systems-sd` Design Systems (System Design) — ◐ condensed notes · nested 0/2
+- [x] `b6-a11y-sd` Accessibility in Large Apps — ✅ lesson (4287 words) · nested 2/2
+- [x] `b6-i18n` Internationalization — ✅ lesson (3497 words) · nested 2/2
+- [x] `b6-design-systems-sd` Design Systems (System Design) — ✅ lesson (3344 words) · nested 2/2
 
-#### B6.14 · HLD Case Studies & Microfrontends — 0/2
+#### B6.14 · HLD Case Studies & Microfrontends — 2/2
 
-- [ ] `b6-hld-practice` HLD Practice Cases — ○ template only · nested 0/19
-- [ ] `b6-micro-frontends` Micro-frontends Concepts — ◐ condensed notes · nested 0/3
+- [x] `b6-hld-practice` HLD Practice Cases — ✅ lesson (7088 words) · nested 19/19
+- [x] `b6-micro-frontends` Micro-frontends Concepts — ✅ lesson (3441 words) · nested 3/3
 
 ### Track C — Java & Backend Engineering
 

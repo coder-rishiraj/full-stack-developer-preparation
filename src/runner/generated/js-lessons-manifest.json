@@ -2166,6 +2166,11 @@
         "env": "node"
       },
       {
+        "hash": "6f564fc2",
+        "lang": "js",
+        "env": "node"
+      },
+      {
         "hash": "9f9315a3",
         "lang": "js",
         "env": "node"
@@ -2693,11 +2698,6 @@
       }
     ],
     "b1-debounce": [
-      {
-        "hash": "47ff69fe",
-        "lang": "js",
-        "env": "node"
-      },
       {
         "hash": "02a4b4a0",
         "lang": "js",
@@ -5224,11 +5224,6 @@
       }
     ],
     "b1-long-tasks": [
-      {
-        "hash": "086d41c1",
-        "lang": "js",
-        "env": "node"
-      },
       {
         "hash": "5fe625a1",
         "lang": "js",
@@ -15534,6 +15529,11 @@
         "env": "node"
       },
       {
+        "hash": "a5e1f664",
+        "lang": "js",
+        "env": "node"
+      },
+      {
         "hash": "12341555",
         "lang": "js",
         "env": "page"
@@ -15636,6 +15636,20 @@
         "env": "page"
       }
     ],
+    "b3-devtools-lighthouse": [
+      {
+        "hash": "8146d585",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-devtools-memory": [
+      {
+        "hash": "e0979e19",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
     "b3-devtools-performance": [
       {
         "hash": "4623b466",
@@ -15644,6 +15658,23 @@
       },
       {
         "hash": "9dd30e2a",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-devtools-sources": [
+      {
+        "hash": "f32ec43d",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "0d1ce2c2",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "b1d898a6",
         "lang": "js",
         "env": "node"
       }
@@ -16319,6 +16350,213 @@
         "hash": "d3d24962",
         "lang": "js",
         "env": "page"
+      }
+    ],
+    "b3-interview-browser-architecture": [
+      {
+        "hash": "854999a7",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-interview-cookies-vs-storage": [
+      {
+        "hash": "e2c02ef0",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-interview-core-web-vitals": [
+      {
+        "hash": "6224f64a",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "199e42bb",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-interview-debounce-raf": [
+      {
+        "hash": "992768d0",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "1222fa4e",
+        "lang": "js",
+        "env": "page"
+      }
+    ],
+    "b3-interview-event-loop": [
+      {
+        "hash": "4bfc93a5",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "4ada8433",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "18330d43",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-interview-fetch-abort": [
+      {
+        "hash": "56ab580f",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "ed549951",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "0990a362",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-interview-http-caching": [
+      {
+        "hash": "e85a8e5c",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "d2a4f09a",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-interview-layout-thrashing": [
+      {
+        "hash": "f75a3996",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "7787cea1",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-interview-observers": [
+      {
+        "hash": "01f115bf",
+        "lang": "js",
+        "env": "page"
+      }
+    ],
+    "b3-interview-postmessage-security": [
+      {
+        "hash": "9de3d374",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "31257266",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "d8c89417",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "b5e380bb",
+        "lang": "js",
+        "env": "page"
+      }
+    ],
+    "b3-interview-reflow-repaint": [
+      {
+        "hash": "ffe4afce",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "487df63a",
+        "lang": "js",
+        "env": "page"
+      }
+    ],
+    "b3-interview-script-loading": [
+      {
+        "hash": "8da9d1d8",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "cd1bdf96",
+        "lang": "js",
+        "env": "page"
+      }
+    ],
+    "b3-interview-spa-navigation": [
+      {
+        "hash": "5e5b0bb5",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "bc991074",
+        "lang": "js",
+        "env": "page"
+      }
+    ],
+    "b3-interview-web-workers": [
+      {
+        "hash": "80c652fb",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "3821ad12",
+        "lang": "js",
+        "env": "page"
+      }
+    ],
+    "b3-interview-websockets-sse": [
+      {
+        "hash": "79c24637",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "8002c991",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "e80685aa",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b3-interview-xss-csrf": [
+      {
+        "hash": "f9c84a60",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "8ecb34ca",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "61067b34",
+        "lang": "js",
+        "env": "node"
       }
     ],
     "b3-javascript-engine-browser": [
@@ -17509,6 +17747,693 @@
         "env": "node"
       }
     ],
+    "b4-actions": [
+      {
+        "hash": "00a5b6c4",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "453b2f91",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "cd404cc8",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "a60a87fa",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "af50d3e3",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "37fabf96",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "0c41a203",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "f450b2ef",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "c30ce1ef",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "d5b3f2bd",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-async-error-handling": [
+      {
+        "hash": "426dfbf0",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "fe10b247",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "2fc13883",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "87986c11",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "ae2d3b86",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-async-testing": [
+      {
+        "hash": "87a455fc",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "b3f39975",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b4-async-ui-states": [
+      {
+        "hash": "debb0f78",
+        "lang": "ts",
+        "env": "node"
+      },
+      {
+        "hash": "91686dcb",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "d76376c5",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b4-bundle-optimization": [
+      {
+        "hash": "2543812c",
+        "lang": "ts",
+        "env": "node"
+      }
+    ],
+    "b4-class-lifecycle": [
+      {
+        "hash": "252ab219",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "bc27b04b",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "455101a6",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "9b8b9bda",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "b6f9bb39",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "f8c2de14",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "42f65ba1",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "2eed19d7",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-code-splitting": [
+      {
+        "hash": "e1428864",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "56acd04f",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "e6e1f2b6",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "4613c0ee",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-component-boundaries": [
+      {
+        "hash": "1da6fd66",
+        "lang": "jsx",
+        "env": "node"
+      },
+      {
+        "hash": "5fee3cc8",
+        "lang": "tsx",
+        "env": "page"
+      },
+      {
+        "hash": "bd5f34bc",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "df1f372b",
+        "lang": "tsx",
+        "env": "page"
+      },
+      {
+        "hash": "09f948a8",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "167e271b",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b4-component-communication": [
+      {
+        "hash": "e98293bf",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "92fdeef5",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "6a90036b",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "58a40fa1",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "0ccb74c5",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-component-model": [
+      {
+        "hash": "469373e6",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "9e976990",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "8d3bef5f",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "a4b3dd54",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "a9068fb0",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-component-patterns": [
+      {
+        "hash": "54c50c06",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "f8373450",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "604b13a3",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "63f7459d",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "254e9621",
+        "lang": "jsx",
+        "env": "node"
+      },
+      {
+        "hash": "9148cd63",
+        "lang": "jsx",
+        "env": "node"
+      }
+    ],
+    "b4-component-types": [
+      {
+        "hash": "5f581283",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "36ea05e2",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "4bb70d53",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "7227bbbf",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-composition": [
+      {
+        "hash": "464f07ae",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "3adc30f5",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "832bfe39",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "54f86397",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "8aeaafe9",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "c1bfb5d1",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "377f71d8",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-compound-components": [
+      {
+        "hash": "4f0eaa8d",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "da82ebb2",
+        "lang": "jsx",
+        "env": "node"
+      },
+      {
+        "hash": "28f91d4f",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-concurrent-rendering": [
+      {
+        "hash": "9abe39e0",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "01c9e7c5",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "2298e28f",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-concurrent-suspense": [
+      {
+        "hash": "27c21245",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "a5e9197a",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-context-api": [
+      {
+        "hash": "649cc546",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "2107c68d",
+        "lang": "tsx",
+        "env": "page"
+      },
+      {
+        "hash": "6443c055",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "81d58a3c",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "8fab99bb",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "c9dcfa4e",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "a64e6efe",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "7077120a",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "faeb20fc",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-context-performance": [
+      {
+        "hash": "2a5c274b",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "01ad1227",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "0e65bf60",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "8936536c",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-controlled": [
+      {
+        "hash": "3760fbad",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "96482878",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "d9f06af6",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "277a77da",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "22cdd07d",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "047ad961",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "848d09df",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "dcf295d8",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "6029c018",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "d0ae5d15",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-csr": [
+      {
+        "hash": "81334d66",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-custom-hooks": [
+      {
+        "hash": "99866c65",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "92ea5929",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "0d41d058",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "42c2214a",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "12c2c875",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "a2db976a",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-data-fetching": [
+      {
+        "hash": "01fc6efe",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "40ada883",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "81446314",
+        "lang": "ts",
+        "env": "node"
+      },
+      {
+        "hash": "8bfea447",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "63289d33",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b4-derived-state": [
+      {
+        "hash": "c7ebad7c",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "12949dd7",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "a376cab0",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "ae73e5c0",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "2d630457",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "3aa275ca",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-e2e-testing": [
+      {
+        "hash": "d52a814e",
+        "lang": "ts",
+        "env": "node"
+      }
+    ],
+    "b4-error-boundaries": [
+      {
+        "hash": "9b90f8f5",
+        "lang": "tsx",
+        "env": "page"
+      },
+      {
+        "hash": "4c1f9167",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "c59bf56b",
+        "lang": "tsx",
+        "env": "page"
+      },
+      {
+        "hash": "cefff9cf",
+        "lang": "tsx",
+        "env": "page"
+      }
+    ],
+    "b4-event-propagation": [
+      {
+        "hash": "b5cfadfd",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "49da9a4d",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "5602ddb8",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "c40c4c29",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "c3543644",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "5f44b397",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "be4685f3",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
     "b4-fiber": [
       {
         "hash": "3cd7d56b",
@@ -17531,6 +18456,340 @@
         "env": "page"
       }
     ],
+    "b4-form-actions": [
+      {
+        "hash": "9c9ff5d3",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "17406341",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "18884b8b",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-form-controls": [
+      {
+        "hash": "812e0f4a",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "984492a7",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "6a20dda1",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "3ca25409",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "0f084ea6",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "cec35c7a",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "95e6d358",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "515c039c",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "bfdfa215",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "5d9d0970",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-form-state-architecture": [
+      {
+        "hash": "81228456",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "8a7b1b55",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b4-form-submission": [
+      {
+        "hash": "b2343cbb",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "b2846d84",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "09429a20",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "ae4c0e6c",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "7ba4b6ad",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-forms": [
+      {
+        "hash": "1f740952",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "4539db76",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "2759e5fa",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "69ff4170",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "aba6a5d1",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "2602ccb7",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-fragments": [
+      {
+        "hash": "ebf51cf5",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "dbeb0bb3",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "34e8b117",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "6334ab66",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-headless-components": [
+      {
+        "hash": "e7a5a6b8",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-higher-order-components": [
+      {
+        "hash": "de044139",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "6e61283d",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "ec3e93e9",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "1f00035e",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "c47bd287",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b4-hooks-model": [
+      {
+        "hash": "2e1d718c",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "19f80d91",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "000abd9b",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "2ada7b9a",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "60476d9b",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "e12375f1",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "8d08b100",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "b9c10e96",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "0d43f91a",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "45adc831",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-hydration": [
+      {
+        "hash": "a99413f3",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "c115b413",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-imperative-apis": [
+      {
+        "hash": "4d054bfd",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "92b36a28",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "262141c5",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "98c5324d",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-jsx": [
+      {
+        "hash": "14eb5b31",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "51861e86",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "f7a0626f",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "b9e3fa01",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "bd501c61",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "9808f090",
+        "lang": "jsx",
+        "env": "node"
+      },
+      {
+        "hash": "19917a67",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "f9681cf1",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "f3d4bbd1",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "2f4c8dd0",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
     "b4-keys": [
       {
         "hash": "ae9ba83e",
@@ -17540,6 +18799,757 @@
       {
         "hash": "cf514823",
         "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-large-react-apps": [
+      {
+        "hash": "1a91b197",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "56f4609f",
+        "lang": "ts",
+        "env": "page"
+      },
+      {
+        "hash": "8f7b0aed",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "3d288492",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b4-legacy-apis": [
+      {
+        "hash": "f3ce1127",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "bc239805",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "d822be14",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "e1862bb2",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "4757c7dc",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-legacy-classes": [
+      {
+        "hash": "44530fdc",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "ada42243",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "aad86fd5",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "d6160395",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "67f23a8e",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "eff595ad",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "1b617119",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "e3fb3095",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "de3868d5",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "8c1435e1",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-memoization-perf": [
+      {
+        "hash": "0cd87116",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "71f989cf",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "c9ac5912",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "579f8f47",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "e951b998",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "d2b1738f",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-modern-react-rules": [
+      {
+        "hash": "599177f0",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "f088fb1c",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "7af55ccf",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-modern-rendering": [
+      {
+        "hash": "525c2d68",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "5410f3f6",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "9fe4855a",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-network-waterfalls": [
+      {
+        "hash": "01ffc5e0",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "961f7320",
+        "lang": "ts",
+        "env": "node"
+      },
+      {
+        "hash": "c394889d",
+        "lang": "ts",
+        "env": "node"
+      }
+    ],
+    "b4-nextjs": [
+      {
+        "hash": "50e7c7bb",
+        "lang": "tsx",
+        "env": "page"
+      },
+      {
+        "hash": "09d6eaf1",
+        "lang": "ts",
+        "env": "node"
+      },
+      {
+        "hash": "247511b6",
+        "lang": "tsx",
+        "env": "page"
+      },
+      {
+        "hash": "4e33d79f",
+        "lang": "tsx",
+        "env": "page"
+      },
+      {
+        "hash": "172eb1b4",
+        "lang": "tsx",
+        "env": "page"
+      },
+      {
+        "hash": "57190460",
+        "lang": "tsx",
+        "env": "page"
+      },
+      {
+        "hash": "aee56a46",
+        "lang": "ts",
+        "env": "node"
+      },
+      {
+        "hash": "ef7bbddc",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b4-performance-measurement": [
+      {
+        "hash": "b65d3662",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b4-performance-model": [
+      {
+        "hash": "73610915",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "e7176418",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "382f46ec",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-portals": [
+      {
+        "hash": "dc923327",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "869b9b7c",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "031a41a0",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "de884655",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "34e82dd7",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "2ec9103e",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "8950bd85",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "56757b71",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-production-ui-architecture": [
+      {
+        "hash": "4cad044a",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "9d31e1d2",
+        "lang": "tsx",
+        "env": "page"
+      },
+      {
+        "hash": "11da6479",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "160a1043",
+        "lang": "ts",
+        "env": "node"
+      },
+      {
+        "hash": "6d956f80",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "43290e01",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b4-profiler": [
+      {
+        "hash": "07209fc0",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "0b84fb53",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-props": [
+      {
+        "hash": "b9704cdc",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "997ebd19",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "7cb227cd",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "8e62f5f4",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "05f6219c",
+        "lang": "tsx",
+        "env": "page"
+      },
+      {
+        "hash": "f4943cb3",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "ca494d6e",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "73cbbf1f",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "03a7c2a0",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "d1463285",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "4c81c912",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-pure-rendering": [
+      {
+        "hash": "b8c5b18b",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "4aaafd35",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "9cfb4784",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "7622326c",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-query-libraries": [
+      {
+        "hash": "75181db3",
+        "lang": "ts",
+        "env": "node"
+      }
+    ],
+    "b4-react-19": [
+      {
+        "hash": "723d2631",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "dae94a88",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b4-react-19-platform": [
+      {
+        "hash": "d45cc53c",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "a0e262f1",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "a6e533db",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-react-accessibility": [
+      {
+        "hash": "5eb6eec5",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "db9aafd8",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "6e956d3a",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "0878b6a2",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "718560d1",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "361deee2",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "b8fc7727",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "370fb878",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "d16b9b27",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "ed12f2bd",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "cc6495ab",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "159c81f8",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "bb26b39a",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "6abd57cb",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "554db0ad",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "48b85984",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-react-antipatterns": [
+      {
+        "hash": "b2a74650",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "63ec1ba3",
+        "lang": "tsx",
+        "env": "page"
+      },
+      {
+        "hash": "15312b82",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "fe2fd180",
+        "lang": "tsx",
+        "env": "page"
+      },
+      {
+        "hash": "37495787",
+        "lang": "tsx",
+        "env": "page"
+      },
+      {
+        "hash": "70d55ce1",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "440021d2",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "f85f4c44",
+        "lang": "tsx",
+        "env": "page"
+      },
+      {
+        "hash": "dd10c01c",
+        "lang": "tsx",
+        "env": "page"
+      },
+      {
+        "hash": "1f2b68ee",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b4-react-compiler": [
+      {
+        "hash": "a6f6465d",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b4-react-compiler-performance": [
+      {
+        "hash": "af4abe75",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b4-react-devtools": [
+      {
+        "hash": "3527cb31",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-react-dom": [
+      {
+        "hash": "3bd2e19a",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "7f08fd4f",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-react-events": [
+      {
+        "hash": "a03d1001",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "5b3466ba",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "b31dd4b0",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "b2800549",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "eeeef295",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "b6fae53d",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "58f7399e",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-react-i18n": [
+      {
+        "hash": "ff53c120",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "fbea25a6",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "dcb6bea5",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "99c3f034",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "f3d502a7",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "85064c99",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "1fbbdae1",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "52af52dc",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "ef779780",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "d8a4e5eb",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "e069e80f",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "2646b224",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-react-router": [
+      {
+        "hash": "a5ff0eef",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b4-react-values": [
+      {
+        "hash": "a67988a6",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "a134b976",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "0d7c2feb",
+        "lang": "jsx",
+        "env": "node"
+      },
+      {
+        "hash": "0b68a097",
+        "lang": "jsx",
+        "env": "node"
+      },
+      {
+        "hash": "17234715",
+        "lang": "tsx",
         "env": "page"
       }
     ],
@@ -17556,6 +19566,161 @@
       },
       {
         "hash": "99966e9e",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-redux": [
+      {
+        "hash": "595af0c0",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "0f24a664",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "a1c4385f",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "0fd028a1",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "2565f5ef",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "de8f796c",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "208b462b",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b4-redux-toolkit": [
+      {
+        "hash": "57416249",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "c889a649",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "b46b6c5c",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b4-ref-forwarding": [
+      {
+        "hash": "f635ffa4",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "f4ea6196",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "6290b3a7",
+        "lang": "tsx",
+        "env": "page"
+      },
+      {
+        "hash": "2f95c298",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "9fc867b3",
+        "lang": "tsx",
+        "env": "page"
+      },
+      {
+        "hash": "7d00f5af",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-refs": [
+      {
+        "hash": "ed287a64",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "abfa9df8",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "462b841d",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "6b44f4bf",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "b02684a4",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "b5d128c6",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "77abfb61",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "693b540f",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "9831e750",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-render-props": [
+      {
+        "hash": "290df618",
+        "lang": "jsx",
+        "env": "node"
+      },
+      {
+        "hash": "ea15e8f3",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "e3feaba6",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "a15fd4fe",
         "lang": "jsx",
         "env": "page"
       }
@@ -17639,11 +19804,1289 @@
         "env": "node"
       }
     ],
+    "b4-route-architecture": [
+      {
+        "hash": "04a571d9",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b4-route-lazy-loading": [
+      {
+        "hash": "cc8101d8",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "13ad362f",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "25f9c075",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "b593182d",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b4-router-params": [
+      {
+        "hash": "32563a5d",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b4-server-cache": [
+      {
+        "hash": "df55c850",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "6fd5ed6d",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "d1e9ead0",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b4-server-components": [
+      {
+        "hash": "824ccc49",
+        "lang": "tsx",
+        "env": "page"
+      },
+      {
+        "hash": "f60c8037",
+        "lang": "tsx",
+        "env": "page"
+      },
+      {
+        "hash": "483157dd",
+        "lang": "tsx",
+        "env": "page"
+      }
+    ],
+    "b4-snapshot-testing": [
+      {
+        "hash": "8e7b4a5d",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b4-ssg": [
+      {
+        "hash": "b821b047",
+        "lang": "jsx",
+        "env": "node"
+      }
+    ],
+    "b4-ssr": [
+      {
+        "hash": "db41c55f",
+        "lang": "jsx",
+        "env": "node"
+      }
+    ],
+    "b4-state": [
+      {
+        "hash": "e6557d68",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "61e6dc98",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "e1eec05e",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "851b6e54",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "83d13d62",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "b5488f01",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "b79283eb",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "054f3977",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "4096a6f7",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "3d1fb8b4",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "364a4062",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-state-identity": [
+      {
+        "hash": "58bb5bf6",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "fc78ea78",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "535c0eaf",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "1964526b",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "c078df92",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "4e664131",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "8aa256f0",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "561fbd19",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "d1cc7087",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-state-immutability": [
+      {
+        "hash": "46db05f5",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "03812c3f",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "1495a29c",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "add505ab",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "7175778f",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "46bb2ccc",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "15aea036",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-state-kinds": [
+      {
+        "hash": "fcaea27a",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "eac0b66c",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "627b234f",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "f6f70e17",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "0b3fc837",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "0969235e",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-state-management-tradeoffs": [
+      {
+        "hash": "228461b7",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "71420aed",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "55014408",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-state-placement": [
+      {
+        "hash": "b5658e17",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "4274d831",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "dcb6a5b5",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "6ebf891e",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "e3467519",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "e070292f",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "1907a2be",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-strict-mode": [
+      {
+        "hash": "042f6468",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "6029469b",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "d8181532",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "6179d1f6",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-suspense": [
+      {
+        "hash": "17b921a0",
+        "lang": "tsx",
+        "env": "page"
+      },
+      {
+        "hash": "2cd16552",
+        "lang": "tsx",
+        "env": "page"
+      }
+    ],
+    "b4-synthetic-events": [
+      {
+        "hash": "43fda91a",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "a7bb89d8",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "f2aec1ad",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "050a229f",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-testing-philosophy": [
+      {
+        "hash": "88dee1c2",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-transitions": [
+      {
+        "hash": "90e21bf1",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "9750d035",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "c08f6b2b",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "50b8668b",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "86807fc3",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-use-deferred-value": [
+      {
+        "hash": "b99782db",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "2a1f6619",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "1bf461e7",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "8164199e",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "0257c7a9",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-usecallback": [
+      {
+        "hash": "cb68ee71",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "e50d43cb",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "242bd35a",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "a6a420f4",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-usecontext": [
+      {
+        "hash": "8f7499e3",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "6d5926c2",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "8fb736fc",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "a9acd277",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "f01b59bb",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "98460f19",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "697fa746",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "f3127bb7",
+        "lang": "tsx",
+        "env": "page"
+      }
+    ],
+    "b4-useeffect": [
+      {
+        "hash": "4e967bcb",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "2ad92d61",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "c8341a4c",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "7bff36cd",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "be3ece82",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "d856cfa2",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "6ceedcd7",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "546e6e21",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "3cba987d",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "e421e441",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "d3e87610",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "216ce678",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "c70a798c",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "d67fd69a",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "aee75c10",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "010ef5f4",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "543becc6",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "b6faf3a7",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-useid": [
+      {
+        "hash": "b5a6896b",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "52a6c3ec",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-useimperativehandle": [
+      {
+        "hash": "2750fa4c",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "6c8e1ef0",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "cc7fe7a0",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-uselayouteffect": [
+      {
+        "hash": "9e1ef5bb",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "ad7ef064",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-usememo": [
+      {
+        "hash": "c491534e",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "dda19145",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "f78d0af6",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "f8a72036",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-usereducer": [
+      {
+        "hash": "2b560b72",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "5f9311f0",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "b056b200",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "a447cf13",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "acefaaef",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "110a8d6e",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "1c3ce23e",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "b85345e4",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "9e0796a7",
+        "lang": "ts",
+        "env": "node"
+      },
+      {
+        "hash": "168ab97d",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "eb2209a5",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "32c8dadc",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b4-useref": [
+      {
+        "hash": "772fcf42",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "d2c2131b",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "ba8620c0",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "7421c865",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "70d5d8af",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "8cb6a555",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "82c43938",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "fe35cba2",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "f1489c93",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "db5da999",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "d36e6c99",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b4-usestate": [
+      {
+        "hash": "9a438c53",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "2f7d0850",
+        "lang": "ts",
+        "env": "node"
+      },
+      {
+        "hash": "c6afcc08",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "6b86101b",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "1e342fac",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "1a541d24",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "6b8f42b7",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "f2783e93",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "ce6b139a",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "c082fb42",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "2e529eae",
+        "lang": "tsx",
+        "env": "page"
+      }
+    ],
     "b4-virtual-dom": [
       {
         "hash": "debe8714",
         "lang": "jsx",
         "env": "page"
+      }
+    ],
+    "b4-virtualization": [
+      {
+        "hash": "76f70890",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "c3906d05",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "aed62d60",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b5-accessibility": [
+      {
+        "hash": "04ccc77e",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b5-aria": [
+      {
+        "hash": "8cc5d26c",
+        "lang": "jsx",
+        "env": "page"
+      }
+    ],
+    "b5-color": [
+      {
+        "hash": "df5cea85",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "ef554edc",
+        "lang": "js",
+        "env": "page"
+      }
+    ],
+    "b5-design-systems": [
+      {
+        "hash": "13728645",
+        "lang": "tsx",
+        "env": "page"
+      }
+    ],
+    "b5-responsive": [
+      {
+        "hash": "e06e5c18",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b5-units": [
+      {
+        "hash": "ccf4be69",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b6-a11y-sd": [
+      {
+        "hash": "8dcc124f",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "4a9436c6",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "2c6ecb53",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b6-api-layer": [
+      {
+        "hash": "1d067cce",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b6-authentication": [
+      {
+        "hash": "eac457b1",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "314ad314",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "6784417b",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b6-caching": [
+      {
+        "hash": "cef81035",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "d8f519af",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b6-component-architecture": [
+      {
+        "hash": "14f70983",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "2a4469d3",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "9b1edc55",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "5bd1b2b6",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "01d76d39",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "a3ceefd4",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "989a23ea",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "229842ca",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "d08b4374",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "6370e92c",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "7a56d412",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b6-design-systems-sd": [
+      {
+        "hash": "fbbfbb70",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "0d4eff9a",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "a93d4098",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b6-error-handling": [
+      {
+        "hash": "1a2b4d6a",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "9eb55a02",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "4ded73e6",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "d5f0d458",
+        "lang": "ts",
+        "env": "node"
+      }
+    ],
+    "b6-fe-security-architecture": [
+      {
+        "hash": "68027dda",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "a9e01da4",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "8dcdf1c6",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b6-hld-practice": [
+      {
+        "hash": "4bbab766",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "3d06459e",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "33e8ea14",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "a5e0ed66",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b6-i18n": [
+      {
+        "hash": "92aa4c39",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "07e0188f",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "a37601d9",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "58b7370e",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "cb30b8d6",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b6-large-app-architecture": [
+      {
+        "hash": "6110dd59",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "48e7fc08",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b6-micro-frontends": [
+      {
+        "hash": "e7294d4e",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b6-observability": [
+      {
+        "hash": "8803159f",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "39972fa4",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "4aeba5ff",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "3521b496",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "79456244",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b6-offline-pwa": [
+      {
+        "hash": "56bbfa7c",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "8e58951b",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b6-pagination": [
+      {
+        "hash": "d792befe",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "9b1c3a40",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "f8414201",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b6-performance": [
+      {
+        "hash": "dc0cdaec",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b6-radio-framework": [
+      {
+        "hash": "0767309f",
+        "lang": "ts",
+        "env": "node"
+      },
+      {
+        "hash": "1e9cc24f",
+        "lang": "ts",
+        "env": "node"
+      }
+    ],
+    "b6-realtime-ui": [
+      {
+        "hash": "946eceb3",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "aaed731d",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "4ef05009",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b6-sd-question-types": [
+      {
+        "hash": "95eabd5a",
+        "lang": "ts",
+        "env": "node"
+      }
+    ],
+    "b6-search-architecture": [
+      {
+        "hash": "cd8d62df",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "e71308f3",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b6-seo-architecture": [
+      {
+        "hash": "1ef41390",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "283ad659",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "02d5366b",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "b6-state-architecture": [
+      {
+        "hash": "05e56374",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "29213be3",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "f6fd3711",
+        "lang": "jsx",
+        "env": "page"
+      },
+      {
+        "hash": "e918fb38",
+        "lang": "js",
+        "env": "node"
       }
     ],
     "d1-encapsulation": [
@@ -17749,15 +21192,6 @@
         "reason": "fails in the runner: Error: Cannot find module 'node:fs' (the browser runner has no Node modules or files)"
       }
     ],
-    "b1-concurrency-limiting": [
-      {
-        "hash": "6f564fc2",
-        "title": "batches.mjs",
-        "lang": "js",
-        "env": "node",
-        "reason": "prints different output (line 5: Node \"batches took ~ 200 ms\", runner \"batches took ~ 250 ms\")"
-      }
-    ],
     "b1-copying-arrays": [
       {
         "hash": "f63bf66a",
@@ -17792,11 +21226,18 @@
     ],
     "b1-debounce": [
       {
+        "hash": "47ff69fe",
+        "title": "debounce-basic.mjs",
+        "lang": "js",
+        "env": "node",
+        "reason": "prints different output (line 1: Node \"625 ms: search \\\"react\\\"\", runner \"631 ms: search \\\"react\\\"\")"
+      },
+      {
         "hash": "113f4c87",
         "title": "debounce.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"2 ms: leading  0\", runner \"5 ms: leading  0\")"
+        "reason": "prints different output (line 1: Node \"9 ms: leading  0\", runner \"8 ms: leading  0\")"
       },
       {
         "hash": "ade6ea8b",
@@ -17810,7 +21251,7 @@
         "title": "compare.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"  0 ms  throttle handled event @0\", runner \"  3 ms  throttle handled event @0\")"
+        "reason": "prints different output (line 1: Node \"  2 ms  throttle handled event @0\", runner \"  4 ms  throttle handled event @0\")"
       }
     ],
     "b1-devtools": [
@@ -18256,7 +21697,7 @@
         "title": "reuse.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"toLocaleDateString 3485 ms\", runner \"toLocaleDateString 3559 ms\")"
+        "reason": "prints different output (line 1: Node \"toLocaleDateString 3678 ms\", runner \"toLocaleDateString 3638 ms\")"
       }
     ],
     "b1-js-engine": [
@@ -18281,14 +21722,21 @@
         "title": "blocking.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 2: Node \"timer due at 10 ms ran at 207 ms\", runner \"timer due at 10 ms ran at 221 ms\")"
+        "reason": "prints different output (line 1: Node \"busy work finished at 200 ms\", runner \"busy work finished at 202 ms\")"
       },
       {
         "hash": "026ada25",
         "title": "chunked.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"timer due at 10 ms ran at 26 ms\", runner \"timer due at 10 ms ran at 280 ms\")"
+        "reason": "prints different output (line 1: Node \"timer due at 10 ms ran at 20 ms\", runner \"timer due at 10 ms ran at 293 ms\")"
+      },
+      {
+        "hash": "086d41c1",
+        "title": "await-does-not-yield.mjs",
+        "lang": "js",
+        "env": "node",
+        "reason": "prints different output (line 1: Node \"work finished at 216 ms\", runner \"work finished at 233 ms\")"
       },
       {
         "hash": "e09d2c0e",
@@ -18445,7 +21893,7 @@
         "title": "dashboard.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"required ready at 40 ms: user data + permissions data\", runner \"required ready at 30 ms: user data + permissions data\")"
+        "reason": "prints different output (line 2: Node \"  recommendations cancelled at 140 ms\", runner \"  recommendations cancelled at 130 ms\")"
       }
     ],
     "b1-prototype-pollution": [
@@ -18463,7 +21911,7 @@
         "title": "backtracking.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"20 105 ms\", runner \"20 51 ms\")"
+        "reason": "prints different output (line 1: Node \"20 46 ms\", runner \"20 145 ms\")"
       }
     ],
     "b1-requestanimationframe-js": [
@@ -18543,14 +21991,14 @@
         "title": "overrun.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 2: Node \"run 2 started at 133 ms\", runner \"run 2 started at 181 ms\")"
+        "reason": "prints different output (line 1: Node \"run 1 started at 52 ms\", runner \"run 1 started at 51 ms\")"
       },
       {
         "hash": "17aacffa",
         "title": "drift.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"tick 5: 5.8 ms behind schedule\", runner \"tick 5: 2.5 ms behind schedule\")"
+        "reason": "prints different output (line 1: Node \"tick 5: 9.7 ms behind schedule\", runner \"tick 5: 2.4 ms behind schedule\")"
       }
     ],
     "b1-settimeout": [
@@ -18566,7 +22014,7 @@
         "title": "nested-zero.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"1.3  1.3  0.5  1.2  1.2  1.4  1.7  1.5  1.4  1.4\", runner \"1.5  1.2  1.4  1.1  1.1  1.1  1.1  1.1  1.4  1.1\")"
+        "reason": "prints different output (line 1: Node \"1.4  1.3  1.3  1.3  1.3  1.4  1.4  1.5  1.6  0.4\", runner \"1.3  1.1  1.2  1.1  1.0  1.0  1.0  1.0  1.1  1.1\")"
       }
     ],
     "b1-source-maps": [
@@ -18669,7 +22117,7 @@
         "title": "detect.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"Temporal not available; falling back to Date 2026-11-23T19:56:16.448Z\", runner \"Temporal not available; falling back to Date 2026-11-23T19:56:16.475Z\")"
+        "reason": "prints different output (line 1: Node \"Temporal not available; falling back to Date 2026-11-29T05:09:24.566Z\", runner \"Temporal not available; falling back to Date 2026-11-29T05:09:24.621Z\")"
       }
     ],
     "b1-ternary": [
@@ -18687,14 +22135,14 @@
         "title": "throttle-timestamp.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"2 ms: scrollY = 0\", runner \"3 ms: scrollY = 0\")"
+        "reason": "prints different output (line 1: Node \"2 ms: scrollY = 0\", runner \"1 ms: scrollY = 0\")"
       },
       {
         "hash": "a1b1aa65",
         "title": "throttle.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"3 ms: scrollY = 0\", runner \"5 ms: scrollY = 0\")"
+        "reason": "prints different output (line 1: Node \"3 ms: scrollY = 0\", runner \"2 ms: scrollY = 0\")"
       }
     ],
     "b1-tostringtag": [
@@ -19396,7 +22844,7 @@
         "title": "gzip-blob.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"120000 true\", runner \"\")"
+        "reason": "prints different output (line 2: Node \"true\", runner \"\")"
       }
     ],
     "b3-bom": [
@@ -19544,7 +22992,7 @@
         "title": "timing.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"sort: 126.931ms\", runner \"sort: 166.701ms\")"
+        "reason": "prints different output (line 1: Node \"sort: 95.526ms\", runner \"sort: 106.618ms\")"
       }
     ],
     "b3-contenteditable": [
@@ -19576,7 +23024,7 @@
         "title": "signed-cookie.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 2: Node \"uid=42\", runner \"\")"
+        "reason": "prints different output (line 3: Node \"null\", runner \"\")"
       }
     ],
     "b3-cookie-storage-api": [
@@ -19696,13 +23144,6 @@
         "lang": "js",
         "env": "page",
         "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'textContent')"
-      },
-      {
-        "hash": "a5e1f664",
-        "title": "csp-hash.js",
-        "lang": "js",
-        "env": "node",
-        "reason": "prints different output (line 2: Node \"'sha256-6ezK3o1dDnHbyd9ZgBLo9XVYdu9J/kMTm1lpwAycDHo='\", runner \"\")"
       },
       {
         "hash": "f30a6b56",
@@ -20916,6 +24357,186 @@
         "reason": "fails in the preview: ReferenceError: IntersectionObserver is not defined"
       }
     ],
+    "b3-interview-cookies-vs-storage": [
+      {
+        "hash": "6eda81d8",
+        "title": "",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: DOMException [SecurityError]: localStorage is not available for opaque origins"
+      }
+    ],
+    "b3-interview-core-web-vitals": [
+      {
+        "hash": "ce8753a6",
+        "title": "report-vitals.js (browser, not run here)",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'web-vitals/attribution' (the preview provides react, react-dom, zod and lodash)"
+      }
+    ],
+    "b3-interview-cors": [
+      {
+        "hash": "0c9c4f1c",
+        "title": "server.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "Node does not finish within 10 s (a server, an endless timer, or a long computation)"
+      }
+    ],
+    "b3-interview-csp-design": [
+      {
+        "hash": "a51c2c38",
+        "title": "hash-inline.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'node:crypto' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "f79c4333",
+        "title": "csp.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "fails in the runner: Error: Cannot find module 'node:crypto' (the browser runner has no Node modules or files)"
+      }
+    ],
+    "b3-interview-debounce-raf": [
+      {
+        "hash": "59d30ee0",
+        "title": "slide.js (browser, not run here)",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: jsdom: Uncaught [TypeError: Cannot read properties of null (reading 'style')]"
+      }
+    ],
+    "b3-interview-event-loop": [
+      {
+        "hash": "635d398f",
+        "title": "no-spinner.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: button is not defined"
+      }
+    ],
+    "b3-interview-fetch-abort": [
+      {
+        "hash": "8787192b",
+        "title": "fetch-with-abort.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "uses fetch, which the browser runner does not have"
+      },
+      {
+        "hash": "7d44880b",
+        "title": "UserProfile.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: fetch is not defined"
+      }
+    ],
+    "b3-interview-observers": [
+      {
+        "hash": "505f7d9e",
+        "title": "observer-pattern.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a web page: ReferenceError: IntersectionObserver is not defined"
+      },
+      {
+        "hash": "2af2ec5b",
+        "title": "lazy-images.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: IntersectionObserver is not defined"
+      },
+      {
+        "hash": "740d57b5",
+        "title": "watch-widget.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Failed to execute 'observe' on 'MutationObserver': parameter 1 is not of type 'Node'."
+      },
+      {
+        "hash": "c735e363",
+        "title": "observe-lcp.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "uses PerformanceObserver, which the browser runner does not have"
+      }
+    ],
+    "b3-interview-postmessage-security": [
+      {
+        "hash": "45f41e17",
+        "title": "parent.js (browser, not run here)",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'contentWindow')"
+      }
+    ],
+    "b3-interview-same-origin": [
+      {
+        "hash": "28953cb1",
+        "title": "parent page on https://app.com (illustrative, not run)",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'contentWindow')"
+      },
+      {
+        "hash": "1cc852ea",
+        "title": "safe-messaging.js (illustrative, not run)",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: widget is not defined"
+      }
+    ],
+    "b3-interview-spa-navigation": [
+      {
+        "hash": "b543135d",
+        "title": "router.js (browser, not run here)",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: views is not defined"
+      }
+    ],
+    "b3-interview-web-workers": [
+      {
+        "hash": "769b37e4",
+        "title": "stats-worker.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a web page: ReferenceError: self is not defined"
+      },
+      {
+        "hash": "ee01ebc0",
+        "title": "structured-clone.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "prints different output (line 1: Node \"true true true\", runner \"false true true\")"
+      },
+      {
+        "hash": "33e6603f",
+        "title": "sw.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a web page: ReferenceError: self is not defined"
+      }
+    ],
+    "b3-interview-websockets-sse": [
+      {
+        "hash": "b2f3e236",
+        "title": "short-polling.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "throws a different error (Node \"ReferenceError: lastSeenId is not defined\", runner \"ReferenceError: fetch is not defined\")"
+      },
+      {
+        "hash": "03658223",
+        "title": "ws-client.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "uses WebSocket, which the browser runner does not have"
+      }
+    ],
     "b3-keyboard-navigation": [
       {
         "hash": "5ff68194",
@@ -20970,7 +24591,7 @@
         "title": "yield-by-deadline.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 2: Node \"yields: 2 (depends on how fast this machine is)\", runner \"yields: 9 (depends on how fast this machine is)\")"
+        "reason": "prints different output (line 2: Node \"yields: 2 (depends on how fast this machine is)\", runner \"yields: 8 (depends on how fast this machine is)\")"
       }
     ],
     "b3-media-devices": [
@@ -21860,6 +25481,484 @@
         "reason": "throws a different error (Node \"ReferenceError: lastId is not defined\", runner \"ReferenceError: fetch is not defined\")"
       }
     ],
+    "b4-actions": [
+      {
+        "hash": "cfb92c75",
+        "title": "use-promise.mjs",
+        "lang": "js",
+        "env": "node",
+        "reason": "fails in the runner: Error: Cannot find module 'react-dom/static' (the browser runner has no Node modules or files)"
+      },
+      {
+        "hash": "4e6004a7",
+        "title": "",
+        "lang": "js",
+        "env": "node",
+        "reason": "prints different console errors (line 1: Node \"Invalid hook call. Hooks can only be called inside of the body of a fu\", runner \"\")"
+      }
+    ],
+    "b4-async-error-handling": [
+      {
+        "hash": "f18e8ce2",
+        "title": "useUser (fragment)",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: userId is not defined"
+      },
+      {
+        "hash": "aeafb8b5",
+        "title": "transition action (fragment)",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: setError is not defined"
+      }
+    ],
+    "b4-async-testing": [
+      {
+        "hash": "9e33353a",
+        "title": "waitFor.test.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module '@testing-library/react' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "b480a2b5",
+        "title": "debounce.test.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module '@testing-library/react' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "d9e0872a",
+        "title": "UserList.test.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module '@testing-library/react' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "3878c0dd",
+        "title": "src/mocks/handlers.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'msw' imported from /Users/rishi/Desktop/Personal/"
+      },
+      {
+        "hash": "36465df4",
+        "title": "test/setup.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'msw' imported from /Users/rishi/Desktop/Personal/"
+      },
+      {
+        "hash": "6a75efba",
+        "title": "UserList.msw.test.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'msw' (the preview provides react, react-dom, zod and lodash)"
+      }
+    ],
+    "b4-async-ui-states": [
+      {
+        "hash": "bdfe0deb",
+        "title": "",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'useState')"
+      },
+      {
+        "hash": "a6ad69db",
+        "title": "Search.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: ResultsSkeleton is not defined"
+      },
+      {
+        "hash": "82641657",
+        "title": "",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: ErrorBoundary is not defined"
+      }
+    ],
+    "b4-bundle-optimization": [
+      {
+        "hash": "3b87b3c6",
+        "title": "compression.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "fails in the runner: Error: Cannot find module 'node:zlib' (the browser runner has no Node modules or files)"
+      },
+      {
+        "hash": "409e1b2f",
+        "title": "vite.config.ts",
+        "lang": "ts",
+        "env": "node",
+        "reason": "fails in the runner: Error: Cannot find module 'vite' (the browser runner has no Node modules or files)"
+      }
+    ],
+    "b4-class-lifecycle": [
+      {
+        "hash": "8c7e9bb8",
+        "title": "UserProfile.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: fetch is not defined"
+      },
+      {
+        "hash": "67ef0052",
+        "title": "ChatRoomHooks.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: connect is not defined"
+      }
+    ],
+    "b4-code-splitting": [
+      {
+        "hash": "0ec285bb",
+        "title": "routes.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'react-router' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "35089480",
+        "title": "vite.config.ts",
+        "lang": "ts",
+        "env": "node",
+        "reason": "fails in the runner: Error: Cannot find module 'vite' (the browser runner has no Node modules or files)"
+      }
+    ],
+    "b4-component-boundaries": [
+      {
+        "hash": "11161cea",
+        "title": "features/cart/index.ts",
+        "lang": "ts",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/Users/rishi/Desktop/Personal/Full Stack Developer"
+      },
+      {
+        "hash": "c0ab5d8c",
+        "title": "OrderHistory.tsx (mixed)",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: fetch is not defined"
+      },
+      {
+        "hash": "44be6820",
+        "title": "OrderHistory split into two",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: useOrders is not defined"
+      },
+      {
+        "hash": "774cceed",
+        "title": "Query owned too high",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: SearchBox is not defined"
+      },
+      {
+        "hash": "c4d14be4",
+        "title": "Query owned by the components that use it",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: QuerySection is not defined"
+      },
+      {
+        "hash": "fd725e99",
+        "title": "Shared component receives feature content as a prop",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: CartButton is not defined"
+      }
+    ],
+    "b4-component-communication": [
+      {
+        "hash": "fdba7b3d",
+        "title": "",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: onSave is not defined"
+      }
+    ],
+    "b4-component-model": [
+      {
+        "hash": "e54b7e99",
+        "title": "counter-dom.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'addEventListener')"
+      }
+    ],
+    "b4-component-patterns": [
+      {
+        "hash": "1d7909ad",
+        "title": "AppProviders.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: QueryClientProvider is not defined"
+      },
+      {
+        "hash": "36118d3a",
+        "title": "UserListWithHook.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: useUsers is not defined"
+      }
+    ],
+    "b4-component-types": [
+      {
+        "hash": "71833d5b",
+        "title": "",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: SyntaxError: Identifier 'Greeting' has already been declared"
+      },
+      {
+        "hash": "1600f015",
+        "title": "",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: Component is not defined"
+      },
+      {
+        "hash": "8d8d500f",
+        "title": "",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: Component is not defined"
+      }
+    ],
+    "b4-composition": [
+      {
+        "hash": "9a1b8931",
+        "title": "",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: Avatar is not defined"
+      },
+      {
+        "hash": "73a44d43",
+        "title": "",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: Tabs is not defined"
+      }
+    ],
+    "b4-compound-components": [
+      {
+        "hash": "7ee994ff",
+        "title": "tabs-props.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: Tabs is not defined"
+      },
+      {
+        "hash": "a86c35fb",
+        "title": "tabs-compound.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: Tabs is not defined"
+      }
+    ],
+    "b4-concurrent-suspense": [
+      {
+        "hash": "a50671b8",
+        "title": "",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: ProfileSkeleton is not defined"
+      }
+    ],
+    "b4-context-api": [
+      {
+        "hash": "c5f3d8d2",
+        "title": "",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: ThemeContext is not defined"
+      },
+      {
+        "hash": "8fb736fc",
+        "title": "",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: ThemeContext is not defined"
+      }
+    ],
+    "b4-context-performance": [
+      {
+        "hash": "3eb58460",
+        "title": "",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: CartContext is not defined"
+      },
+      {
+        "hash": "2ce3ddb2",
+        "title": "",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: CountContext is not defined"
+      }
+    ],
+    "b4-custom-hooks": [
+      {
+        "hash": "b5c59616",
+        "title": "Before.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: fetch is not defined"
+      },
+      {
+        "hash": "1aef9da1",
+        "title": "useJson.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: fetch is not defined"
+      },
+      {
+        "hash": "df16eb58",
+        "title": "Unstable.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: useJson2 is not defined"
+      },
+      {
+        "hash": "34de3756",
+        "title": "useInterval.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: useEffectEvent is not defined"
+      },
+      {
+        "hash": "cc9e3d5d",
+        "title": "useCounter.test.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module '@testing-library/react' (the preview provides react, react-dom, zod and lodash)"
+      }
+    ],
+    "b4-data-fetching": [
+      {
+        "hash": "3f9dbf72",
+        "title": "async-effect.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: userId is not defined"
+      },
+      {
+        "hash": "2a42be9c",
+        "title": "three-booleans.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'useState')"
+      },
+      {
+        "hash": "0c99ae6c",
+        "title": "abort-in-effect.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: query is not defined"
+      }
+    ],
+    "b4-derived-state": [
+      {
+        "hash": "24035e76",
+        "title": "",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: items is not defined"
+      },
+      {
+        "hash": "f2cc4113",
+        "title": "",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: items is not defined"
+      },
+      {
+        "hash": "6e16a673",
+        "title": "",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'useState')"
+      },
+      {
+        "hash": "9c1aadd6",
+        "title": "",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'useState')"
+      },
+      {
+        "hash": "67273279",
+        "title": "",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'useState')"
+      },
+      {
+        "hash": "17262637",
+        "title": "",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'useState')"
+      }
+    ],
+    "b4-e2e-testing": [
+      {
+        "hash": "a7a602f8",
+        "title": "tests/checkout.spec.ts",
+        "lang": "ts",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@playwright/test' imported from /Users/rishi/Desk"
+      },
+      {
+        "hash": "323f7372",
+        "title": "playwright.config.ts",
+        "lang": "ts",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@playwright/test' imported from /Users/rishi/Desk"
+      },
+      {
+        "hash": "6d983233",
+        "title": "cypress/e2e/checkout.cy.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: describe is not defined"
+      },
+      {
+        "hash": "091987aa",
+        "title": "tests/auth.setup.ts",
+        "lang": "ts",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@playwright/test' imported from /Users/rishi/Desk"
+      },
+      {
+        "hash": "1ee85f7a",
+        "title": "tests/errors.spec.ts",
+        "lang": "ts",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@playwright/test' imported from /Users/rishi/Desk"
+      }
+    ],
+    "b4-error-boundaries": [
+      {
+        "hash": "7f325242",
+        "title": "reporting boundary (fragment)",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: SyntaxError: Cannot use 'import.meta' outside a module"
+      },
+      {
+        "hash": "9b9e2212",
+        "title": "main.tsx (fragment)",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: App is not defined"
+      }
+    ],
     "b4-fiber": [
       {
         "hash": "80bc0423",
@@ -21874,6 +25973,86 @@
         "lang": "js",
         "env": "page",
         "reason": "fails in the preview: TypeError: Cannot read properties of undefined (reading 'current')"
+      }
+    ],
+    "b4-form-state-architecture": [
+      {
+        "hash": "48cb55ea",
+        "title": "react-hook-form-sketch.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'react-hook-form' (the preview provides react, react-dom, zod and lodash)"
+      }
+    ],
+    "b4-fragments": [
+      {
+        "hash": "6a8eba75",
+        "title": "",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: orders is not defined"
+      }
+    ],
+    "b4-headless-components": [
+      {
+        "hash": "b92a318f",
+        "title": "AccountMenu.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module '@headlessui/react' (the preview provides react, react-dom, zod and lodash)"
+      }
+    ],
+    "b4-hydration": [
+      {
+        "hash": "bf81491d",
+        "title": "client-entry.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module './App.jsx' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "c7e06871",
+        "title": "streaming.jsx",
+        "lang": "jsx",
+        "env": "node",
+        "reason": "fails in the runner: Error: Cannot find module 'node:stream' (the browser runner has no Node modules or files)"
+      },
+      {
+        "hash": "fa6f1586",
+        "title": "product-page.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: Header is not defined"
+      }
+    ],
+    "b4-jsx": [
+      {
+        "hash": "381d01a3",
+        "title": "",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of undefined (reading 'name')"
+      },
+      {
+        "hash": "abb8e6a1",
+        "title": "",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: isSubmitting is not defined"
+      },
+      {
+        "hash": "9d0bfb57",
+        "title": "",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: Card is not defined"
+      },
+      {
+        "hash": "f5c5e860",
+        "title": "input.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: Item is not defined"
       }
     ],
     "b4-keys": [
@@ -21934,6 +26113,585 @@
         "reason": "fails in the preview: TypeError: Cannot read properties of undefined (reading 'name')"
       }
     ],
+    "b4-large-react-apps": [
+      {
+        "hash": "1e521c5e",
+        "title": "check-budget.js — fail the build when a route exceeds its budget",
+        "lang": "js",
+        "env": "node",
+        "reason": "prints different output (line 1: Node \"PASS home.js: 0.1 KB gzip (budget 20 KB)\", runner \"\")"
+      },
+      {
+        "hash": "cab98136",
+        "title": "main.tsx — React 19 root error callbacks",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: App is not defined"
+      },
+      {
+        "hash": "a183b4b5",
+        "title": "Reporting Core Web Vitals",
+        "lang": "ts",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'web-vitals' (the preview provides react, react-dom, zod and lodash)"
+      }
+    ],
+    "b4-legacy-apis": [
+      {
+        "hash": "0a33f8cb",
+        "title": "ScrollKeeper.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of undefined (reading 'map')"
+      }
+    ],
+    "b4-memoization-perf": [
+      {
+        "hash": "9a6126ae",
+        "title": "measureCalculation.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "prints different output (line 1: Node \"sort: 35.705ms\", runner \"sort: 37.925ms\")"
+      }
+    ],
+    "b4-modern-react-rules": [
+      {
+        "hash": "58703a89",
+        "title": "",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: items is not iterable"
+      },
+      {
+        "hash": "3ba3edf7",
+        "title": "",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of undefined (reading 'toSorted')"
+      },
+      {
+        "hash": "7aa21fca",
+        "title": "",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: Profile is not defined"
+      },
+      {
+        "hash": "db3c55e2",
+        "title": "main.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: App is not defined"
+      },
+      {
+        "hash": "2a22c57b",
+        "title": "TextInput.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: SyntaxError: Identifier 'TextInput' has already been declared"
+      },
+      {
+        "hash": "1678eceb",
+        "title": "Button.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: PropTypes is not defined"
+      }
+    ],
+    "b4-modern-rendering": [
+      {
+        "hash": "c441a4bf",
+        "title": "Search.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of undefined (reading 'map')"
+      },
+      {
+        "hash": "dce6d1e3",
+        "title": "ProfilePage.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module './Comments.jsx' (the preview provides react, react-dom, zod and lodash)"
+      }
+    ],
+    "b4-network-waterfalls": [
+      {
+        "hash": "1c0d79f5",
+        "title": "ProfilePage.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: Spinner is not defined"
+      },
+      {
+        "hash": "f14ed72d",
+        "title": "routes.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: useLoaderData is not defined"
+      }
+    ],
+    "b4-nextjs": [
+      {
+        "hash": "90e6d4e5",
+        "title": "app/products/[id]/page.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "the preview did not finish (<anonymous_script>:11)"
+      },
+      {
+        "hash": "cdca1cfe",
+        "title": "app/dashboard/layout.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module './sidebar' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "a9075953",
+        "title": "app/dashboard/nav-link.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'next/link' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "13672530",
+        "title": "app/blog/[slug]/page.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "the preview did not finish (<anonymous_script>:14)"
+      },
+      {
+        "hash": "9860907e",
+        "title": "What Next.js builds for one segment (conceptual)",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: Layout is not defined"
+      },
+      {
+        "hash": "43f8e952",
+        "title": "app/dashboard/page.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: Revenue is not defined"
+      },
+      {
+        "hash": "0f0a9c85",
+        "title": "app/orders/page.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "the preview did not finish (<anonymous_script>:10)"
+      },
+      {
+        "hash": "31cbfd75",
+        "title": "Sequential versus parallel",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: getUser is not defined"
+      },
+      {
+        "hash": "4951b2ae",
+        "title": "lib/auth.ts",
+        "lang": "ts",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'next' imported from /Users/rishi/Desktop/Personal"
+      },
+      {
+        "hash": "36c25f31",
+        "title": "Per-fetch caching",
+        "lang": "ts",
+        "env": "node",
+        "reason": "throws a different error (Node \"TypeError: fetch failed\", runner \"ReferenceError: fetch is not defined\")"
+      },
+      {
+        "hash": "36ce40ac",
+        "title": "app/api/cms-webhook/route.ts",
+        "lang": "ts",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'next' imported from /Users/rishi/Desktop/Personal"
+      },
+      {
+        "hash": "3398bf93",
+        "title": "app/todos/actions.ts",
+        "lang": "ts",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'next' imported from /Users/rishi/Desktop/Personal"
+      },
+      {
+        "hash": "88abeadb",
+        "title": "app/todos/new-todo-form.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module './actions' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "2f7044df",
+        "title": "proxy.ts (middleware.ts with export function middleware in Next.js 15)",
+        "lang": "ts",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'next' imported from /Users/rishi/Desktop/Personal"
+      },
+      {
+        "hash": "3147de9a",
+        "title": "lib/dal.ts",
+        "lang": "ts",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'server-only' imported from /Users/rishi/Desktop/P"
+      }
+    ],
+    "b4-performance-measurement": [
+      {
+        "hash": "532aa2b5",
+        "title": "ProfiledApp.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: SearchResults is not defined"
+      },
+      {
+        "hash": "a38a35f1",
+        "title": "search-timing.ts",
+        "lang": "ts",
+        "env": "node",
+        "reason": "uses PerformanceObserver, which the browser runner does not have"
+      }
+    ],
+    "b4-production-ui-architecture": [
+      {
+        "hash": "2ceec9a2",
+        "title": "features/products/api.ts",
+        "lang": "ts",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@/shared' imported from /Users/rishi/Desktop/Pers"
+      },
+      {
+        "hash": "801bb65a",
+        "title": "Boundaries at three levels",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: RootErrorBoundary is not defined"
+      },
+      {
+        "hash": "388918a0",
+        "title": "Sending an async error to the nearest boundary",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'useState')"
+      },
+      {
+        "hash": "770f393f",
+        "title": "Grouping by what should appear together",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: ProductPage is not defined"
+      },
+      {
+        "hash": "64d27e14",
+        "title": "app/AuthProvider.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: useQuery is not defined"
+      },
+      {
+        "hash": "9bc741e3",
+        "title": "A route guard",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: useSession is not defined"
+      },
+      {
+        "hash": "499f0e46",
+        "title": "Reading a flag in a component",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: useFlag is not defined"
+      },
+      {
+        "hash": "aae9bdb0",
+        "title": "A design-system Button with a constrained API",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: cx is not defined"
+      },
+      {
+        "hash": "f282a6ac",
+        "title": "app/Providers.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: QueryClientProvider is not defined"
+      }
+    ],
+    "b4-protected-routes": [
+      {
+        "hash": "06d46219",
+        "title": "auth.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: fetch is not defined"
+      },
+      {
+        "hash": "b7b5f33b",
+        "title": "RequireAuth.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'react-router' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "73f7be3b",
+        "title": "App.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: Routes is not defined"
+      },
+      {
+        "hash": "d1d94be1",
+        "title": "LoginPage.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'react-router' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "1cd110a7",
+        "title": "RequireRole.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'react-router' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "39c68f27",
+        "title": "Routes with both guards",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: Route is not defined"
+      },
+      {
+        "hash": "104c46cf",
+        "title": "Loader guard",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'react-router' (the preview provides react, react-dom, zod and lodash)"
+      }
+    ],
+    "b4-pure-rendering": [
+      {
+        "hash": "e279d1b6",
+        "title": "SortedList.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of undefined (reading 'sort')"
+      },
+      {
+        "hash": "b50a68de",
+        "title": "Loop.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Too many re-renders. React limits the number of renders to prevent an infinite loop."
+      },
+      {
+        "hash": "a1b8b232",
+        "title": "Tracked.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: sendAnalytics is not defined"
+      },
+      {
+        "hash": "ba35dd7e",
+        "title": "TrackedFixed.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: sendAnalytics is not defined"
+      }
+    ],
+    "b4-query-libraries": [
+      {
+        "hash": "e442c87d",
+        "title": "main.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module '@tanstack/react-query' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "dfc3cecc",
+        "title": "TodoList.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module '@tanstack/react-query' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "9046661f",
+        "title": "AddTodo.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module '@tanstack/react-query' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "2ab5d4b9",
+        "title": "Profile.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'swr' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "7fd38922",
+        "title": "rename.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: useSWR is not defined"
+      }
+    ],
+    "b4-react-19-platform": [
+      {
+        "hash": "7535615f",
+        "title": "BlogPost.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of undefined (reading 'title')"
+      }
+    ],
+    "b4-react-accessibility": [
+      {
+        "hash": "64333805",
+        "title": "SignupForm.test.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module '@testing-library/react' (the preview provides react, react-dom, zod and lodash)"
+      }
+    ],
+    "b4-react-antipatterns": [
+      {
+        "hash": "8baf29f9",
+        "title": "Immutable updates for common cases",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: setItems is not defined"
+      },
+      {
+        "hash": "362eb30a",
+        "title": "Anti-pattern: derived value stored via an effect",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of undefined (reading 'reduce')"
+      },
+      {
+        "hash": "4a99bf33",
+        "title": "Fix: compute during render",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of undefined (reading 'reduce')"
+      },
+      {
+        "hash": "7b906a23",
+        "title": "Anti-pattern: reacting to a state flag in an effect",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'useState')"
+      },
+      {
+        "hash": "8aa59750",
+        "title": "Anti-pattern: effects that set state that triggers effects",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: card is not defined"
+      },
+      {
+        "hash": "e4ab11b1",
+        "title": "Minimum safe effect fetch",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: id is not defined"
+      },
+      {
+        "hash": "211631fd",
+        "title": "Anti-pattern: a new key on every render",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: items is not defined"
+      },
+      {
+        "hash": "713e9ba8",
+        "title": "Condition inside the effect, not around it",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: isOnline is not defined"
+      }
+    ],
+    "b4-react-compiler": [
+      {
+        "hash": "a9ad4681",
+        "title": "TodoList.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of undefined (reading 'filter')"
+      },
+      {
+        "hash": "39eea5f0",
+        "title": "TodoList (compiled, simplified)",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: _c is not defined"
+      }
+    ],
+    "b4-react-compiler-performance": [
+      {
+        "hash": "5c0bc553",
+        "title": "ProductPage.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of undefined (reading 'filter')"
+      }
+    ],
+    "b4-react-dom": [
+      {
+        "hash": "f860e788",
+        "title": "src/main.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module './App.jsx' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "d20501fc",
+        "title": "root-lifecycle.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: SyntaxError: Identifier 'useState' has already been declared"
+      },
+      {
+        "hash": "93e24d20",
+        "title": "src/main.jsx (server-rendered app)",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module './App.jsx' (the preview provides react, react-dom, zod and lodash)"
+      }
+    ],
+    "b4-react-i18n": [
+      {
+        "hash": "b509f6b9",
+        "title": "ReactI18nextConcept.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'react-i18next' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "0a6610ad",
+        "title": "ReactIntlConcept.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'react-intl' (the preview provides react, react-dom, zod and lodash)"
+      }
+    ],
+    "b4-react-router": [
+      {
+        "hash": "23a5ec5f",
+        "title": "App.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'react-router' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "ad7e61e4",
+        "title": "data-router.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'react-router' (the preview provides react, react-dom, zod and lodash)"
+      }
+    ],
     "b4-reconciliation": [
       {
         "hash": "e77ec0b9",
@@ -21969,6 +26727,133 @@
         "lang": "jsx",
         "env": "page",
         "reason": "fails in the preview: ReferenceError: showBanner is not defined"
+      }
+    ],
+    "b4-redux": [
+      {
+        "hash": "500ca628",
+        "title": "reselect-usage.js (needs @reduxjs/toolkit)",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@reduxjs/toolkit' imported from /Users/rishi/Desk"
+      }
+    ],
+    "b4-redux-toolkit": [
+      {
+        "hash": "a249ddd2",
+        "title": "cartSlice.ts (needs @reduxjs/toolkit)",
+        "lang": "ts",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@reduxjs/toolkit' imported from /Users/rishi/Desk"
+      },
+      {
+        "hash": "19fba673",
+        "title": "extraReducers.ts (needs @reduxjs/toolkit)",
+        "lang": "ts",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@reduxjs/toolkit' imported from /Users/rishi/Desk"
+      },
+      {
+        "hash": "477d7151",
+        "title": "store.ts (needs @reduxjs/toolkit)",
+        "lang": "ts",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@reduxjs/toolkit' imported from /Users/rishi/Desk"
+      },
+      {
+        "hash": "9c262118",
+        "title": "store-custom.ts (needs @reduxjs/toolkit)",
+        "lang": "ts",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@reduxjs/toolkit' imported from /Users/rishi/Desk"
+      },
+      {
+        "hash": "7956a6da",
+        "title": "main.tsx (needs react-redux)",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'react-redux' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "7570f112",
+        "title": "CartBadge.tsx (needs react-redux)",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'react-redux' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "0aa254da",
+        "title": "Pitfall.tsx (needs react-redux)",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: SyntaxError: Identifier 'items' has already been declared"
+      },
+      {
+        "hash": "d63d2076",
+        "title": "hooks.ts (needs react-redux)",
+        "lang": "ts",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'react-redux' imported from /Users/rishi/Desktop/P"
+      },
+      {
+        "hash": "a41f733b",
+        "title": "AddToCartButton.tsx (needs react-redux)",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module './hooks' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "5bc92241",
+        "title": "productsSlice.ts (needs @reduxjs/toolkit)",
+        "lang": "ts",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@reduxjs/toolkit' imported from /Users/rishi/Desk"
+      },
+      {
+        "hash": "135923c4",
+        "title": "ProductList.tsx (needs react-redux)",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: useAppDispatch is not defined"
+      },
+      {
+        "hash": "163d2295",
+        "title": "analytics.ts (needs @reduxjs/toolkit)",
+        "lang": "ts",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module './cartSlice' (the preview provides react, react-dom, zod and lodash)"
+      }
+    ],
+    "b4-refs": [
+      {
+        "hash": "0f0e36ae",
+        "title": "CallbackRef.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'focus')"
+      },
+      {
+        "hash": "70093eea",
+        "title": "StableCallbackRef.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: onHeight is not a function"
+      },
+      {
+        "hash": "16781a6f",
+        "title": "RefPersistence.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: createRef is not defined"
+      }
+    ],
+    "b4-render-props": [
+      {
+        "hash": "a2a23b80",
+        "title": "nesting.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: PointerTracker is not defined"
       }
     ],
     "b4-rendering-lifecycle": [
@@ -22101,6 +26986,792 @@
         "reason": "fails in the preview: ReferenceError: sections is not defined"
       }
     ],
+    "b4-route-architecture": [
+      {
+        "hash": "c3ea216d",
+        "title": "router.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'react-router' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "8262804e",
+        "title": "auth.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "fails in the runner: Error: Cannot find module 'react-router' (the browser runner has no Node modules or files)"
+      },
+      {
+        "hash": "ea05cfa4",
+        "title": "app/routes.ts",
+        "lang": "ts",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@react-router/dev' imported from /Users/rishi/Des"
+      }
+    ],
+    "b4-route-configuration": [
+      {
+        "hash": "fb9ac052",
+        "title": "App.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'react-router' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "d7e90287",
+        "title": "Descendant routes",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: Routes is not defined"
+      },
+      {
+        "hash": "d1b12d6b",
+        "title": "useRoutes",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'react-router' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "297133c7",
+        "title": "Layout routes",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: Routes is not defined"
+      },
+      {
+        "hash": "04f88348",
+        "title": "nested-routes.jsx",
+        "lang": "jsx",
+        "env": "node",
+        "reason": "fails in the runner: Error: Cannot find module 'react-router' (the browser runner has no Node modules or files)"
+      },
+      {
+        "hash": "f642edaf",
+        "title": "Outlet context",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'react-router' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "39d642d4",
+        "title": "OrderPage.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'react-router' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "0feb3cef",
+        "title": "Top-level catch-all",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: Routes is not defined"
+      }
+    ],
+    "b4-route-lazy-loading": [
+      {
+        "hash": "6b634d64",
+        "title": "",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/Users/rishi/Desktop/Personal/Full Stack Developer"
+      },
+      {
+        "hash": "3ce7f820",
+        "title": "",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/Users/rishi/Desktop/Personal/Full Stack Developer"
+      },
+      {
+        "hash": "f88ebfd9",
+        "title": "routes.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'react-router' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "22dfec89",
+        "title": "router.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'react-router' (the preview provides react, react-dom, zod and lodash)"
+      }
+    ],
+    "b4-router-navigation": [
+      {
+        "hash": "4d895c10",
+        "title": "Nav.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'react-router' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "1a0fbac7",
+        "title": "navlink-states.jsx",
+        "lang": "jsx",
+        "env": "node",
+        "reason": "fails in the runner: Error: Cannot find module 'react-router' (the browser runner has no Node modules or files)"
+      },
+      {
+        "hash": "b596e3be",
+        "title": "NewProjectForm.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'react-router' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "d21437d5",
+        "title": "usePageViews.js",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'react-router' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "30d4f134",
+        "title": "Renamed URL",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: Routes is not defined"
+      },
+      {
+        "hash": "f5f43c25",
+        "title": "Loader redirect",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'react-router' (the preview provides react, react-dom, zod and lodash)"
+      }
+    ],
+    "b4-router-params": [
+      {
+        "hash": "83097e86",
+        "title": "UserProfile.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'react-router' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "15ebebca",
+        "title": "OrderPage.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'react-router' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "91e90d5a",
+        "title": "Stale data bug and fix",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: useParams is not defined"
+      },
+      {
+        "hash": "33d39687",
+        "title": "ProductFilters.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'react-router' (the preview provides react, react-dom, zod and lodash)"
+      }
+    ],
+    "b4-router-types": [
+      {
+        "hash": "d4e069cb",
+        "title": "main.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'react-router' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "026852b8",
+        "title": "server.js (Express 5)",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'express' imported from /Users/rishi/Desktop/Perso"
+      },
+      {
+        "hash": "3c699cd7",
+        "title": "Mounted under /app",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: BrowserRouter is not defined"
+      },
+      {
+        "hash": "844f12e2",
+        "title": "render-at.jsx",
+        "lang": "jsx",
+        "env": "node",
+        "reason": "fails in the runner: Error: Cannot find module 'react-router' (the browser runner has no Node modules or files)"
+      }
+    ],
+    "b4-server-cache": [
+      {
+        "hash": "fa29c95b",
+        "title": "invalidate-after-mutation.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: useQueryClient is not defined"
+      },
+      {
+        "hash": "7de4a0dc",
+        "title": "optimistic-toggle.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: useMutation is not defined"
+      }
+    ],
+    "b4-server-components": [
+      {
+        "hash": "e47e0e5a",
+        "title": "app/products/[id]/page.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "the preview did not finish (<anonymous_script>:11)"
+      },
+      {
+        "hash": "0b7a041f",
+        "title": "app/layout.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module './Sidebar' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "e00b5ba7",
+        "title": "app/products/ProductCard.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module '../LikeButton' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "8e2d7244",
+        "title": "lib/db.ts",
+        "lang": "ts",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'server-only' imported from /Users/rishi/Desktop/P"
+      },
+      {
+        "hash": "b47b8b04",
+        "title": "app/profile/page.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "the preview did not finish (<anonymous_script>:11)"
+      },
+      {
+        "hash": "d6a46c59",
+        "title": "app/todos/actions.ts",
+        "lang": "ts",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'next' imported from /Users/rishi/Desktop/Personal"
+      },
+      {
+        "hash": "d06d8cea",
+        "title": "app/todos/page.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "the preview did not finish (<anonymous_script>:10)"
+      },
+      {
+        "hash": "b8db8d4c",
+        "title": "app/orders/page.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "the preview did not finish (<anonymous_script>:10)"
+      },
+      {
+        "hash": "619929a8",
+        "title": "app/dashboard/page.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "the preview did not finish (<anonymous_script>:9)"
+      },
+      {
+        "hash": "6fceb4d3",
+        "title": "app/product/[id]/page.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "the preview did not finish (<anonymous_script>:9)"
+      },
+      {
+        "hash": "40b25fb8",
+        "title": "lib/data.ts",
+        "lang": "ts",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'server-only' imported from /Users/rishi/Desktop/P"
+      },
+      {
+        "hash": "36981021",
+        "title": "app/product/[id]/page.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "the preview did not finish (<anonymous_script>:12)"
+      },
+      {
+        "hash": "303e5bde",
+        "title": "app/comments/page.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module '@/lib/data' (the preview provides react, react-dom, zod and lodash)"
+      }
+    ],
+    "b4-server-vs-client-state": [
+      {
+        "hash": "b014d09e",
+        "title": "copy-bug.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of undefined (reading 'name')"
+      },
+      {
+        "hash": "7ce553c7",
+        "title": "draft-with-key.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: ProfileForm is not defined"
+      }
+    ],
+    "b4-snapshot-testing": [
+      {
+        "hash": "947b2007",
+        "title": "Badge.test.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module '@testing-library/react' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "7712ca64",
+        "title": "BadgeInline.test.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module '@testing-library/react' (the preview provides react, react-dom, zod and lodash)"
+      }
+    ],
+    "b4-ssg": [
+      {
+        "hash": "768a3c3f",
+        "title": "app/blog/[slug]/page.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "the preview did not finish (<anonymous_script>:18)"
+      }
+    ],
+    "b4-ssr": [
+      {
+        "hash": "8ac76fdc",
+        "title": "handle-request.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of undefined (reading 'name')"
+      },
+      {
+        "hash": "c5000eb3",
+        "title": "client.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module './Dashboard.jsx' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "93c3c240",
+        "title": "stream-server.jsx",
+        "lang": "jsx",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/Users/rishi/Desktop/Personal/Full Stack Developer"
+      },
+      {
+        "hash": "829b2163",
+        "title": "theme-toggle.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: DOMException [SecurityError]: localStorage is not available for opaque origins"
+      }
+    ],
+    "b4-state": [
+      {
+        "hash": "5b8fda35",
+        "title": "",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: readDraft is not defined"
+      },
+      {
+        "hash": "6ee27e8d",
+        "title": "",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'useState')"
+      },
+      {
+        "hash": "ef298608",
+        "title": "",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: setMessages is not defined"
+      }
+    ],
+    "b4-state-identity": [
+      {
+        "hash": "a430ebe3",
+        "title": "ConditionalSibling.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: Counter is not defined"
+      }
+    ],
+    "b4-state-kinds": [
+      {
+        "hash": "906b6c31",
+        "title": "ProductFilters.jsx (needs React Router)",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: useSearchParams is not defined"
+      }
+    ],
+    "b4-strict-mode": [
+      {
+        "hash": "bfd9ee55",
+        "title": "main.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module './App' (the preview provides react, react-dom, zod and lodash)"
+      }
+    ],
+    "b4-suspense": [
+      {
+        "hash": "43ed8d44",
+        "title": "",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: ReviewsSkeleton is not defined"
+      },
+      {
+        "hash": "01d25365",
+        "title": "ProductPage.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: Header is not defined"
+      },
+      {
+        "hash": "c584e5fc",
+        "title": "no-boundary.mjs",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: SyntaxError: Identifier 'lazy' has already been declared"
+      },
+      {
+        "hash": "3aedba28",
+        "title": "",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: CommentsSkeleton is not defined"
+      },
+      {
+        "hash": "89182d78",
+        "title": "PostPage.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: PageSkeleton is not defined"
+      },
+      {
+        "hash": "d9097ef3",
+        "title": "",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: An unsupported type was passed to use(): undefined"
+      },
+      {
+        "hash": "d9aa669e",
+        "title": "",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: fetch is not defined"
+      },
+      {
+        "hash": "e8e83c24",
+        "title": "",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: ErrorBoundary is not defined"
+      },
+      {
+        "hash": "380433a7",
+        "title": "suspense-demo.mjs",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: SyntaxError: Identifier 'Suspense' has already been declared"
+      }
+    ],
+    "b4-testing-hooks": [
+      {
+        "hash": "7d24c227",
+        "title": "useCounter.test.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module '@testing-library/react' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "b49151cb",
+        "title": "staleSnapshot.test.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module '@testing-library/react' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "789695cd",
+        "title": "useDebouncedValue.test.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module '@testing-library/react' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "3e1295f1",
+        "title": "useCart.test.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module '@testing-library/react' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "92446a77",
+        "title": "useUser.test.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module '@testing-library/react' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "bb70cbd6",
+        "title": "actFlush.test.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: test is not defined"
+      }
+    ],
+    "b4-testing-integrations": [
+      {
+        "hash": "a20baa72",
+        "title": "test/render.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module '@testing-library/react' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "96f2ca21",
+        "title": "Greeting.context.test.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module '@testing-library/react' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "8512e124",
+        "title": "ThemeProvider.test.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module '@testing-library/react' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "a0fbfbcc",
+        "title": "routing.test.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module '@testing-library/react' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "45badbc7",
+        "title": "protected.test.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module '@testing-library/react' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "3ddb7d0f",
+        "title": "src/store.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@reduxjs/toolkit' imported from /Users/rishi/Desk"
+      },
+      {
+        "hash": "f46e248a",
+        "title": "test/renderWithStore.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module '@testing-library/react' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "d313b053",
+        "title": "CartBadge.test.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module '@testing-library/react' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "b431034a",
+        "title": "cartReducer.test.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "needs a file or package that is not part of the lesson: Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/Users/rishi/Desktop/Personal/Full Stack Developer"
+      }
+    ],
+    "b4-testing-library": [
+      {
+        "hash": "32f797c3",
+        "title": "vitest.config.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "fails in the runner: Error: Cannot find module 'vitest/config' (the browser runner has no Node modules or files)"
+      },
+      {
+        "hash": "b1f0c35d",
+        "title": "test/setup.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "fails in the runner: Error: Cannot find module '@testing-library/jest-dom/vitest' (the browser runner has no Node modules or files)"
+      },
+      {
+        "hash": "76a49ad0",
+        "title": "Greeting.test.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module '@testing-library/react' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "080b190f",
+        "title": "ThemeLabel.test.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module '@testing-library/react' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "2ceedb88",
+        "title": "within.test.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module '@testing-library/react' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "56fa7c29",
+        "title": "variants.test.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module '@testing-library/react' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "3b7de90f",
+        "title": "roles.test.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module '@testing-library/react' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "48fef7e8",
+        "title": "userEventVsFireEvent.test.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module '@testing-library/react' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "a763564e",
+        "title": "SignupForm.test.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module '@testing-library/react' (the preview provides react, react-dom, zod and lodash)"
+      }
+    ],
+    "b4-testing-philosophy": [
+      {
+        "hash": "e890a1b6",
+        "title": "Counter.test.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module '@testing-library/react' (the preview provides react, react-dom, zod and lodash)"
+      }
+    ],
+    "b4-usecallback": [
+      {
+        "hash": "fb28a882",
+        "title": "Signature",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: fn is not defined"
+      }
+    ],
+    "b4-usecontext": [
+      {
+        "hash": "c1026e00",
+        "title": "",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: ThemeContext is not defined"
+      }
+    ],
+    "b4-usedebugvalue": [
+      {
+        "hash": "535c5e4b",
+        "title": "Signature",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: SyntaxError: Unexpected token ':'"
+      },
+      {
+        "hash": "503153b2",
+        "title": "OnlineStatus.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: useDebugValue is not defined"
+      },
+      {
+        "hash": "ecbdd38a",
+        "title": "DeferredFormat.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: useDebugValue is not defined"
+      }
+    ],
+    "b4-useeffect": [
+      {
+        "hash": "dd4f4623",
+        "title": "AbortFetch.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: fetch is not defined"
+      },
+      {
+        "hash": "2720089d",
+        "title": "EffectEvent.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: useEffectEvent is not defined"
+      }
+    ],
+    "b4-useid": [
+      {
+        "hash": "21e8bbac",
+        "title": "Signature",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'useId')"
+      }
+    ],
+    "b4-useimperativehandle": [
+      {
+        "hash": "f2d1de27",
+        "title": "Signature",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: SyntaxError: Unexpected token ':'"
+      }
+    ],
+    "b4-uselayouteffect": [
+      {
+        "hash": "8cf5aea0",
+        "title": "Signature",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: SyntaxError: Unexpected token ':'"
+      }
+    ],
+    "b4-usememo": [
+      {
+        "hash": "3b71f997",
+        "title": "Signature",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: calculateValue is not defined"
+      }
+    ],
     "b4-virtual-dom": [
       {
         "hash": "d02e5dea",
@@ -22117,13 +27788,173 @@
         "reason": "fails in the preview: ReferenceError: createThirdPartyMap is not defined"
       }
     ],
+    "b4-virtualization": [
+      {
+        "hash": "ac3e1978",
+        "title": "LogList.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module '@tanstack/react-virtual' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "3e5f730e",
+        "title": "InfiniteFeed.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: IntersectionObserver is not defined"
+      }
+    ],
+    "b4-zustand": [
+      {
+        "hash": "79d20414",
+        "title": "cartStore.ts (needs zustand)",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'zustand' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "23e9cb36",
+        "title": "Cart components (needs zustand)",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: useCartStore is not defined"
+      },
+      {
+        "hash": "4b356da3",
+        "title": "Unstable selectors (needs zustand)",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: useCartStore is not defined"
+      },
+      {
+        "hash": "db5bef24",
+        "title": "Stable alternatives (needs zustand)",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'zustand/react/shallow' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "2901510b",
+        "title": "authStore.ts (needs zustand)",
+        "lang": "ts",
+        "env": "node",
+        "reason": "fails in the runner: Error: Cannot find module 'zustand' (the browser runner has no Node modules or files)"
+      },
+      {
+        "hash": "0bace745",
+        "title": "Outside React (needs zustand)",
+        "lang": "ts",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: useAuthStore is not defined"
+      },
+      {
+        "hash": "1e1d2917",
+        "title": "Middleware (needs zustand)",
+        "lang": "ts",
+        "env": "node",
+        "reason": "fails in the runner: Error: Cannot find module 'zustand' (the browser runner has no Node modules or files)"
+      },
+      {
+        "hash": "0c1af186",
+        "title": "vanilla-store.mjs (needs zustand)",
+        "lang": "js",
+        "env": "node",
+        "reason": "fails in the runner: Error: Cannot find module 'zustand/vanilla' (the browser runner has no Node modules or files)"
+      }
+    ],
+    "b5-css-architecture": [
+      {
+        "hash": "04c0a3b2",
+        "title": "Card.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module './Card.module.css' (the preview provides react, react-dom, zod and lodash)"
+      },
+      {
+        "hash": "5af2270f",
+        "title": "Button.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'styled-components' (the preview provides react, react-dom, zod and lodash)"
+      }
+    ],
+    "b5-custom-properties": [
+      {
+        "hash": "fdc4e21c",
+        "title": "pointer.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'addEventListener')"
+      }
+    ],
+    "b6-api-layer": [
+      {
+        "hash": "cdd34306",
+        "title": "cursor-contract.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "uses Buffer, which the browser runner does not have"
+      }
+    ],
+    "b6-authentication": [
+      {
+        "hash": "bedd13c8",
+        "title": "RequireAuth.tsx",
+        "lang": "tsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: useAuth is not defined"
+      }
+    ],
+    "b6-error-handling": [
+      {
+        "hash": "4e10ea3d",
+        "title": "WidgetBoundary.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: Error: There was an error during concurrent rendering but React was able to recover by instead synchronously rendering the entire root."
+      }
+    ],
+    "b6-fe-security-architecture": [
+      {
+        "hash": "66228a6a",
+        "title": "csp.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "fails in the runner: Error: Cannot find module 'node:crypto' (the browser runner has no Node modules or files)"
+      },
+      {
+        "hash": "8b36b312",
+        "title": "sri.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: Error: Cannot find module 'node:crypto' (the preview provides react, react-dom, zod and lodash)"
+      }
+    ],
+    "b6-pagination": [
+      {
+        "hash": "5ff4586a",
+        "title": "Feed.jsx",
+        "lang": "jsx",
+        "env": "page",
+        "reason": "fails in the preview: ReferenceError: useFeed is not defined"
+      }
+    ],
+    "b6-performance": [
+      {
+        "hash": "bcff21e3",
+        "title": "yield-demo.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "prints different output (line 1: Node \"one long task: click handled after ~200 ms\", runner \"one long task: click handled after ~0 ms\")"
+      }
+    ],
     "d2-decorator": [
       {
         "hash": "4d49c1e8",
         "title": "fnDecorators.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 2: Node \"getPrice(MUG) took 3ms\", runner \"getPrice(MUG) took 1ms\")"
+        "reason": "prints different output (line 2: Node \"getPrice(MUG) took 2ms\", runner \"getPrice(MUG) took 0ms\")"
       }
     ]
   }
