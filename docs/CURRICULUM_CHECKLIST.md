@@ -11,10 +11,10 @@ them under an anchored heading.
 |---|---|---|---|
 | A | DSA & Problem Solving | 125 / 125 | 100% |
 | B | Frontend Engineering | 647 / 647 | 100% |
-| C | Java & Backend Engineering | 18 / 329 | 5% |
+| C | Java & Backend Engineering | 195 / 329 | 59% |
 | D | LLD, System Design & Distributed Systems | 25 / 111 | 23% |
 | E | Applied AI Engineering | 15 / 77 | 19% |
-| | **All tracks** | **830 / 1289** | **64%** |
+| | **All tracks** | **1007 / 1289** | **78%** |
 
 Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template only · ✗ no content
 
@@ -1414,114 +1414,114 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 - [x] `c1-polymorphism` Polymorphism — ✅ lesson (5250 words) · nested 3/3
 - [x] `c1-abstract-classes` Abstract Classes — ✅ lesson (4846 words) · nested 1/1
 
-#### C1.7 · Records, Enums & Nested Types — 0/3
+#### C1.7 · Records, Enums & Nested Types — 3/3
 
-- [ ] `c1-records` Records — ◐ condensed notes
-- [ ] `c1-enums` Enums — ◐ condensed notes · nested 0/1
-- [ ] `c1-inner-classes` Inner & Nested Classes — ○ template only · nested 0/2
+- [x] `c1-records` Records — ✅ lesson (2457 words)
+- [x] `c1-enums` Enums — ✅ lesson (2321 words) · nested 1/1
+- [x] `c1-inner-classes` Inner & Nested Classes — ✅ lesson (3035 words) · nested 2/2
 
-#### C1.8 · Immutability & Object Contract — 0/2
+#### C1.8 · Immutability & Object Contract — 2/2
 
-- [ ] `c1-immutability` Immutability — ◐ condensed notes · nested 0/1
-- [ ] `c1-equals` equals() / hashCode() — ◐ condensed notes · nested 0/2
+- [x] `c1-immutability` Immutability — ✅ lesson (2611 words) · nested 1/1
+- [x] `c1-equals` equals() / hashCode() — ✅ lesson (3105 words) · nested 2/2
 
-#### C1.9 · Exceptions — 0/1
+#### C1.9 · Exceptions — 1/1
 
-- [ ] `c1-exceptions` Exceptions — ◐ condensed notes · nested 0/5
+- [x] `c1-exceptions` Exceptions — ✅ lesson (4700 words) · nested 5/5
 
-#### C1.10 · Generics & Annotations — 0/2
+#### C1.10 · Generics & Annotations — 2/2
 
-- [ ] `c1-generics` Generics — ◐ condensed notes · nested 0/2
-- [ ] `c1-annotations` Annotations — ◐ condensed notes · nested 0/1
+- [x] `c1-generics` Generics — ✅ lesson (3294 words) · nested 2/2
+- [x] `c1-annotations` Annotations — ✅ lesson (2635 words) · nested 1/1
 
-#### C1.11 · Collections Framework — 0/1
+#### C1.11 · Collections Framework — 1/1
 
-- [ ] `c1-list-set-map` List / Set / Map — ◐ condensed notes · nested 0/4
+- [x] `c1-list-set-map` List / Set / Map — ✅ lesson (3611 words) · nested 4/4
 
-#### C1.12 · Lists — 0/1
+#### C1.12 · Lists — 1/1
 
-- [ ] `c1-arraylist` ArrayList — ◐ condensed notes · nested 0/3
+- [x] `c1-arraylist` ArrayList — ✅ lesson (4171 words) · nested 3/3
 
-#### C1.13 · Sets, Maps & Queues — 0/5
+#### C1.13 · Sets, Maps & Queues — 5/5
 
-- [ ] `c1-hashmap-internals` HashMap Internals — ◐ condensed notes · nested 0/2
-- [ ] `c1-hashset` HashSet — ◐ condensed notes · nested 0/2
-- [ ] `c1-treemap` TreeMap — ◐ condensed notes
-- [ ] `c1-priorityqueue` PriorityQueue — ◐ condensed notes
-- [ ] `c1-concurrenthashmap` ConcurrentHashMap — ◐ condensed notes
+- [x] `c1-hashmap-internals` HashMap Internals — ✅ lesson (3753 words) · nested 2/2
+- [x] `c1-hashset` HashSet — ✅ lesson (2469 words) · nested 2/2
+- [x] `c1-treemap` TreeMap — ✅ lesson (2107 words)
+- [x] `c1-priorityqueue` PriorityQueue — ✅ lesson (2009 words)
+- [x] `c1-concurrenthashmap` ConcurrentHashMap — ✅ lesson (2462 words)
 
-#### C1.14 · Functional Java — 0/5
+#### C1.14 · Functional Java — 5/5
 
-- [ ] `c1-lambdas` Lambdas — ◐ condensed notes
-- [ ] `c1-functional-interfaces` Functional Interfaces — ◐ condensed notes · nested 0/1
-- [ ] `c1-streams` Streams — ◐ condensed notes · nested 0/2
-- [ ] `c1-optional` Optional — ◐ condensed notes
-- [ ] `c1-method-references` Method References — ◐ condensed notes
+- [x] `c1-lambdas` Lambdas — ✅ lesson (3246 words)
+- [x] `c1-functional-interfaces` Functional Interfaces — ✅ lesson (2737 words) · nested 1/1
+- [x] `c1-streams` Streams — ✅ lesson (3292 words) · nested 2/2
+- [x] `c1-optional` Optional — ✅ lesson (1987 words)
+- [x] `c1-method-references` Method References — ✅ lesson (1755 words)
 
-#### C1.15 · I/O & Serialization — 0/2
+#### C1.15 · I/O & Serialization — 2/2
 
-- [ ] `c1-io-files` File I/O — ○ template only · nested 0/3
-- [ ] `c1-serialization` Serialization — ○ template only · nested 0/2
+- [x] `c1-io-files` File I/O — ✅ lesson (3911 words) · nested 3/3
+- [x] `c1-serialization` Serialization — ✅ lesson (3565 words) · nested 2/2
 
-#### C1.16 · Modern Java Language — 0/5
+#### C1.16 · Modern Java Language — 5/5
 
-- [ ] `c1-switch-expressions` Switch Expressions — ○ template only
-- [ ] `c1-text-blocks` Text Blocks — ○ template only
-- [ ] `c1-sealed` Sealed Classes — ○ template only
-- [ ] `c1-pattern-matching` Pattern Matching — ○ template only
-- [ ] `c1-modules` Module System — ○ template only
+- [x] `c1-switch-expressions` Switch Expressions — ✅ lesson (2185 words)
+- [x] `c1-text-blocks` Text Blocks — ✅ lesson (1723 words)
+- [x] `c1-sealed` Sealed Classes — ✅ lesson (1715 words)
+- [x] `c1-pattern-matching` Pattern Matching — ✅ lesson (2115 words)
+- [x] `c1-modules` Module System — ✅ lesson (1990 words)
 
-#### C2.1 · JDK, Runtime & JVM — 0/1
+#### C2.1 · JDK, Runtime & JVM — 1/1
 
-- [ ] `c2-jvm-jdk-jre` JDK / Runtime / JVM — ◐ condensed notes · nested 0/3
+- [x] `c2-jvm-jdk-jre` JDK / Runtime / JVM — ✅ lesson (3335 words) · nested 3/3
 
-#### C2.2 · Bytecode & Class Files — 0/1
+#### C2.2 · Bytecode & Class Files — 1/1
 
-- [ ] `c2-bytecode` Bytecode — ◐ condensed notes · nested 0/5
+- [x] `c2-bytecode` Bytecode — ✅ lesson (4399 words) · nested 5/5
 
-#### C2.3 · JVM Architecture — 0/2
+#### C2.3 · JVM Architecture — 2/2
 
-- [ ] `c2-jvm-architecture` JVM Architecture — ○ template only · nested 0/3
-- [ ] `c2-jni` JNI & Native Libraries — ○ template only · nested 0/1
+- [x] `c2-jvm-architecture` JVM Architecture — ✅ lesson (2804 words) · nested 3/3
+- [x] `c2-jni` JNI & Native Libraries — ✅ lesson (1866 words) · nested 1/1
 
-#### C2.4 · Class Loading & Initialization — 0/1
+#### C2.4 · Class Loading & Initialization — 1/1
 
-- [ ] `c2-class-loading` Class Loading — ◐ condensed notes · nested 0/7
+- [x] `c2-class-loading` Class Loading — ✅ lesson (6324 words) · nested 7/7
 
-#### C2.5 · Runtime Memory Areas — 0/1
+#### C2.5 · Runtime Memory Areas — 1/1
 
-- [ ] `c2-stack-vs-heap` Stack vs Heap — ◐ condensed notes · nested 0/6
+- [x] `c2-stack-vs-heap` Stack vs Heap — ✅ lesson (5235 words) · nested 6/6
 
-#### C2.6 · Object Allocation — 0/1
+#### C2.6 · Object Allocation — 1/1
 
-- [ ] `c2-object-allocation` Object Allocation — ◐ condensed notes · nested 0/5
+- [x] `c2-object-allocation` Object Allocation — ✅ lesson (4846 words) · nested 5/5
 
-#### C2.7 · Interpreter & JIT — 0/1
+#### C2.7 · Interpreter & JIT — 1/1
 
-- [ ] `c2-jit` JIT Compilation — ◐ condensed notes · nested 0/6
+- [x] `c2-jit` JIT Compilation — ✅ lesson (5182 words) · nested 6/6
 
-#### C2.8 · Garbage Collection Foundations — 0/2
+#### C2.8 · Garbage Collection Foundations — 2/2
 
-- [ ] `c2-garbage-collection` Garbage Collection — ◐ condensed notes · nested 0/3
-- [ ] `c2-gc-algorithms` GC Algorithms/Concepts — ◐ condensed notes · nested 0/5
+- [x] `c2-garbage-collection` Garbage Collection — ✅ lesson (3670 words) · nested 3/3
+- [x] `c2-gc-algorithms` GC Algorithms/Concepts — ✅ lesson (5110 words) · nested 5/5
 
-#### C2.9 · Garbage Collectors — 0/1
+#### C2.9 · Garbage Collectors — 1/1
 
-- [ ] `c2-gc-collectors` JVM Garbage Collectors — ○ template only · nested 0/6
+- [x] `c2-gc-collectors` JVM Garbage Collectors — ✅ lesson (4944 words) · nested 6/6
 
-#### C2.10 · Runtime Failures & Leaks — 0/2
+#### C2.10 · Runtime Failures & Leaks — 2/2
 
-- [ ] `c2-runtime-errors` Common JVM Errors — ○ template only · nested 0/4
-- [ ] `c2-memory-leaks` Memory Leaks — ◐ condensed notes · nested 0/2
+- [x] `c2-runtime-errors` Common JVM Errors — ✅ lesson (3537 words) · nested 4/4
+- [x] `c2-memory-leaks` Memory Leaks — ✅ lesson (3249 words) · nested 2/2
 
-#### C2.11 · Diagnostics & Profiling — 0/2
+#### C2.11 · Diagnostics & Profiling — 2/2
 
-- [ ] `c2-profiling` JVM Profiling — ◐ condensed notes · nested 0/3
-- [ ] `c2-heap-dumps` Heap Dumps / Thread Dumps — ◐ condensed notes · nested 0/3
+- [x] `c2-profiling` JVM Profiling — ✅ lesson (4696 words) · nested 3/3
+- [x] `c2-heap-dumps` Heap Dumps / Thread Dumps — ✅ lesson (4326 words) · nested 3/3
 
-#### C2.12 · JVM Tuning & Measurement — 0/1
+#### C2.12 · JVM Tuning & Measurement — 1/1
 
-- [ ] `c2-jvm-tuning` JVM Tuning Strategy — ○ template only · nested 0/4
+- [x] `c2-jvm-tuning` JVM Tuning Strategy — ✅ lesson (3809 words) · nested 4/4
 
 #### C3.1 · Concurrency Foundations — 2/2
 
@@ -1532,451 +1532,451 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 
 - [x] `c3-thread-lifecycle` Thread Lifecycle — ✅ lesson (7723 words) · nested 8/8
 
-#### C3.3 · Race Conditions & Safe State — 0/1
+#### C3.3 · Race Conditions & Safe State — 1/1
 
-- [ ] `c3-race-conditions` Race Conditions — ◐ condensed notes · nested 0/5
+- [x] `c3-race-conditions` Race Conditions — ✅ lesson (6108 words) · nested 5/5
 
-#### C3.4 · Java Memory Model — 0/2
+#### C3.4 · Java Memory Model — 2/2
 
-- [ ] `c3-jmm` Java Memory Model — ◐ condensed notes · nested 0/6
-- [ ] `c3-volatile` volatile — ◐ condensed notes · nested 0/4
+- [x] `c3-jmm` Java Memory Model — ✅ lesson (4623 words) · nested 6/6
+- [x] `c3-volatile` volatile — ✅ lesson (3472 words) · nested 4/4
 
-#### C3.5 · Intrinsic Monitors — 0/1
+#### C3.5 · Intrinsic Monitors — 1/1
 
-- [ ] `c3-synchronization` Synchronization — ◐ condensed notes · nested 0/6
+- [x] `c3-synchronization` Synchronization — ✅ lesson (5518 words) · nested 6/6
 
-#### C3.6 · Explicit Locks & AQS — 0/1
+#### C3.6 · Explicit Locks & AQS — 1/1
 
-- [ ] `c3-locks` Locks — ◐ condensed notes · nested 0/7
+- [x] `c3-locks` Locks — ✅ lesson (4078 words) · nested 7/7
 
-#### C3.7 · Atomics & Lock-Free Programming — 0/1
+#### C3.7 · Atomics & Lock-Free Programming — 1/1
 
-- [ ] `c3-atomics` Atomic Classes — ◐ condensed notes · nested 0/6
+- [x] `c3-atomics` Atomic Classes — ✅ lesson (6144 words) · nested 6/6
 
-#### C3.8 · Coordination Utilities — 0/1
+#### C3.8 · Coordination Utilities — 1/1
 
-- [ ] `c3-synchronizers` Concurrency Synchronizers — ○ template only · nested 0/5
+- [x] `c3-synchronizers` Concurrency Synchronizers — ✅ lesson (4276 words) · nested 5/5
 
-#### C3.9 · Concurrent Collections — 0/1
+#### C3.9 · Concurrent Collections — 1/1
 
-- [ ] `c3-concurrent-collections` Concurrent Collections — ◐ condensed notes · nested 0/7
+- [x] `c3-concurrent-collections` Concurrent Collections — ✅ lesson (5520 words) · nested 7/7
 
-#### C3.10 · Producer–Consumer & Backpressure — 0/1
+#### C3.10 · Producer–Consumer & Backpressure — 1/1
 
-- [ ] `c3-producer-consumer` Producer-Consumer — ◐ condensed notes · nested 0/5
+- [x] `c3-producer-consumer` Producer-Consumer — ✅ lesson (5915 words) · nested 5/5
 
-#### C3.11 · Executors & Thread Pools — 0/2
+#### C3.11 · Executors & Thread Pools — 2/2
 
-- [ ] `c3-thread-pools` Thread Pools — ◐ condensed notes · nested 0/5
-- [ ] `c3-executors` Executors — ◐ condensed notes · nested 0/5
+- [x] `c3-thread-pools` Thread Pools — ✅ lesson (4705 words) · nested 5/5
+- [x] `c3-executors` Executors — ✅ lesson (4722 words) · nested 5/5
 
-#### C3.12 · Future & CompletableFuture — 0/2
+#### C3.12 · Future & CompletableFuture — 2/2
 
-- [ ] `c3-futures` Future — ◐ condensed notes · nested 0/4
-- [ ] `c3-completablefuture` CompletableFuture — ◐ condensed notes · nested 0/7
+- [x] `c3-futures` Future — ✅ lesson (4345 words) · nested 4/4
+- [x] `c3-completablefuture` CompletableFuture — ✅ lesson (5618 words) · nested 7/7
 
-#### C3.13 · Fork/Join & Data Parallelism — 0/1
+#### C3.13 · Fork/Join & Data Parallelism — 1/1
 
-- [ ] `c3-forkjoin` ForkJoinPool — ◐ condensed notes · nested 0/5
+- [x] `c3-forkjoin` ForkJoinPool — ✅ lesson (4642 words) · nested 5/5
 
-#### C3.14 · Liveness & Failure Analysis — 0/2
+#### C3.14 · Liveness & Failure Analysis — 2/2
 
-- [ ] `c3-deadlocks` Deadlocks — ◐ condensed notes · nested 0/5
-- [ ] `c3-starvation` Starvation — ◐ condensed notes · nested 0/3
+- [x] `c3-deadlocks` Deadlocks — ✅ lesson (5686 words) · nested 5/5
+- [x] `c3-starvation` Starvation — ✅ lesson (4210 words) · nested 3/3
 
-#### C3.15 · Virtual Threads — 0/1
+#### C3.15 · Virtual Threads — 1/1
 
-- [ ] `c3-virtual-threads` Virtual Threads — ◐ condensed notes · nested 0/8
+- [x] `c3-virtual-threads` Virtual Threads — ✅ lesson (6091 words) · nested 8/8
 
-#### C3.16 · Structured Concurrency & Scoped Values — 0/2
+#### C3.16 · Structured Concurrency & Scoped Values — 2/2
 
-- [ ] `c3-structured-concurrency` Structured Concurrency (Preview) — ○ template only · nested 0/6
-- [ ] `c3-scoped-values` Scoped Values — ○ template only · nested 0/3
+- [x] `c3-structured-concurrency` Structured Concurrency (Preview) — ✅ lesson (4212 words) · nested 6/6
+- [x] `c3-scoped-values` Scoped Values — ✅ lesson (2932 words) · nested 3/3
 
-#### C3.17 · Concurrency Testing — 0/1
+#### C3.17 · Concurrency Testing — 1/1
 
-- [ ] `c3-concurrency-testing` Testing Concurrent Code — ○ template only · nested 0/5
+- [x] `c3-concurrency-testing` Testing Concurrent Code — ✅ lesson (4044 words) · nested 5/5
 
-#### C4.1 · Network Foundations & Models — 0/2
+#### C4.1 · Network Foundations & Models — 2/2
 
-- [ ] `c4-networking-basics` Computer Networking Fundamentals — ○ template only · nested 0/4
-- [ ] `c4-tcp-ip` TCP/IP Concepts — ◐ condensed notes · nested 0/4
+- [x] `c4-networking-basics` Computer Networking Fundamentals — ✅ lesson (4362 words) · nested 4/4
+- [x] `c4-tcp-ip` TCP/IP Concepts — ✅ lesson (4460 words) · nested 4/4
 
-#### C4.2 · Devices, Media & Wireless — 0/2
+#### C4.2 · Devices, Media & Wireless — 2/2
 
-- [ ] `c4-network-devices` Network Devices — ○ template only · nested 0/6
-- [ ] `c4-wireless-networks` Wireless Networks — ○ template only · nested 0/3
+- [x] `c4-network-devices` Network Devices — ✅ lesson (4929 words) · nested 6/6
+- [x] `c4-wireless-networks` Wireless Networks — ✅ lesson (3418 words) · nested 3/3
 
-#### C4.3 · Ethernet & Data Link Layer — 0/1
+#### C4.3 · Ethernet & Data Link Layer — 1/1
 
-- [ ] `c4-ethernet-data-link` Ethernet & Data Link Layer — ○ template only · nested 0/7
+- [x] `c4-ethernet-data-link` Ethernet & Data Link Layer — ✅ lesson (4844 words) · nested 7/7
 
-#### C4.4 · IP Addressing & Subnetting — 0/1
+#### C4.4 · IP Addressing & Subnetting — 1/1
 
-- [ ] `c4-ip-addressing` Internet Protocol & Addressing — ○ template only · nested 0/8
+- [x] `c4-ip-addressing` Internet Protocol & Addressing — ✅ lesson (6154 words) · nested 8/8
 
-#### C4.5 · Routing, NAT & Network Control — 0/1
+#### C4.5 · Routing, NAT & Network Control — 1/1
 
-- [ ] `c4-routing-nat` Routing & Network Boundaries — ○ template only · nested 0/8
+- [x] `c4-routing-nat` Routing & Network Boundaries — ✅ lesson (5892 words) · nested 8/8
 
-#### C4.6 · Transport Layer & Sockets — 0/1
+#### C4.6 · Transport Layer & Sockets — 1/1
 
-- [ ] `c4-transport-layer` Transport Layer — ○ template only · nested 0/7
+- [x] `c4-transport-layer` Transport Layer — ✅ lesson (6035 words) · nested 7/7
 
-#### C4.7 · TCP Reliability & Performance — 0/1
+#### C4.7 · TCP Reliability & Performance — 1/1
 
-- [ ] `c4-tcp` Transmission Control Protocol — ○ template only · nested 0/9
+- [x] `c4-tcp` Transmission Control Protocol — ✅ lesson (6507 words) · nested 9/9
 
-#### C4.8 · DNS & Service Discovery — 0/1
+#### C4.8 · DNS & Service Discovery — 1/1
 
-- [ ] `c4-dns` Domain Name System — ◐ condensed notes · nested 0/9
+- [x] `c4-dns` Domain Name System — ✅ lesson (7417 words) · nested 9/9
 
-#### C4.9 · TLS & HTTPS — 0/1
+#### C4.9 · TLS & HTTPS — 1/1
 
-- [ ] `c4-tls` Transport Layer Security — ◐ condensed notes · nested 0/9
+- [x] `c4-tls` Transport Layer Security — ✅ lesson (7316 words) · nested 9/9
 
-#### C4.10 · HTTP Semantics — 0/1
+#### C4.10 · HTTP Semantics — 1/1
 
-- [ ] `c4-http` HTTP — ◐ condensed notes · nested 0/9
+- [x] `c4-http` HTTP — ✅ lesson (6936 words) · nested 9/9
 
-#### C4.11 · HTTP Connections, Caching & Delivery — 0/2
+#### C4.11 · HTTP Connections, Caching & Delivery — 2/2
 
-- [ ] `c4-keep-alive` Connection Reuse & Keep-Alive — ◐ condensed notes · nested 0/4
-- [ ] `c4-http-caching` HTTP Caching — ○ template only · nested 0/5
+- [x] `c4-keep-alive` Connection Reuse & Keep-Alive — ✅ lesson (4415 words) · nested 4/4
+- [x] `c4-http-caching` HTTP Caching — ✅ lesson (4488 words) · nested 5/5
 
-#### C4.12 · HTTP/2, HTTP/3 & QUIC — 0/2
+#### C4.12 · HTTP/2, HTTP/3 & QUIC — 2/2
 
-- [ ] `c4-http2` HTTP/2 — ◐ condensed notes · nested 0/5
-- [ ] `c4-http3` HTTP/3 — ◐ condensed notes · nested 0/4
+- [x] `c4-http2` HTTP/2 — ✅ lesson (5856 words) · nested 5/5
+- [x] `c4-http3` HTTP/3 — ✅ lesson (5046 words) · nested 4/4
 
-#### C4.13 · Cookies, Sessions & Browser Boundaries — 0/3
+#### C4.13 · Cookies, Sessions & Browser Boundaries — 3/3
 
-- [ ] `c4-cookies` Cookies — ◐ condensed notes · nested 0/3
-- [ ] `c4-sessions` Sessions — ◐ condensed notes · nested 0/3
-- [ ] `c4-cors` CORS — ◐ condensed notes · nested 0/3
+- [x] `c4-cookies` Cookies — ✅ lesson (3664 words) · nested 3/3
+- [x] `c4-sessions` Sessions — ✅ lesson (2865 words) · nested 3/3
+- [x] `c4-cors` CORS — ✅ lesson (2782 words) · nested 3/3
 
-#### C4.14 · Proxies, Load Balancers & CDN — 0/3
+#### C4.14 · Proxies, Load Balancers & CDN — 3/3
 
-- [ ] `c4-reverse-proxies` Reverse Proxies — ◐ condensed notes · nested 0/5
-- [ ] `c4-load-balancers` Load Balancers — ◐ condensed notes · nested 0/4
-- [ ] `c4-cdn` Content Delivery Networks — ○ template only · nested 0/3
+- [x] `c4-reverse-proxies` Reverse Proxies — ✅ lesson (5744 words) · nested 5/5
+- [x] `c4-load-balancers` Load Balancers — ✅ lesson (4929 words) · nested 4/4
+- [x] `c4-cdn` Content Delivery Networks — ✅ lesson (4435 words) · nested 3/3
 
-#### C4.15 · API & Realtime Protocols — 0/3
+#### C4.15 · API & Realtime Protocols — 3/3
 
-- [ ] `c4-rest` REST — ◐ condensed notes · nested 0/7
-- [ ] `c4-grpc` gRPC — ◐ condensed notes · nested 0/3
-- [ ] `c4-realtime-protocols` Realtime Web Protocols — ○ template only · nested 0/5
+- [x] `c4-rest` REST — ✅ lesson (6906 words) · nested 7/7
+- [x] `c4-grpc` gRPC — ✅ lesson (4389 words) · nested 3/3
+- [x] `c4-realtime-protocols` Realtime Web Protocols — ✅ lesson (5786 words) · nested 5/5
 
-#### C4.16 · Network Security Fundamentals — 0/1
+#### C4.16 · Network Security Fundamentals — 1/1
 
-- [ ] `c4-network-security` Network Security Fundamentals — ○ template only · nested 0/8
+- [x] `c4-network-security` Network Security Fundamentals — ✅ lesson (6997 words) · nested 8/8
 
-#### C4.17 · Cloud & Container Networking — 0/1
+#### C4.17 · Cloud & Container Networking — 1/1
 
-- [ ] `c4-cloud-networking` Cloud Networking — ○ template only · nested 0/7
+- [x] `c4-cloud-networking` Cloud Networking — ✅ lesson (5489 words) · nested 7/7
 
-#### C4.18 · Performance & Troubleshooting — 0/2
+#### C4.18 · Performance & Troubleshooting — 2/2
 
-- [ ] `c4-network-troubleshooting` Network Troubleshooting — ○ template only · nested 0/7
-- [ ] `c4-network-performance` Network Performance — ○ template only · nested 0/6
+- [x] `c4-network-troubleshooting` Network Troubleshooting — ✅ lesson (5624 words) · nested 7/7
+- [x] `c4-network-performance` Network Performance — ✅ lesson (5247 words) · nested 6/6
 
-#### C4.19 · Java Networking APIs — 0/1
+#### C4.19 · Java Networking APIs — 1/1
 
-- [ ] `c4-java-networking-apis` Java Networking APIs — ○ template only · nested 0/8
+- [x] `c4-java-networking-apis` Java Networking APIs — ✅ lesson (6453 words) · nested 8/8
 
-#### C5.1 · IoC & the Container — 0/1
+#### C5.1 · IoC & the Container — 1/1
 
-- [ ] `c5-ioc` IoC — ◐ condensed notes · nested 0/4
+- [x] `c5-ioc` IoC — ✅ lesson (3372 words) · nested 4/4
 
-#### C5.2 · ApplicationContext — 0/1
+#### C5.2 · ApplicationContext — 1/1
 
-- [ ] `c5-applicationcontext` ApplicationContext — ◐ condensed notes · nested 0/5
+- [x] `c5-applicationcontext` ApplicationContext — ✅ lesson (3164 words) · nested 5/5
 
-#### C5.3 · Dependency Injection — 0/1
+#### C5.3 · Dependency Injection — 1/1
 
-- [ ] `c5-di` Dependency Injection — ◐ condensed notes · nested 0/7
+- [x] `c5-di` Dependency Injection — ✅ lesson (4614 words) · nested 7/7
 
-#### C5.4 · Beans, Names & Scopes — 0/1
+#### C5.4 · Beans, Names & Scopes — 1/1
 
-- [ ] `c5-beans` Beans — ◐ condensed notes · nested 0/7
+- [x] `c5-beans` Beans — ✅ lesson (4019 words) · nested 7/7
 
-#### C5.5 · Bean Lifecycle — 0/1
+#### C5.5 · Bean Lifecycle — 1/1
 
-- [ ] `c5-bean-lifecycle` Bean Lifecycle — ◐ condensed notes · nested 0/7
+- [x] `c5-bean-lifecycle` Bean Lifecycle — ✅ lesson (5975 words) · nested 7/7
 
-#### C5.6 · Component Scanning — 0/1
+#### C5.6 · Component Scanning — 1/1
 
-- [ ] `c5-component-scanning` Component Scanning — ◐ condensed notes · nested 0/4
+- [x] `c5-component-scanning` Component Scanning — ✅ lesson (3325 words) · nested 4/4
 
-#### C5.7 · Java Configuration — 0/1
+#### C5.7 · Java Configuration — 1/1
 
-- [ ] `c5-configuration` Configuration — ◐ condensed notes · nested 0/5
+- [x] `c5-configuration` Configuration — ✅ lesson (3279 words) · nested 5/5
 
-#### C5.8 · Profiles & Environment — 0/1
+#### C5.8 · Profiles & Environment — 1/1
 
-- [ ] `c5-profiles` Profiles — ◐ condensed notes · nested 0/4
+- [x] `c5-profiles` Profiles — ✅ lesson (4985 words) · nested 4/4
 
-#### C5.9 · Wiring Conflicts & Cycles — 0/1
+#### C5.9 · Wiring Conflicts & Cycles — 1/1
 
-- [ ] `c5-wiring-conflicts` Wiring Conflicts & Circular Dependencies — ○ template only · nested 0/5
+- [x] `c5-wiring-conflicts` Wiring Conflicts & Circular Dependencies — ✅ lesson (4604 words) · nested 5/5
 
-#### C5.10 · Events, Resources & i18n — 0/1
+#### C5.10 · Events, Resources & i18n — 1/1
 
-- [ ] `c5-events-resources` Events, Resources & MessageSource — ○ template only · nested 0/4
+- [x] `c5-events-resources` Events, Resources & MessageSource — ✅ lesson (4555 words) · nested 4/4
 
-#### C5.11 · Aspect-Oriented Programming — 0/1
+#### C5.11 · Aspect-Oriented Programming — 1/1
 
-- [ ] `c5-aop` AOP — ◐ condensed notes · nested 0/6
+- [x] `c5-aop` AOP — ✅ lesson (5510 words) · nested 6/6
 
-#### C5.12 · Spring Proxies — 0/1
+#### C5.12 · Spring Proxies — 1/1
 
-- [ ] `c5-proxies` Spring Proxies — ◐ condensed notes · nested 0/6
+- [x] `c5-proxies` Spring Proxies — ✅ lesson (4449 words) · nested 6/6
 
-#### C5.13 · Container Internals — 0/1
+#### C5.13 · Container Internals — 1/1
 
-- [ ] `c5-container-internals` BeanFactory Internals — ○ template only · nested 0/4
+- [x] `c5-container-internals` BeanFactory Internals — ✅ lesson (3903 words) · nested 4/4
 
-#### C5.14 · Testing Spring Core — 0/1
+#### C5.14 · Testing Spring Core — 1/1
 
-- [ ] `c5-spring-core-testing` Testing Spring Core — ○ template only · nested 0/4
+- [x] `c5-spring-core-testing` Testing Spring Core — ✅ lesson (3861 words) · nested 4/4
 
-#### C6.1 · Boot Foundations & Project Structure — 0/1
+#### C6.1 · Boot Foundations & Project Structure — 1/1
 
-- [ ] `c6-project-structure` Spring Boot Foundations & Project Structure — ◐ condensed notes · nested 0/8
+- [x] `c6-project-structure` Spring Boot Foundations & Project Structure — ✅ lesson (4426 words) · nested 8/8
 
-#### C6.2 · SpringApplication & Startup — 0/1
+#### C6.2 · SpringApplication & Startup — 1/1
 
-- [ ] `c6-spring-application` SpringApplication & Startup Lifecycle — ○ template only · nested 0/7
+- [x] `c6-spring-application` SpringApplication & Startup Lifecycle — ✅ lesson (5688 words) · nested 7/7
 
-#### C6.3 · Auto-configuration & Starters — 0/1
+#### C6.3 · Auto-configuration & Starters — 1/1
 
-- [ ] `c6-auto-configuration` Auto-configuration — ◐ condensed notes · nested 0/9
+- [x] `c6-auto-configuration` Auto-configuration — ✅ lesson (5677 words) · nested 9/9
 
-#### C6.4 · Externalized Configuration — 0/1
+#### C6.4 · Externalized Configuration — 1/1
 
-- [ ] `c6-properties` Externalized Configuration & Properties — ◐ condensed notes · nested 0/11
+- [x] `c6-properties` Externalized Configuration & Properties — ✅ lesson (5418 words) · nested 11/11
 
-#### C6.5 · Embedded Web Runtime — 0/1
+#### C6.5 · Embedded Web Runtime — 1/1
 
-- [ ] `c6-embedded-server` Embedded Web Server & Runtime — ○ template only · nested 0/7
+- [x] `c6-embedded-server` Embedded Web Server & Runtime — ✅ lesson (4373 words) · nested 7/7
 
-#### C6.6 · Spring MVC Request Lifecycle — 0/1
+#### C6.6 · Spring MVC Request Lifecycle — 1/1
 
-- [ ] `c6-request-lifecycle` Request/Response Lifecycle — ◐ condensed notes · nested 0/9
+- [x] `c6-request-lifecycle` Request/Response Lifecycle — ✅ lesson (7261 words) · nested 9/9
 
-#### C6.7 · REST Controllers & HTTP Semantics — 0/1
+#### C6.7 · REST Controllers & HTTP Semantics — 1/1
 
-- [ ] `c6-rest-controllers` REST Controllers — ◐ condensed notes · nested 0/8
+- [x] `c6-rest-controllers` REST Controllers — ✅ lesson (5982 words) · nested 8/8
 
-#### C6.8 · DTOs, JSON & API Boundaries — 0/1
+#### C6.8 · DTOs, JSON & API Boundaries — 1/1
 
-- [ ] `c6-dtos` DTOs & API Boundaries — ◐ condensed notes · nested 0/8
+- [x] `c6-dtos` DTOs & API Boundaries — ✅ lesson (6202 words) · nested 8/8
 
-#### C6.9 · Validation & Data Binding — 0/1
+#### C6.9 · Validation & Data Binding — 1/1
 
-- [ ] `c6-validation` Validation & Data Binding — ◐ condensed notes · nested 0/8
+- [x] `c6-validation` Validation & Data Binding — ✅ lesson (5310 words) · nested 8/8
 
-#### C6.10 · Exception Handling & Error Contracts — 0/1
+#### C6.10 · Exception Handling & Error Contracts — 1/1
 
-- [ ] `c6-exception-handling` Global Exception Handling — ◐ condensed notes · nested 0/7
+- [x] `c6-exception-handling` Global Exception Handling — ✅ lesson (5842 words) · nested 7/7
 
-#### C6.11 · Filters, Interceptors & Web Hooks — 0/1
+#### C6.11 · Filters, Interceptors & Web Hooks — 1/1
 
-- [ ] `c6-filters` Servlet Filters & MVC Interceptors — ◐ condensed notes · nested 0/7
+- [x] `c6-filters` Servlet Filters & MVC Interceptors — ✅ lesson (5823 words) · nested 7/7
 
-#### C6.12 · API Versioning & Evolution — 0/1
+#### C6.12 · API Versioning & Evolution — 1/1
 
-- [ ] `c6-api-versioning` API Versioning & Evolution — ◐ condensed notes · nested 0/6
+- [x] `c6-api-versioning` API Versioning & Evolution — ✅ lesson (5424 words) · nested 6/6
 
-#### C6.13 · Pagination, Sorting & Collection APIs — 0/1
+#### C6.13 · Pagination, Sorting & Collection APIs — 1/1
 
-- [ ] `c6-pagination` Pagination, Sorting & Collection APIs — ◐ condensed notes · nested 0/7
+- [x] `c6-pagination` Pagination, Sorting & Collection APIs — ✅ lesson (5030 words) · nested 7/7
 
-#### C6.14 · HTTP Clients & Service Integration — 0/1
+#### C6.14 · HTTP Clients & Service Integration — 1/1
 
-- [ ] `c6-http-clients` HTTP Clients & Service Integration — ○ template only · nested 0/8
+- [x] `c6-http-clients` HTTP Clients & Service Integration — ✅ lesson (5284 words) · nested 8/8
 
-#### C6.15 · Task Execution & Scheduling — 0/1
+#### C6.15 · Task Execution & Scheduling — 1/1
 
-- [ ] `c6-task-execution` Task Execution & Scheduling — ○ template only · nested 0/8
+- [x] `c6-task-execution` Task Execution & Scheduling — ✅ lesson (4941 words) · nested 8/8
 
-#### C6.16 · Logging & Diagnostics — 0/1
+#### C6.16 · Logging & Diagnostics — 1/1
 
-- [ ] `c6-logging` Logging & Diagnostics — ◐ condensed notes · nested 0/7
+- [x] `c6-logging` Logging & Diagnostics — ✅ lesson (6450 words) · nested 7/7
 
-#### C6.17 · Actuator & Application Availability — 0/1
+#### C6.17 · Actuator & Application Availability — 1/1
 
-- [ ] `c6-actuator` Actuator & Application Availability — ◐ condensed notes · nested 0/8
+- [x] `c6-actuator` Actuator & Application Availability — ✅ lesson (5753 words) · nested 8/8
 
-#### C6.18 · Spring Boot Testing — 0/1
+#### C6.18 · Spring Boot Testing — 1/1
 
-- [ ] `c6-testing` Spring Boot Testing — ◐ condensed notes · nested 0/10
+- [x] `c6-testing` Spring Boot Testing — ✅ lesson (7724 words) · nested 10/10
 
-#### C6.19 · AOT, Native Images & Runtime Efficiency — 0/1
+#### C6.19 · AOT, Native Images & Runtime Efficiency — 1/1
 
-- [ ] `c6-aot-native` AOT Processing & Native Images — ○ template only · nested 0/7
+- [x] `c6-aot-native` AOT Processing & Native Images — ✅ lesson (5245 words) · nested 7/7
 
-#### C6.20 · Production Lifecycle & Packaging — 0/1
+#### C6.20 · Production Lifecycle & Packaging — 1/1
 
-- [ ] `c6-production-lifecycle` Production Lifecycle & Packaging — ○ template only · nested 0/7
+- [x] `c6-production-lifecycle` Production Lifecycle & Packaging — ✅ lesson (5020 words) · nested 7/7
 
-#### C7.1 · Relational & PostgreSQL Foundations — 0/1
+#### C7.1 · Relational & PostgreSQL Foundations — 1/1
 
-- [ ] `c7-relational-foundations` Relational Databases & PostgreSQL — ○ template only · nested 0/11
+- [x] `c7-relational-foundations` Relational Databases & PostgreSQL — ✅ lesson (5864 words) · nested 11/11
 
-#### C7.2 · SQL Syntax, Types & Expressions — 0/1
+#### C7.2 · SQL Syntax, Types & Expressions — 1/1
 
-- [ ] `c7-sql-syntax-types` SQL Syntax, Data Types & Expressions — ○ template only · nested 0/15
+- [x] `c7-sql-syntax-types` SQL Syntax, Data Types & Expressions — ✅ lesson (8459 words) · nested 15/15
 
-#### C7.3 · Databases, Schemas & Table DDL — 0/1
+#### C7.3 · Databases, Schemas & Table DDL — 1/1
 
-- [ ] `c7-ddl` Database, Schema & Table DDL — ○ template only · nested 0/16
+- [x] `c7-ddl` Database, Schema & Table DDL — ✅ lesson (8077 words) · nested 16/16
 
-#### C7.4 · Keys, Constraints & Generated Values — 0/1
+#### C7.4 · Keys, Constraints & Generated Values — 1/1
 
-- [ ] `c7-constraints` Keys, Constraints & Generated Values — ○ template only · nested 0/15
+- [x] `c7-constraints` Keys, Constraints & Generated Values — ✅ lesson (7197 words) · nested 15/15
 
-#### C7.5 · CRUD & Data Modification — 0/1
+#### C7.5 · CRUD & Data Modification — 1/1
 
-- [ ] `c7-crud` SELECT, INSERT, UPDATE & DELETE — ◐ condensed notes · nested 0/14
+- [x] `c7-crud` SELECT, INSERT, UPDATE & DELETE — ✅ lesson (9044 words) · nested 14/14
 
-#### C7.6 · Filtering, Ordering & Conditional Logic — 0/1
+#### C7.6 · Filtering, Ordering & Conditional Logic — 1/1
 
-- [ ] `c7-filtering` Filtering, Ordering & Conditional Logic — ○ template only · nested 0/16
+- [x] `c7-filtering` Filtering, Ordering & Conditional Logic — ✅ lesson (10494 words) · nested 16/16
 
-#### C7.7 · Functions, Aggregation & Grouping — 0/1
+#### C7.7 · Functions, Aggregation & Grouping — 1/1
 
-- [ ] `c7-aggregations` Functions, Aggregation & Grouping — ◐ condensed notes · nested 0/16
+- [x] `c7-aggregations` Functions, Aggregation & Grouping — ✅ lesson (7675 words) · nested 16/16
 
-#### C7.8 · Joins & Set Operations — 0/1
+#### C7.8 · Joins & Set Operations — 1/1
 
-- [ ] `c7-joins` Joins & Set Operations — ◐ condensed notes · nested 0/14
+- [x] `c7-joins` Joins & Set Operations — ✅ lesson (6482 words) · nested 14/14
 
-#### C7.9 · Subqueries & CTEs — 0/2
+#### C7.9 · Subqueries & CTEs — 2/2
 
-- [ ] `c7-subqueries` Subqueries — ◐ condensed notes · nested 0/5
-- [ ] `c7-ctes` Common Table Expressions — ◐ condensed notes · nested 0/4
+- [x] `c7-subqueries` Subqueries — ✅ lesson (4975 words) · nested 5/5
+- [x] `c7-ctes` Common Table Expressions — ✅ lesson (3476 words) · nested 4/4
 
-#### C7.10 · Window Functions & Advanced Querying — 0/1
+#### C7.10 · Window Functions & Advanced Querying — 1/1
 
-- [ ] `c7-window-functions` Window Functions — ◐ condensed notes · nested 0/10
+- [x] `c7-window-functions` Window Functions — ✅ lesson (6738 words) · nested 10/10
 
-#### C7.11 · Data Modeling & Normalization — 0/2
+#### C7.11 · Data Modeling & Normalization — 2/2
 
-- [ ] `c7-schema-design` Relational Schema Design — ◐ condensed notes · nested 0/7
-- [ ] `c7-normalization` Normalization — ◐ condensed notes · nested 0/6
+- [x] `c7-schema-design` Relational Schema Design — ✅ lesson (6967 words) · nested 7/7
+- [x] `c7-normalization` Normalization — ✅ lesson (5178 words) · nested 6/6
 
-#### C7.12 · Transactions, ACID & Isolation — 0/3
+#### C7.12 · Transactions, ACID & Isolation — 3/3
 
-- [ ] `c7-transactions` Transactions — ◐ condensed notes · nested 0/4
-- [ ] `c7-acid` ACID — ◐ condensed notes · nested 0/4
-- [ ] `c7-isolation-levels` PostgreSQL Isolation Levels — ◐ condensed notes · nested 0/5
+- [x] `c7-transactions` Transactions — ✅ lesson (3962 words) · nested 4/4
+- [x] `c7-acid` ACID — ✅ lesson (3489 words) · nested 4/4
+- [x] `c7-isolation-levels` PostgreSQL Isolation Levels — ✅ lesson (4306 words) · nested 5/5
 
-#### C7.13 · MVCC, Locks & Deadlocks — 0/3
+#### C7.13 · MVCC, Locks & Deadlocks — 3/3
 
-- [ ] `c7-mvcc` MVCC — ◐ condensed notes · nested 0/4
-- [ ] `c7-locks` Locks — ◐ condensed notes · nested 0/5
-- [ ] `c7-deadlocks` Deadlocks — ◐ condensed notes · nested 0/2
+- [x] `c7-mvcc` MVCC — ✅ lesson (4746 words) · nested 4/4
+- [x] `c7-locks` Locks — ✅ lesson (5097 words) · nested 5/5
+- [x] `c7-deadlocks` Deadlocks — ✅ lesson (3531 words) · nested 2/2
 
-#### C7.14 · Indexes & Access Methods — 0/3
+#### C7.14 · Indexes & Access Methods — 3/3
 
-- [ ] `c7-indexes` PostgreSQL Indexes — ◐ condensed notes · nested 0/11
-- [ ] `c7-btrees` B-Tree / B+ Tree Concepts — ◐ condensed notes
-- [ ] `c7-composite-indexes` Composite Indexes — ◐ condensed notes · nested 0/1
+- [x] `c7-indexes` PostgreSQL Indexes — ✅ lesson (7529 words) · nested 11/11
+- [x] `c7-btrees` B-Tree / B+ Tree Concepts — ✅ lesson (3718 words)
+- [x] `c7-composite-indexes` Composite Indexes — ✅ lesson (2779 words) · nested 1/1
 
-#### C7.15 · Query Planning & Performance — 0/3
+#### C7.15 · Query Planning & Performance — 3/3
 
-- [ ] `c7-query-plans` Query Plans — ◐ condensed notes · nested 0/6
-- [ ] `c7-explain` EXPLAIN & EXPLAIN ANALYZE — ◐ condensed notes · nested 0/1
-- [ ] `c7-query-optimization` Query Optimization — ◐ condensed notes · nested 0/4
+- [x] `c7-query-plans` Query Plans — ✅ lesson (5919 words) · nested 6/6
+- [x] `c7-explain` EXPLAIN & EXPLAIN ANALYZE — ✅ lesson (3724 words) · nested 1/1
+- [x] `c7-query-optimization` Query Optimization — ✅ lesson (4552 words) · nested 4/4
 
-#### C7.16 · PostgreSQL Types & Document Features — 0/1
+#### C7.16 · PostgreSQL Types & Document Features — 1/1
 
-- [ ] `c7-postgresql-types` PostgreSQL Advanced Types — ○ template only · nested 0/11
+- [x] `c7-postgresql-types` PostgreSQL Advanced Types — ✅ lesson (7219 words) · nested 11/11
 
-#### C7.17 · Views, Functions, Procedures & Triggers — 0/1
+#### C7.17 · Views, Functions, Procedures & Triggers — 1/1
 
-- [ ] `c7-database-programmability` Views & Database Programmability — ○ template only · nested 0/11
+- [x] `c7-database-programmability` Views & Database Programmability — ✅ lesson (7171 words) · nested 11/11
 
-#### C7.18 · Connectivity, Security & Data Safety — 0/1
+#### C7.18 · Connectivity, Security & Data Safety — 1/1
 
-- [ ] `c7-connection-pooling` Connections & Pooling — ◐ condensed notes · nested 0/17
+- [x] `c7-connection-pooling` Connections & Pooling — ✅ lesson (10543 words) · nested 17/17
 
-#### C7.19 · Partitioning & Large Tables — 0/1
+#### C7.19 · Partitioning & Large Tables — 1/1
 
-- [ ] `c7-partitioning` Table Partitioning — ◐ condensed notes · nested 0/8
+- [x] `c7-partitioning` Table Partitioning — ✅ lesson (6595 words) · nested 8/8
 
-#### C7.20 · Replication, Vacuum & Operations — 0/1
+#### C7.20 · Replication, Vacuum & Operations — 1/1
 
-- [ ] `c7-replication` PostgreSQL Replication — ◐ condensed notes · nested 0/12
+- [x] `c7-replication` PostgreSQL Replication — ✅ lesson (7765 words) · nested 12/12
 
-#### C8.1 · ORM Foundations & Technology Boundaries — 0/1
+#### C8.1 · ORM Foundations & Technology Boundaries — 1/1
 
-- [ ] `c8-orm-foundations` JPA, Hibernate & Spring Data JPA — ○ template only · nested 0/7
+- [x] `c8-orm-foundations` JPA, Hibernate & Spring Data JPA — ✅ lesson (5503 words) · nested 7/7
 
-#### C8.2 · Entities, Identity & Mapping Basics — 0/1
+#### C8.2 · Entities, Identity & Mapping Basics — 1/1
 
-- [ ] `c8-entities` Entities — ◐ condensed notes · nested 0/7
+- [x] `c8-entities` Entities — ✅ lesson (6552 words) · nested 7/7
 
-#### C8.3 · Identifiers, Generated Values & Value Types — 0/1
+#### C8.3 · Identifiers, Generated Values & Value Types — 1/1
 
-- [ ] `c8-identifiers` Identifiers & Generated Values — ○ template only · nested 0/8
+- [x] `c8-identifiers` Identifiers & Generated Values — ✅ lesson (5241 words) · nested 8/8
 
-#### C8.4 · Relationships, Ownership & Cascades — 0/1
+#### C8.4 · Relationships, Ownership & Cascades — 1/1
 
-- [ ] `c8-relationships` Relationships — ◐ condensed notes · nested 0/8
+- [x] `c8-relationships` Relationships — ✅ lesson (4353 words) · nested 8/8
 
-#### C8.5 · Persistence Context, Lifecycle & Flush — 0/2
+#### C8.5 · Persistence Context, Lifecycle & Flush — 2/2
 
-- [ ] `c8-persistence-context` Persistence Context — ◐ condensed notes · nested 0/6
-- [ ] `c8-entity-lifecycle` Entity Lifecycle — ◐ condensed notes
+- [x] `c8-persistence-context` Persistence Context — ✅ lesson (5198 words) · nested 6/6
+- [x] `c8-entity-lifecycle` Entity Lifecycle — ✅ lesson (2322 words)
 
-#### C8.6 · Dirty Checking, Write-behind & SQL Generation — 0/1
+#### C8.6 · Dirty Checking, Write-behind & SQL Generation — 1/1
 
-- [ ] `c8-dirty-checking` Dirty Checking — ◐ condensed notes · nested 0/6
+- [x] `c8-dirty-checking` Dirty Checking — ✅ lesson (4035 words) · nested 6/6
 
-#### C8.7 · Fetching, Lazy Loading & N+1 Control — 0/3
+#### C8.7 · Fetching, Lazy Loading & N+1 Control — 3/3
 
-- [ ] `c8-lazy-loading` Lazy/Eager Loading — ◐ condensed notes · nested 0/3
-- [ ] `c8-nplus1` N+1 Problem — ◐ condensed notes
-- [ ] `c8-fetch-joins` Fetch Joins — ◐ condensed notes · nested 0/4
+- [x] `c8-lazy-loading` Lazy/Eager Loading — ✅ lesson (4496 words) · nested 3/3
+- [x] `c8-nplus1` N+1 Problem — ✅ lesson (2648 words)
+- [x] `c8-fetch-joins` Fetch Joins — ✅ lesson (3709 words) · nested 4/4
 
-#### C8.8 · Repositories, Queries & Projections — 0/1
+#### C8.8 · Repositories, Queries & Projections — 1/1
 
-- [ ] `c8-repositories` Repositories — ◐ condensed notes · nested 0/8
+- [x] `c8-repositories` Repositories — ✅ lesson (6202 words) · nested 8/8
 
-#### C8.9 · Transactions, Locking & Concurrency — 0/2
+#### C8.9 · Transactions, Locking & Concurrency — 2/2
 
-- [ ] `c8-transactions` JPA Transactions — ◐ condensed notes · nested 0/4
-- [ ] `c8-optimistic-locking` Optimistic/Pessimistic Locking — ◐ condensed notes · nested 0/3
+- [x] `c8-transactions` JPA Transactions — ✅ lesson (4331 words) · nested 4/4
+- [x] `c8-optimistic-locking` Optimistic/Pessimistic Locking — ✅ lesson (4137 words) · nested 3/3
 
-#### C8.10 · Schema, Validation & Migrations — 0/1
+#### C8.10 · Schema, Validation & Migrations — 1/1
 
-- [ ] `c8-schema-management` Schema Management with JPA and Migrations — ○ template only · nested 0/7
+- [x] `c8-schema-management` Schema Management with JPA and Migrations — ✅ lesson (4928 words) · nested 7/7
 
-#### C8.11 · Caching, Performance & Observability — 0/1
+#### C8.11 · Caching, Performance & Observability — 1/1
 
-- [ ] `c8-performance` Hibernate Performance and Observability — ○ template only · nested 0/7
+- [x] `c8-performance` Hibernate Performance and Observability — ✅ lesson (4188 words) · nested 7/7
 
-#### C8.12 · Inheritance, Polymorphism & Advanced Mapping — 0/1
+#### C8.12 · Inheritance, Polymorphism & Advanced Mapping — 1/1
 
-- [ ] `c8-advanced-mapping` Advanced Hibernate Mapping — ○ template only · nested 0/7
+- [x] `c8-advanced-mapping` Advanced Hibernate Mapping — ✅ lesson (4431 words) · nested 7/7
 
-#### C8.13 · Spring Data JPA Internals & Extension Points — 0/1
+#### C8.13 · Spring Data JPA Internals & Extension Points — 1/1
 
-- [ ] `c8-spring-data-internals` Spring Data JPA Internals — ○ template only · nested 0/6
+- [x] `c8-spring-data-internals` Spring Data JPA Internals — ✅ lesson (4488 words) · nested 6/6
 
-#### C8.14 · Testing Persistence — 0/1
+#### C8.14 · Testing Persistence — 1/1
 
-- [ ] `c8-testing` Testing JPA and Hibernate — ○ template only · nested 0/6
+- [x] `c8-testing` Testing JPA and Hibernate — ✅ lesson (4469 words) · nested 6/6
 
-#### C8.15 · API Boundaries, DTOs & Production Patterns — 0/1
+#### C8.15 · API Boundaries, DTOs & Production Patterns — 1/1
 
-- [ ] `c8-orm-abuse` Avoiding ORM Abuse — ◐ condensed notes · nested 0/6
+- [x] `c8-orm-abuse` Avoiding ORM Abuse — ✅ lesson (4074 words) · nested 6/6
 
-#### C8.16 · Interview Scenarios & Troubleshooting — 0/1
+#### C8.16 · Interview Scenarios & Troubleshooting — 1/1
 
-- [ ] `c8-troubleshooting` JPA/Hibernate Troubleshooting — ○ template only · nested 0/6
+- [x] `c8-troubleshooting` JPA/Hibernate Troubleshooting — ✅ lesson (4040 words) · nested 6/6
 
 #### C9.1 · Authentication vs Authorization — 0/1
 

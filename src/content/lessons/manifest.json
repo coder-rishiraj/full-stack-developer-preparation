@@ -6935,6 +6935,26 @@
    "c1-abstract-vs-interface"
   ]
  },
+ "c1-annotations": {
+  "summary": "Annotations attach structured metadata to code that the compiler, build tools and frameworks can read. You will learn how to use the built-in annotations, how to define your own with retention and target policies, and how frameworks such as Spring and JUnit turn annotations into behaviour through reflection and annotation processing.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2635,
+  "concepts": [
+   "c1-builtin-annotations"
+  ]
+ },
+ "c1-arraylist": {
+  "summary": "ArrayList is Java's default List — a growable array that gives constant-time indexed access and cheap appends. You will learn how it stores and grows its data, why it usually beats LinkedList, why Vector is a legacy class, and how to sort lists correctly with Comparator.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4171,
+  "concepts": [
+   "c1-linkedlist",
+   "c1-vector-vs-arraylist",
+   "c1-list-sorting"
+  ]
+ },
  "c1-arrays": {
   "summary": "An array is Java's most basic container, a fixed-length row of values of one type stored side by side in memory. You will learn how to create, index, copy and compare arrays, how they behave as objects, how grids are built from arrays of arrays, and when to reach for ArrayList instead.",
   "difficulty": "beginner",
@@ -6957,6 +6977,13 @@
    "c1-interfaces"
   ]
  },
+ "c1-concurrenthashmap": {
+  "summary": "ConcurrentHashMap lets many threads read and update one map safely and fast, by locking individual buckets instead of the whole table and letting reads proceed without locks. You will learn how it achieves that in Java 8+, what its atomic methods guarantee, and where its guarantees stop.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2462,
+  "concepts": []
+ },
  "c1-control-flow": {
   "summary": "Control flow decides which statements run, how many times, and when to stop. You will learn how Java's if/else, switch, loops, break and continue work, what the compiler checks about them, how they compile to jumps, and how to choose the clearest form for each decision or repetition.",
   "difficulty": "beginner",
@@ -6976,6 +7003,86 @@
   "words": 4680,
   "concepts": []
  },
+ "c1-enums": {
+  "summary": "An enum is a type with a fixed, named set of instances. You will learn why enums replaced integer constants, what the compiler turns an enum into, how to give constants fields, constructors and behaviour, and how EnumSet and EnumMap make enum-keyed data fast.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2321,
+  "concepts": [
+   "c1-enum-constructor"
+  ]
+ },
+ "c1-equals": {
+  "summary": "equals and hashCode decide when two Java objects count as \"the same value\", and every HashMap, HashSet and TreeSet depends on them. You will learn the contracts both methods must obey, how to write them correctly, how hash-based collections use them, and why ordering with compareTo should agree with equals.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 3105,
+  "concepts": [
+   "c1-hashcode",
+   "c1-comparable-equals"
+  ]
+ },
+ "c1-exceptions": {
+  "summary": "Exceptions are Java's way of reporting that a method could not do its job. You will learn how a thrown exception travels up the call stack, how checked and unchecked exceptions differ, how try / catch / finally and try-with-resources guarantee cleanup, and how to design exceptions that make failures easy to diagnose.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 4700,
+  "concepts": [
+   "c1-checked-unchecked",
+   "c1-try-catch-finally",
+   "c1-try-with-resources",
+   "c1-throw-throws",
+   "c1-custom-exceptions"
+  ]
+ },
+ "c1-functional-interfaces": {
+  "summary": "A functional interface is an interface with exactly one abstract method, and it is the type every lambda and method reference turns into. You will learn the single-abstract-method rule, the standard interfaces in java.util.function, how composition works, why primitive specialisations exist, and how default methods let interfaces carry behaviour without breaking that rule.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 2737,
+  "concepts": [
+   "c1-default-methods"
+  ]
+ },
+ "c1-generics": {
+  "summary": "Generics let one class or method work with many types while the compiler still checks every use. You will learn how type parameters, bounds and wildcards work, why List<String> is not a List<Object>, how the PECS rule guides API design, and what type erasure removes at runtime.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 3294,
+  "concepts": [
+   "c1-wildcards",
+   "c1-type-erasure"
+  ]
+ },
+ "c1-hashmap-internals": {
+  "summary": "HashMap gives average constant-time lookup by turning a key into an array index. You will learn exactly how Java does that — hash spreading, buckets, collision chains, tree bins and resizing — so you can predict its performance, size it well and avoid the bugs that make entries disappear.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3753,
+  "concepts": [
+   "c1-hash-collision",
+   "c1-hashmap-resize"
+  ]
+ },
+ "c1-hashset": {
+  "summary": "Java's three main Set implementations all guarantee uniqueness but differ in how they decide equality and in what order they iterate. You will learn how HashSet is built on HashMap, how TreeSet uses a comparator and a red-black tree, how LinkedHashSet remembers insertion order, and how to choose between them.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2469,
+  "concepts": [
+   "c1-treeset",
+   "c1-linkedhashset"
+  ]
+ },
+ "c1-immutability": {
+  "summary": "An immutable object cannot change after it is built. You will learn why that property removes whole classes of bugs, the exact rules for writing an immutable Java class, why final alone is not enough, and how defensive copies protect an object from the mutable data it is given.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2611,
+  "concepts": [
+   "c1-defensive-copies"
+  ]
+ },
  "c1-inheritance": {
   "summary": "Inheritance lets one Java class extend another, reusing its fields and methods and replacing the behaviour that differs. You will learn exactly what a subclass inherits, the rules a valid override must follow, the order in which a subclass object is built, how super reaches the parent's code, and what every class inherits from java.lang.Object.",
   "difficulty": "beginner",
@@ -6985,6 +7092,53 @@
    "c1-super-keyword",
    "c1-object-class"
   ]
+ },
+ "c1-inner-classes": {
+  "summary": "Java lets you declare a class inside another class, or even inside a method. You will learn the four kinds of nested class — static nested, inner, local and anonymous — what each one can access, what the compiler and JVM actually create, and how to choose between them and lambdas.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 3035,
+  "concepts": [
+   "c1-static-nested",
+   "c1-anonymous-classes"
+  ]
+ },
+ "c1-io-files": {
+  "summary": "Java reads and writes data through streams of bytes, readers and writers of characters, buffers that cut the cost of each call, and the modern java.nio.file API built around Path and Files. You will learn which tool fits which job, why character encoding and buffering matter, and how to handle files safely in production code.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3911,
+  "concepts": [
+   "c1-byte-char-streams",
+   "c1-buffered-io",
+   "c1-nio-path"
+  ]
+ },
+ "c1-lambdas": {
+  "summary": "A lambda expression is a compact way to write a piece of behaviour and pass it around as a value. You will learn the syntax, how the compiler decides what a lambda means from its target type, the effectively-final capture rule, how lambdas differ from anonymous classes, and how the JVM runs them.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 3246,
+  "concepts": []
+ },
+ "c1-list-set-map": {
+  "summary": "The Java Collections Framework gives you three core shapes for in-memory data — List, Set and Map — with several implementations of each. You will learn what each interface promises, how to choose an implementation by its ordering and complexity, how iteration works and fails, and how to sort with Comparable and Comparator.",
+  "difficulty": "beginner",
+  "minutes": 60,
+  "words": 3611,
+  "concepts": [
+   "c1-collection-vs-collections",
+   "c1-iterator",
+   "c1-fail-fast",
+   "c1-comparable-comparator"
+  ]
+ },
+ "c1-method-references": {
+  "summary": "A method reference such as String::length is a shorthand for a lambda that only calls an existing method. You will learn the four kinds of method reference, how the compiler matches them to a functional interface, the subtle difference between bound and unbound references, and when a lambda is clearer.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 1755,
+  "concepts": []
  },
  "c1-methods": {
   "summary": "A method is a named, reusable block of code that takes inputs and can return a result. You will learn how to declare and call methods, exactly what Java copies when it passes arguments, how the compiler chooses between overloaded methods, where variables are visible, how recursion uses the call stack, and how varargs methods accept any number of arguments.",
@@ -6998,6 +7152,13 @@
    "c1-recursion-java",
    "c1-varargs"
   ]
+ },
+ "c1-modules": {
+  "summary": "The Java Platform Module System (JPMS) groups packages into modules that declare what they need and what they expose, so the compiler and JVM can enforce boundaries that the classpath never could. You will learn module-info.java, exports, requires and opens, how strong encapsulation affects reflection, and how modules relate to jlink and the classpath most projects still use.",
+  "difficulty": "advanced",
+  "minutes": 45,
+  "words": 1990,
+  "concepts": []
  },
  "c1-oop": {
   "summary": "Object-oriented programming organises a program around objects that bundle data with the operations allowed on it. You will learn what problem that solves, what the four pillars really mean in Java, how the JVM decides which method runs, and why experienced engineers usually prefer composition to inheritance.",
@@ -7020,6 +7181,20 @@
    "c1-operator-precedence"
   ]
  },
+ "c1-optional": {
+  "summary": "Optional is a container that either holds one value or is empty, used as a return type to say \"there might be no result\" in the method signature itself. You will learn how to create and consume Optionals safely, how map and flatMap chain lookups, why orElse and orElseGet differ, and where Optional should not be used.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 1987,
+  "concepts": []
+ },
+ "c1-pattern-matching": {
+  "summary": "Pattern matching lets Java test an object's shape and pull out its parts in one step, with instanceof patterns, type patterns in switch, record patterns and guards. You will learn each form, the scoping and dominance rules the compiler enforces, and how patterns with sealed types replace casts and visitors.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2115,
+  "concepts": []
+ },
  "c1-polymorphism": {
   "summary": "Polymorphism lets one piece of code work with many types of object, each responding in its own way. You will learn how Java separates the declared type of a reference from the runtime type of an object, why overriding is resolved at run time but overloading at compile time, why static methods cannot be overridden, and how the JVM makes virtual calls fast.",
   "difficulty": "intermediate",
@@ -7029,6 +7204,47 @@
    "c1-overload-vs-override",
    "c1-dynamic-binding",
    "c1-static-no-override"
+  ]
+ },
+ "c1-priorityqueue": {
+  "summary": "PriorityQueue always hands you the smallest (or highest-priority) element next, in O(log n), by keeping a binary heap inside an array. You will learn how the heap is stored and maintained, why iterating it is not sorted, and how to use it for schedulers, top-K and graph algorithms.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2009,
+  "concepts": []
+ },
+ "c1-records": {
+  "summary": "A record is a Java class whose whole job is to carry a fixed group of values. You will learn what the compiler generates for a record, how to validate and normalise its data, where records fit (and do not fit), and how they combine with sealed interfaces and pattern matching.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2457,
+  "concepts": []
+ },
+ "c1-sealed": {
+  "summary": "Sealed classes and interfaces let you state exactly which types may extend them, so a hierarchy becomes a closed set the compiler knows about. You will learn the permits rules, the final / sealed / non-sealed choice for each subtype, and how sealing makes pattern-matching switches exhaustive.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 1715,
+  "concepts": []
+ },
+ "c1-serialization": {
+  "summary": "Java serialization turns a live object graph into a stream of bytes and rebuilds it later, possibly in another JVM. You will learn how Serializable, transient and serialVersionUID control that process, what happens inside ObjectInputStream, and why modern systems usually prefer JSON or Protocol Buffers — and treat native deserialization of untrusted data as a security risk.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 3565,
+  "concepts": [
+   "c1-transient",
+   "c1-serialversionuid"
+  ]
+ },
+ "c1-streams": {
+  "summary": "The Stream API lets you describe a data-processing pipeline — filter, transform, group, summarise — as a chain of operations instead of hand-written loops. You will learn how streams are built and executed lazily, the difference between intermediate and terminal operations, how collectors shape results, and when parallel streams help or hurt.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 3292,
+  "concepts": [
+   "c1-intermediate-terminal",
+   "c1-collectors"
   ]
  },
  "c1-strings": {
@@ -7042,6 +7258,13 @@
    "c1-string-equals"
   ]
  },
+ "c1-switch-expressions": {
+  "summary": "A switch expression turns Java's switch into something that produces a value, with arrow labels that never fall through and a compiler that checks every case is covered. You will learn how it differs from the classic switch statement, how yield works, and why exhaustiveness makes code safer when new cases are added.",
+  "difficulty": "intermediate",
+  "minutes": 35,
+  "words": 2185,
+  "concepts": []
+ },
  "c1-syntax": {
   "summary": "A Java program is plain text that the javac compiler turns into bytecode, which the Java Virtual Machine then loads and runs. You will learn the rules that text must follow, how a program starts at main(), how comments and packages organise code, and what happens between typing javac and seeing output.",
   "difficulty": "beginner",
@@ -7052,6 +7275,20 @@
    "c1-main-method",
    "c1-packages"
   ]
+ },
+ "c1-text-blocks": {
+  "summary": "Text blocks let you write multi-line strings in Java exactly as they should look, without \"\\n\" and + on every line. You will learn the precise rules the compiler uses to strip indentation and trailing spaces, the escape sequences that control line breaks, and where text blocks help or hurt in real code.",
+  "difficulty": "beginner",
+  "minutes": 30,
+  "words": 1723,
+  "concepts": []
+ },
+ "c1-treemap": {
+  "summary": "TreeMap is Java's sorted map — a self-balancing red-black tree that keeps keys in order and answers \"nearest key\" and range questions in O(log n). You will learn how the tree stays balanced, why its idea of equal keys comes from the comparator, and how to use its navigation API in real code.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2107,
+  "concepts": []
  },
  "c1-types": {
   "summary": "Every value in a Java program has a type that the compiler knows before the program runs. You will learn the eight primitive types and how they behave at their limits, how reference types point to objects, how values convert between types, and when var lets the compiler write the type for you.",
@@ -7082,6 +7319,337 @@
    "c1-integer-cache"
   ]
  },
+ "c2-bytecode": {
+  "summary": "Java source is compiled to bytecode, a portable instruction set for a stack-based virtual machine, stored in .class files. You will learn how a class file is laid out, how the constant pool and verifier work, how to read bytecode with javap, and why a class compiled for a newer Java fails on an older runtime.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4399,
+  "concepts": [
+   "c2-class-file-format",
+   "c2-constant-pool",
+   "c2-bytecode-verifier",
+   "c2-javap",
+   "c2-class-version"
+  ]
+ },
+ "c2-class-loading": {
+  "summary": "Before a single line of your code runs, the JVM has to find its bytecode, check it, wire it up and run its static initialisers. You will learn the three phases of class loading, the loader hierarchy and parent delegation, exactly when static initialisation happens, and how to diagnose the class-loading failures that show up in production.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 6324,
+  "concepts": [
+   "c2-loading-linking-init",
+   "c2-linking-phases",
+   "c2-loader-hierarchy",
+   "c2-parent-delegation",
+   "c2-clinit",
+   "c2-cnfe-vs-ncdfe",
+   "c2-class-unloading"
+  ]
+ },
+ "c2-garbage-collection": {
+  "summary": "The JVM frees heap memory automatically by finding every object a running program can still reach and reclaiming the rest. You will learn what \"reachable\" means, which references count as GC roots, why HotSpot splits the heap into young and old generations, and what distinguishes a young, major and full collection in the logs you will read in production.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3670,
+  "concepts": [
+   "c2-gc-reachability",
+   "c2-gc-generations",
+   "c2-minor-major-full"
+  ]
+ },
+ "c2-gc-algorithms": {
+  "summary": "Every JVM garbage collector is assembled from a small set of building blocks — marking, sweeping, compacting and copying — held together by safepoints that pause threads, barriers that track the program's writes, and special reference types that let code cooperate with the collector. This lesson explains each block, why it exists, and what it costs, so the behaviour of real collectors and the tools for resource cleanup make sense.",
+  "difficulty": "advanced",
+  "minutes": 60,
+  "words": 5110,
+  "concepts": [
+   "c2-mark-sweep-compact",
+   "c2-safepoints",
+   "c2-write-barriers",
+   "c2-reference-types",
+   "c2-finalization-cleaner"
+  ]
+ },
+ "c2-gc-collectors": {
+  "summary": "HotSpot ships several garbage collectors that make different trade-offs between pause time, throughput and memory overhead. You will learn how Serial, Parallel, G1, ZGC and Shenandoah work, why CMS was removed, and how to choose and verify a collector for a real service.",
+  "difficulty": "advanced",
+  "minutes": 50,
+  "words": 4944,
+  "concepts": [
+   "c2-serial-gc",
+   "c2-parallel-gc",
+   "c2-g1-gc",
+   "c2-zgc",
+   "c2-shenandoah",
+   "c2-cms-history"
+  ]
+ },
+ "c2-heap-dumps": {
+  "summary": "Heap dumps, thread dumps and GC logs are the three snapshots that explain a misbehaving JVM after the fact — what is filling memory, what every thread is doing, and how the garbage collector has been coping. You will learn how to capture each one safely, how to read them, and how dominator trees and retained size turn a multi-gigabyte heap dump into a single answer.",
+  "difficulty": "advanced",
+  "minutes": 60,
+  "words": 4326,
+  "concepts": [
+   "c2-heap-dump-analysis",
+   "c2-thread-dumps",
+   "c2-gc-logs"
+  ]
+ },
+ "c2-jit": {
+  "summary": "HotSpot starts every method in an interpreter, watches which code runs often, and compiles that hot code to machine code at runtime — first quickly with C1, then aggressively with C2 using the profile it has gathered. You will learn how that pipeline works, why it relies on speculation that can be undone, and what it means for warm-up, benchmarks and production performance.",
+  "difficulty": "advanced",
+  "minutes": 60,
+  "words": 5182,
+  "concepts": [
+   "c2-interpreter",
+   "c2-tiered-compilation",
+   "c2-hot-methods",
+   "c2-osr",
+   "c2-inlining",
+   "c2-deoptimization"
+  ]
+ },
+ "c2-jni": {
+  "summary": "The Java Native Interface (JNI) lets Java code call functions written in C or C++ and lets native code call back into the JVM. You will learn how a native method is declared, compiled and linked, where its frames live, what can go wrong, and when the newer Foreign Function & Memory API is the better choice.",
+  "difficulty": "advanced",
+  "minutes": 35,
+  "words": 1866,
+  "concepts": [
+   "c2-native-method-stack"
+  ]
+ },
+ "c2-jvm-architecture": {
+  "summary": "The JVM is built from three cooperating parts — a class loader subsystem that brings classes in, runtime data areas that hold everything a running program needs, and an execution engine that runs bytecode and reclaims memory. This lesson maps those parts so that later topics on class loading, memory, garbage collection and JIT compilation have a place to fit.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2804,
+  "concepts": [
+   "c2-classloader-subsystem",
+   "c2-runtime-data-areas",
+   "c2-execution-engine"
+  ]
+ },
+ "c2-jvm-jdk-jre": {
+  "summary": "The JVM runs bytecode, the runtime adds the class libraries a program needs, and the JDK adds the tools that build it. You will learn what each layer contains, what really happens between `javac` and a running program, how modern runtime images replaced the old standalone JRE, and what \"write once, run anywhere\" does and does not promise.",
+  "difficulty": "beginner",
+  "minutes": 45,
+  "words": 3335,
+  "concepts": [
+   "c2-javac-java-tools",
+   "c2-runtime-image",
+   "c2-wora"
+  ]
+ },
+ "c2-jvm-tuning": {
+  "summary": "JVM tuning is a measured process, not a list of magic flags. You will learn how to set goals, size the heap with -Xms and -Xmx, trade latency against throughput when choosing a garbage collector, run the JVM correctly inside containers, and benchmark code with JMH without falling into warm-up and dead-code traps.",
+  "difficulty": "advanced",
+  "minutes": 55,
+  "words": 3809,
+  "concepts": [
+   "c2-xms-xmx",
+   "c2-pause-throughput",
+   "c2-container-memory",
+   "c2-jmh-warmup"
+  ]
+ },
+ "c2-memory-leaks": {
+  "summary": "Java has a garbage collector, yet Java services still leak memory — by keeping references to objects they no longer need, or by holding native memory the collector does not manage. You will learn the common retention patterns, how to find a leak's path to a GC root, and how to track down native memory growth.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 3249,
+  "concepts": [
+   "c2-retention-leaks",
+   "c2-native-memory-leaks"
+  ]
+ },
+ "c2-object-allocation": {
+  "summary": "Every `new` in Java turns into a few machine instructions that carve memory out of the heap, write a header and zero the fields. You will learn how HotSpot makes allocation that cheap with thread-local buffers, what an object costs in bytes, how compressed pointers and escape analysis reduce that cost, and how an object moves through Eden, survivor spaces and the old generation.",
+  "difficulty": "advanced",
+  "minutes": 55,
+  "words": 4846,
+  "concepts": [
+   "c2-tlab",
+   "c2-object-header",
+   "c2-compressed-oops",
+   "c2-escape-analysis",
+   "c2-allocation-lifecycle"
+  ]
+ },
+ "c2-profiling": {
+  "summary": "Profiling replaces guessing with evidence about where a running JVM spends CPU time, allocates memory and waits on locks. You will learn how sampling profilers work, how to record and read Java Flight Recorder data, how to produce and read flame graphs with async-profiler, and which JDK command-line tools give you a first look in seconds.",
+  "difficulty": "advanced",
+  "minutes": 60,
+  "words": 4696,
+  "concepts": [
+   "c2-jfr-jmc",
+   "c2-async-profiler",
+   "c2-jcmd-jstat"
+  ]
+ },
+ "c2-runtime-errors": {
+  "summary": "The JVM reports exhausted memory areas with specific errors — OutOfMemoryError for the heap, Metaspace and direct buffers, and StackOverflowError for a thread's stack. You will learn what each message means, which memory area ran out, how to reproduce it, and how to diagnose and fix it in production.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 3537,
+  "concepts": [
+   "c2-oome-heap",
+   "c2-oome-metaspace",
+   "c2-oome-direct",
+   "c2-stackoverflow"
+  ]
+ },
+ "c2-stack-vs-heap": {
+  "summary": "The JVM divides its memory into areas with different owners, lifetimes and failure modes. You will learn what lives on each thread's stack and what lives on the shared heap, and how Metaspace, the PC register, the JIT code cache and direct memory fit around them, so you can reason about where data lives and diagnose the error each area produces when it fills up.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 5235,
+  "concepts": [
+   "c2-heap-area",
+   "c2-metaspace",
+   "c2-stack-frames",
+   "c2-pc-register",
+   "c2-code-cache",
+   "c2-direct-memory"
+  ]
+ },
+ "c3-atomics": {
+  "summary": "The classes in java.util.concurrent.atomic make a single variable safe to update from many threads without a lock, using the processor's compare-and-set instruction. You will learn how a CAS retry loop works, when AtomicLong, LongAdder, AtomicReference or a field updater is the right tool, what the ABA problem is, and what \"lock-free\" actually promises.",
+  "difficulty": "intermediate",
+  "minutes": 70,
+  "words": 6144,
+  "concepts": [
+   "c3-cas",
+   "c3-atomicreference",
+   "c3-aba-problem",
+   "c3-longadder",
+   "c3-field-updaters",
+   "c3-lock-free-progress"
+  ]
+ },
+ "c3-completablefuture": {
+  "summary": "CompletableFuture lets you describe an asynchronous workflow as a chain of steps that run when their inputs are ready, instead of blocking a thread on get(). You will learn how stages are chained and combined, how errors and timeouts flow through a chain, which threads actually run your code, and why cancelling a future does not stop the work behind it.",
+  "difficulty": "advanced",
+  "minutes": 70,
+  "words": 5618,
+  "concepts": [
+   "c3-cf-apply-compose",
+   "c3-cf-combine",
+   "c3-cf-error-handling",
+   "c3-cf-timeouts",
+   "c3-cf-executors",
+   "c3-cf-context",
+   "c3-cf-cancellation"
+  ]
+ },
+ "c3-concurrency-testing": {
+  "summary": "Concurrency bugs depend on thread interleavings that a normal test rarely produces, so testing concurrent code needs different techniques. You will learn to force interleavings deterministically with latches and barriers, why sleep-based tests are flaky, how stress loops catch rare failures, and what JCStress and Lincheck check that hand-written tests cannot.",
+  "difficulty": "advanced",
+  "minutes": 55,
+  "words": 4044,
+  "concepts": [
+   "c3-test-with-coordinators",
+   "c3-no-sleep-tests",
+   "c3-jcstress",
+   "c3-lincheck",
+   "c3-stress-failure-capture"
+  ]
+ },
+ "c3-concurrent-collections": {
+  "summary": "The java.util.concurrent collections let many threads read and update a shared map, list, queue or sorted set without one global lock. You will learn how ConcurrentHashMap, CopyOnWriteArrayList, the lock-free queues and the skip-list collections work inside, which atomic operations replace check-then-act code, what weakly consistent iteration means, and when a synchronized wrapper is still enough.",
+  "difficulty": "intermediate",
+  "minutes": 75,
+  "words": 5520,
+  "concepts": [
+   "c3-concurrenthashmap",
+   "c3-chm-atomic-operations",
+   "c3-copyonwritearraylist",
+   "c3-concurrent-queues",
+   "c3-concurrent-skip-list",
+   "c3-weakly-consistent",
+   "c3-synchronized-wrappers"
+  ]
+ },
+ "c3-deadlocks": {
+  "summary": "A deadlock is a set of threads that each hold something the others need, so none of them can ever continue. You will learn the four conditions that must all hold for a deadlock, how to design locking so a cycle cannot form, how to find a deadlock in a running JVM from a thread dump, and how timed acquisition lets a system recover instead of hanging.",
+  "difficulty": "advanced",
+  "minutes": 60,
+  "words": 5686,
+  "concepts": [
+   "c3-coffman-conditions",
+   "c3-lock-ordering",
+   "c3-deadlock-detection",
+   "c3-dining-philosophers",
+   "c3-timeouts-deadlocks"
+  ]
+ },
+ "c3-executors": {
+  "summary": "The Executor framework separates submitting a task from deciding which thread runs it and when. You will learn the Executor interfaces, exactly how ThreadPoolExecutor decides between starting a thread, queueing and rejecting, how the work-queue choice changes that behaviour, what each rejection policy does, how to schedule delayed and periodic work, and how to shut an executor down without losing or hanging work.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 4722,
+  "concepts": [
+   "c3-threadpoolexecutor",
+   "c3-work-queues",
+   "c3-rejection-policies",
+   "c3-scheduled-executor",
+   "c3-graceful-shutdown"
+  ]
+ },
+ "c3-forkjoin": {
+  "summary": "ForkJoinPool is the JDK's thread pool for divide-and-conquer work, where a task splits itself into smaller tasks and idle threads steal work from busy ones. You will learn how work stealing keeps every core busy, how to write RecursiveTask and RecursiveAction correctly, why the shared common pool and parallel streams need care, and how to stop blocking calls from starving the pool.",
+  "difficulty": "advanced",
+  "minutes": 55,
+  "words": 4642,
+  "concepts": [
+   "c3-work-stealing",
+   "c3-recursive-task-action",
+   "c3-common-pool",
+   "c3-parallel-streams",
+   "c3-managed-blocker"
+  ]
+ },
+ "c3-futures": {
+  "summary": "A Future is a handle to a result that another thread is still computing. You will learn how Callable and FutureTask produce one, how get() waits and reports failure, what cancellation really does to a running thread, and how ExecutorCompletionService hands you results in the order they finish.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 4345,
+  "concepts": [
+   "c3-callable-futuretask",
+   "c3-future-get-timeout",
+   "c3-future-cancellation",
+   "c3-completionservice"
+  ]
+ },
+ "c3-jmm": {
+  "summary": "The Java Memory Model is the part of the Java Language Specification that says which values a read may see when threads share memory. You will learn the happens-before rules that make writes visible, why compilers and CPUs reorder memory operations, the strong guarantee you get for data-race-free programs, how final fields and double-checked locking work, and what the model still promises when a program does have races.",
+  "difficulty": "advanced",
+  "minutes": 65,
+  "words": 4623,
+  "concepts": [
+   "c3-reordering",
+   "c3-happens-before",
+   "c3-sequential-consistency",
+   "c3-final-field-semantics",
+   "c3-double-checked-locking",
+   "c3-causality"
+  ]
+ },
+ "c3-locks": {
+  "summary": "The explicit locks in `java.util.concurrent.locks` do what `synchronized` does and more, with timed and interruptible acquisition, several wait conditions per lock, shared read access and optimistic reads. You will learn when each lock is worth its extra ceremony, and how all of them are built on parking threads and the AbstractQueuedSynchronizer framework.",
+  "difficulty": "advanced",
+  "minutes": 60,
+  "words": 4078,
+  "concepts": [
+   "c3-reentrantlock",
+   "c3-lock-condition",
+   "c3-readwritelock",
+   "c3-stampedlock",
+   "c3-fairness",
+   "c3-locksupport",
+   "c3-aqs"
+  ]
+ },
  "c3-processes-vs-threads": {
   "summary": "A process is an isolated running program; a thread is a path of execution inside a process that shares its memory. You will learn what each owns, what they cost, how Java maps its threads onto the operating system, how concurrency differs from parallelism, and when to reach for platform threads, virtual threads or separate processes.",
   "difficulty": "beginner",
@@ -7090,6 +7658,95 @@
   "concepts": [
    "c3-concurrency-vs-parallelism",
    "c3-platform-vs-virtual-overview"
+  ]
+ },
+ "c3-producer-consumer": {
+  "summary": "The producer-consumer pattern puts a queue between the threads that create work and the threads that do it, so each side can run at its own pace. You will learn how Java's BlockingQueue implements the pattern, how to choose a queue and its methods, how to shut a pipeline down cleanly, and how a bounded queue turns overload into backpressure instead of an OutOfMemoryError.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 5915,
+  "concepts": [
+   "c3-blockingqueue",
+   "c3-array-vs-linked-blocking",
+   "c3-offer-put-poll-take",
+   "c3-poison-pill",
+   "c3-bounded-backpressure"
+  ]
+ },
+ "c3-race-conditions": {
+  "summary": "A race condition is a bug whose appearance depends on how threads happen to interleave. You will learn to see the gaps inside operations that look like one step, to protect invariants with critical sections, to publish objects safely to other threads, and to sidestep the whole problem with immutable snapshots.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 6108,
+  "concepts": [
+   "c3-atomicity-visibility-ordering",
+   "c3-check-then-act",
+   "c3-critical-section",
+   "c3-safe-publication",
+   "c3-immutable-state"
+  ]
+ },
+ "c3-scoped-values": {
+  "summary": "A scoped value passes data such as a request id or the current user down a call chain, and into structured subtasks, without adding parameters — and unlike a ThreadLocal it is immutable, bounded to a block, and cheap to share with many virtual threads. You will learn the `ScopedValue` API (final since JDK 25), how it compares with `ThreadLocal`, and how to design an immutable request context.",
+  "difficulty": "advanced",
+  "minutes": 45,
+  "words": 2932,
+  "concepts": [
+   "c3-scoped-vs-threadlocal",
+   "c3-scoped-inheritance",
+   "c3-scoped-immutability"
+  ]
+ },
+ "c3-starvation": {
+  "summary": "Starvation is when the system as a whole keeps making progress but one thread or task is repeatedly denied the lock, CPU or worker it needs. You will learn where starvation comes from in Java, how it differs from deadlock and livelock, why priority inversion happens, and how to trade throughput for fairness deliberately.",
+  "difficulty": "advanced",
+  "minutes": 50,
+  "words": 4210,
+  "concepts": [
+   "c3-livelock",
+   "c3-priority-inversion",
+   "c3-fairness-throughput"
+  ]
+ },
+ "c3-structured-concurrency": {
+  "summary": "Structured concurrency makes concurrent subtasks behave like a block of code — they start inside a scope, finish before the scope closes, and fail or cancel together. You will learn the JDK 26 preview `StructuredTaskScope` API, how joiners decide success and failure, and why the resulting task tree makes concurrent code easier to reason about and to debug.",
+  "difficulty": "advanced",
+  "minutes": 60,
+  "words": 4212,
+  "concepts": [
+   "c3-task-scope",
+   "c3-task-tree",
+   "c3-failure-cancellation",
+   "c3-joiners",
+   "c3-preview-api",
+   "c3-structured-observability"
+  ]
+ },
+ "c3-synchronization": {
+  "summary": "Synchronization is how Java threads take turns on shared mutable state and see each other's writes. You will learn how the `synchronized` keyword and every object's built-in monitor give you mutual exclusion and visibility, which object a given lock actually uses, why monitors are reentrant, and how `wait`/`notify` let threads wait for a condition without burning CPU.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 5518,
+  "concepts": [
+   "c3-synchronized",
+   "c3-monitor-lock",
+   "c3-instance-vs-class-lock",
+   "c3-monitor-reentrancy",
+   "c3-wait-notify",
+   "c3-spurious-wakeup"
+  ]
+ },
+ "c3-synchronizers": {
+  "summary": "Synchronizers are objects whose only job is to make threads wait for each other at the right moment. You will learn the five that java.util.concurrent provides — CountDownLatch, CyclicBarrier, Phaser, Semaphore and Exchanger — what each one's state means, when a thread blocks and when it is released, and how to pick the right one instead of hand-rolling wait/notify.",
+  "difficulty": "intermediate",
+  "minutes": 65,
+  "words": 4276,
+  "concepts": [
+   "c3-countdownlatch",
+   "c3-cyclicbarrier",
+   "c3-phaser",
+   "c3-semaphore",
+   "c3-exchanger"
   ]
  },
  "c3-thread-lifecycle": {
@@ -7108,6 +7765,19 @@
    "c3-threadlocal"
   ]
  },
+ "c3-thread-pools": {
+  "summary": "A thread pool keeps a limited set of worker threads alive and feeds them tasks from a queue, so a server can run thousands of tasks without creating thousands of threads. You will learn why pools exist, how to size them for CPU-bound and I/O-bound work, how to isolate workloads, name and instrument pool threads, and how a pool can deadlock on itself.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4705,
+  "concepts": [
+   "c3-pool-sizing",
+   "c3-pool-isolation",
+   "c3-threadfactory",
+   "c3-pool-metrics",
+   "c3-thread-pool-starvation"
+  ]
+ },
  "c3-thread-safety": {
   "summary": "Code is thread-safe when it keeps behaving correctly no matter how the scheduler interleaves the threads that use it. You will learn why shared mutable state is the root of every thread-safety bug, how to recognise it, and the three ways to remove the danger — do not share, do not mutate, or coordinate access.",
   "difficulty": "intermediate",
@@ -7116,6 +7786,1709 @@
   "concepts": [
    "c3-shared-mutable-state",
    "c3-thread-confinement"
+  ]
+ },
+ "c3-virtual-threads": {
+  "summary": "Virtual threads, final since Java 21, are threads managed by the JVM rather than the operating system, cheap enough to create one for every task. You will learn how they run on a small set of carrier threads, why they let plain blocking code scale to huge numbers of concurrent I/O operations, where they do not help, and how pinning, ThreadLocal and observability change between JDK versions.",
+  "difficulty": "advanced",
+  "minutes": 70,
+  "words": 6091,
+  "concepts": [
+   "c3-vt-carriers",
+   "c3-vt-per-task",
+   "c3-vt-blocking-io",
+   "c3-vt-semaphore",
+   "c3-vt-cpu-bound",
+   "c3-vt-threadlocal",
+   "c3-vt-pinning",
+   "c3-vt-observability"
+  ]
+ },
+ "c3-volatile": {
+  "summary": "The volatile keyword makes one field's reads and writes synchronisation actions, so a write by one thread is visible to later reads in other threads and carries earlier writes with it. You will learn exactly what volatile guarantees, why it does not make ++ atomic, the patterns it fits, and how VarHandle exposes finer-grained memory modes.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3472,
+  "concepts": [
+   "c3-volatile-visibility",
+   "c3-volatile-not-atomic",
+   "c3-volatile-use-cases",
+   "c3-varhandle"
+  ]
+ },
+ "c4-cdn": {
+  "summary": "A Content Delivery Network (CDN) is a worldwide fleet of caching reverse proxies that serves your content from a location near each user. You will learn how edge caches decide what to store and for how long, how origin shield protects your servers, how to update cached content safely, and how anycast and geo-routing send each user to a nearby edge.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 4435,
+  "concepts": [
+   "c4-edge-cache",
+   "c4-cache-invalidation",
+   "c4-anycast-geo-routing"
+  ]
+ },
+ "c4-cloud-networking": {
+  "summary": "Cloud networking rebuilds the networking you already know, addresses, subnets, routers, NAT, firewalls and DNS, as software you configure through an API. You will learn how VPCs, subnets, gateways, security groups and cloud DNS fit together, and how containers, Kubernetes and service meshes add their own networking layers on top.",
+  "difficulty": "intermediate",
+  "minutes": 70,
+  "words": 5489,
+  "concepts": [
+   "c4-vpc-subnets",
+   "c4-internet-nat-gateway",
+   "c4-security-groups-nacl",
+   "c4-cloud-dns-discovery",
+   "c4-container-networking",
+   "c4-kubernetes-networking",
+   "c4-service-mesh"
+  ]
+ },
+ "c4-cookies": {
+  "summary": "How HTTP cookies let a stateless protocol remember a browser, how the browser decides which cookies to send where, and which attributes turn a cookie from a liability into a safe session carrier.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 3664,
+  "concepts": [
+   "c4-cookie-attributes",
+   "c4-secure-httponly-samesite",
+   "c4-cookie-scope-prefixes"
+  ]
+ },
+ "c4-cors": {
+  "summary": "Why browsers stop one website's JavaScript from reading another site's responses, and how Cross-Origin Resource Sharing lets a server safely opt in, including preflight requests, credentials and caching.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2782,
+  "concepts": [
+   "c4-same-origin-policy",
+   "c4-cors-simple-preflight",
+   "c4-cors-credentials"
+  ]
+ },
+ "c4-dns": {
+  "summary": "The Domain Name System turns names like api.example.com into addresses and other facts that clients need before they can connect. You will learn how the hierarchy of servers answers a query, what each record type is for, how caching and TTLs shape failover, how DNS is transported and secured, and how the same machinery powers service discovery inside a data centre.",
+  "difficulty": "intermediate",
+  "minutes": 70,
+  "words": 7417,
+  "concepts": [
+   "c4-dns-hierarchy",
+   "c4-recursive-iterative-dns",
+   "c4-dns-records",
+   "c4-dns-cache-ttl",
+   "c4-dns-transport",
+   "c4-dnssec",
+   "c4-svcb-https-records",
+   "c4-service-discovery",
+   "c4-dns-failure"
+  ]
+ },
+ "c4-ethernet-data-link": {
+  "summary": "The data link layer turns a raw stream of bits into frames that can be addressed, checked for damage and delivered across one network segment. You will learn the Ethernet frame and MTU, MAC addressing and broadcast domains, how switches learn, how VLANs split a network, and how framing, CRC and flow control keep a single link reliable.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 4844,
+  "concepts": [
+   "c4-ethernet-frame",
+   "c4-mac-addressing",
+   "c4-layer2-switching",
+   "c4-vlan",
+   "c4-framing",
+   "c4-error-detection",
+   "c4-link-flow-control"
+  ]
+ },
+ "c4-grpc": {
+  "summary": "gRPC is a contract-first RPC framework that sends Protocol Buffers messages over HTTP/2 streams, used mostly for calls between backend services. You will learn how protobuf encodes data and evolves safely, how the four call types map onto HTTP/2, and how deadlines, cancellation and status codes keep a chain of services from wasting work.",
+  "difficulty": "advanced",
+  "minutes": 70,
+  "words": 4389,
+  "concepts": [
+   "c4-protobuf",
+   "c4-grpc-streaming",
+   "c4-grpc-deadlines"
+  ]
+ },
+ "c4-http-caching": {
+  "summary": "HTTP caching lets browsers, CDNs and proxies reuse responses instead of fetching them again, cutting latency and server load. You will learn how freshness and Cache-Control directives work, how ETags and conditional requests revalidate stale copies, how to keep private data out of shared caches, how Vary shapes the cache key, and how compression fits in.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 4488,
+  "concepts": [
+   "c4-cache-control",
+   "c4-etag-last-modified",
+   "c4-cache-privacy",
+   "c4-vary",
+   "c4-compression"
+  ]
+ },
+ "c4-http": {
+  "summary": "HTTP is the request/response protocol behind browsers, REST APIs, proxies and CDNs. You will learn what an HTTP message looks like on the wire, what methods, headers, status codes, URLs and media types mean, how clients and servers agree on a format, and how to retry requests without creating duplicate side effects.",
+  "difficulty": "intermediate",
+  "minutes": 70,
+  "words": 6936,
+  "concepts": [
+   "c4-http-message",
+   "c4-http-methods",
+   "c4-method-properties",
+   "c4-headers",
+   "c4-status-codes",
+   "c4-uri-url-origin",
+   "c4-content-types-mime",
+   "c4-content-negotiation",
+   "c4-http-retries"
+  ]
+ },
+ "c4-http2": {
+  "summary": "HTTP/2 keeps HTTP's meaning (methods, headers, status codes) but changes how it travels, splitting every exchange into binary frames on numbered streams so that many requests share one TCP connection. You will learn the framing layer, multiplexing and its TCP limit, HPACK compression, flow control, and why priorities and server push were redesigned or abandoned.",
+  "difficulty": "intermediate",
+  "minutes": 70,
+  "words": 5856,
+  "concepts": [
+   "c4-http2-frames-streams",
+   "c4-http2-multiplexing",
+   "c4-hpack",
+   "c4-http2-flow-control",
+   "c4-http2-priorities-push"
+  ]
+ },
+ "c4-http3": {
+  "summary": "HTTP/3 carries HTTP over QUIC, a transport built on UDP with TLS 1.3 inside it and streams that recover from loss independently. You will learn how QUIC streams remove TCP head-of-line blocking, how QPACK adapts header compression to out-of-order delivery, how connection IDs let a connection survive a network change, and how clients discover HTTP/3 and fall back when UDP is blocked.",
+  "difficulty": "advanced",
+  "minutes": 65,
+  "words": 5046,
+  "concepts": [
+   "c4-quic-streams",
+   "c4-qpack",
+   "c4-quic-connection-migration",
+   "c4-h3-discovery-fallback"
+  ]
+ },
+ "c4-ip-addressing": {
+  "summary": "The Internet Protocol (IP) gives every interface an address and moves packets between networks one hop at a time. You will learn how IPv4 addresses and headers are built, how CIDR prefixes carve address space into subnets, which ranges are private or special, and how IPv6 changes addressing and neighbour discovery.",
+  "difficulty": "intermediate",
+  "minutes": 70,
+  "words": 6154,
+  "concepts": [
+   "c4-ipv4-address",
+   "c4-ipv4-header",
+   "c4-cidr",
+   "c4-subnetting",
+   "c4-vlsm-supernetting",
+   "c4-private-public-ip",
+   "c4-ipv4-vs-ipv6",
+   "c4-ipv6-addressing"
+  ]
+ },
+ "c4-java-networking-apis": {
+  "summary": "Java gives you several layers for talking over a network — addresses and URIs, the built-in HttpClient, Spring's RestClient and WebClient, and below them blocking sockets, non-blocking NIO channels and Netty. You will learn what each layer does, how to configure timeouts, async calls and connection reuse correctly, and how to pick the right layer for a backend service.",
+  "difficulty": "intermediate",
+  "minutes": 75,
+  "words": 6453,
+  "concepts": [
+   "c4-java-uri-url",
+   "c4-java-httpclient",
+   "c4-httpclient-timeouts",
+   "c4-httpclient-async",
+   "c4-httpclient-pooling",
+   "c4-spring-http-clients",
+   "c4-server-socket-nio",
+   "c4-netty"
+  ]
+ },
+ "c4-keep-alive": {
+  "summary": "Opening a TCP and TLS connection costs round trips, so HTTP clients keep connections open and reuse them. You will learn how HTTP/1.1 persistent connections work, how connection pools manage them, why pipelining failed, how message framing (Content-Length and chunked encoding) makes reuse possible, and how streaming and range requests deliver large bodies.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4415,
+  "concepts": [
+   "c4-connection-pooling",
+   "c4-http1-pipelining",
+   "c4-content-length-chunked",
+   "c4-streaming-range"
+  ]
+ },
+ "c4-load-balancers": {
+  "summary": "A load balancer spreads requests across many servers and stops sending to the ones that fail. You will learn the difference between layer-4 and layer-7 balancing, how the main algorithms choose a server, how health checks and connection draining make deploys invisible to users, and when session affinity helps or hurts.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4929,
+  "concepts": [
+   "c4-l4-vs-l7-lb",
+   "c4-lb-algorithms",
+   "c4-health-readiness-draining",
+   "c4-sticky-sessions"
+  ]
+ },
+ "c4-network-devices": {
+  "summary": "Every packet your Java service sends leaves through a network card, crosses copper, glass or radio, and is handed between hubs, switches, routers, modems and access points. You will learn what each device does, which layer it works at, and how bits physically become signals, so that network diagrams and outages stop being black boxes.",
+  "difficulty": "beginner",
+  "minutes": 50,
+  "words": 4929,
+  "concepts": [
+   "c4-nic",
+   "c4-hub-switch-router",
+   "c4-modem-access-point",
+   "c4-physical-layer",
+   "c4-transmission-media",
+   "c4-transmission-modes"
+  ]
+ },
+ "c4-network-performance": {
+  "summary": "Network performance is governed by a few physical facts — the speed of light, packet loss and how much data can be in flight — and by how software reacts to them with timeouts, retries and rate limits. You will learn to build a latency budget from round trips, explain tail latency, size TCP windows with the bandwidth–delay product, design safe retries, and break a slow request into its DNS, connect, TLS, first-byte and download phases.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 5247,
+  "concepts": [
+   "c4-latency-budget-rtt",
+   "c4-packet-loss-retransmission",
+   "c4-timeouts-retries-jitter",
+   "c4-bandwidth-delay-product",
+   "c4-qos-traffic-shaping",
+   "c4-connection-budget"
+  ]
+ },
+ "c4-network-security": {
+  "summary": "Network security is the set of controls that decide who may talk to what, protect data while it moves, and keep services reachable under attack. You will learn identity versus permission, encryption in transit, firewalls, segmentation and zero trust, VPNs and IPsec, intrusion detection, DDoS defence and rate limiting, and why some popular controls such as MAC filtering protect far less than they appear to.",
+  "difficulty": "intermediate",
+  "minutes": 80,
+  "words": 6997,
+  "concepts": [
+   "c4-authentication-authorization",
+   "c4-encryption-transit",
+   "c4-firewalls",
+   "c4-network-segmentation",
+   "c4-vpn-tunnels",
+   "c4-ids-ips",
+   "c4-ddos-syn-flood",
+   "c4-mac-filtering"
+  ]
+ },
+ "c4-network-troubleshooting": {
+  "summary": "When a service \"can't connect\", the cause sits at one specific layer — name resolution, routing, the TCP handshake, TLS or HTTP. You will learn what really happens when a URL is requested, which tool observes each step (ping, traceroute, dig, curl, openssl, ss, lsof, tcpdump, Wireshark), and a layered method that turns a vague outage into a precise diagnosis.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 5624,
+  "concepts": [
+   "c4-url-request-lifecycle",
+   "c4-ping-traceroute",
+   "c4-dig-nslookup",
+   "c4-curl-openssl",
+   "c4-ss-lsof",
+   "c4-tcpdump-wireshark",
+   "c4-layered-debugging"
+  ]
+ },
+ "c4-networking-basics": {
+  "summary": "A computer network lets separate machines share data and services by agreeing on how to send bits to each other. You will learn why networks exist, how they are classified by reach, how client–server and peer-to-peer systems divide the work, and how bandwidth, throughput, latency and jitter decide how fast your application really feels.",
+  "difficulty": "beginner",
+  "minutes": 45,
+  "words": 4362,
+  "concepts": [
+   "c4-network-purpose",
+   "c4-network-types",
+   "c4-client-server-peer",
+   "c4-bandwidth-throughput-latency"
+  ]
+ },
+ "c4-realtime-protocols": {
+  "summary": "HTTP was built for the client to ask and the server to answer, but chat, live dashboards, notifications and integrations need the server to speak first. You will learn how WebSocket, Server-Sent Events, long polling, webhooks and WebTransport each solve that problem, what travels on the wire, and how to choose and operate them.",
+  "difficulty": "intermediate",
+  "minutes": 75,
+  "words": 5786,
+  "concepts": [
+   "c4-websocket",
+   "c4-sse",
+   "c4-long-polling",
+   "c4-webhooks",
+   "c4-webtransport"
+  ]
+ },
+ "c4-rest": {
+  "summary": "REST is the architectural style behind most public HTTP APIs, built on resources with URLs, standard HTTP methods and self-describing representations. You will learn the constraints that make it work, how to design resources, pagination, errors and versioning, how JSON, OpenAPI and Problem Details fit in, and when RPC or GraphQL over HTTP is the better tool.",
+  "difficulty": "intermediate",
+  "minutes": 80,
+  "words": 6906,
+  "concepts": [
+   "c4-rest-resources",
+   "c4-json",
+   "c4-rest-pagination-errors",
+   "c4-rpc",
+   "c4-openapi",
+   "c4-problem-details",
+   "c4-graphql-over-http"
+  ]
+ },
+ "c4-reverse-proxies": {
+  "summary": "A reverse proxy is the server that answers on behalf of your real servers. You will learn what it does with each request, how the backend still learns who the client was, how buffering and timeouts turn into 413, 502 and 504 errors, and how an API gateway builds authentication, rate limits and routing on top of the same idea.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 5744,
+  "concepts": [
+   "c4-forward-vs-reverse-proxy",
+   "c4-proxy-forwarded-headers",
+   "c4-proxy-buffering-timeouts",
+   "c4-api-gateway",
+   "c4-gateway-policies"
+  ]
+ },
+ "c4-routing-nat": {
+  "summary": "Routing is how each device decides where to send a packet next, and the boundary services around it — NAT, ARP/NDP, DHCP and ICMP — are what make a real network usable. You will learn how routing tables and longest-prefix match work, how routes are learned, how NAT shares one public address, and how hosts get addresses and report errors.",
+  "difficulty": "intermediate",
+  "minutes": 70,
+  "words": 5892,
+  "concepts": [
+   "c4-default-gateway",
+   "c4-static-dynamic-routing",
+   "c4-distance-link-state",
+   "c4-ospf-bgp",
+   "c4-nat-pat",
+   "c4-arp-ndp",
+   "c4-dhcp",
+   "c4-icmp"
+  ]
+ },
+ "c4-sessions": {
+  "summary": "How a server remembers a logged-in user across stateless HTTP requests by pairing a random session id in a cookie with state stored on the server, and how to keep that working across many servers and safe against session fixation.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2865,
+  "concepts": [
+   "c4-session-id-store",
+   "c4-sticky-vs-shared-session",
+   "c4-session-fixation"
+  ]
+ },
+ "c4-tcp-ip": {
+  "summary": "TCP/IP is the family of protocols the Internet runs on, organised in layers that each solve one part of getting data from a program on one machine to a program on another. You will learn the OSI and TCP/IP layer models, how they compare, how data is wrapped into segments, packets and frames on the way down, and what IP, TCP and UDP each contribute.",
+  "difficulty": "beginner",
+  "minutes": 50,
+  "words": 4460,
+  "concepts": [
+   "c4-osi-model",
+   "c4-tcpip-model",
+   "c4-osi-vs-tcpip",
+   "c4-encapsulation"
+  ]
+ },
+ "c4-tcp": {
+  "summary": "TCP turns an unreliable packet network into a reliable, ordered byte stream between two programs. You will learn how connections open and close, how sequence numbers and acknowledgements recover lost data, how flow and congestion control set the sending rate, and the operational details (TIME_WAIT, backlogs, Nagle, MSS) behind many production incidents.",
+  "difficulty": "intermediate",
+  "minutes": 75,
+  "words": 6507,
+  "concepts": [
+   "c4-tcp-handshake",
+   "c4-tcp-termination",
+   "c4-sequence-ack",
+   "c4-tcp-flow-control",
+   "c4-tcp-congestion-control",
+   "c4-time-wait",
+   "c4-syn-accept-backlog",
+   "c4-nagle-delayed-ack",
+   "c4-mtu-mss-pmtud"
+  ]
+ },
+ "c4-tls": {
+  "summary": "Transport Layer Security (TLS) turns an untrusted network connection into a private, tamper-evident channel to a verified server. You will learn what TLS guarantees, how the TLS 1.3 handshake establishes keys in one round trip, how certificates prove identity, and how production systems run HTTPS, mutual TLS, termination and certificate operations.",
+  "difficulty": "intermediate",
+  "minutes": 75,
+  "words": 7316,
+  "concepts": [
+   "c4-https",
+   "c4-tls13-handshake",
+   "c4-certificates-pki",
+   "c4-sni-alpn",
+   "c4-forward-secrecy",
+   "c4-tls-resumption",
+   "c4-mtls",
+   "c4-tls-termination",
+   "c4-cert-operations"
+  ]
+ },
+ "c4-transport-layer": {
+  "summary": "The transport layer turns \"deliver this packet to that machine\" into \"deliver these bytes to that program\". You will learn how ports and sockets identify conversations, how TCP and UDP differ, how a server and client set up a connection, why TCP has no message boundaries, and where SCTP and QUIC fit.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 6035,
+  "concepts": [
+   "c4-ports-sockets",
+   "c4-tcp-vs-udp",
+   "c4-udp",
+   "c4-socket-lifecycle",
+   "c4-stream-vs-message",
+   "c4-sctp-awareness",
+   "c4-quic-overview"
+  ]
+ },
+ "c4-wireless-networks": {
+  "summary": "Wireless networks carry data over radio instead of cables, which brings mobility at the cost of a shared, noisy, half-duplex medium. You will learn how Wi-Fi (IEEE 802.11) works and how its generations differ, how Bluetooth serves short-range devices, and how channels, interference and roaming decide the performance users actually get.",
+  "difficulty": "beginner",
+  "minutes": 40,
+  "words": 3418,
+  "concepts": [
+   "c4-wifi-standards",
+   "c4-bluetooth",
+   "c4-wireless-interference"
+  ]
+ },
+ "c5-aop": {
+  "summary": "Aspect-Oriented Programming lets you write logging, timing, security and transaction logic once and apply it to many methods without touching them. You will learn how Spring selects methods with pointcuts, runs advice around them through proxies, orders several aspects, and why @Transactional is the AOP feature you already use every day.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 5510,
+  "concepts": [
+   "c5-join-point-pointcut",
+   "c5-advice-types",
+   "c5-around-advice",
+   "c5-aspect-order",
+   "c5-spring-aop-vs-aspectj",
+   "c5-transactional-as-aop"
+  ]
+ },
+ "c5-applicationcontext": {
+  "summary": "The ApplicationContext is Spring's full IoC container — it holds your bean definitions and singletons, and adds events, messages, resources, environment and lifecycle on top of the basic BeanFactory. You will learn what happens during refresh and close, how web applications get their context, and why calling getBean or implementing ApplicationContextAware in business code is usually a mistake.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3164,
+  "concepts": [
+   "c5-beanfactory-vs-context",
+   "c5-context-refresh-close",
+   "c5-web-application-context",
+   "c5-getbean-antipattern",
+   "c5-applicationcontextaware"
+  ]
+ },
+ "c5-bean-lifecycle": {
+  "summary": "Every Spring bean moves through the same sequence of steps, from construction and injection through initialization callbacks to destruction when the context closes. You will learn that sequence precisely, which hook to use for which job, where proxies appear, and why prototype beans and long-running components need special care.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 5975,
+  "concepts": [
+   "c5-instantiate-populate",
+   "c5-postconstruct-predestroy",
+   "c5-initializing-disposable",
+   "c5-init-destroy-methods",
+   "c5-bpp-in-lifecycle",
+   "c5-prototype-destroy",
+   "c5-smart-lifecycle"
+  ]
+ },
+ "c5-beans": {
+  "summary": "A bean is an object that the Spring container creates, wires and manages. You will learn how classes become beans, how beans are named, what each scope means for how many instances exist and how long they live, why singleton beans must be thread-safe, and how FactoryBean and @Lazy change when and how beans are created.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 4019,
+  "concepts": [
+   "c5-stereotypes",
+   "c5-bean-names-aliases",
+   "c5-singleton-scope",
+   "c5-prototype-scope",
+   "c5-web-scopes",
+   "c5-factorybean",
+   "c5-lazy-beans"
+  ]
+ },
+ "c5-component-scanning": {
+  "summary": "Component scanning is how Spring finds your annotated classes on the classpath and turns them into beans without a line of registration code. You will learn exactly which packages are searched, how to include and exclude classes, what each stereotype annotation really adds, and why a missing bean is almost always a scanning problem.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 3325,
+  "concepts": [
+   "c5-base-packages",
+   "c5-scan-filters",
+   "c5-stereotype-semantics",
+   "c5-spring-indexed"
+  ]
+ },
+ "c5-configuration": {
+  "summary": "Java configuration lets you declare beans in ordinary Java code with @Configuration classes and @Bean methods, which is how Spring applications wire third-party objects, compose modules and register beans conditionally. You will learn how @Bean methods become beans, why full @Configuration classes are proxied, how to split and combine configuration, and how XML configuration maps onto all of it.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3279,
+  "concepts": [
+   "c5-bean-methods",
+   "c5-full-vs-lite-config",
+   "c5-import-compose",
+   "c5-conditional-beans",
+   "c5-xml-configuration"
+  ]
+ },
+ "c5-container-internals": {
+  "summary": "Before Spring creates a single bean, it builds a registry of recipes called bean definitions, lets special post-processors edit them, and then follows those recipes while other hooks step in around instantiation. You will learn that pipeline, the extension points at each stage, and how @Configuration classes are themselves processed by one of those hooks.",
+  "difficulty": "advanced",
+  "minutes": 55,
+  "words": 3903,
+  "concepts": [
+   "c5-bean-definition",
+   "c5-beanfactory-post-processor",
+   "c5-instantiation-aware",
+   "c5-configuration-class-postprocessor"
+  ]
+ },
+ "c5-di": {
+  "summary": "Dependency injection means an object is handed its collaborators instead of creating or looking them up. You will learn why that makes code testable and swappable, the three ways Spring injects (constructor, setter, field), how Spring chooses between several candidate beans, and how to express optional or lazily resolved dependencies.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 4614,
+  "concepts": [
+   "c5-constructor-injection",
+   "c5-setter-injection",
+   "c5-field-injection",
+   "c5-autowired-qualifier-primary",
+   "c5-inject-resource",
+   "c5-object-provider",
+   "c5-optional-dependencies"
+  ]
+ },
+ "c5-events-resources": {
+  "summary": "The ApplicationContext is more than a bean factory — it is also an event bus, a resource loader and a source of translated messages. You will learn how to publish and listen to events (including after a transaction commits), how to load files from the classpath, filesystem or URLs through one abstraction, and how MessageSource turns message codes into localized text.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4555,
+  "concepts": [
+   "c5-application-events",
+   "c5-event-listener",
+   "c5-resource-loader",
+   "c5-messagesource"
+  ]
+ },
+ "c5-ioc": {
+  "summary": "Inversion of Control moves the job of creating and wiring objects out of your classes and into a container, so each class only declares what it needs. You will learn what is being inverted, how it differs from dependency injection and from a service locator, and how Spring reads XML, annotation and Java-config metadata to build your object graph.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3372,
+  "concepts": [
+   "c5-hollywood-principle",
+   "c5-ioc-vs-di",
+   "c5-ioc-vs-service-locator",
+   "c5-container-metadata"
+  ]
+ },
+ "c5-profiles": {
+  "summary": "Profiles let one Spring application build a different set of beans and load different configuration in each environment, decided at startup rather than at compile time. You will learn how profiles are activated, how the Environment resolves properties from layered sources, and how @Value, @PropertySource and SpEL pull those values into your beans.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 4985,
+  "concepts": [
+   "c5-active-profiles",
+   "c5-environment-abstraction",
+   "c5-value-propertysource",
+   "c5-spel-injection"
+  ]
+ },
+ "c5-proxies": {
+  "summary": "The object Spring injects is often not your class but a generated proxy standing in front of it. You will learn how JDK dynamic proxies and CGLIB proxies are built, why calls inside the same object skip them, how scoped proxies let a singleton use a request-scoped bean, and which Java features (final, private, static) a proxy cannot reach.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4449,
+  "concepts": [
+   "c5-jdk-vs-cglib",
+   "c5-self-invocation",
+   "c5-expose-proxy",
+   "c5-scoped-proxies",
+   "c5-proxy-target-class",
+   "c5-final-methods-aop"
+  ]
+ },
+ "c5-spring-core-testing": {
+  "summary": "Spring code can be tested at two very different levels — as plain Java objects with no container at all, or inside a real ApplicationContext that the Spring TestContext Framework builds and caches for you. You will learn when each level is right, how @ContextConfiguration describes the context, why @DirtiesContext is expensive, and how @MockitoBean replaces beans with mocks in Spring Framework 6.2 and later.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 3861,
+  "concepts": [
+   "c5-plain-unit-constructor",
+   "c5-contextconfiguration",
+   "c5-dirties-context",
+   "c5-mock-beans"
+  ]
+ },
+ "c5-wiring-conflicts": {
+  "summary": "Most Spring startup failures come from a small set of wiring problems — two beans where one was expected, beans that need each other, or beans that must start in a particular order. You will learn what Spring is doing when each error appears, how to read it, and which fix addresses the design problem rather than hiding it.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4604,
+  "concepts": [
+   "c5-multiple-candidates",
+   "c5-circular-dependencies",
+   "c5-allow-circular-references",
+   "c5-lookup-method",
+   "c5-depends-on"
+  ]
+ },
+ "c6-actuator": {
+  "summary": "Spring Boot Actuator adds production endpoints to an application — health, metrics, loggers, configuration and more — so orchestrators, monitoring systems and operators can see inside a running service. You will learn how endpoints are modelled, exposed and secured, how health checks aggregate into liveness and readiness probes for Kubernetes, how Micrometer metrics are published, and how to write your own health indicators and endpoints.",
+  "difficulty": "intermediate",
+  "minutes": 75,
+  "words": 5753,
+  "concepts": [
+   "c6-actuator-endpoints",
+   "c6-endpoint-exposure",
+   "c6-health-contributors",
+   "c6-liveness-readiness",
+   "c6-health-groups",
+   "c6-micrometer-bridge",
+   "c6-actuator-security",
+   "c6-custom-actuator-endpoint"
+  ]
+ },
+ "c6-aot-native": {
+  "summary": "Spring normally works out your application's structure at start-up, using reflection, classpath scanning and runtime proxies. Ahead-of-time (AOT) processing moves that work to build time, which makes start-up faster on the JVM and makes GraalVM native images possible. You will learn what Spring generates, why native images need reflection hints, how to build and test them, and when the trade-off — or an alternative such as CRaC — is worth it.",
+  "difficulty": "advanced",
+  "minutes": 55,
+  "words": 5245,
+  "concepts": [
+   "c6-spring-aot",
+   "c6-aot-generated-code",
+   "c6-graalvm-native",
+   "c6-runtime-hints",
+   "c6-native-testing",
+   "c6-native-tradeoffs",
+   "c6-crac"
+  ]
+ },
+ "c6-api-versioning": {
+  "summary": "An API is a promise to clients you do not control. You will learn how to change a Spring Boot REST API without breaking that promise — which changes are safe, how to run several versions side by side with URI, header or media-type versioning (including Spring Framework 7's built-in support), how to retire old versions with Deprecation and Sunset headers, and how to prove compatibility with tests.",
+  "difficulty": "intermediate",
+  "minutes": 65,
+  "words": 5424,
+  "concepts": [
+   "c6-breaking-vs-additive",
+   "c6-uri-header-media-versioning",
+   "c6-framework7-api-versioning",
+   "c6-deprecation-sunset",
+   "c6-versioned-dtos",
+   "c6-api-contract-tests"
+  ]
+ },
+ "c6-auto-configuration": {
+  "summary": "Auto-configuration is how Spring Boot turns \"this library is on the classpath\" into working, correctly wired beans without any configuration code from you. You will learn how it is switched on and discovered, how @ConditionalOn* annotations decide what applies, why your own beans win, how to see, order and exclude auto-configurations, how to write your own starter, and how Spring Boot 4 split auto-configuration into modules.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 5677,
+  "concepts": [
+   "c6-enable-auto-configuration",
+   "c6-auto-configuration-imports",
+   "c6-conditional-annotations",
+   "c6-auto-config-backoff",
+   "c6-auto-config-ordering",
+   "c6-condition-report",
+   "c6-excluding-auto-config",
+   "c6-custom-auto-config",
+   "c6-boot4-modularization"
+  ]
+ },
+ "c6-dtos": {
+  "summary": "A Data Transfer Object (DTO) is a type whose only job is to carry data across an API boundary. You will learn why a Spring Boot API should speak in request and response DTOs rather than JPA entities, how Jackson turns those DTOs into JSON and back, how to control names, nulls and unknown fields, how Jackson 3 changes the picture in Spring Boot 4, and how to map between DTOs and entities without drowning in boilerplate.",
+  "difficulty": "intermediate",
+  "minutes": 70,
+  "words": 6202,
+  "concepts": [
+   "c6-request-response-dtos",
+   "c6-record-dtos",
+   "c6-entity-exposure",
+   "c6-jackson-binding",
+   "c6-json-naming-inclusion",
+   "c6-objectmapper-customization",
+   "c6-jackson3-migration",
+   "c6-dto-mapping"
+  ]
+ },
+ "c6-embedded-server": {
+  "summary": "A Spring Boot web application carries its own web server inside the jar. You will learn how Boot creates and starts embedded Tomcat (or Jetty), how to configure ports, context paths, compression, HTTP/2 and TLS through SSL bundles, how the servlet thread-per-request model limits throughput, what changes when virtual threads are enabled, and when a traditional WAR deployment still makes sense.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4373,
+  "concepts": [
+   "c6-embedded-tomcat",
+   "c6-jetty-undertow",
+   "c6-server-customization",
+   "c6-http2-ssl-bundles",
+   "c6-thread-per-request",
+   "c6-virtual-threads-boot",
+   "c6-war-deployment"
+  ]
+ },
+ "c6-exception-handling": {
+  "summary": "When a Spring MVC controller throws, something has to turn that exception into an HTTP status and a body the client can rely on. You will learn how @ExceptionHandler and @ControllerAdvice do that, the resolver chain DispatcherServlet walks behind them, how to return RFC 9457 Problem Details, and how to design error responses that are stable, traceable and safe to expose.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 5842,
+  "concepts": [
+   "c6-exceptionhandler",
+   "c6-controlleradvice",
+   "c6-handler-exception-resolvers",
+   "c6-problemdetail",
+   "c6-validation-error-contract",
+   "c6-error-correlation",
+   "c6-error-information-leaks"
+  ]
+ },
+ "c6-filters": {
+  "summary": "Some work has to happen on every request — assigning a request ID, checking a token, logging timings, rejecting oversized bodies. You will learn the three places Spring MVC lets you hook into a request (servlet filters, HandlerInterceptors and controller advice), how each is ordered and registered in Spring Boot, how to read a request body twice safely, and how to choose the right hook for a job.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 5823,
+  "concepts": [
+   "c6-once-per-request-filter",
+   "c6-filter-registration",
+   "c6-interceptors",
+   "c6-webmvcconfigurer",
+   "c6-filter-vs-interceptor",
+   "c6-request-wrappers",
+   "c6-controller-advice-hooks"
+  ]
+ },
+ "c6-http-clients": {
+  "summary": "Almost every Spring Boot service calls other services over HTTP. You will learn the clients Spring offers (RestClient, WebClient, declarative @HttpExchange interfaces and the legacy RestTemplate), how to configure base URLs, headers, JSON conversion and timeouts, how to turn error statuses into meaningful exceptions, and how those calls show up in metrics and traces.",
+  "difficulty": "intermediate",
+  "minutes": 75,
+  "words": 5284,
+  "concepts": [
+   "c6-restclient",
+   "c6-webclient",
+   "c6-http-service-clients",
+   "c6-resttemplate-legacy",
+   "c6-client-configuration",
+   "c6-client-timeouts",
+   "c6-client-errors",
+   "c6-client-observation"
+  ]
+ },
+ "c6-logging": {
+  "summary": "Spring Boot gives every application a working logging setup — SLF4J as the API, Logback as the engine — and lets you tune it through properties instead of code. You will learn how that stack fits together, how to choose levels and formats, how to write files that rotate, how to emit JSON for log aggregators, how to tag every line of a request with a correlation ID, and how to diagnose a misbehaving or non-starting application.",
+  "difficulty": "intermediate",
+  "minutes": 70,
+  "words": 6450,
+  "concepts": [
+   "c6-logging-facade-backend",
+   "c6-log-levels-groups",
+   "c6-log-patterns-files",
+   "c6-structured-logging-boot",
+   "c6-mdc-correlation",
+   "c6-runtime-loggers",
+   "c6-startup-debug"
+  ]
+ },
+ "c6-pagination": {
+  "summary": "Any endpoint that returns a collection must decide how much to return at once, in what order, and how the client asks for more. You will learn Spring Data's Pageable, Page, Slice and Sort, what SQL they produce, why offset pagination slows down and shifts under concurrent writes, how keyset (cursor) pagination fixes both, and how to validate, describe and filter collection requests safely.",
+  "difficulty": "intermediate",
+  "minutes": 80,
+  "words": 5030,
+  "concepts": [
+   "c6-pageable-sort",
+   "c6-page-vs-slice",
+   "c6-offset-pagination",
+   "c6-keyset-pagination",
+   "c6-pagination-validation",
+   "c6-pagination-metadata-links",
+   "c6-filtering-search"
+  ]
+ },
+ "c6-production-lifecycle": {
+  "summary": "A Spring Boot service spends most of its life running in production, and the riskiest moments are when it starts, stops and gets packaged. You will learn how Boot shuts down without dropping requests, why an application can exit by itself, how to build container images with buildpacks or a layered Dockerfile, how Docker Compose support speeds up local development, and which settings must never reach production.",
+  "difficulty": "intermediate",
+  "minutes": 70,
+  "words": 5020,
+  "concepts": [
+   "c6-graceful-shutdown",
+   "c6-keep-alive",
+   "c6-buildpacks",
+   "c6-docker-compose-support",
+   "c6-layered-container-images",
+   "c6-admin-enabled-trap",
+   "c6-deployment-checklist"
+  ]
+ },
+ "c6-project-structure": {
+  "summary": "Spring Boot is an opinionated layer over the Spring Framework that turns \"assemble a container by hand\" into \"generate a project and run it\". You will learn what Boot adds, how a project is generated and laid out, how starters and the dependency BOM pick compatible library versions, how the build plugins produce an executable or layered JAR, and how DevTools restarts the app quickly during development.",
+  "difficulty": "intermediate",
+  "minutes": 70,
+  "words": 4426,
+  "concepts": [
+   "c6-spring-vs-boot",
+   "c6-spring-initializr",
+   "c6-package-by-feature",
+   "c6-maven-gradle-plugins",
+   "c6-starters",
+   "c6-dependency-management",
+   "c6-executable-jar",
+   "c6-devtools"
+  ]
+ },
+ "c6-properties": {
+  "summary": "Spring Boot reads its settings from a stack of property sources — files, environment variables, command-line arguments, mounted secrets — and binds them into typed Java objects. You will learn the precedence order that decides which value wins, how config files are located and imported, how profiles switch configuration per environment, and how to bind, convert and validate settings safely with @ConfigurationProperties.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 5418,
+  "concepts": [
+   "c6-property-source-order",
+   "c6-config-data",
+   "c6-properties-vs-yaml",
+   "c6-env-cli-json",
+   "c6-profiles-groups",
+   "c6-configuration-properties",
+   "c6-value-vs-properties",
+   "c6-relaxed-binding",
+   "c6-duration-datasize",
+   "c6-config-validation",
+   "c6-configtree-secrets"
+  ]
+ },
+ "c6-request-lifecycle": {
+  "summary": "Every HTTP request to a Spring MVC application travels the same path - servlet container, filter chain, DispatcherServlet, handler mapping, interceptors, argument resolution, your controller method, return value handling and message conversion. You will learn each stage, what can go wrong there, and how to tell from a symptom (404, 405, 406, 415, an empty body) which stage produced it.",
+  "difficulty": "intermediate",
+  "minutes": 70,
+  "words": 7261,
+  "concepts": [
+   "c6-servlet-foundations",
+   "c6-dispatcherservlet",
+   "c6-handler-mapping-adapter",
+   "c6-argument-resolvers",
+   "c6-return-value-handlers",
+   "c6-message-converters",
+   "c6-content-negotiation",
+   "c6-mvc-async",
+   "c6-webmvc-vs-webflux"
+  ]
+ },
+ "c6-rest-controllers": {
+  "summary": "A REST controller is the thin layer that turns HTTP requests into calls on your services and turns the results back into HTTP responses. You will learn how Spring MVC maps URLs and methods to Java code, binds paths, query strings, headers and JSON bodies, chooses status codes and headers with ResponseEntity, and how to handle CORS, file uploads and downloads, and OpenAPI documentation correctly.",
+  "difficulty": "intermediate",
+  "minutes": 65,
+  "words": 5982,
+  "concepts": [
+   "c6-controller-vs-restcontroller",
+   "c6-request-mappings",
+   "c6-path-query-header-binding",
+   "c6-requestbody-responseentity",
+   "c6-http-status-semantics",
+   "c6-cors-mvc",
+   "c6-file-upload-download",
+   "c6-openapi-springdoc"
+  ]
+ },
+ "c6-spring-application": {
+  "summary": "Every Spring Boot service starts with one line, SpringApplication.run(). You will learn what @SpringBootApplication switches on, the exact sequence of steps and events run() goes through, how Boot decides between a servlet, reactive or non-web application, how to run code at startup, how a Boot process reports success or failure through exit codes, and how to read and extend Boot's startup failure reports.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 5688,
+  "concepts": [
+   "c6-springbootapplication",
+   "c6-springapplication-run",
+   "c6-web-application-type",
+   "c6-startup-events",
+   "c6-runners",
+   "c6-exit-codes",
+   "c6-startup-failure-analysis"
+  ]
+ },
+ "c6-task-execution": {
+  "summary": "Spring lets you move work off the request thread with @Async and run it on a timer with @Scheduled. You will learn how both work through proxies and thread pools, what Spring Boot configures for you, how cron, fixedDelay and fixedRate differ, how to carry request context into background threads, and why every instance in a cluster runs your scheduled jobs.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 4941,
+  "concepts": [
+   "c6-enable-async",
+   "c6-async-proxy-boundary",
+   "c6-enable-scheduling",
+   "c6-cron-fixed-delay-rate",
+   "c6-task-executor-auto-config",
+   "c6-task-scheduler-auto-config",
+   "c6-task-context-propagation",
+   "c6-scheduling-cluster-trap"
+  ]
+ },
+ "c6-testing": {
+  "summary": "Spring Boot gives you a ladder of test styles, from a plain JUnit test with no Spring at all, through \"slices\" that start only one layer of the application, to a full application on a real port talking to a real database in a container. You will learn what each rung starts, what it costs, and how to keep a large test suite fast by letting Spring reuse contexts.",
+  "difficulty": "intermediate",
+  "minutes": 70,
+  "words": 7724,
+  "concepts": [
+   "c6-springboottest",
+   "c6-test-slices",
+   "c6-webmvctest",
+   "c6-webfluxtest",
+   "c6-json-rest-client-tests",
+   "c6-mockito-bean",
+   "c6-context-caching",
+   "c6-testcontainers-serviceconnection",
+   "c6-dynamic-property-source",
+   "c6-random-port-tests"
+  ]
+ },
+ "c6-validation": {
+  "summary": "Validation stops bad input at the edge of your application, before it reaches business logic or the database. You will learn how Jakarta Bean Validation and Spring work together, when to use @Valid or @Validated, how to write custom and cross-field constraints, how groups and method validation work, how to turn failures into field-level errors clients can act on, and how Spring converts raw request strings into typed values.",
+  "difficulty": "intermediate",
+  "minutes": 70,
+  "words": 5310,
+  "concepts": [
+   "c6-jakarta-validation",
+   "c6-valid-vs-validated",
+   "c6-constraint-annotations",
+   "c6-custom-constraints",
+   "c6-validation-groups",
+   "c6-method-validation",
+   "c6-bindingresult",
+   "c6-type-conversion"
+  ]
+ },
+ "c7-acid": {
+  "summary": "ACID names the four guarantees a database transaction gives you — atomicity, consistency, isolation and durability. You will learn what each one promises and does not promise, the PostgreSQL machinery behind it (WAL, constraints, MVCC, fsync), and how to reason about failures with that vocabulary.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 3489,
+  "concepts": [
+   "c7-atomicity",
+   "c7-consistency",
+   "c7-isolation",
+   "c7-durability"
+  ]
+ },
+ "c7-aggregations": {
+  "summary": "Aggregation turns many rows into a few summary rows — counts, totals, averages, extremes — computed inside the database instead of in application code. This lesson teaches the aggregate functions, GROUP BY and HAVING, how NULL changes every aggregate, conditional aggregates with FILTER, subtotals with GROUPING SETS, ROLLUP and CUBE, and the everyday string, numeric, date and regular-expression functions you combine with them in PostgreSQL 16.",
+  "difficulty": "intermediate",
+  "minutes": 110,
+  "words": 7675,
+  "concepts": [
+   "c7-count-sum-avg",
+   "c7-count",
+   "c7-sum",
+   "c7-avg",
+   "c7-min-max",
+   "c7-min",
+   "c7-max",
+   "c7-group-by",
+   "c7-having",
+   "c7-aggregate-null",
+   "c7-filter-aggregate",
+   "c7-string-functions",
+   "c7-numeric-functions",
+   "c7-date-functions",
+   "c7-regex-functions",
+   "c7-grouping-sets"
+  ]
+ },
+ "c7-btrees": {
+  "summary": "PostgreSQL's default index is a B+ tree, a short, wide, sorted tree whose nodes are 8 kB disk pages. You will learn why this shape beats a binary tree on disk, how a lookup, a range scan, an insert and a page split actually work, and what that means for key choice, bloat and index-only scans.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3718,
+  "concepts": []
+ },
+ "c7-composite-indexes": {
+  "summary": "A composite index is one B-tree on several columns, sorted by the first column, then the second within ties, and so on. You will learn which queries such an index can serve, why column order decides that, and how to design one index that handles a query's filter and its sort together.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2779,
+  "concepts": [
+   "c7-leftmost-prefix"
+  ]
+ },
+ "c7-connection-pooling": {
+  "summary": "A Java service talks to PostgreSQL over a small number of expensive, stateful connections. This lesson explains what a connection costs, how pools such as HikariCP and PgBouncer share connections safely, and how to keep the data behind them safe from injection, eavesdropping, over-privileged users, data loss and risky schema changes.",
+  "difficulty": "intermediate",
+  "minutes": 110,
+  "words": 10543,
+  "concepts": [
+   "c7-postgresql-protocol",
+   "c7-max-connections",
+   "c7-hikari-pgbouncer",
+   "c7-session-transaction-pooling",
+   "c7-sql-injection-defense",
+   "c7-bind-parameters",
+   "c7-prepared-statements",
+   "c7-data-encryption",
+   "c7-pgcrypto",
+   "c7-managed-postgres",
+   "c7-roles-privileges",
+   "c7-row-level-security",
+   "c7-ssl-connections",
+   "c7-backup-restore",
+   "c7-pg-dump-restore",
+   "c7-pitr",
+   "c7-schema-migrations"
+  ]
+ },
+ "c7-constraints": {
+  "summary": "Learn how PostgreSQL keys, constraints, defaults, identity columns and sequences let the database itself reject bad data and hand out ids safely, so correctness does not depend on every piece of application code getting it right.",
+  "difficulty": "intermediate",
+  "minutes": 70,
+  "words": 7197,
+  "concepts": [
+   "c7-primary-key",
+   "c7-not-null",
+   "c7-unique-constraint",
+   "c7-check-constraint",
+   "c7-default-values",
+   "c7-foreign-key",
+   "c7-composite-keys",
+   "c7-named-constraints",
+   "c7-drop-constraint",
+   "c7-identity-columns",
+   "c7-sequences",
+   "c7-auto-increment",
+   "c7-serial-legacy",
+   "c7-deferrable-constraints",
+   "c7-exclusion-constraints"
+  ]
+ },
+ "c7-crud": {
+  "summary": "The four data-manipulation statements — SELECT, INSERT, UPDATE and DELETE — are how every application reads and changes relational data. You will learn each one in PostgreSQL, plus the features that make them safe and efficient in production code - RETURNING, UPSERT with ON CONFLICT, MERGE, data-modifying CTEs and disciplined UPDATE/DELETE habits.",
+  "difficulty": "beginner",
+  "minutes": 75,
+  "words": 9044,
+  "concepts": [
+   "c7-select-projection",
+   "c7-select-star",
+   "c7-fetch-data",
+   "c7-distinct",
+   "c7-insert-values",
+   "c7-null-insert",
+   "c7-insert-select",
+   "c7-update-from",
+   "c7-delete-using",
+   "c7-returning",
+   "c7-upsert",
+   "c7-merge",
+   "c7-data-modifying-cte",
+   "c7-safe-updates-deletes"
+  ]
+ },
+ "c7-ctes": {
+  "summary": "A common table expression (CTE) names a query with WITH so that the rest of the statement can use it like a table. You will learn to break complex SQL into readable steps, walk trees and graphs with WITH RECURSIVE without looping forever, chain data changes with RETURNING, and control whether PostgreSQL inlines or materializes a CTE.",
+  "difficulty": "intermediate",
+  "minutes": 70,
+  "words": 3476,
+  "concepts": [
+   "c7-with",
+   "c7-recursive-cte",
+   "c7-recursive-cycle",
+   "c7-cte-materialization"
+  ]
+ },
+ "c7-database-programmability": {
+  "summary": "Learn how PostgreSQL lets you store logic next to the data — views, updatable and materialized views, SQL and PL/pgSQL functions, procedures with transaction control, parameters, and triggers — and how to decide when that logic belongs in the database rather than the application.",
+  "difficulty": "intermediate",
+  "minutes": 80,
+  "words": 7171,
+  "concepts": [
+   "c7-views",
+   "c7-updatable-views",
+   "c7-materialized-views",
+   "c7-sql-functions",
+   "c7-plpgsql",
+   "c7-functions-vs-procedures",
+   "c7-stored-procedures",
+   "c7-routine-parameters",
+   "c7-triggers",
+   "c7-trigger-timing",
+   "c7-trigger-tradeoffs"
+  ]
+ },
+ "c7-ddl": {
+  "summary": "Learn the PostgreSQL statements that create and change the containers your data lives in — databases, schemas, tables, columns and indexes — and what each one really does to locks, disk and running transactions. This is the knowledge that separates a migration that runs in milliseconds from one that takes production down.",
+  "difficulty": "intermediate",
+  "minutes": 70,
+  "words": 8077,
+  "concepts": [
+   "c7-create-drop-database",
+   "c7-create-database",
+   "c7-drop-database",
+   "c7-create-drop-schema",
+   "c7-create-table",
+   "c7-alter-table",
+   "c7-add-column",
+   "c7-alter-column",
+   "c7-drop-column",
+   "c7-drop-truncate-table",
+   "c7-create-index-syntax",
+   "c7-rename-table-column",
+   "c7-temporary-unlogged-tables",
+   "c7-create-table-as",
+   "c7-copy",
+   "c7-transactional-ddl"
+  ]
+ },
+ "c7-deadlocks": {
+  "summary": "Understand how two or more PostgreSQL transactions can end up waiting on each other forever, how the server detects the cycle and aborts one of them, and how consistent lock ordering and correct retries keep deadlocks rare and harmless.",
+  "difficulty": "advanced",
+  "minutes": 55,
+  "words": 3531,
+  "concepts": [
+   "c7-deadlock-detection",
+   "c7-lock-ordering"
+  ]
+ },
+ "c7-explain": {
+  "summary": "EXPLAIN shows the plan PostgreSQL would use for a statement; EXPLAIN ANALYZE runs it and reports what actually happened at every node. You will learn to read both, spot the red flags that explain slow queries, and use BUFFERS, WAL, SETTINGS and timing options safely.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 3724,
+  "concepts": [
+   "c7-explain-buffers"
+  ]
+ },
+ "c7-filtering": {
+  "summary": "Almost every real query asks for some rows, not all of them, in a particular order, often with values relabelled on the way out. This lesson teaches the PostgreSQL tools for that — WHERE and its predicates (LIKE, IN, BETWEEN, IS NULL, EXISTS, ANY/ALL), conditional expressions (CASE, COALESCE, NULLIF), sorting, row limits and aliases — with special attention to the NULL traps that make queries silently return the wrong rows.",
+  "difficulty": "beginner",
+  "minutes": 90,
+  "words": 10494,
+  "concepts": [
+   "c7-where",
+   "c7-like-ilike",
+   "c7-wildcards",
+   "c7-in-not-in",
+   "c7-between",
+   "c7-is-null",
+   "c7-exists",
+   "c7-any-all",
+   "c7-any",
+   "c7-all",
+   "c7-case",
+   "c7-coalesce-nullif",
+   "c7-order-by",
+   "c7-select-top",
+   "c7-limit-offset-fetch",
+   "c7-aliases"
+  ]
+ },
+ "c7-indexes": {
+  "summary": "An index is a separate data structure that lets PostgreSQL find rows without reading the whole table, at the cost of extra work on every write. You will learn when the planner uses an index, every major index option and type in PostgreSQL 16 (unique, covering, partial, expression, GIN, GiST, SP-GiST, BRIN, hash), what indexes cost, and how to build one on a live table safely.",
+  "difficulty": "intermediate",
+  "minutes": 95,
+  "words": 7529,
+  "concepts": [
+   "c7-index-selectivity",
+   "c7-unique-indexes",
+   "c7-covering-indexes",
+   "c7-partial-indexes",
+   "c7-expression-indexes",
+   "c7-gin-indexes",
+   "c7-gist-spgist-indexes",
+   "c7-brin-indexes",
+   "c7-hash-indexes",
+   "c7-index-write-cost",
+   "c7-concurrent-index-build"
+  ]
+ },
+ "c7-isolation-levels": {
+  "summary": "Isolation levels decide how much concurrent transactions can see of each other's work. You will learn the four anomalies, exactly how PostgreSQL implements Read Committed, Repeatable Read and Serializable with snapshots and conflict detection, and how to write code that retries serialization failures safely.",
+  "difficulty": "advanced",
+  "minutes": 75,
+  "words": 4306,
+  "concepts": [
+   "c7-isolation-anomalies",
+   "c7-read-committed",
+   "c7-repeatable-read",
+   "c7-serializable-ssi",
+   "c7-retry-serialization"
+  ]
+ },
+ "c7-joins": {
+  "summary": "Learn how SQL joins combine rows from several tables and how set operations stack the results of whole queries, so you can assemble normalised data correctly, predict exactly which rows come back, and avoid the silent duplicate and missing-row bugs that joins are famous for.",
+  "difficulty": "intermediate",
+  "minutes": 75,
+  "words": 6482,
+  "concepts": [
+   "c7-inner-join",
+   "c7-left-join",
+   "c7-right-full-join",
+   "c7-right-join",
+   "c7-full-join",
+   "c7-cross-join",
+   "c7-self-join",
+   "c7-on-vs-where",
+   "c7-join-cardinality",
+   "c7-lateral-join",
+   "c7-union",
+   "c7-union-all",
+   "c7-intersect-except",
+   "c7-set-compatibility"
+  ]
+ },
+ "c7-locks": {
+  "summary": "Learn how PostgreSQL's table locks, row locks and advisory locks coordinate the conflicts MVCC cannot resolve, how to use SELECT FOR UPDATE, NOWAIT and SKIP LOCKED correctly, and how to find the query that is blocking everyone else.",
+  "difficulty": "advanced",
+  "minutes": 75,
+  "words": 5097,
+  "concepts": [
+   "c7-table-lock-modes",
+   "c7-row-locks",
+   "c7-nowait-skip-locked",
+   "c7-advisory-locks",
+   "c7-lock-monitoring"
+  ]
+ },
+ "c7-mvcc": {
+  "summary": "Understand how PostgreSQL's multi-version concurrency control lets readers and writers work at the same time by keeping several versions of each row, how snapshots decide which version you see, and why dead versions, VACUUM and long transactions are the price you pay.",
+  "difficulty": "advanced",
+  "minutes": 70,
+  "words": 4746,
+  "concepts": [
+   "c7-tuple-versions",
+   "c7-readers-writers",
+   "c7-bloat",
+   "c7-long-transactions"
+  ]
+ },
+ "c7-normalization": {
+  "summary": "Learn how normalization uses functional dependencies to split tables so each fact is stored exactly once — 1NF, 2NF, 3NF and BCNF, the anomalies they prevent — and when to deliberately denormalize for reads without losing correctness.",
+  "difficulty": "intermediate",
+  "minutes": 65,
+  "words": 5178,
+  "concepts": [
+   "c7-update-anomalies",
+   "c7-first-normal-form",
+   "c7-second-normal-form",
+   "c7-third-normal-form",
+   "c7-bcnf",
+   "c7-denormalization"
+  ]
+ },
+ "c7-partitioning": {
+  "summary": "Partitioning splits one large PostgreSQL table into smaller physical tables that queries and maintenance can treat separately, while the application still sees a single table. You will learn how declarative partitioning works in PostgreSQL 16, how to choose a strategy and key, how rows are routed and partitions pruned, how indexes and constraints behave, and how to run retention without mass deletes.",
+  "difficulty": "advanced",
+  "minutes": 80,
+  "words": 6595,
+  "concepts": [
+   "c7-declarative-partitioning",
+   "c7-range-list-hash-partitioning",
+   "c7-partition-key",
+   "c7-partition-routing",
+   "c7-partition-pruning",
+   "c7-partition-indexes-constraints",
+   "c7-partition-maintenance",
+   "c7-partitioning-tradeoffs"
+  ]
+ },
+ "c7-postgresql-types": {
+  "summary": "Learn the PostgreSQL types that go beyond numbers and strings — UUIDs, enums and domains, arrays, ranges, network and geometric types, JSONB with its operators and GIN indexes, full-text search and generated columns — and when each one beats a plain column or an extra table.",
+  "difficulty": "intermediate",
+  "minutes": 90,
+  "words": 7219,
+  "concepts": [
+   "c7-uuid",
+   "c7-enum-domain",
+   "c7-arrays",
+   "c7-range-multirange",
+   "c7-network-types",
+   "c7-geometric-types",
+   "c7-json-jsonb",
+   "c7-json-operators",
+   "c7-jsonb-indexing",
+   "c7-full-text-search",
+   "c7-generated-columns"
+  ]
+ },
+ "c7-query-optimization": {
+  "summary": "Query optimization is the measure-first loop of finding the queries that cost the most, understanding their plans, and fixing the root cause with indexes, statistics, rewrites or memory settings. You will learn that loop, plus sargability, safe rewrites, work_mem spills and pg_stat_statements.",
+  "difficulty": "advanced",
+  "minutes": 70,
+  "words": 4552,
+  "concepts": [
+   "c7-sargability",
+   "c7-query-rewrite",
+   "c7-work-mem-spill",
+   "c7-pg-stat-statements"
+  ]
+ },
+ "c7-query-plans": {
+  "summary": "A query plan is the tree of operations PostgreSQL chooses to run your SQL. You will learn how the cost-based planner picks scans, joins, sorts and aggregates, what its cost, rows and width numbers mean, and why accurate statistics decide whether the plan is fast or catastrophic.",
+  "difficulty": "intermediate",
+  "minutes": 70,
+  "words": 5919,
+  "concepts": [
+   "c7-sequential-index-scan",
+   "c7-nested-loop-hash-merge",
+   "c7-sort-aggregate-nodes",
+   "c7-cost-estimates",
+   "c7-statistics-analyze",
+   "c7-extended-statistics"
+  ]
+ },
+ "c7-relational-foundations": {
+  "summary": "Almost every backend stores its important data in a relational database and talks to it in SQL. You will learn what the relational model is and why it beats files and spreadsheets for shared data, how SQL is organised, how PostgreSQL differs from the SQL standard, how a PostgreSQL server is structured and installed, and how to find your way around with psql, pgAdmin, databases, schemas and the search_path.",
+  "difficulty": "beginner",
+  "minutes": 70,
+  "words": 5864,
+  "concepts": [
+   "c7-sql-intro",
+   "c7-rdbms",
+   "c7-relational-model",
+   "c7-sql-sub-languages",
+   "c7-sql-vs-postgresql",
+   "c7-postgresql-architecture",
+   "c7-installation-cluster",
+   "c7-get-started-demo-db",
+   "c7-psql",
+   "c7-pgadmin",
+   "c7-database-schema-search-path"
+  ]
+ },
+ "c7-replication": {
+  "summary": "This lesson covers how PostgreSQL keeps copies of a database in sync and how it keeps a busy database healthy over time. You will learn the write-ahead log, physical and logical replication, synchronous commit, replication slots and lag, then VACUUM, autovacuum, transaction ID wraparound, index and table rebuilds, and the catalogs and views used to monitor a production server — all for PostgreSQL 16.",
+  "difficulty": "advanced",
+  "minutes": 110,
+  "words": 7765,
+  "concepts": [
+   "c7-wal",
+   "c7-streaming-replication",
+   "c7-synchronous-replication",
+   "c7-replication-slots",
+   "c7-logical-replication",
+   "c7-read-replicas-lag",
+   "c7-vacuum",
+   "c7-autovacuum",
+   "c7-freeze-wraparound",
+   "c7-reindex-cluster",
+   "c7-system-catalogs-stats",
+   "c7-monitoring-capacity"
+  ]
+ },
+ "c7-schema-design": {
+  "summary": "Learn to turn a description of a business into a relational schema — entities, relationships, cardinality, keys and functional dependencies — and to encode its rules in PostgreSQL so the database, not hope, keeps the data correct.",
+  "difficulty": "intermediate",
+  "minutes": 70,
+  "words": 6967,
+  "concepts": [
+   "c7-er-modeling",
+   "c7-cardinality-optionality",
+   "c7-one-many-many-many",
+   "c7-relational-keys",
+   "c7-superkey-candidate",
+   "c7-natural-surrogate-keys",
+   "c7-functional-dependencies"
+  ]
+ },
+ "c7-sql-syntax-types": {
+  "summary": "Before you can write useful queries you need the grammar of SQL itself — how names, keywords and literals are spelled, which data types PostgreSQL offers for numbers, text, booleans and time, how NULL changes the meaning of every comparison, and how operators, casts and precedence combine into expressions. This lesson builds that grammar so later lessons on filtering, joins and aggregation rest on solid ground.",
+  "difficulty": "beginner",
+  "minutes": 75,
+  "words": 8459,
+  "concepts": [
+   "c7-identifiers-keywords",
+   "c7-comments-semicolons",
+   "c7-scalar-types",
+   "c7-date-time-types",
+   "c7-timestamp-time-zone",
+   "c7-null-three-valued-logic",
+   "c7-sql-operators",
+   "c7-arithmetic-comparison",
+   "c7-logical-operators",
+   "c7-and",
+   "c7-or",
+   "c7-not",
+   "c7-concatenation",
+   "c7-casts-conversion",
+   "c7-operator-precedence"
+  ]
+ },
+ "c7-subqueries": {
+  "summary": "A subquery is a SELECT placed inside another statement so the outer query can use its answer as a value, a list, a table or a yes/no test. You will learn every shape of subquery in PostgreSQL, how the planner really executes them, the NULL trap in NOT IN, and how to choose between a subquery and a join.",
+  "difficulty": "intermediate",
+  "minutes": 70,
+  "words": 4975,
+  "concepts": [
+   "c7-scalar-subquery",
+   "c7-multirow-subquery",
+   "c7-correlated-subquery",
+   "c7-semi-anti-join",
+   "c7-subquery-vs-join"
+  ]
+ },
+ "c7-transactions": {
+  "summary": "A transaction groups several SQL statements into one unit of work that either takes effect completely or not at all. You will learn how PostgreSQL starts, commits and rolls back transactions, what autocommit really does, how savepoints undo part of a transaction, and how to choose transaction boundaries in a real backend.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 3962,
+  "concepts": [
+   "c7-begin-commit-rollback",
+   "c7-autocommit",
+   "c7-savepoints",
+   "c7-transaction-boundaries"
+  ]
+ },
+ "c7-window-functions": {
+  "summary": "Window functions compute rankings, running totals and comparisons with neighbouring rows while keeping every input row. You will learn how OVER, PARTITION BY, ORDER BY and frames define each row's window, and how to use them for top-N per group, gaps and islands, and pivots in PostgreSQL 16.",
+  "difficulty": "intermediate",
+  "minutes": 70,
+  "words": 6738,
+  "concepts": [
+   "c7-over-partition-order",
+   "c7-row-number-rank",
+   "c7-lag-lead",
+   "c7-first-last-nth",
+   "c7-window-aggregates",
+   "c7-window-frames",
+   "c7-named-windows",
+   "c7-top-n-per-group",
+   "c7-gaps-islands",
+   "c7-pivot-crosstab"
+  ]
+ },
+ "c8-advanced-mapping": {
+  "summary": "Real domain models use inheritance, spread one entity across several tables, and hide rows that should not be visible to the current tenant or user. This lesson shows how JPA and Hibernate map each of those to relational tables, what SQL every choice produces, and how to pick the right one.",
+  "difficulty": "advanced",
+  "minutes": 60,
+  "words": 4431,
+  "concepts": [
+   "c8-inheritance-mapping",
+   "c8-mapped-superclass",
+   "c8-single-table-inheritance",
+   "c8-joined-inheritance",
+   "c8-table-per-class",
+   "c8-secondary-table",
+   "c8-filters-where"
+  ]
+ },
+ "c8-dirty-checking": {
+  "summary": "Dirty checking is how Hibernate notices that a managed entity changed and writes an UPDATE for you at flush time. You will learn the snapshot comparison behind it, why writes are delayed until flush, when save() is redundant, what @DynamicUpdate changes, why bulk updates bypass all of it, and how JDBC batching groups the resulting statements.",
+  "difficulty": "intermediate",
+  "minutes": 65,
+  "words": 4035,
+  "concepts": [
+   "c8-snapshots",
+   "c8-write-behind",
+   "c8-save-vs-managed-change",
+   "c8-dynamic-update",
+   "c8-bulk-update-bypass",
+   "c8-jdbc-batching"
+  ]
+ },
+ "c8-entities": {
+  "summary": "Learn what makes a Java class a JPA entity — the specification's requirements, table and column mapping, access types, constructors and domain methods — and how to write equals, hashCode and toString so entities behave correctly in collections, across sessions and with lazy loading.",
+  "difficulty": "intermediate",
+  "minutes": 80,
+  "words": 6552,
+  "concepts": [
+   "c8-entity-requirements",
+   "c8-table-column-mapping",
+   "c8-field-vs-property-access",
+   "c8-entity-constructors",
+   "c8-equals-hashcode",
+   "c8-to-string-lazy-trap",
+   "c8-entity-immutability"
+  ]
+ },
+ "c8-entity-lifecycle": {
+  "summary": "Every JPA entity moves through four states — transient, managed, detached and removed — and the state decides which operations are legal, when SQL runs and whether your changes are saved. You will learn every transition, what triggers it in a Spring application, and the lifecycle callbacks that fire along the way.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2322,
+  "concepts": []
+ },
+ "c8-fetch-joins": {
+  "summary": "Fetch joins let one query load an entity together with the lazy associations a use case needs, which is the main tool for preventing N+1 queries. You will learn how JOIN FETCH and entity graphs work, where they break down (pagination, multiple collections), and when batch or subselect fetching is the better tool.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 3709,
+  "concepts": [
+   "c8-entity-graph",
+   "c8-batch-fetch-size",
+   "c8-subselect-fetch",
+   "c8-multiple-bag-fetch"
+  ]
+ },
+ "c8-identifiers": {
+  "summary": "Every JPA entity needs a primary key, and how that key is produced decides insert performance, batching, and how safely rows can be created across services. You will learn how @Id and @GeneratedValue work, why SEQUENCE usually beats IDENTITY, how allocationSize trades round trips for gaps, when UUIDs fit, and how to map composite keys, value objects, enums and custom column types.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 5241,
+  "concepts": [
+   "c8-id-generatedvalue",
+   "c8-identity-vs-sequence",
+   "c8-sequence-allocation-size",
+   "c8-uuid-identifiers",
+   "c8-composite-ids",
+   "c8-embeddables",
+   "c8-enum-mapping",
+   "c8-converters"
+  ]
+ },
+ "c8-lazy-loading": {
+  "summary": "Lazy loading lets JPA load an entity without loading everything it points to, fetching associations only when your code touches them. You will learn how Hibernate makes that work with proxies and persistent collections, why eager loading is usually the wrong default, and why a LazyInitializationException appears when you touch a lazy association too late.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 4496,
+  "concepts": [
+   "c8-eager-loading",
+   "c8-lazy-proxies",
+   "c8-lazy-initialization-exception"
+  ]
+ },
+ "c8-nplus1": {
+  "summary": "The N+1 problem is what happens when code loads a list of N entities with one query and then triggers one more query per entity to load a lazy association. You will learn to recognise it in code and in logs, why it slips past tests, how to measure it, and which fix fits which situation.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2648,
+  "concepts": []
+ },
+ "c8-optimistic-locking": {
+  "summary": "When two transactions read the same row and both write it back, one update can silently erase the other. You will learn how JPA prevents these lost updates optimistically with a @Version column, how to design retries and user-facing conflict handling around OptimisticLockException, and when to lock rows pessimistically with SELECT ... FOR UPDATE instead.",
+  "difficulty": "intermediate",
+  "minutes": 70,
+  "words": 4137,
+  "concepts": [
+   "c8-version-column",
+   "c8-optimistic-retry",
+   "c8-pessimistic-locking"
+  ]
+ },
+ "c8-orm-abuse": {
+  "summary": "JPA and Hibernate are excellent at loading an aggregate, changing it and writing it back, and poor at almost everything people force them to do beyond that. You will learn the boundaries that keep ORM use healthy — DTOs at the API, small aggregates, a deliberate domain style, no entity serialization, OSIV turned off — and when to drop to native SQL or JDBC instead.",
+  "difficulty": "advanced",
+  "minutes": 75,
+  "words": 4074,
+  "concepts": [
+   "c8-dto-boundaries",
+   "c8-aggregate-boundaries",
+   "c8-transaction-script-vs-rich-domain",
+   "c8-entity-serialization",
+   "c8-osiv-production-tradeoff",
+   "c8-when-to-use-native-sql"
+  ]
+ },
+ "c8-orm-foundations": {
+  "summary": "Understand the three layers behind \"JPA\" in a Spring Boot application — the Jakarta Persistence specification, Hibernate as the provider that implements it, and Spring Data JPA as the repository layer on top — and when an ORM is the wrong tool compared with JDBC, jOOQ or MyBatis.",
+  "difficulty": "intermediate",
+  "minutes": 70,
+  "words": 5503,
+  "concepts": [
+   "c8-jpa-specification",
+   "c8-hibernate-provider",
+   "c8-spring-data-jpa-module",
+   "c8-orm-vs-jdbc",
+   "c8-entitymanager-vs-session",
+   "c8-jpql-vs-hql",
+   "c8-jakarta-persistence"
+  ]
+ },
+ "c8-performance": {
+  "summary": "Most Hibernate performance problems come from how many statements run, how many rows travel over the network and how much state the persistence context keeps. You will learn to measure those with statistics and SQL logging, then reduce them with batching, fetch size, streaming, read-only hints and, carefully, the second-level and query caches.",
+  "difficulty": "advanced",
+  "minutes": 55,
+  "words": 4188,
+  "concepts": [
+   "c8-hibernate-statistics",
+   "c8-sql-logging-p6spy",
+   "c8-batch-inserts-updates",
+   "c8-fetch-size",
+   "c8-read-only-queries",
+   "c8-second-level-cache",
+   "c8-query-cache"
+  ]
+ },
+ "c8-persistence-context": {
+  "summary": "The persistence context is the set of entity instances an EntityManager is currently tracking. You will learn how it guarantees one object per database row, how it decides when SQL runs, how the persist/merge/remove/clear/detach/refresh operations change what it tracks, and why Open Session in View stretches it across a whole web request.",
+  "difficulty": "intermediate",
+  "minutes": 70,
+  "words": 5198,
+  "concepts": [
+   "c8-first-level-cache",
+   "c8-managed-detached-removed",
+   "c8-persist-merge-remove",
+   "c8-flush-modes",
+   "c8-clear-detach-refresh",
+   "c8-open-session-in-view"
+  ]
+ },
+ "c8-relationships": {
+  "summary": "JPA relationship mappings turn foreign keys and join tables into object references and collections. You will learn the four association types, which side of an association owns the foreign key, how cascades and orphanRemoval tie child lifecycles to a parent, and how to keep bidirectional associations consistent in memory.",
+  "difficulty": "intermediate",
+  "minutes": 65,
+  "words": 4353,
+  "concepts": [
+   "c8-many-to-one",
+   "c8-one-to-many",
+   "c8-one-to-one",
+   "c8-many-to-many",
+   "c8-owning-side-mappedby",
+   "c8-cascade-types",
+   "c8-orphan-removal",
+   "c8-bidirectional-sync"
+  ]
+ },
+ "c8-repositories": {
+  "summary": "A Spring Data JPA repository is an interface you declare and Spring implements for you. You will learn what the built-in repository interfaces give you, the three ways to write a query (method names, @Query, Specifications), how parameters are bound, how Query by Example and projections work, and how Page, Slice and Sort turn a query into a paged API.",
+  "difficulty": "intermediate",
+  "minutes": 85,
+  "words": 6202,
+  "concepts": [
+   "c8-jparepository-crudrepository",
+   "c8-derived-query-methods",
+   "c8-query-annotation",
+   "c8-query-parameters",
+   "c8-specifications",
+   "c8-query-by-example",
+   "c8-projections",
+   "c8-pagination-sorting"
+  ]
+ },
+ "c8-schema-management": {
+  "summary": "A JPA application has two descriptions of its data, the entity classes and the real database schema, and production bugs appear when they drift apart. You will learn who should own the schema (migrations, not Hibernate), what mapping annotations really do, how validation, unique constraints, auditing and soft delete fit together, and where each one silently stops protecting you.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4928,
+  "concepts": [
+   "c8-ddl-auto",
+   "c8-flyway-liquibase",
+   "c8-column-nullable-length",
+   "c8-bean-validation",
+   "c8-unique-constraints",
+   "c8-auditing",
+   "c8-soft-delete"
+  ]
+ },
+ "c8-spring-data-internals": {
+  "summary": "A Spring Data JPA repository is an interface you never implement, yet it works. This lesson opens the box — how the runtime proxy is built, how method names become queries, how custom code and domain events plug in, which transactions repository methods run in, and how entity lifecycle callbacks fit around them.",
+  "difficulty": "advanced",
+  "minutes": 60,
+  "words": 4488,
+  "concepts": [
+   "c8-repository-proxies",
+   "c8-query-lookup-strategy",
+   "c8-custom-repository-impl",
+   "c8-domain-events",
+   "c8-repository-transactions",
+   "c8-entity-callbacks"
+  ]
+ },
+ "c8-testing": {
+  "summary": "Persistence code fails in ways unit tests with mocks cannot see — wrong SQL, missing flushes, dialect differences and hidden N+1 queries. You will learn how to test JPA and Hibernate code against a real database with @DataJpaTest, TestEntityManager and PostgreSQL Testcontainers, what to assert in repository tests, and how to lock in query counts so performance regressions fail the build.",
+  "difficulty": "intermediate",
+  "minutes": 70,
+  "words": 4469,
+  "concepts": [
+   "c8-datajpatest",
+   "c8-testentitymanager",
+   "c8-testcontainers-postgres",
+   "c8-h2-dialect-traps",
+   "c8-repository-query-tests",
+   "c8-nplus1-tests"
+  ]
+ },
+ "c8-transactions": {
+  "summary": "In a Spring application a JPA transaction is opened and closed by @Transactional, and it decides when changes are flushed, when the database connection is held, and what is committed or rolled back. You will learn where to put transaction boundaries, how propagation and isolation behave with JPA, what readOnly really changes, and which exceptions roll back.",
+  "difficulty": "intermediate",
+  "minutes": 75,
+  "words": 4331,
+  "concepts": [
+   "c8-transactional-boundaries",
+   "c8-propagation-isolation",
+   "c8-readonly-transactions",
+   "c8-rollback-rules"
+  ]
+ },
+ "c8-troubleshooting": {
+  "summary": "Most JPA and Hibernate incidents come down to a handful of exceptions and symptoms whose messages are cryptic until you know the entity lifecycle behind them. You will learn to see the SQL Hibernate really runs, decode detached, transient and stale-state exceptions, recognise connection leaks and pool exhaustion, and investigate a production query spike methodically.",
+  "difficulty": "advanced",
+  "minutes": 70,
+  "words": 4040,
+  "concepts": [
+   "c8-debug-generated-sql",
+   "c8-detached-entity-passed-to-persist",
+   "c8-transient-object-exception",
+   "c8-stale-object-state-exception",
+   "c8-connection-leak-symptoms",
+   "c8-production-query-spike"
   ]
  },
  "d1-abstraction": {
