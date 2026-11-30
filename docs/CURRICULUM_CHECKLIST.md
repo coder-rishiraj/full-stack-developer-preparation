@@ -11,10 +11,10 @@ them under an anchored heading.
 |---|---|---|---|
 | A | DSA & Problem Solving | 125 / 125 | 100% |
 | B | Frontend Engineering | 647 / 647 | 100% |
-| C | Java & Backend Engineering | 195 / 329 | 59% |
+| C | Java & Backend Engineering | 244 / 329 | 74% |
 | D | LLD, System Design & Distributed Systems | 25 / 111 | 23% |
 | E | Applied AI Engineering | 15 / 77 | 19% |
-| | **All tracks** | **1007 / 1289** | **78%** |
+| | **All tracks** | **1056 / 1289** | **82%** |
 
 Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template only · ✗ no content
 
@@ -1978,192 +1978,192 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 
 - [x] `c8-troubleshooting` JPA/Hibernate Troubleshooting — ✅ lesson (4040 words) · nested 6/6
 
-#### C9.1 · Authentication vs Authorization — 0/1
+#### C9.1 · Authentication vs Authorization — 1/1
 
-- [ ] `c9-authentication` Authentication vs Authorization — ◐ condensed notes · nested 0/5
+- [x] `c9-authentication` Authentication vs Authorization — ✅ lesson (4138 words) · nested 5/5
 
-#### C9.2 · Sessions, Cookies & Browser Storage — 0/1
+#### C9.2 · Sessions, Cookies & Browser Storage — 1/1
 
-- [ ] `c9-sessions` Sessions (Security) — ◐ condensed notes · nested 0/5
+- [x] `c9-sessions` Sessions (Security) — ✅ lesson (4471 words) · nested 5/5
 
-#### C9.3 · JWT Structure, Claims & Validation — 0/1
+#### C9.3 · JWT Structure, Claims & Validation — 1/1
 
-- [ ] `c9-jwt` JWT — ◐ condensed notes · nested 0/6
+- [x] `c9-jwt` JWT — ✅ lesson (4681 words) · nested 6/6
 
-#### C9.4 · OAuth 2.0 Grants & Delegation — 0/1
+#### C9.4 · OAuth 2.0 Grants & Delegation — 1/1
 
-- [ ] `c9-oauth2` OAuth 2.0 Concepts — ◐ condensed notes · nested 0/8
+- [x] `c9-oauth2` OAuth 2.0 Concepts — ✅ lesson (5293 words) · nested 8/8
 
-#### C9.5 · OIDC Identity vs OAuth Authorization — 0/1
+#### C9.5 · OIDC Identity vs OAuth Authorization — 1/1
 
-- [ ] `c9-oidc` OpenID Connect Concepts — ◐ condensed notes · nested 0/5
+- [x] `c9-oidc` OpenID Connect Concepts — ✅ lesson (3647 words) · nested 5/5
 
-#### C9.6 · Token Management, Rotation & Revocation — 0/1
+#### C9.6 · Token Management, Rotation & Revocation — 1/1
 
-- [ ] `c9-token-management` Token Management — ○ template only · nested 0/5
+- [x] `c9-token-management` Token Management — ✅ lesson (4098 words) · nested 5/5
 
-#### C9.7 · Spring Security Filter Chain (Boot 3 / Security 6) — 0/1
+#### C9.7 · Spring Security Filter Chain (Boot 3 / Security 6) — 1/1
 
-- [ ] `c9-spring-security` Spring Security — ◐ condensed notes · nested 0/6
+- [x] `c9-spring-security` Spring Security — ✅ lesson (5644 words) · nested 6/6
 
-#### C9.8 · RBAC, ABAC & Method Security — 0/1
+#### C9.8 · RBAC, ABAC & Method Security — 1/1
 
-- [ ] `c9-rbac` RBAC — ◐ condensed notes · nested 0/6
+- [x] `c9-rbac` RBAC — ✅ lesson (4244 words) · nested 6/6
 
-#### C9.9 · XSS & Content-Security-Policy — 0/1
+#### C9.9 · XSS & Content-Security-Policy — 1/1
 
-- [ ] `c9-xss` XSS — ◐ condensed notes · nested 0/5
+- [x] `c9-xss` XSS — ✅ lesson (4279 words) · nested 5/5
 
-#### C9.10 · CSRF Mechanics — 0/1
+#### C9.10 · CSRF Mechanics — 1/1
 
-- [ ] `c9-csrf` CSRF — ◐ condensed notes · nested 0/5
+- [x] `c9-csrf` CSRF — ✅ lesson (4181 words) · nested 5/5
 
-#### C9.11 · SQL Injection & Unsafe Persistence — 0/1
+#### C9.11 · SQL Injection & Unsafe Persistence — 1/1
 
-- [ ] `c9-sql-injection` SQL Injection — ◐ condensed notes · nested 0/4
+- [x] `c9-sql-injection` SQL Injection — ✅ lesson (3488 words) · nested 4/4
 
-#### C9.12 · CORS Misconfigurations — 0/1
+#### C9.12 · CORS Misconfigurations — 1/1
 
-- [ ] `c9-cors-security` CORS (Security) — ◐ condensed notes · nested 0/5
+- [x] `c9-cors-security` CORS (Security) — ✅ lesson (3292 words) · nested 5/5
 
-#### C9.13 · Password Hashing — 0/1
+#### C9.13 · Password Hashing — 1/1
 
-- [ ] `c9-password-hashing` Password Hashing — ◐ condensed notes · nested 0/5
+- [x] `c9-password-hashing` Password Hashing — ✅ lesson (4687 words) · nested 5/5
 
-#### C9.14 · Secrets Management & Key Scanning — 0/1
+#### C9.14 · Secrets Management & Key Scanning — 1/1
 
-- [ ] `c9-secrets` Secrets Management — ◐ condensed notes · nested 0/5
+- [x] `c9-secrets` Secrets Management — ✅ lesson (4016 words) · nested 5/5
 
-#### C9.15 · OWASP Architecture & Cryptographic Failures — 0/1
+#### C9.15 · OWASP Architecture & Cryptographic Failures — 1/1
 
-- [ ] `c9-owasp` OWASP Basics — ◐ condensed notes · nested 0/5
+- [x] `c9-owasp` OWASP Basics — ✅ lesson (4216 words) · nested 5/5
 
-#### C10.1 · Redis Foundations & Why It Is Fast — 0/1
+#### C10.1 · Redis Foundations & Why It Is Fast — 1/1
 
-- [ ] `c10-redis-foundations` Redis Foundations — ○ template only · nested 0/6
+- [x] `c10-redis-foundations` Redis Foundations — ✅ lesson (5849 words) · nested 6/6
 
-#### C10.2 · Environment, Configuration & Clients — 0/1
+#### C10.2 · Environment, Configuration & Clients — 1/1
 
-- [ ] `c10-environment` Environment & Configuration — ○ template only · nested 0/6
+- [x] `c10-environment` Environment & Configuration — ✅ lesson (4070 words) · nested 6/6
 
-#### C10.3 · Keys, Commands & Core Operations — 0/1
+#### C10.3 · Keys, Commands & Core Operations — 1/1
 
-- [ ] `c10-keys-commands` Keys & Commands — ○ template only · nested 0/4
+- [x] `c10-keys-commands` Keys & Commands — ✅ lesson (3958 words) · nested 4/4
 
-#### C10.4 · Data Structures — 0/1
+#### C10.4 · Data Structures — 1/1
 
-- [ ] `c10-data-structures` Redis Data Structures — ◐ condensed notes · nested 0/8
+- [x] `c10-data-structures` Redis Data Structures — ✅ lesson (5925 words) · nested 8/8
 
-#### C10.5 · Caching Patterns & Cache-Aside — 0/1
+#### C10.5 · Caching Patterns & Cache-Aside — 1/1
 
-- [ ] `c10-cache-aside` Cache-Aside — ◐ condensed notes · nested 0/5
+- [x] `c10-cache-aside` Cache-Aside — ✅ lesson (5431 words) · nested 5/5
 
-#### C10.6 · TTL & Expiration — 0/1
+#### C10.6 · TTL & Expiration — 1/1
 
-- [ ] `c10-ttl` TTL — ◐ condensed notes · nested 0/4
+- [x] `c10-ttl` TTL — ✅ lesson (4202 words) · nested 4/4
 
-#### C10.7 · Cache Invalidation — 0/1
+#### C10.7 · Cache Invalidation — 1/1
 
-- [ ] `c10-invalidation` Cache Invalidation — ◐ condensed notes · nested 0/4
+- [x] `c10-invalidation` Cache Invalidation — ✅ lesson (4583 words) · nested 4/4
 
-#### C10.8 · Distributed Caching — 0/1
+#### C10.8 · Distributed Caching — 1/1
 
-- [ ] `c10-distributed-caching` Distributed Caching — ◐ condensed notes · nested 0/4
+- [x] `c10-distributed-caching` Distributed Caching — ✅ lesson (3676 words) · nested 4/4
 
-#### C10.9 · Sessions, Tokens & Feature State — 0/1
+#### C10.9 · Sessions, Tokens & Feature State — 1/1
 
-- [ ] `c10-sessions-tokens` Sessions & Token Storage — ○ template only · nested 0/4
+- [x] `c10-sessions-tokens` Sessions & Token Storage — ✅ lesson (3219 words) · nested 4/4
 
-#### C10.10 · Rate Limiting — 0/1
+#### C10.10 · Rate Limiting — 1/1
 
-- [ ] `c10-rate-limiting` Rate Limiting with Redis — ◐ condensed notes · nested 0/4
+- [x] `c10-rate-limiting` Rate Limiting with Redis — ✅ lesson (5052 words) · nested 4/4
 
-#### C10.11 · Distributed Locks & Inventory — 0/1
+#### C10.11 · Distributed Locks & Inventory — 1/1
 
-- [ ] `c10-distributed-locks` Distributed Locks — ◐ condensed notes · nested 0/4
+- [x] `c10-distributed-locks` Distributed Locks — ✅ lesson (3956 words) · nested 4/4
 
-#### C10.12 · Pub/Sub, Queues & Real-Time Messaging — 0/1
+#### C10.12 · Pub/Sub, Queues & Real-Time Messaging — 1/1
 
-- [ ] `c10-pubsub` Pub/Sub — ◐ condensed notes · nested 0/5
+- [x] `c10-pubsub` Pub/Sub — ✅ lesson (4116 words) · nested 5/5
 
-#### C10.13 · Transactions, Pipelining & Scripting — 0/1
+#### C10.13 · Transactions, Pipelining & Scripting — 1/1
 
-- [ ] `c10-transactions-scripting` Transactions, Pipelining & Scripting — ○ template only · nested 0/4
+- [x] `c10-transactions-scripting` Transactions, Pipelining & Scripting — ✅ lesson (3531 words) · nested 4/4
 
-#### C10.14 · Persistence & Backup — 0/1
+#### C10.14 · Persistence & Backup — 1/1
 
-- [ ] `c10-persistence` Redis Persistence — ◐ condensed notes · nested 0/4
+- [x] `c10-persistence` Redis Persistence — ✅ lesson (3172 words) · nested 4/4
 
-#### C10.15 · Replication, Partitioning & Clustering — 0/1
+#### C10.15 · Replication, Partitioning & Clustering — 1/1
 
-- [ ] `c10-replication` Redis Replication — ◐ condensed notes · nested 0/4
+- [x] `c10-replication` Redis Replication — ✅ lesson (3399 words) · nested 4/4
 
-#### C10.16 · Security, Memory & Operations — 0/1
+#### C10.16 · Security, Memory & Operations — 1/1
 
-- [ ] `c10-operations` Security, Memory & Operations — ○ template only · nested 0/5
+- [x] `c10-operations` Security, Memory & Operations — ✅ lesson (4287 words) · nested 5/5
 
-#### C11.1 · Kafka Foundations & Messaging Models — 0/1
+#### C11.1 · Kafka Foundations & Messaging Models — 1/1
 
-- [ ] `c11-kafka-foundations` Kafka Foundations — ○ template only · nested 0/6
+- [x] `c11-kafka-foundations` Kafka Foundations — ✅ lesson (3566 words) · nested 6/6
 
-#### C11.2 · Event-Driven Architecture — 0/1
+#### C11.2 · Event-Driven Architecture — 1/1
 
-- [ ] `c11-eda` Event-Driven Architecture — ◐ condensed notes · nested 0/5
+- [x] `c11-eda` Event-Driven Architecture — ✅ lesson (3396 words) · nested 5/5
 
-#### C11.3 · Cluster Architecture & Brokers — 0/1
+#### C11.3 · Cluster Architecture & Brokers — 1/1
 
-- [ ] `c11-cluster-architecture` Cluster Architecture — ○ template only · nested 0/5
+- [x] `c11-cluster-architecture` Cluster Architecture — ✅ lesson (4450 words) · nested 5/5
 
-#### C11.4 · Topics & Log Anatomy — 0/1
+#### C11.4 · Topics & Log Anatomy — 1/1
 
-- [ ] `c11-topics` Topics — ◐ condensed notes · nested 0/5
+- [x] `c11-topics` Topics — ✅ lesson (4094 words) · nested 5/5
 
-#### C11.5 · Partitions & Parallelism — 0/1
+#### C11.5 · Partitions & Parallelism — 1/1
 
-- [ ] `c11-partitions` Partitions — ◐ condensed notes · nested 0/4
+- [x] `c11-partitions` Partitions — ✅ lesson (3669 words) · nested 4/4
 
-#### C11.6 · Producers — 0/1
+#### C11.6 · Producers — 1/1
 
-- [ ] `c11-producers` Producers — ◐ condensed notes · nested 0/6
+- [x] `c11-producers` Producers — ✅ lesson (6697 words) · nested 6/6
 
-#### C11.7 · Consumers — 0/1
+#### C11.7 · Consumers — 1/1
 
-- [ ] `c11-consumers` Consumers — ◐ condensed notes · nested 0/5
+- [x] `c11-consumers` Consumers — ✅ lesson (5482 words) · nested 5/5
 
-#### C11.8 · Consumer Groups & Rebalancing — 0/2
+#### C11.8 · Consumer Groups & Rebalancing — 2/2
 
-- [ ] `c11-consumer-groups` Consumer Groups — ◐ condensed notes · nested 0/2
-- [ ] `c11-rebalancing` Consumer Rebalancing — ◐ condensed notes · nested 0/2
+- [x] `c11-consumer-groups` Consumer Groups — ✅ lesson (3996 words) · nested 2/2
+- [x] `c11-rebalancing` Consumer Rebalancing — ✅ lesson (3270 words) · nested 2/2
 
-#### C11.9 · Offsets & Retention Semantics — 0/1
+#### C11.9 · Offsets & Retention Semantics — 1/1
 
-- [ ] `c11-offsets` Offsets — ◐ condensed notes · nested 0/4
+- [x] `c11-offsets` Offsets — ✅ lesson (3419 words) · nested 4/4
 
-#### C11.10 · Ordering Guarantees — 0/1
+#### C11.10 · Ordering Guarantees — 1/1
 
-- [ ] `c11-ordering` Ordering Guarantees — ◐ condensed notes · nested 0/4
+- [x] `c11-ordering` Ordering Guarantees — ✅ lesson (3455 words) · nested 4/4
 
-#### C11.11 · Delivery Semantics — 0/1
+#### C11.11 · Delivery Semantics — 1/1
 
-- [ ] `c11-at-most-once` At-Most/At-Least/Exactly-Once Concepts — ◐ condensed notes · nested 0/4
+- [x] `c11-at-most-once` At-Most/At-Least/Exactly-Once Concepts — ✅ lesson (3783 words) · nested 4/4
 
-#### C11.12 · Idempotency, Retries & Dead-Letter Queues — 0/3
+#### C11.12 · Idempotency, Retries & Dead-Letter Queues — 3/3
 
-- [ ] `c11-idempotent-consumers` Idempotent Consumers — ◐ condensed notes · nested 0/1
-- [ ] `c11-retries` Retries — ◐ condensed notes · nested 0/1
-- [ ] `c11-dlq` Dead-Letter Queues — ◐ condensed notes · nested 0/1
+- [x] `c11-idempotent-consumers` Idempotent Consumers — ✅ lesson (2494 words) · nested 1/1
+- [x] `c11-retries` Retries — ✅ lesson (2364 words) · nested 1/1
+- [x] `c11-dlq` Dead-Letter Queues — ✅ lesson (2261 words) · nested 1/1
 
-#### C11.13 · Schemas, Serialization & Evolution — 0/1
+#### C11.13 · Schemas, Serialization & Evolution — 1/1
 
-- [ ] `c11-schema-evolution` Schema Evolution — ◐ condensed notes · nested 0/4
+- [x] `c11-schema-evolution` Schema Evolution — ✅ lesson (4785 words) · nested 4/4
 
-#### C11.14 · Kafka Internals & Storage — 0/1
+#### C11.14 · Kafka Internals & Storage — 1/1
 
-- [ ] `c11-internals` Kafka Internals — ◐ condensed notes · nested 0/4
+- [x] `c11-internals` Kafka Internals — ✅ lesson (4102 words) · nested 4/4
 
-#### C11.15 · Connect, Streams & Ecosystem — 0/1
+#### C11.15 · Connect, Streams & Ecosystem — 1/1
 
-- [ ] `c11-ecosystem` Connect, Streams & Ecosystem — ○ template only · nested 0/5
+- [x] `c11-ecosystem` Connect, Streams & Ecosystem — ✅ lesson (3832 words) · nested 5/5
 
 #### C11.16 · Outbox, Saga & Production Operations — 0/2
 

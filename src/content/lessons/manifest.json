@@ -7319,6 +7319,421 @@
    "c1-integer-cache"
   ]
  },
+ "c10-cache-aside": {
+  "summary": "Cache-aside is the pattern most services use with Redis - the application reads the cache first, loads from the database on a miss, and invalidates the cache on writes. You will learn its read and write paths, the races that make it serve stale data, how it compares with read-through, write-through and write-behind, when caching is the wrong answer, and how to stop a cache stampede.",
+  "difficulty": "intermediate",
+  "minutes": 65,
+  "words": 5431,
+  "concepts": [
+   "c10-cache-hit-miss",
+   "c10-read-through-write-through",
+   "c10-write-behind",
+   "c10-when-not-to-cache",
+   "c10-stampede"
+  ]
+ },
+ "c10-data-structures": {
+  "summary": "Redis is not a plain key-value store of strings; each key holds a typed data structure with its own atomic commands. You will learn the core types (strings, hashes, lists, sets, sorted sets, HyperLogLog, bitmaps and bitfields), how Redis stores them in memory, and how to pick the one whose commands match your access pattern.",
+  "difficulty": "intermediate",
+  "minutes": 70,
+  "words": 5925,
+  "concepts": [
+   "c10-strings",
+   "c10-hashes",
+   "c10-lists",
+   "c10-sets",
+   "c10-sorted-sets",
+   "c10-hyperloglog",
+   "c10-bitmaps-bitfields",
+   "c10-choosing-structure"
+  ]
+ },
+ "c10-distributed-caching": {
+  "summary": "Distributed caching puts a shared cache such as Redis between many application instances and the database. You will learn when a local in-process cache is enough, how to keep several instances coherent, why a single hot key can melt one node, and how Redis decides what to throw away when memory runs out.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3676,
+  "concepts": [
+   "c10-local-vs-remote-cache",
+   "c10-cache-coherence",
+   "c10-hot-keys",
+   "c10-memory-eviction"
+  ]
+ },
+ "c10-distributed-locks": {
+  "summary": "How to make several processes take turns on a shared resource using Redis — the SET NX EX lock and its token-checked release, what Redlock does and why it is debated, why every lease-based lock needs fencing tokens for correctness, and how to reserve inventory without overselling.",
+  "difficulty": "advanced",
+  "minutes": 60,
+  "words": 3956,
+  "concepts": [
+   "c10-setnx-lock",
+   "c10-redlock",
+   "c10-lock-safety",
+   "c10-inventory-reservation"
+  ]
+ },
+ "c10-environment": {
+  "summary": "Before you can use Redis from Java you need a running server, a sensible configuration and a client that manages connections well. You will install Redis locally, learn the redis.conf settings that matter in production, understand logical databases and how Redis handles client connections, and connect from Java with Lettuce or Jedis, including when and how to pool connections.",
+  "difficulty": "beginner",
+  "minutes": 45,
+  "words": 4070,
+  "concepts": [
+   "c10-install-setup",
+   "c10-configuration",
+   "c10-logical-databases",
+   "c10-client-connection",
+   "c10-java-client",
+   "c10-connection-pooling-redis"
+  ]
+ },
+ "c10-invalidation": {
+  "summary": "Cache invalidation is the work of making sure a cache stops serving data after the source of truth has changed. You will learn the main strategies (invalidate-on-write, TTL, event-driven purge, versioned keys, stale-while-revalidate), the races that make each one leak stale data, and how production systems combine them.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 4583,
+  "concepts": [
+   "c10-invalidate-on-write",
+   "c10-versioned-keys",
+   "c10-stale-while-revalidate",
+   "c10-invalidation-hardest"
+  ]
+ },
+ "c10-keys-commands": {
+  "summary": "Every piece of data in Redis lives under a key, so how you name keys and how you find, inspect and delete them shapes both your code and your production safety. You will learn naming conventions that scale, the core key commands (EXISTS, DEL, UNLINK, TYPE, RENAME), why KEYS is dangerous and how SCAN iterates safely, and how to inspect a live server with INFO, MONITOR and related commands.",
+  "difficulty": "beginner",
+  "minutes": 40,
+  "words": 3958,
+  "concepts": [
+   "c10-key-naming",
+   "c10-key-commands",
+   "c10-keyspace-scan",
+   "c10-server-commands"
+  ]
+ },
+ "c10-operations": {
+  "summary": "Running Redis in production is mostly about four things — keeping strangers out, knowing how much load and memory one instance can really take, understanding why memory use differs from data size, and finding the command that made everything slow. This lesson teaches each, then turns them into a checklist you can apply before go-live.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 4287,
+  "concepts": [
+   "c10-redis-security",
+   "c10-benchmarks",
+   "c10-memory-fragmentation",
+   "c10-slowlog",
+   "c10-production-checklist"
+  ]
+ },
+ "c10-persistence": {
+  "summary": "Redis keeps data in memory, so a restart loses everything unless persistence is on. You will learn how RDB snapshots and the AOF log work, what each one costs and how much data each can lose, how to combine them, and how to back up and restore Redis safely.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 3172,
+  "concepts": [
+   "c10-rdb",
+   "c10-aof",
+   "c10-rdb-vs-aof",
+   "c10-backup"
+  ]
+ },
+ "c10-pubsub": {
+  "summary": "How Redis moves messages between services — fire-and-forget Pub/Sub, job queues built on lists, durable Redis Streams with consumer groups — and how sorted sets power real-time leaderboards, with the delivery guarantees that decide which tool fits.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 4116,
+  "concepts": [
+   "c10-publish-subscribe",
+   "c10-pubsub-limits",
+   "c10-job-queues",
+   "c10-leaderboards",
+   "c10-streams"
+  ]
+ },
+ "c10-rate-limiting": {
+  "summary": "How to cap the number of requests a client can make using Redis as a shared counter — fixed windows, sliding windows, token and leaky buckets — and how to make each check atomic with INCR and Lua so it stays correct under concurrency.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 5052,
+  "concepts": [
+   "c10-fixed-window",
+   "c10-sliding-window-redis",
+   "c10-token-bucket-redis",
+   "c10-rate-limit-atomicity"
+  ]
+ },
+ "c10-redis-foundations": {
+  "summary": "Redis is an in-memory data structure server that answers most requests in well under a millisecond. You will learn what it is, why keeping data in RAM and running commands on a single thread makes it fast and predictable, how clients talk to it over the RESP protocol, and which production problems it is (and is not) the right tool for.",
+  "difficulty": "beginner",
+  "minutes": 50,
+  "words": 5849,
+  "concepts": [
+   "c10-what-is-redis",
+   "c10-in-memory-storage",
+   "c10-single-threaded-event-loop",
+   "c10-resp-protocol",
+   "c10-use-cases",
+   "c10-real-world-apps"
+  ]
+ },
+ "c10-replication": {
+  "summary": "One Redis server is a single point of failure and is limited by one machine's memory. You will learn how primary/replica replication works and why replicas lag, how data can be partitioned across servers, how Redis Cluster assigns keys to hash slots and redirects clients, and how Sentinel detects failures and promotes a replica.",
+  "difficulty": "advanced",
+  "minutes": 65,
+  "words": 3399,
+  "concepts": [
+   "c10-replica-lag",
+   "c10-partitioning",
+   "c10-cluster",
+   "c10-sentinel"
+  ]
+ },
+ "c10-sessions-tokens": {
+  "summary": "Beyond caching, Redis often holds small pieces of shared, short-lived state that every application instance must agree on - login sessions, token denylists and refresh tokens, feature flags, and keys that stop the same work being done twice. You will learn how to model each one in Redis, how expiry does most of the cleanup, and where each pattern stops being safe.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 3219,
+  "concepts": [
+   "c10-session-store",
+   "c10-auth-token-storage",
+   "c10-feature-flags",
+   "c10-deduplication"
+  ]
+ },
+ "c10-transactions-scripting": {
+  "summary": "Redis gives you three tools for running several commands as a unit - MULTI/EXEC transactions with WATCH, pipelining, and Lua scripts. You will learn exactly what each one guarantees (and what it does not), how they differ from database transactions, and how to update several keys atomically, including in Redis Cluster.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 3531,
+  "concepts": [
+   "c10-multi-exec",
+   "c10-pipelining",
+   "c10-lua-scripting",
+   "c10-atomic-multi-key"
+  ]
+ },
+ "c10-ttl": {
+  "summary": "A TTL (time to live) makes Redis delete a key automatically after a set time. You will learn the commands that set, read and remove expiry, which operations keep or silently clear a TTL, how Redis actually removes expired keys (lazily on access and in a background cycle), and why spreading expiry times with jitter prevents load spikes.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 4202,
+  "concepts": [
+   "c10-expire-commands",
+   "c10-volatile-vs-persistent-keys",
+   "c10-expiration-strategies",
+   "c10-ttl-jitter"
+  ]
+ },
+ "c11-at-most-once": {
+  "summary": "Delivery semantics describe what happens to a message when producers, brokers or consumers fail mid-flight — whether it can be lost, duplicated, or neither. This lesson explains at-most-once, at-least-once and exactly-once in Kafka, where each guarantee comes from, what Kafka transactions really cover, and why most production systems reach \"effectively once\" through idempotent consumers.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 3783,
+  "concepts": [
+   "c11-at-least-once",
+   "c11-exactly-once",
+   "c11-eos-transactions",
+   "c11-effectively-once"
+  ]
+ },
+ "c11-cluster-architecture": {
+  "summary": "A Kafka cluster is a group of brokers that store copies of every partition, elect one leader per partition, and keep the copies in step so that losing a machine loses no acknowledged data. You will learn how a record travels from producer to broker to consumer, how cluster metadata is managed with KRaft (and why ZooKeeper was removed), and how replication factor, leaders and the in-sync replica set decide durability and availability.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 4450,
+  "concepts": [
+   "c11-brokers",
+   "c11-workflow",
+   "c11-kraft-vs-zookeeper",
+   "c11-replication-factor",
+   "c11-isr"
+  ]
+ },
+ "c11-consumer-groups": {
+  "summary": "A consumer group is how Kafka spreads the work of reading a topic across many processes while keeping each partition's records in order. You will learn how partitions are shared out among group members, why one partition never has two readers in the same group, how separate groups each get every record, and how to size and run groups in production.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 3996,
+  "concepts": [
+   "c11-group-load-balancing",
+   "c11-one-partition-one-consumer"
+  ]
+ },
+ "c11-consumers": {
+  "summary": "A Kafka consumer pulls records from partitions in a poll loop, turns their bytes back into objects, processes them and records how far it has got. You will learn how poll() works, when to subscribe or assign, how to measure and read consumer lag, how to survive poison messages, and which timeouts decide whether a slow consumer is thrown out of its group.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 5482,
+  "concepts": [
+   "c11-consumer-api",
+   "c11-subscribe-assign",
+   "c11-deserialization",
+   "c11-max-poll",
+   "c11-consumer-lag"
+  ]
+ },
+ "c11-dlq": {
+  "summary": "A dead-letter queue is where messages go when they cannot be processed after retries, so one bad record does not stop a whole partition. This lesson explains how dead-letter topics work in Kafka, what to record with each failed message, how to commit safely, how to monitor the DLQ, and how to inspect and replay dead letters once the cause is fixed.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2261,
+  "concepts": [
+   "c11-dlq-replay"
+  ]
+ },
+ "c11-ecosystem": {
+  "summary": "Kafka is a log, but most real systems need more than producers and consumers. You will learn how Kafka Connect moves data between Kafka and other systems without custom code, how Kafka Streams processes and aggregates topics inside a Java application, where ksqlDB and Flink SQL fit, how Kafka compares with Flink and Pulsar, and which Java client library to choose.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 3832,
+  "concepts": [
+   "c11-kafka-connect",
+   "c11-kafka-streams",
+   "c11-ksql",
+   "c11-vs-flink-pulsar",
+   "c11-java-clients"
+  ]
+ },
+ "c11-eda": {
+  "summary": "Event-driven architecture connects services by having them publish facts about what happened and react to facts published by others, instead of calling each other directly. This lesson explains producers, consumers and brokers, how an event store enables replay, how CQRS builds read models from events, and how to design events that stay useful as systems grow.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 3396,
+  "concepts": [
+   "c11-events-producers-consumers",
+   "c11-event-brokers",
+   "c11-event-store",
+   "c11-cqrs",
+   "c11-event-granularity"
+  ]
+ },
+ "c11-idempotent-consumers": {
+  "summary": "An idempotent consumer produces the same result whether a message arrives once or five times. This lesson shows why Kafka consumers receive duplicates, the main techniques for neutralising them (natural idempotency, dedup tables, business keys, stored results), how to choose deduplication keys, and how outbox markers keep the producing side safe too.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2494,
+  "concepts": [
+   "c11-dedupe-keys"
+  ]
+ },
+ "c11-internals": {
+  "summary": "Kafka's speed and its failure behaviour both come from a few internal mechanisms. You will learn how a partition is stored as rolling segment files with sparse indexes, why Kafka leans on the operating system's page cache and zero-copy transfer, how the controller manages cluster metadata in ZooKeeper and KRaft modes, and how MirrorMaker 2 replicates data between clusters.",
+  "difficulty": "advanced",
+  "minutes": 55,
+  "words": 4102,
+  "concepts": [
+   "c11-segments-rolling",
+   "c11-pagecache",
+   "c11-controller",
+   "c11-mirrormaker"
+  ]
+ },
+ "c11-kafka-foundations": {
+  "summary": "Apache Kafka is a distributed, durable, append-only log that many applications write events to and read events from independently. This lesson builds the mental model everything else in Kafka depends on — the commit log, offsets, how Kafka differs from classic message queues, and what an event record actually contains.",
+  "difficulty": "beginner",
+  "minutes": 50,
+  "words": 3566,
+  "concepts": [
+   "c11-what-is-kafka",
+   "c11-distributed-commit-log",
+   "c11-vs-traditional-messaging",
+   "c11-point-to-point-vs-pubsub",
+   "c11-use-cases",
+   "c11-events-as-records"
+  ]
+ },
+ "c11-offsets": {
+  "summary": "An offset is a record's position in a Kafka partition, and a consumer group's committed offset is its bookmark in that partition. You will learn how positions and commits differ, how commit timing decides whether records are lost or duplicated, when to use automatic or manual and synchronous or asynchronous commits, where a new group starts reading, and how Kafka stores commits in `__consumer_offsets`.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3419,
+  "concepts": [
+   "c11-auto-vs-manual-commit",
+   "c11-commit-sync-async",
+   "c11-from-beginning",
+   "c11-offset-storage"
+  ]
+ },
+ "c11-ordering": {
+  "summary": "Kafka guarantees order only within a single partition. You will learn exactly what that guarantee covers, why a topic as a whole has no order, how message keys keep related events in one partition, and which producer settings — retries, `max.in.flight.requests.per.connection` and idempotence — protect or break order on the way in.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 3455,
+  "concepts": [
+   "c11-partition-order",
+   "c11-no-global-order",
+   "c11-key-affinity",
+   "c11-max-in-flight"
+  ]
+ },
+ "c11-partitions": {
+  "summary": "Partitions are the unit of parallelism, ordering and replication in Kafka. You will learn how records are assigned to partitions by key, how partition leaders fail over, how to choose a partition count from throughput and consumer needs, and how to detect and fix hot partitions caused by skewed keys.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3669,
+  "concepts": [
+   "c11-partition-keys",
+   "c11-partition-leaders",
+   "c11-partition-count",
+   "c11-hot-partitions"
+  ]
+ },
+ "c11-producers": {
+  "summary": "A Kafka producer turns your objects into bytes, groups them into batches per partition, sends them to partition leaders and decides when a write counts as successful. You will learn what each step does, how acks, batching, retries and idempotence interact, and which settings stop events from being lost or duplicated.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 6697,
+  "concepts": [
+   "c11-producer-api",
+   "c11-acks",
+   "c11-batching-linger",
+   "c11-idempotent-producer",
+   "c11-producer-retries",
+   "c11-serialization"
+  ]
+ },
+ "c11-rebalancing": {
+  "summary": "A rebalance is how a Kafka consumer group reassigns partitions when its membership changes. You will learn what triggers one, what happens step by step, how the eager and cooperative protocols differ, how to commit safely when partitions move, and how to stop rebalance storms with sticky assignment, static membership and correct timeouts.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 3270,
+  "concepts": [
+   "c11-cooperative-rebalance",
+   "c11-rebalance-storms"
+  ]
+ },
+ "c11-retries": {
+  "summary": "Retries let Kafka producers and consumers ride out brief failures — a broker leadership change, a database timeout — without losing data or paging anyone. This lesson explains producer retries and why idempotence makes them safe, blocking consumer retries with Spring's DefaultErrorHandler, how to classify errors, how backoff works, and non-blocking retry topics that keep a partition moving.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2364,
+  "concepts": [
+   "c11-retry-topics"
+  ]
+ },
+ "c11-schema-evolution": {
+  "summary": "Events in Kafka outlive the code that wrote them, so their structure has to change without breaking readers. You will learn how Avro, JSON Schema and Protobuf encode data, how a schema registry stores versions and stamps every record with a schema id, what backward, forward and full compatibility really guarantee, and how to ship changes that would otherwise break consumers.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 4785,
+  "concepts": [
+   "c11-avro-json-protobuf",
+   "c11-schema-registry",
+   "c11-compatibility-modes",
+   "c11-breaking-changes"
+  ]
+ },
+ "c11-topics": {
+  "summary": "A Kafka topic is a named, partitioned, replicated log with its own settings for how long data is kept and how it is cleaned up. You will learn how to name and organise topics, what a topic looks like on disk as segment files, how time/size retention and log compaction decide what survives, and how to create and inspect topics with the command-line tools.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 4094,
+  "concepts": [
+   "c11-topic-naming",
+   "c11-log-anatomy",
+   "c11-retention",
+   "c11-create-describe-topics",
+   "c11-compaction"
+  ]
+ },
  "c2-bytecode": {
   "summary": "Java source is compiled to bytecode, a portable instruction set for a stack-based virtual machine, stored in .class files. You will learn how a class file is laid out, how the constant pool and verifier work, how to read bytecode with javap, and why a class compiled for a newer Java fails on an older runtime.",
   "difficulty": "intermediate",
@@ -9489,6 +9904,206 @@
    "c8-stale-object-state-exception",
    "c8-connection-leak-symptoms",
    "c8-production-query-spike"
+  ]
+ },
+ "c9-authentication": {
+  "summary": "Authentication establishes who is making a request; authorization decides what that caller may do. You will learn to keep the two steps separate, return the right status code for each, default to denial when anything is uncertain, and choose between session and token models and when to demand a second factor.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 4138,
+  "concepts": [
+   "c9-identification-vs-authn",
+   "c9-authz-after-authn",
+   "c9-fail-closed",
+   "c9-session-vs-token-auth",
+   "c9-mfa-step-up"
+  ]
+ },
+ "c9-cors-security": {
+  "summary": "Cross-Origin Resource Sharing (CORS) lets a server relax the browser's same-origin policy so that chosen origins can read its responses. You will learn what CORS actually protects (and what it does not), how preflight requests work, and how the common misconfigurations, such as reflected origins, loose matching and credentials with wildcards, expose user data.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 3292,
+  "concepts": [
+   "c9-cors-not-firewall",
+   "c9-cors-preflight",
+   "c9-cors-dynamic-origin",
+   "c9-cors-credentials",
+   "c9-cors-wildcard-trap"
+  ]
+ },
+ "c9-csrf": {
+  "summary": "Cross-Site Request Forgery (CSRF) makes a logged-in user's browser send a request the user never intended, carrying their cookies along. You will learn exactly why cookie authentication enables it, why bearer-token APIs are not exposed to it, and how anti-CSRF tokens, SameSite cookies and Spring Security's defaults combine into a sound defence.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 4181,
+  "concepts": [
+   "c9-csrf-cookie-auth",
+   "c9-csrf-bearer-immune",
+   "c9-csrf-tokens",
+   "c9-csrf-samesite",
+   "c9-csrf-disable-stateless"
+  ]
+ },
+ "c9-jwt": {
+  "summary": "A JSON Web Token is a signed, readable bundle of claims that a server can verify without a database lookup. You will learn its three-part structure, what each standard claim means, how signatures and key rotation work, where JWTs are the wrong choice, and exactly what a resource server must check on every request.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 4681,
+  "concepts": [
+   "c9-jwt-structure",
+   "c9-jwt-claims",
+   "c9-jwt-signature-alg",
+   "c9-jwt-jwks",
+   "c9-jwt-vs-opaque",
+   "c9-jwt-every-request"
+  ]
+ },
+ "c9-oauth2": {
+  "summary": "OAuth 2.0 lets a user give an application limited, revocable access to their data on another service without handing over their password. You will learn the four roles, how scopes and access tokens express delegated permission, which grant type fits which kind of client, and why the implicit and password grants are no longer recommended.",
+  "difficulty": "intermediate",
+  "minutes": 75,
+  "words": 5293,
+  "concepts": [
+   "c9-oauth-roles",
+   "c9-oauth-scopes",
+   "c9-access-tokens",
+   "c9-auth-code-pkce",
+   "c9-implicit-deprecated",
+   "c9-ropg-deprecated",
+   "c9-client-credentials",
+   "c9-device-code"
+  ]
+ },
+ "c9-oidc": {
+  "summary": "OpenID Connect adds a standard identity layer on top of OAuth 2.0, so an application can learn who signed in, not only what it may access. You will learn how ID tokens differ from access tokens, how to validate every ID token claim that matters, how the nonce stops replay, and when to call the UserInfo endpoint.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 3647,
+  "concepts": [
+   "c9-oauth-vs-oidc",
+   "c9-id-token",
+   "c9-id-token-claims",
+   "c9-oidc-nonce",
+   "c9-userinfo"
+  ]
+ },
+ "c9-owasp": {
+  "summary": "The OWASP Top 10 is the industry's shared list of the most serious web application risks. You will learn what it is and how to use it, then go deep on the two risks that matter most to backend engineers, broken access control and cryptographic failures, and on the practices that tie security together: layered defences, security response headers and threat modeling an API.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 4216,
+  "concepts": [
+   "c9-owasp-broken-access-control",
+   "c9-owasp-crypto-failures",
+   "c9-defense-in-depth",
+   "c9-security-headers",
+   "c9-threat-model-apis"
+  ]
+ },
+ "c9-password-hashing": {
+  "summary": "Passwords must be stored so that a stolen database does not hand attackers usable credentials. You will learn why fast hashes fail, how salts, slow memory-hard functions such as Argon2id and bcrypt, and an optional pepper raise the cost of cracking, and how Spring Security's PasswordEncoder puts it all into practice.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 4687,
+  "concepts": [
+   "c9-unique-salts",
+   "c9-argon2id",
+   "c9-bcrypt-cost",
+   "c9-pepper",
+   "c9-password-encoder-spring"
+  ]
+ },
+ "c9-rbac": {
+  "summary": "Role-Based Access Control decides what an authenticated user may do by grouping permissions into roles. You will learn how Spring Security represents roles, authorities and scopes, how to enforce rules on methods with @PreAuthorize, when roles are not enough and attributes or ownership must decide, and how to prevent the broken-access-control bugs that top the OWASP list.",
+  "difficulty": "intermediate",
+  "minutes": 65,
+  "words": 4244,
+  "concepts": [
+   "c9-roles-authorities-scopes",
+   "c9-method-security-enable",
+   "c9-preauthorize-spel",
+   "c9-abac",
+   "c9-domain-ownership",
+   "c9-broken-access-control"
+  ]
+ },
+ "c9-secrets": {
+  "summary": "Database passwords, API keys and signing keys are the credentials your services use to prove who they are, and a leaked one is often a breach in itself. You will learn how to keep secrets out of code, images and logs, load them at runtime from a secrets manager or Vault, catch leaks with scanners in CI, rotate without downtime, and scope each credential to the least it needs.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4016,
+  "concepts": [
+   "c9-no-secrets-in-git",
+   "c9-runtime-secret-ingest",
+   "c9-ci-secret-scanning",
+   "c9-secret-rotation",
+   "c9-least-privilege-credentials"
+  ]
+ },
+ "c9-sessions": {
+  "summary": "A session lets a server remember an authenticated user across stateless HTTP requests by handing the browser a random id in a cookie. You will learn how that id is attacked — fixation, theft, cross-site use — and the controls that defend it, from cookie flags and SameSite to keeping tokens out of localStorage with a Backend-for-Frontend.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4471,
+  "concepts": [
+   "c9-session-fixation",
+   "c9-cookie-flags",
+   "c9-samesite-lax-strict",
+   "c9-localstorage-xss",
+   "c9-bff-cookie-session"
+  ]
+ },
+ "c9-spring-security": {
+  "summary": "Spring Security protects a Spring Boot 3 application with an ordered chain of servlet filters that run before any controller. You will learn how a request travels through that chain, where the current user is stored, how to write and place your own filters, how to keep the user visible on other threads, and how to validate JWT access tokens as an OAuth2 resource server.",
+  "difficulty": "intermediate",
+  "minutes": 70,
+  "words": 5644,
+  "concepts": [
+   "c9-security-filter-chain",
+   "c9-once-per-request-filter",
+   "c9-security-context-holder",
+   "c9-async-security-context",
+   "c9-multiple-filter-chains",
+   "c9-resource-server-jwt"
+  ]
+ },
+ "c9-sql-injection": {
+  "summary": "SQL injection happens when user input is spliced into the text of a SQL statement, so the database runs part of the input as code. You will learn why parameterized queries remove the problem at its root, how injection sneaks back in through stored data, native queries and ORM string building, and what to do about the parts of SQL that cannot be parameterized.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3488,
+  "concepts": [
+   "c9-parameterized-queries",
+   "c9-second-order-sqli",
+   "c9-jpa-native-query-binding",
+   "c9-orm-string-concat"
+  ]
+ },
+ "c9-token-management": {
+  "summary": "Issuing a token is the easy part; deciding how long it lives, how it is renewed, how it is cancelled, how it travels and who may use it is where token security is won or lost. You will learn why access tokens are short-lived, how refresh token rotation detects theft, how revocation really works for JWTs and opaque tokens, how to choose between bearer headers and cookies, and how audience restriction and sender-constrained tokens limit the damage a stolen token can do.",
+  "difficulty": "advanced",
+  "minutes": 65,
+  "words": 4098,
+  "concepts": [
+   "c9-short-lived-access-tokens",
+   "c9-refresh-token-rotation",
+   "c9-token-revocation",
+   "c9-bearer-vs-cookie-transport",
+   "c9-token-audience-binding"
+  ]
+ },
+ "c9-xss": {
+  "summary": "Cross-Site Scripting lets an attacker run their JavaScript inside your site, in your users' browsers, with your users' privileges. You will learn the three ways it happens, why output encoding must match the context where data lands, how frameworks and sanitizers help and where they stop, and how a Content-Security-Policy limits the damage when a bug slips through.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 4279,
+  "concepts": [
+   "c9-reflected-xss",
+   "c9-stored-xss",
+   "c9-context-escaping",
+   "c9-dom-xss",
+   "c9-csp"
   ]
  },
  "d1-abstraction": {
