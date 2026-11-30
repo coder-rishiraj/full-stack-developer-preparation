@@ -15524,6 +15524,11 @@
         "env": "node"
       },
       {
+        "hash": "a5e1f664",
+        "lang": "js",
+        "env": "node"
+      },
+      {
         "hash": "12341555",
         "lang": "js",
         "env": "page"
@@ -16307,11 +16312,6 @@
       }
     ],
     "b3-input-delay": [
-      {
-        "hash": "6daaa3be",
-        "lang": "js",
-        "env": "node"
-      },
       {
         "hash": "44593035",
         "lang": "js",
@@ -21296,14 +21296,14 @@
         "title": "debounce-basic.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"625 ms: search \\\"react\\\"\", runner \"640 ms: search \\\"react\\\"\")"
+        "reason": "prints different output (line 1: Node \"625 ms: search \\\"react\\\"\", runner \"624 ms: search \\\"react\\\"\")"
       },
       {
         "hash": "113f4c87",
         "title": "debounce.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"3 ms: leading  0\", runner \"6 ms: leading  0\")"
+        "reason": "prints different output (line 2: Node \"7 ms: both     0\", runner \"3 ms: both     0\")"
       },
       {
         "hash": "ade6ea8b",
@@ -21317,7 +21317,7 @@
         "title": "compare.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"  0 ms  throttle handled event @0\", runner \"  1 ms  throttle handled event @0\")"
+        "reason": "prints different output (line 1: Node \"  1 ms  throttle handled event @0\", runner \"  2 ms  throttle handled event @0\")"
       }
     ],
     "b1-devtools": [
@@ -21763,7 +21763,7 @@
         "title": "reuse.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"toLocaleDateString 3514 ms\", runner \"toLocaleDateString 3408 ms\")"
+        "reason": "prints different output (line 1: Node \"toLocaleDateString 3447 ms\", runner \"toLocaleDateString 3394 ms\")"
       }
     ],
     "b1-js-engine": [
@@ -21788,21 +21788,21 @@
         "title": "blocking.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 2: Node \"timer due at 10 ms ran at 203 ms\", runner \"timer due at 10 ms ran at 213 ms\")"
+        "reason": "prints different output (line 1: Node \"busy work finished at 200 ms\", runner \"busy work finished at 204 ms\")"
       },
       {
         "hash": "026ada25",
         "title": "chunked.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"timer due at 10 ms ran at 29 ms\", runner \"timer due at 10 ms ran at 296 ms\")"
+        "reason": "prints different output (line 1: Node \"timer due at 10 ms ran at 20 ms\", runner \"timer due at 10 ms ran at 291 ms\")"
       },
       {
         "hash": "086d41c1",
         "title": "await-does-not-yield.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"work finished at 206 ms\", runner \"work finished at 221 ms\")"
+        "reason": "prints different output (line 1: Node \"work finished at 217 ms\", runner \"work finished at 205 ms\")"
       },
       {
         "hash": "e09d2c0e",
@@ -21959,7 +21959,7 @@
         "title": "dashboard.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 2: Node \"  recommendations cancelled at 140 ms\", runner \"  recommendations cancelled at 130 ms\")"
+        "reason": "prints different output (line 2: Node \"  recommendations cancelled at 140 ms\", runner \"  recommendations cancelled at 150 ms\")"
       }
     ],
     "b1-prototype-pollution": [
@@ -21977,7 +21977,7 @@
         "title": "backtracking.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"20 97 ms\", runner \"20 90 ms\")"
+        "reason": "prints different output (line 1: Node \"20 62 ms\", runner \"20 63 ms\")"
       }
     ],
     "b1-requestanimationframe-js": [
@@ -22066,14 +22066,14 @@
         "title": "overrun.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"run 1 started at 52 ms\", runner \"run 1 started at 51 ms\")"
+        "reason": "prints different output (line 1: Node \"run 1 started at 52 ms\", runner \"run 1 started at 50 ms\")"
       },
       {
         "hash": "17aacffa",
         "title": "drift.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"tick 5: 9.2 ms behind schedule\", runner \"tick 5: 2.1 ms behind schedule\")"
+        "reason": "prints different output (line 1: Node \"tick 5: 9.3 ms behind schedule\", runner \"tick 5: 1.4 ms behind schedule\")"
       }
     ],
     "b1-settimeout": [
@@ -22089,7 +22089,7 @@
         "title": "nested-zero.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"1.3  1.3  1.3  1.3  1.3  1.3  1.3  1.4  1.5  1.5\", runner \"1.5  1.1  1.3  1.2  1.1  1.1  1.1  1.1  1.3  1.1\")"
+        "reason": "prints different output (line 1: Node \"1.4  1.3  1.3  1.3  1.3  1.3  1.3  1.5  1.4  0.2\", runner \"1.6  1.1  1.4  1.1  1.1  1.1  1.1  1.1  1.2  1.1\")"
       }
     ],
     "b1-source-maps": [
@@ -22192,7 +22192,7 @@
         "title": "detect.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"Temporal not available; falling back to Date 2026-11-30T03:36:18.650Z\", runner \"Temporal not available; falling back to Date 2026-11-30T03:36:18.679Z\")"
+        "reason": "prints different output (line 1: Node \"Temporal not available; falling back to Date 2026-11-30T08:02:15.377Z\", runner \"Temporal not available; falling back to Date 2026-11-30T08:02:15.404Z\")"
       }
     ],
     "b1-ternary": [
@@ -22210,14 +22210,14 @@
         "title": "throttle-timestamp.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"1 ms: scrollY = 0\", runner \"3 ms: scrollY = 0\")"
+        "reason": "prints different output (line 1: Node \"1 ms: scrollY = 0\", runner \"4 ms: scrollY = 0\")"
       },
       {
         "hash": "a1b1aa65",
         "title": "throttle.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"0 ms: scrollY = 0\", runner \"3 ms: scrollY = 0\")"
+        "reason": "prints different output (line 1: Node \"0 ms: scrollY = 0\", runner \"2 ms: scrollY = 0\")"
       }
     ],
     "b1-tostringtag": [
@@ -23067,7 +23067,7 @@
         "title": "timing.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"sort: 86.908ms\", runner \"sort: 100.825ms\")"
+        "reason": "prints different output (line 1: Node \"sort: 78.209ms\", runner \"sort: 92.278ms\")"
       }
     ],
     "b3-contenteditable": [
@@ -23219,13 +23219,6 @@
         "lang": "js",
         "env": "page",
         "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'textContent')"
-      },
-      {
-        "hash": "a5e1f664",
-        "title": "csp-hash.js",
-        "lang": "js",
-        "env": "node",
-        "reason": "prints different output (line 2: Node \"'sha256-6ezK3o1dDnHbyd9ZgBLo9XVYdu9J/kMTm1lpwAycDHo='\", runner \"\")"
       },
       {
         "hash": "f30a6b56",
@@ -24386,6 +24379,13 @@
     ],
     "b3-input-delay": [
       {
+        "hash": "6daaa3be",
+        "title": "input-delay-sim.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "prints different output (line 2: Node \"input delay ~130 ms\", runner \"input delay ~120 ms\")"
+      },
+      {
         "hash": "bff618df",
         "title": "observe-events.js (browser)",
         "lang": "js",
@@ -24673,7 +24673,7 @@
         "title": "yield-by-deadline.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 2: Node \"yields: 2 (depends on how fast this machine is)\", runner \"yields: 8 (depends on how fast this machine is)\")"
+        "reason": "prints different output (line 2: Node \"yields: 1 (depends on how fast this machine is)\", runner \"yields: 8 (depends on how fast this machine is)\")"
       }
     ],
     "b3-media-devices": [
@@ -26233,7 +26233,7 @@
         "title": "measureCalculation.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"sort: 34.257ms\", runner \"sort: 27.774ms\")"
+        "reason": "prints different output (line 1: Node \"sort: 29.129ms\", runner \"sort: 32.853ms\")"
       }
     ],
     "b4-modern-react-rules": [
@@ -28063,7 +28063,7 @@
         "title": "fnDecorators.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 2: Node \"getPrice(MUG) took 2ms\", runner \"getPrice(MUG) took 0ms\")"
+        "reason": "prints different output (line 2: Node \"getPrice(MUG) took 3ms\", runner \"getPrice(MUG) took 0ms\")"
       }
     ]
   }

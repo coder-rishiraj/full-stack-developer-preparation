@@ -11,10 +11,10 @@ them under an anchored heading.
 |---|---|---|---|
 | A | DSA & Problem Solving | 125 / 125 | 100% |
 | B | Frontend Engineering | 647 / 647 | 100% |
-| C | Java & Backend Engineering | 244 / 329 | 74% |
+| C | Java & Backend Engineering | 253 / 329 | 77% |
 | D | LLD, System Design & Distributed Systems | 25 / 111 | 23% |
 | E | Applied AI Engineering | 15 / 77 | 19% |
-| | **All tracks** | **1056 / 1289** | **82%** |
+| | **All tracks** | **1065 / 1289** | **83%** |
 
 Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template only · ✗ no content
 
@@ -2165,35 +2165,35 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 
 - [x] `c11-ecosystem` Connect, Streams & Ecosystem — ✅ lesson (3832 words) · nested 5/5
 
-#### C11.16 · Outbox, Saga & Production Operations — 0/2
+#### C11.16 · Outbox, Saga & Production Operations — 2/2
 
-- [ ] `c11-outbox` Outbox Pattern — ◐ condensed notes · nested 0/1
-- [ ] `c11-saga` Saga Pattern — ◐ condensed notes · nested 0/4
+- [x] `c11-outbox` Outbox Pattern — ✅ lesson (2654 words) · nested 1/1
+- [x] `c11-saga` Saga Pattern — ✅ lesson (3569 words) · nested 4/4
 
-#### C12.1 · Reliability Foundations & Failure Modes — 0/1
+#### C12.1 · Reliability Foundations & Failure Modes — 1/1
 
-- [ ] `c12-reliability-foundations` Reliability Foundations — ○ template only · nested 0/6
+- [x] `c12-reliability-foundations` Reliability Foundations — ✅ lesson (3919 words) · nested 6/6
 
-#### C12.2 · Timeouts & Deadlines — 0/1
+#### C12.2 · Timeouts & Deadlines — 1/1
 
-- [ ] `c12-timeouts` Timeouts — ◐ condensed notes · nested 0/5
+- [x] `c12-timeouts` Timeouts — ✅ lesson (4897 words) · nested 5/5
 
-#### C12.3 · Retries & Backoff — 0/2
+#### C12.3 · Retries & Backoff — 2/2
 
-- [ ] `c12-retries` Retries — ◐ condensed notes · nested 0/3
-- [ ] `c12-exponential-backoff` Exponential Backoff — ◐ condensed notes · nested 0/3
+- [x] `c12-retries` Retries — ✅ lesson (3693 words) · nested 3/3
+- [x] `c12-exponential-backoff` Exponential Backoff — ✅ lesson (3266 words) · nested 3/3
 
-#### C12.4 · Idempotency — 0/1
+#### C12.4 · Idempotency — 1/1
 
-- [ ] `c12-idempotency` Idempotency — ◐ condensed notes · nested 0/5
+- [x] `c12-idempotency` Idempotency — ✅ lesson (5262 words) · nested 5/5
 
-#### C12.5 · Rate Limiting & Throttling — 0/1
+#### C12.5 · Rate Limiting & Throttling — 1/1
 
-- [ ] `c12-rate-limiting` Rate Limiting — ◐ condensed notes · nested 0/5
+- [x] `c12-rate-limiting` Rate Limiting — ✅ lesson (4674 words) · nested 5/5
 
-#### C12.6 · Circuit Breakers — 0/1
+#### C12.6 · Circuit Breakers — 1/1
 
-- [ ] `c12-circuit-breakers` Circuit Breakers — ◐ condensed notes · nested 0/5
+- [x] `c12-circuit-breakers` Circuit Breakers — ✅ lesson (4566 words) · nested 5/5
 
 #### C12.7 · Bulkheads & Isolation — 0/1
 

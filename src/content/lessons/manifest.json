@@ -7664,6 +7664,15 @@
    "c11-max-in-flight"
   ]
  },
+ "c11-outbox": {
+  "summary": "The outbox pattern makes \"save this change and tell the world about it\" reliable by writing the event into the same database transaction as the business data and publishing it to Kafka afterwards. You will learn why the naive dual write loses or invents events, how a relay or CDC connector moves outbox rows to Kafka, and why consumers must still be idempotent.",
+  "difficulty": "intermediate",
+  "minutes": 40,
+  "words": 2654,
+  "concepts": [
+   "c11-transactional-outbox"
+  ]
+ },
  "c11-partitions": {
   "summary": "Partitions are the unit of parallelism, ordering and replication in Kafka. You will learn how records are assigned to partitions by key, how partition leaders fail over, how to choose a partition count from throughput and consumer needs, and how to detect and fix hot partitions caused by skewed keys.",
   "difficulty": "intermediate",
@@ -7709,6 +7718,18 @@
    "c11-retry-topics"
   ]
  },
+ "c11-saga": {
+  "summary": "A saga runs one business transaction across several services as a chain of local transactions, undoing completed steps with compensating actions when a later step fails. This lesson teaches sagas on Kafka, how to choose between orchestration and choreography, and the operational side of running Kafka in production — lag monitoring, security and a go-live checklist.",
+  "difficulty": "advanced",
+  "minutes": 60,
+  "words": 3569,
+  "concepts": [
+   "c11-choreography-orchestration",
+   "c11-consumer-lag-alerting",
+   "c11-kafka-security",
+   "c11-production-checklist"
+  ]
+ },
  "c11-schema-evolution": {
   "summary": "Events in Kafka outlive the code that wrote them, so their structure has to change without breaking readers. You will learn how Avro, JSON Schema and Protobuf encode data, how a schema registry stores versions and stamps every record with a schema id, what backward, forward and full compatibility really guarantee, and how to ship changes that would otherwise break consumers.",
   "difficulty": "intermediate",
@@ -7732,6 +7753,94 @@
    "c11-retention",
    "c11-create-describe-topics",
    "c11-compaction"
+  ]
+ },
+ "c12-circuit-breakers": {
+  "summary": "A circuit breaker stops calling a dependency that is failing, fails fast instead, and periodically checks whether the dependency has recovered. You will learn its three states, how failure-rate and slow-call thresholds decide when it trips, what to return while it is open, how it interacts with retries, and how to configure it with Resilience4j in Spring Boot.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4566,
+  "concepts": [
+   "c12-breaker-states",
+   "c12-failure-thresholds",
+   "c12-fallback-on-open",
+   "c12-breaker-vs-retry",
+   "c12-resilience4j"
+  ]
+ },
+ "c12-exponential-backoff": {
+  "summary": "Exponential backoff makes a client wait longer after each failed attempt, and jitter randomises those waits so that thousands of clients do not retry at the same instant. You will learn the formulas, the three common jitter strategies, how to cap delays and attempts, and how to follow a server's own Retry-After hint.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 3266,
+  "concepts": [
+   "c12-jitter",
+   "c12-max-attempts",
+   "c12-retry-after"
+  ]
+ },
+ "c12-idempotency": {
+  "summary": "An idempotent operation has the same effect whether it runs once or many times. You will learn why retries, double-clicks and message redelivery make idempotency mandatory for writes, and how idempotency keys, database uniqueness guards and replay windows turn an at-least-once world into side effects that happen effectively once.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 5262,
+  "concepts": [
+   "c12-natural-idempotency",
+   "c12-idempotency-keys",
+   "c12-db-unique-guards",
+   "c12-exactly-once-effect",
+   "c12-idempotency-ttl"
+  ]
+ },
+ "c12-rate-limiting": {
+  "summary": "Rate limiting caps how much work a caller may send so that one client, one bug or one traffic spike cannot take a service down for everyone. You will learn the token and leaky bucket algorithms, the difference between limiting rate and limiting concurrency, how servers shed load when they are already overloaded, and how to keep a multi-tenant service fair.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4674,
+  "concepts": [
+   "c12-client-vs-server-limits",
+   "c12-token-bucket-leaky",
+   "c12-concurrency-limits",
+   "c12-load-shedding",
+   "c12-fairness-tenancy"
+  ]
+ },
+ "c12-reliability-foundations": {
+  "summary": "Reliability is a system's ability to keep giving correct, timely answers while parts of it fail. This lesson builds the vocabulary and mental models the rest of the reliability track uses — availability, latency and correctness, partial failure, blast radius, fail-fast versus fail-safe, layered defences, and classifying dependencies by how critical they are.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 3919,
+  "concepts": [
+   "c12-what-is-reliability",
+   "c12-partial-failure",
+   "c12-blast-radius",
+   "c12-fail-fast-vs-fail-safe",
+   "c12-defense-in-depth-reliability",
+   "c12-dependency-criticality"
+  ]
+ },
+ "c12-retries": {
+  "summary": "A retry sends a failed request again in the hope that the failure was temporary. You will learn which failures are worth retrying, why retries are only safe for idempotent operations, how retries at several layers multiply into retry storms, and how retry budgets keep a helpful mechanism from turning a small outage into a large one.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3693,
+  "concepts": [
+   "c12-retryable-errors",
+   "c12-retry-amplification",
+   "c12-retry-budgets"
+  ]
+ },
+ "c12-timeouts": {
+  "summary": "A timeout puts an upper bound on how long your code waits for another system. You will learn the different kinds of timeout (connect, read, request, deadline), how a single missing timeout can take down a whole service, how to split one user-facing deadline across a chain of calls, and how to pick sensible starting values.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4897,
+  "concepts": [
+   "c12-connect-vs-read-timeout",
+   "c12-hanging-calls",
+   "c12-deadline-propagation",
+   "c12-timeout-budget",
+   "c12-timeout-defaults"
   ]
  },
  "c2-bytecode": {
