@@ -8592,6 +8592,18 @@
    "c16-pager-hygiene"
   ]
  },
+ "c16-cardinality-cost": {
+  "summary": "Telemetry is not free, and its cost grows in ways that surprise teams, from one label that multiplies a metric into millions of series to debug logs that cost more than the service they describe. You will learn where the cost comes from, how to estimate it, which labels are dangerous, how head, tail and adaptive sampling keep the useful traces, and how per-service budgets keep spending under control.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3608,
+  "concepts": [
+   "c16-high-cardinality-labels",
+   "c16-log-volume-cost",
+   "c16-adaptive-sampling",
+   "c16-telemetry-budgets"
+  ]
+ },
  "c16-correlation-ids": {
   "summary": "A correlation ID is one identifier that follows a request through every service, log line, message and thread it touches. You will learn how to create and forward it, how the W3C traceparent and baggage headers standardise it, how to carry it over HTTP and message brokers, how it joins logs, metrics and traces, and why it disappears on thread pools.",
   "difficulty": "intermediate",
@@ -8611,6 +8623,19 @@
   "words": 2864,
   "concepts": [
    "c16-availability-sli"
+  ]
+ },
+ "c16-frontend-observability": {
+  "summary": "Backend dashboards can be green while users stare at a frozen page. You will learn how Real User Monitoring measures what people actually experience, what the Core Web Vitals mean and how to read them, how to capture and group browser errors, how to join a browser span to the backend trace it caused, and how to measure API latency from the client's side.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 4937,
+  "concepts": [
+   "c16-web-vitals",
+   "c16-rum",
+   "c16-fe-error-tracking",
+   "c16-fe-be-trace-link",
+   "c16-client-metrics"
   ]
  },
  "c16-grafana": {
@@ -8681,6 +8706,18 @@
    "c16-otel-collector",
    "c16-otel-exporters",
    "c16-otel-semantic-conventions"
+  ]
+ },
+ "c16-profiling": {
+  "summary": "Metrics say a service got slower and traces say which request, but neither says which line of code is burning the CPU or allocating the garbage. You will learn how CPU and heap profiles answer that, why profiling continuously in production beats profiling on demand, which JVM runtime signals (GC, memory, threads) to watch, and how to catch performance regressions before they finish rolling out.",
+  "difficulty": "advanced",
+  "minutes": 55,
+  "words": 4007,
+  "concepts": [
+   "c16-cpu-heap-profiles",
+   "c16-continuous-profiling",
+   "c16-jvm-runtime-signals",
+   "c16-perf-regression-signals"
   ]
  },
  "c16-prometheus": {

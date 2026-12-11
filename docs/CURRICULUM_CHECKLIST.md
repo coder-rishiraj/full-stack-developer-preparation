@@ -11,10 +11,10 @@ them under an anchored heading.
 |---|---|---|---|
 | A | DSA & Problem Solving | 125 / 125 | 100% |
 | B | Frontend Engineering | 647 / 647 | 100% |
-| C | Java & Backend Engineering | 325 / 329 | 99% |
+| C | Java & Backend Engineering | 328 / 329 | 100% |
 | D | LLD, System Design & Distributed Systems | 25 / 111 | 23% |
 | E | Applied AI Engineering | 15 / 77 | 19% |
-| | **All tracks** | **1137 / 1289** | **88%** |
+| | **All tracks** | **1140 / 1289** | **88%** |
 
 Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template only · ✗ no content
 
@@ -2459,17 +2459,17 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 
 - [x] `c16-alerting` Alerting & On-Call — ✅ lesson (4417 words) · nested 5/5
 
-#### C16.11 · Frontend, RUM & Full-Stack Telemetry — 0/1
+#### C16.11 · Frontend, RUM & Full-Stack Telemetry — 1/1
 
-- [ ] `c16-frontend-observability` Frontend & RUM Observability — ○ template only · nested 0/5
+- [x] `c16-frontend-observability` Frontend & RUM Observability — ✅ lesson (4937 words) · nested 5/5
 
-#### C16.12 · Cardinality, Cost & Sampling — 0/1
+#### C16.12 · Cardinality, Cost & Sampling — 1/1
 
-- [ ] `c16-cardinality-cost` Cardinality, Cost & Sampling — ○ template only · nested 0/4
+- [x] `c16-cardinality-cost` Cardinality, Cost & Sampling — ✅ lesson (3608 words) · nested 4/4
 
-#### C16.13 · Profiling & Continuous Diagnostics — 0/1
+#### C16.13 · Profiling & Continuous Diagnostics — 1/1
 
-- [ ] `c16-profiling` Profiling & Continuous Diagnostics — ○ template only · nested 0/4
+- [x] `c16-profiling` Profiling & Continuous Diagnostics — ✅ lesson (4007 words) · nested 4/4
 
 #### C16.14 · Incident Debugging Playbooks — 0/1
 
