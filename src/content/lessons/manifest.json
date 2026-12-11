@@ -7755,6 +7755,44 @@
    "c11-compaction"
   ]
  },
+ "c12-backpressure": {
+  "summary": "Backpressure is how a slow part of a system tells faster parts to slow down, instead of silently buffering work until memory or latency runs out. You will learn bounded queues and rejection policies, how slowness propagates through a pipeline, the demand-signalling protocols of Reactive Streams and Kafka, and why unbounded buffers make overload worse rather than better.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4281,
+  "concepts": [
+   "c12-bounded-queues",
+   "c12-slow-consumers",
+   "c12-reactive-signals",
+   "c12-buffer-bloat"
+  ]
+ },
+ "c12-bulkheads": {
+  "summary": "A bulkhead divides a service's limited resources — threads, connections, queue capacity, whole deployments — into separate compartments so that one slow dependency or one greedy workload can exhaust only its own share. You will learn the forms bulkheads take, from a semaphore around one client call up to cell-based architectures, and how to size, combine and monitor them.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 5130,
+  "concepts": [
+   "c12-thread-pool-isolation",
+   "c12-connection-pool-isolation",
+   "c12-queue-isolation",
+   "c12-noisy-neighbor",
+   "c12-cell-architecture"
+  ]
+ },
+ "c12-chaos-ops": {
+  "summary": "Resilience patterns only help if they work when something really breaks. This lesson shows how to prove that on purpose — with chaos experiments and game days — and gives you tested playbooks for the two incidents every backend meets, overload and a failing dependency, plus a checklist for taking a service to production.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3429,
+  "concepts": [
+   "c12-chaos-testing",
+   "c12-game-days",
+   "c12-overload-control",
+   "c12-dependency-outage-playbook",
+   "c12-reliability-checklist"
+  ]
+ },
  "c12-circuit-breakers": {
   "summary": "A circuit breaker stops calling a dependency that is failing, fails fast instead, and periodically checks whether the dependency has recovered. You will learn its three states, how failure-rate and slow-call thresholds decide when it trips, what to return while it is open, how it interacts with retries, and how to configure it with Resilience4j in Spring Boot.",
   "difficulty": "intermediate",
@@ -7768,6 +7806,19 @@
    "c12-resilience4j"
   ]
  },
+ "c12-eventual-consistency": {
+  "summary": "In a backend made of caches, replicas, message consumers and separate services, a write does not appear everywhere at once. You will learn what eventual consistency guarantees and what it does not, how to give users read-your-writes behaviour, how to undo multi-step work with compensations, how reconciliation catches drift, and how inbox and outbox tables make side effects reliable.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 4686,
+  "concepts": [
+   "c12-read-your-writes",
+   "c12-compensation",
+   "c12-reconciliation",
+   "c12-user-visible-consistency",
+   "c12-inbox-outbox-reliability"
+  ]
+ },
  "c12-exponential-backoff": {
   "summary": "Exponential backoff makes a client wait longer after each failed attempt, and jitter randomises those waits so that thousands of clients do not retry at the same instant. You will learn the formulas, the three common jitter strategies, how to cap delays and attempts, and how to follow a server's own Retry-After hint.",
   "difficulty": "intermediate",
@@ -7777,6 +7828,45 @@
    "c12-jitter",
    "c12-max-attempts",
    "c12-retry-after"
+  ]
+ },
+ "c12-failure-recovery": {
+  "summary": "Failure recovery is everything that brings a service back to correct operation after something breaks, from automatic restarts to repairing corrupted data. You will learn when a restart helps and when a service should heal itself, how to quarantine poison messages, how runbooks support humans in an incident, how to repair data safely with backfills, and how postmortems turn incidents into lasting fixes.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 4766,
+  "concepts": [
+   "c12-restart-vs-heal",
+   "c12-poison-messages",
+   "c12-manual-intervention",
+   "c12-data-repair",
+   "c12-postmortem-loop"
+  ]
+ },
+ "c12-graceful-degradation": {
+  "summary": "Graceful degradation means a service keeps its most important functions working, in a reduced form, when dependencies fail or load is too high — instead of failing completely. You will learn how to rank features, switch non-critical ones off, serve last-known-good data, choose safe defaults, protect critical traffic under stress, and tell users honestly what is limited.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 4429,
+  "concepts": [
+   "c12-feature-degradation",
+   "c12-stale-cache-fallback",
+   "c12-default-responses",
+   "c12-priority-lanes",
+   "c12-ux-degradation"
+  ]
+ },
+ "c12-health-checks": {
+  "summary": "A health check is how a running service tells its orchestrator and load balancer whether to restart it, whether to send it traffic, and when it is safe to stop. You will learn the difference between liveness, readiness and startup probes, what each should and should not check, how to shut down without dropping requests, and how probes make rolling deploys safe.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 5375,
+  "concepts": [
+   "c12-liveness-vs-readiness",
+   "c12-dependency-probes",
+   "c12-health-check-anti-patterns",
+   "c12-graceful-shutdown",
+   "c12-rolling-deploy-safety"
   ]
  },
  "c12-idempotency": {
@@ -7830,6 +7920,19 @@
    "c12-retry-budgets"
   ]
  },
+ "c12-slos": {
+  "summary": "A Service Level Objective (SLO) turns \"the service should be reliable\" into a number you can measure, spend and alert on. You will learn how indicators, objectives and agreements differ, how an error budget decides when to ship and when to slow down, why percentiles beat averages, and how to alert on what users feel instead of on every CPU spike.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3920,
+  "concepts": [
+   "c12-sli-slo-sla",
+   "c12-error-budgets",
+   "c12-latency-percentiles",
+   "c12-saturation-signals",
+   "c12-alert-on-symptoms"
+  ]
+ },
  "c12-timeouts": {
   "summary": "A timeout puts an upper bound on how long your code waits for another system. You will learn the different kinds of timeout (connect, read, request, deadline), how a single missing timeout can take down a whole service, how to split one user-facing deadline across a chain of calls, and how to pick sensible starting values.",
   "difficulty": "intermediate",
@@ -7841,6 +7944,791 @@
    "c12-deadline-propagation",
    "c12-timeout-budget",
    "c12-timeout-defaults"
+  ]
+ },
+ "c13-api-testing": {
+  "summary": "API tests check an HTTP endpoint the way a client sees it — status code, headers, body and error format — including who is allowed to call it. You will learn what an API test should assert, how to write them with MockMvc, WebTestClient and REST Assured in Spring Boot 3, and how to test authentication and authorization without switching security off.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4284,
+  "concepts": [
+   "c13-mockmvc",
+   "c13-webtestclient",
+   "c13-rest-assured",
+   "c13-status-payload-headers",
+   "c13-auth-in-api-tests"
+  ]
+ },
+ "c13-async-messaging-testing": {
+  "summary": "Code that runs on other threads, reacts to messages or depends on the current time cannot be tested with the usual \"call, then assert\" shape. You will learn to wait for asynchronous outcomes with Awaitility, test Kafka producers and listeners, control time through a Clock, force race conditions deterministically, and diagnose and quarantine flaky tests.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 5486,
+  "concepts": [
+   "c13-awaitility",
+   "c13-kafka-test",
+   "c13-clock-time",
+   "c13-concurrency-tests",
+   "c13-flaky-tests"
+  ]
+ },
+ "c13-ci-testing-strategy": {
+  "summary": "A CI testing strategy decides which tests run where, when and for whom, so that every change gets fast, trustworthy feedback and the team can ship with confidence. You will learn how to split and parallelise suites, what belongs in pull-request checks versus nightly runs, who owns a failing test, how testing extends into production, and how to judge whether a service is ready to ship.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 6319,
+  "concepts": [
+   "c13-test-sharding",
+   "c13-pr-vs-nightly",
+   "c13-test-ownership",
+   "c13-shift-left-right",
+   "c13-testing-checklist"
+  ]
+ },
+ "c13-contract-testing": {
+  "summary": "Contract testing checks that two services still agree on the messages they exchange, without starting both of them together. You will learn consumer-driven contracts, how Pact and Spring Cloud Contract implement them, how OpenAPI and AsyncAPI schemas act as contracts, and how teams detect breaking changes before they deploy.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3433,
+  "concepts": [
+   "c13-consumer-driven-contracts",
+   "c13-pact-spring-cloud",
+   "c13-schema-contracts",
+   "c13-breaking-contract-detection"
+  ]
+ },
+ "c13-coverage-quality": {
+  "summary": "Code coverage tells you which code your tests executed, not whether they would notice it being wrong. You will learn what line and branch coverage really measure, how mutation testing with PIT measures test strength, how static analysis catches bugs tests miss, and how to build quality gates that reward meaningful assertions instead of coverage chasing.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3305,
+  "concepts": [
+   "c13-line-branch-coverage",
+   "c13-mutation-testing",
+   "c13-static-analysis-tests",
+   "c13-meaningful-assertions"
+  ]
+ },
+ "c13-database-testing": {
+  "summary": "Database tests check the persistence layer against a real database — queries, constraints, mappings, transactions and migrations. You will learn how `@DataJpaTest` works, what test-managed rollback hides, how to verify Flyway migrations and SQL side effects, and why an in-memory H2 database is not a stand-in for PostgreSQL.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4138,
+  "concepts": [
+   "c13-datajpatest",
+   "c13-transactional-rollback",
+   "c13-schema-migration-tests",
+   "c13-sql-assertion",
+   "c13-h2-vs-postgres"
+  ]
+ },
+ "c13-integration-testing": {
+  "summary": "An integration test checks that several real parts of a system work together — Spring wiring, SQL against a real database, HTTP serialization, security filters, message brokers. You will learn how to choose the scope of each test, which collaborators to keep real, and how to keep integration suites deterministic, isolated and fast enough to run on every merge.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 5350,
+  "concepts": [
+   "c13-narrow-vs-broad",
+   "c13-real-collaborators",
+   "c13-test-data-management",
+   "c13-hermetic-tests",
+   "c13-shared-fixtures"
+  ]
+ },
+ "c13-junit": {
+  "summary": "JUnit is the framework that discovers, runs and reports Java tests. You will learn how JUnit 5 (Jupiter) runs a test class, how its lifecycle, assertions, assumptions, nested classes and extension model work, and how to migrate a JUnit 4 suite.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3952,
+  "concepts": [
+   "c13-junit5-lifecycle",
+   "c13-assertions-assumptions",
+   "c13-nested-display-name",
+   "c13-junit-extensions",
+   "c13-junit4-migration"
+  ]
+ },
+ "c13-load-testing": {
+  "summary": "Load testing measures how a system behaves under realistic and extreme traffic — its throughput, latency percentiles, error rate and resource use — before real users find the limits. You will learn to design load, stress, spike and soak tests, turn SLOs into pass/fail thresholds, avoid the measurement traps that make results lie, gate releases on performance, and inject faults to test resilience.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 4868,
+  "concepts": [
+   "c13-k6-jmeter-gatling",
+   "c13-soak-spike",
+   "c13-latency-slos-in-tests",
+   "c13-perf-regressions",
+   "c13-chaos-in-test"
+  ]
+ },
+ "c13-mockito": {
+  "summary": "Mockito creates stand-in objects for a class's collaborators so you can unit test it in isolation. You will learn the kinds of test double, how to stub and verify with Mockito, how strict stubbing catches dead setup, how BDDMockito reads, and — just as important — when not to mock at all.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 3986,
+  "concepts": [
+   "c13-stubs-mocks-fakes",
+   "c13-verify-interactions",
+   "c13-when-not-to-mock",
+   "c13-lenient-strictness",
+   "c13-bddmockito"
+  ]
+ },
+ "c13-spring-boot-testing": {
+  "summary": "Spring Boot's test support lets you start the whole application or only the slice you are testing — the web layer, the JSON mapping — inside a JUnit test. You will learn what @SpringBootTest, @WebMvcTest and @JsonTest each load, how to replace beans with Mockito mocks safely, and how the test ApplicationContext cache decides whether your suite takes seconds or minutes.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 3549,
+  "concepts": [
+   "c13-springboottest",
+   "c13-webmvc-test",
+   "c13-json-test",
+   "c13-mockbean-spybean",
+   "c13-context-caching"
+  ]
+ },
+ "c13-testcontainers": {
+  "summary": "Testcontainers starts real, throwaway Docker containers — PostgreSQL, Kafka, Redis or any image — from inside your JUnit tests. You will learn how it manages container lifecycles, wires them into Spring Boot, keeps suites fast in CI, and which habits make container-based tests slow or flaky.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4128,
+  "concepts": [
+   "c13-generic-container",
+   "c13-postgres-container",
+   "c13-reuse-ryuk",
+   "c13-kafka-redis-containers",
+   "c13-testcontainers-anti-patterns"
+  ]
+ },
+ "c13-testing-strategy": {
+  "summary": "A testing strategy decides which tests to write, at which level, and when they run, so that a team gets the most confidence for the least time and maintenance. You will learn the test pyramid and the shapes that challenge it, how to choose what is worth testing, how to spend testing effort by risk, and how to keep feedback fast enough that tests actually change how you work.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 3373,
+  "concepts": [
+   "c13-test-pyramid",
+   "c13-what-to-test",
+   "c13-risk-based-testing",
+   "c13-fast-feedback",
+   "c13-testing-trophy"
+  ]
+ },
+ "c13-unit-testing": {
+  "summary": "A unit test checks one small piece of behaviour quickly, in isolation and with the same result every run. You will learn how to structure tests with Arrange–Act–Assert, how to test behaviour instead of implementation, how to cover many inputs with parameterized and property-style tests, and how to recognise the anti-patterns that make a suite slow, flaky or brittle.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 5306,
+  "concepts": [
+   "c13-aaa-pattern",
+   "c13-behavior-vs-implementation",
+   "c13-pure-logic-tests",
+   "c13-parameterized-tests",
+   "c13-unit-anti-patterns"
+  ]
+ },
+ "c14-cicd": {
+  "summary": "CI/CD is the practice of turning every code change into a tested, packaged, deployable artifact automatically, and moving that same artifact through environments to production with as little manual work as possible. You will learn the difference between continuous integration, delivery and deployment, how a pipeline is structured from build to deploy, why artifacts must be immutable and referenced by digest, and how Docker makes the pipeline reproducible.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4068,
+  "concepts": [
+   "c14-ci-vs-cd",
+   "c14-pipeline-stages",
+   "c14-immutable-artifacts",
+   "c14-deployment-automation",
+   "c14-docker-in-pipeline"
+  ]
+ },
+ "c14-compose": {
+  "summary": "Docker Compose describes a multi-container application — your API, its database, its cache — in one YAML file and starts the whole stack with a single command. You will learn how services, networks and volumes are declared, how to make startup order reliable with health checks, how to run several replicas locally, and why Compose belongs in development and CI rather than production.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3122,
+  "concepts": [
+   "c14-compose-services",
+   "c14-compose-depends-health",
+   "c14-compose-scaling",
+   "c14-compose-vs-prod"
+  ]
+ },
+ "c14-containers": {
+  "summary": "A container packages an application with everything it needs and runs it as an isolated Linux process. This lesson explains what Docker is, how containers differ from virtual machines, how the Docker client, daemon, images and registries fit together, the commands you use every day, and how containers became the unit of delivery in CI/CD — including the problems teams hit along the way.",
+  "difficulty": "intermediate",
+  "minutes": 65,
+  "words": 4073,
+  "concepts": [
+   "c14-what-is-docker",
+   "c14-containers-vs-vms",
+   "c14-docker-architecture",
+   "c14-docker-commands",
+   "c14-docker-for-devops",
+   "c14-docker-challenges"
+  ]
+ },
+ "c14-devops-foundations": {
+  "summary": "DevOps is a way of building and running software in which the people who write code and the people who operate it share one goal, one workflow and fast feedback, supported by heavy automation. You will learn what DevOps is and is not, the stages of its lifecycle, how it differs from a traditional phase-by-phase process, the culture it depends on, how pipelines automate the path to production, and where the practice is heading.",
+  "difficulty": "beginner",
+  "minutes": 45,
+  "words": 5897,
+  "concepts": [
+   "c14-what-is-devops",
+   "c14-devops-lifecycle",
+   "c14-devops-vs-traditional-sdlc",
+   "c14-devops-culture-collaboration",
+   "c14-devops-automation-workflow",
+   "c14-devops-evolution-trends"
+  ]
+ },
+ "c14-devsecops": {
+  "summary": "DevSecOps moves security checks into the same pipeline that builds and ships your code, so vulnerabilities and leaked secrets are caught in minutes rather than after release. You will learn how image scanning and SBOMs work, how to harden Docker images and Kubernetes workloads, and how to handle secrets in Dockerfiles, Compose files and CI pipelines without leaking them.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 3054,
+  "concepts": [
+   "c14-what-is-devsecops",
+   "c14-image-scanning",
+   "c14-docker-security-practices",
+   "c14-k8s-security-basics",
+   "c14-secrets-in-pipelines"
+  ]
+ },
+ "c14-docker-images": {
+  "summary": "A Docker image is the immutable, layered artifact you build once and run everywhere. This lesson explains what an image is made of, how layers and the build cache make builds fast or slow, how registries such as Docker Hub, ECR and Harbor store and share images, how names, tags and pushes work, and why production should deploy by digest instead of :latest.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 4187,
+  "concepts": [
+   "c14-image-layers-cache",
+   "c14-docker-hub",
+   "c14-private-registries",
+   "c14-push-pull-tagging",
+   "c14-image-digests"
+  ]
+ },
+ "c14-dockerfile": {
+  "summary": "A Dockerfile is the version-controlled recipe Docker follows to build a container image, one instruction at a time. You will learn what every common instruction does, how the build context and layer cache decide what gets rebuilt, how to keep images small, and how to ship a Java service that runs as a non-root user and shuts down cleanly.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4231,
+  "concepts": [
+   "c14-dockerfile-syntax",
+   "c14-dockerignore",
+   "c14-image-best-practices",
+   "c14-non-root-user"
+  ]
+ },
+ "c14-ecs": {
+  "summary": "Amazon ECS is AWS's own container orchestrator — it runs and replaces copies of your image for you, on servers you manage or on serverless Fargate capacity. You will learn its building blocks (task definitions, tasks, services, clusters), how a pipeline takes code to a running ECS service through ECR, and how to choose between ECS/Fargate and EKS.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2601,
+  "concepts": [
+   "c14-ecs-tasks-services",
+   "c14-ecs-deploy-flow",
+   "c14-ecs-vs-eks"
+  ]
+ },
+ "c14-github-actions": {
+  "summary": "GitHub Actions and Jenkins are two widely used tools for running CI/CD pipelines. You will learn how a GitHub Actions workflow is structured into triggers, jobs and steps, how the same pipeline looks as a Jenkinsfile, how to give pipelines cloud access without storing long-lived secrets, and how caching keeps builds fast.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3577,
+  "concepts": [
+   "c14-actions-workflow",
+   "c14-jenkins-pipelines",
+   "c14-pipeline-secrets",
+   "c14-pipeline-caching"
+  ]
+ },
+ "c14-iac": {
+  "summary": "Infrastructure as Code means describing servers, networks, databases and permissions in version-controlled files that a tool turns into real cloud resources. You will learn why this beats clicking in a console, how Terraform and AWS CloudFormation work, and how state, drift detection and plan review make infrastructure changes as safe and reviewable as code changes.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3418,
+  "concepts": [
+   "c14-why-iac",
+   "c14-terraform",
+   "c14-cloudformation",
+   "c14-iac-state-drift"
+  ]
+ },
+ "c14-kubernetes": {
+  "summary": "Kubernetes runs many copies of your container images across a cluster of machines and keeps them in the state you declared, restarting, rescheduling and rolling them out for you. You will learn why orchestration exists, the core objects (Pods, Deployments, Services, Ingress), how Kubernetes divides work with Docker, how rolling updates and probes keep a service available, and the practices that make a cluster safe to run in production.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 5119,
+  "concepts": [
+   "c14-k8s-why-orchestration",
+   "c14-k8s-components",
+   "c14-docker-vs-kubernetes",
+   "c14-k8s-rolling-updates",
+   "c14-k8s-devops-practices",
+   "c14-docker-swarm"
+  ]
+ },
+ "c14-linux": {
+  "summary": "Every container and almost every server your Java service runs on is Linux. This lesson teaches the Linux model a backend engineer needs — processes, files and permissions, environment variables, signals and graceful shutdown, and a practical debugging toolkit — so you can explain and fix what happens when a deploy hangs, a volume says \"Permission denied\" or a pod is killed.",
+  "difficulty": "intermediate",
+  "minutes": 70,
+  "words": 6358,
+  "concepts": [
+   "c14-processes",
+   "c14-permissions",
+   "c14-env-vars",
+   "c14-signals-graceful-stop",
+   "c14-shell-debugging"
+  ]
+ },
+ "c14-monitoring-logging": {
+  "summary": "A delivery pipeline is only finished when you can see what the release is doing in production. You will learn how teams install Prometheus and Grafana on Kubernetes with Helm, how to choose between monitoring and logging services, how the four golden signals decide whether a deploy continues or rolls back, and how incident communication works in chat.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3214,
+  "concepts": [
+   "c14-prometheus-grafana-helm",
+   "c14-monitoring-services",
+   "c14-golden-signals-devops",
+   "c14-incident-comms"
+  ]
+ },
+ "c14-multi-stage": {
+  "summary": "A multi-stage build uses several FROM stages in one Dockerfile so that heavy build tools compile your code in one stage while only the finished artifact is copied into a small runtime stage. You will learn how stages, COPY --from and --target work, how to structure a fast and secure Java build, and when Jib or Cloud Native Buildpacks are a better choice than writing a Dockerfile at all.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2661,
+  "concepts": [
+   "c14-builder-vs-runtime",
+   "c14-jib-buildpacks"
+  ]
+ },
+ "c14-networking": {
+  "summary": "Docker networking decides which containers can talk to each other, how they find each other by name, and how traffic from outside reaches them. You will learn how bridge networks are built from Linux primitives, why user-defined bridges beat the default one, when host, overlay or macvlan networking fits, how port publishing really works, and how Docker's embedded DNS resolves service names.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3431,
+  "concepts": [
+   "c14-bridge-network",
+   "c14-host-overlay-macvlan",
+   "c14-port-publishing",
+   "c14-container-dns"
+  ]
+ },
+ "c14-version-control": {
+  "summary": "Version control is the foundation every delivery pipeline stands on — it records every change, lets many people work in parallel, and decides what CI builds and what gets deployed. You will learn how centralised and distributed version control systems work, how Git combines branches with merge commits, fast-forwards, squashes and rebases, why trunk-based development suits continuous integration better than GitFlow, and how to choose a system and workflow for a team.",
+  "difficulty": "beginner",
+  "minutes": 45,
+  "words": 4599,
+  "concepts": [
+   "c14-vcs-systems",
+   "c14-git-merge-strategies",
+   "c14-trunk-vs-gitflow",
+   "c14-choosing-vcs"
+  ]
+ },
+ "c14-volumes": {
+  "summary": "A container's own filesystem disappears when the container is removed, so anything worth keeping — database files, uploads, caches — has to live in storage that outlives it. You will learn how Docker volumes, bind mounts and tmpfs mounts work, how the storage driver layers a container's filesystem, how to share data between containers, and how to back up, restore and clean up volumes safely.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4684,
+  "concepts": [
+   "c14-named-vs-bind",
+   "c14-sharing-volume-data",
+   "c14-docker-storage-driver",
+   "c14-volume-backup"
+  ]
+ },
+ "c15-auto-scaling": {
+  "summary": "An EC2 Auto Scaling group keeps the right number of healthy instances running, adding them when demand rises, removing them when it falls, and replacing any that fail. You will learn how capacity limits, launch templates, scaling policies and health checks work together, and how to tune them so a Java service scales smoothly instead of lagging or flapping.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4161,
+  "concepts": [
+   "c15-asg-policies",
+   "c15-asg-health-replacement"
+  ]
+ },
+ "c15-cloud-foundations": {
+  "summary": "Cloud computing lets you rent servers, storage and managed services on demand instead of buying hardware. You will learn what makes something \"cloud\", what AWS is and how its global infrastructure of Regions, Availability Zones and edge locations is organised, who is responsible for which part of security, and how to set up an account and reach it safely through the console and the CLI.",
+  "difficulty": "beginner",
+  "minutes": 50,
+  "words": 3508,
+  "concepts": [
+   "c15-what-is-cloud",
+   "c15-what-is-aws",
+   "c15-regions-azs-edge",
+   "c15-shared-responsibility",
+   "c15-console-cli-access",
+   "c15-free-tier-basics"
+  ]
+ },
+ "c15-cloudfront": {
+  "summary": "Amazon CloudFront is AWS's content delivery network, which caches responses at edge locations near users so pages load faster and your origin does less work. You will learn distributions, origins, cache behaviors and cache keys, how TTLs and invalidation keep content fresh, and how to serve a private S3 bucket over HTTPS with Origin Access Control.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4149,
+  "concepts": [
+   "c15-cloudfront-cdn-basics",
+   "c15-cloudfront-https-oai"
+  ]
+ },
+ "c15-cloudwatch": {
+  "summary": "CloudWatch is where AWS workloads report numbers, write logs and raise alarms, and CloudTrail is where AWS records who did what to your account. You will learn how metrics, statistics and alarms really evaluate, how to run CloudWatch Logs and Logs Insights, how CloudTrail differs from CloudWatch, and how Synthetics, Trusted Advisor and AWS Health complete the operations picture.",
+  "difficulty": "intermediate",
+  "minutes": 75,
+  "words": 5101,
+  "concepts": [
+   "c15-cloudwatch-metrics-alarms",
+   "c15-cloudwatch-logs",
+   "c15-cloudtrail",
+   "c15-cloudwatch-synthetics",
+   "c15-trusted-advisor-health"
+  ]
+ },
+ "c15-cost-governance": {
+  "summary": "Running on AWS well means more than launching services. You will learn how to see and cap what you spend, describe infrastructure as reviewable CloudFormation templates, judge a design against the Well-Architected pillars, organise many accounts under guardrails, and choose a strategy for moving existing systems to the cloud.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4472,
+  "concepts": [
+   "c15-cost-explorer-budgets",
+   "c15-cloudformation",
+   "c15-well-architected",
+   "c15-organizations-governance",
+   "c15-migration-overview"
+  ]
+ },
+ "c15-dynamodb": {
+  "summary": "DynamoDB is AWS's serverless key-value and document database that keeps single-digit-millisecond latency at any scale, as long as you design keys around your access patterns. You will learn how partition and sort keys work, how capacity is billed, how Streams feed Lambda, and when to reach instead for ElastiCache or Redshift.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 5117,
+  "concepts": [
+   "c15-dynamodb-tables-keys",
+   "c15-dynamodb-capacity",
+   "c15-dynamodb-streams-lambda",
+   "c15-elasticache-overview",
+   "c15-redshift-overview"
+  ]
+ },
+ "c15-ebs-efs": {
+  "summary": "AWS offers three main kinds of storage for applications - block volumes (EBS), shared file systems (EFS) and object storage (S3) - plus archive, backup and data-transfer services around them. You will learn how each works, how snapshots and backups protect data, and how to choose the right storage for a workload.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 5007,
+  "concepts": [
+   "c15-ebs-volumes",
+   "c15-efs-shared",
+   "c15-ebs-vs-efs-vs-s3",
+   "c15-glacier-backup",
+   "c15-storage-gateway-snow"
+  ]
+ },
+ "c15-ec2": {
+  "summary": "Amazon EC2 rents you virtual machines in AWS's data centres by the second. You will learn how to launch and manage instances, read instance type names, choose a pricing model, build golden AMIs, connect safely, bootstrap with user data and IMDSv2, and when Elastic Beanstalk can manage all of it for you.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 4214,
+  "concepts": [
+   "c15-ec2-launch-manage",
+   "c15-ec2-instance-types",
+   "c15-ec2-pricing-models",
+   "c15-ec2-ami",
+   "c15-ec2-connect-ssh",
+   "c15-ec2-user-data-imds",
+   "c15-elastic-beanstalk"
+  ]
+ },
+ "c15-ecs": {
+  "summary": "Amazon Elastic Container Service (ECS) runs and keeps alive your Docker containers on AWS. You will learn how task definitions, tasks and services fit together, how images get from your build into Amazon ECR, how rolling deployments replace containers safely, and how to choose between Fargate and the EC2 launch type.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 3872,
+  "concepts": [
+   "c15-ecs-tasks-services",
+   "c15-ecr-registry",
+   "c15-fargate-vs-ec2-launch"
+  ]
+ },
+ "c15-eks": {
+  "summary": "Amazon Elastic Kubernetes Service (EKS) runs a Kubernetes control plane for you on AWS while your workloads run on nodes in your own VPC. You will learn what AWS manages and what you still own, how nodes, networking and IAM fit together, and how to decide between EKS and ECS.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3135,
+  "concepts": [
+   "c15-eks-control-plane",
+   "c15-eks-vs-ecs"
+  ]
+ },
+ "c15-iam": {
+  "summary": "AWS Identity and Access Management (IAM) decides who may call which AWS API on which resource. You will learn its identities (users, groups, roles), how JSON policies are evaluated, how applications on EC2 get credentials without keys, and how MFA, federation and deny guardrails keep an account safe.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 5297,
+  "concepts": [
+   "c15-iam-users-groups-roles",
+   "c15-iam-policies-least-privilege",
+   "c15-iam-instance-profiles",
+   "c15-iam-mfa",
+   "c15-iam-federation-saml",
+   "c15-iam-deny-patterns"
+  ]
+ },
+ "c15-lambda": {
+  "summary": "AWS Lambda runs your code in response to events without you managing any servers. You will learn how events reach a function, how to build and deploy a Java handler, what timeouts, memory and cold starts mean for your design, how execution roles grant permissions, and how API Gateway turns a function into an HTTP API.",
+  "difficulty": "intermediate",
+  "minutes": 65,
+  "words": 5964,
+  "concepts": [
+   "c15-lambda-event-sources",
+   "c15-lambda-create-deploy",
+   "c15-lambda-limits-cold-start",
+   "c15-lambda-iam-permissions",
+   "c15-api-gateway-basics"
+  ]
+ },
+ "c15-load-balancers": {
+  "summary": "An AWS Elastic Load Balancer is the managed front door that spreads requests across many servers and stops sending traffic to the broken ones. You will learn how ALB, NLB and the legacy Classic Load Balancer differ, how listeners, rules, target groups and health checks fit together, and how to run zero-downtime deployments behind them.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 5634,
+  "concepts": [
+   "c15-alb-nlb-clb",
+   "c15-lb-health-checks",
+   "c15-lb-tls-listeners"
+  ]
+ },
+ "c15-rds": {
+  "summary": "Amazon RDS runs PostgreSQL, MySQL and other relational engines for you, handling backups, patching, failover and replication. You will learn how to create and connect to an instance safely, how Multi-AZ differs from read replicas, how backups and point-in-time recovery work, and when Aurora's different storage design is worth it.",
+  "difficulty": "intermediate",
+  "minutes": 65,
+  "words": 5774,
+  "concepts": [
+   "c15-rds-engines-create",
+   "c15-rds-multi-az-read-replicas",
+   "c15-rds-backups",
+   "c15-aurora-overview",
+   "c15-rds-vs-aurora"
+  ]
+ },
+ "c15-route53": {
+  "summary": "Amazon Route 53 is AWS's DNS service: it hosts the records that turn your domain names into addresses, and it can answer differently depending on weights, latency, location and health. You will learn hosted zones, record types and alias records, every routing policy, and how health-checked DNS failover works, including why it is never instant.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3962,
+  "concepts": [
+   "c15-route53-records-routing",
+   "c15-route53-health-failover"
+  ]
+ },
+ "c15-s3": {
+  "summary": "Amazon S3 stores files as objects in buckets and serves them over an HTTP API with very high durability. You will learn how buckets, keys and objects really work, how to pick a storage class, automate retention with lifecycle rules, lock a bucket down, and serve a website or assets from it.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 5465,
+  "concepts": [
+   "c15-s3-buckets-objects",
+   "c15-s3-storage-classes",
+   "c15-s3-lifecycle",
+   "c15-s3-security",
+   "c15-s3-static-hosting"
+  ]
+ },
+ "c15-secrets-manager": {
+  "summary": "AWS Secrets Manager stores credentials such as database passwords and API keys encrypted with KMS, controls access with IAM, logs every read, and can rotate them automatically. You will learn how applications fetch secrets at runtime, how rotation works without downtime, when Parameter Store is the better choice, and why secrets must never be baked into images or user data.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 3232,
+  "concepts": [
+   "c15-secrets-runtime-inject",
+   "c15-secrets-rotation",
+   "c15-secrets-vs-param-store",
+   "c15-no-secrets-in-ami"
+  ]
+ },
+ "c15-sns": {
+  "summary": "Amazon SNS delivers one published message to many subscribers at once, which lets a service announce an event without knowing who listens. You will learn how topics, subscriptions and filter policies work, why SNS is almost always paired with SQS for reliable processing, and when EventBridge or Kinesis is the better tool.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 3808,
+  "concepts": [
+   "c15-sns-topics-subscriptions",
+   "c15-sns-sqs-fanout",
+   "c15-eventbridge-kinesis"
+  ]
+ },
+ "c15-sqs": {
+  "summary": "Amazon SQS is a fully managed message queue that lets one part of a system hand work to another without both being up at the same moment. You will learn how messages are sent, received and deleted, how the visibility timeout and dead-letter queues make failures safe, and when to choose a standard or a FIFO queue.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4345,
+  "concepts": [
+   "c15-sqs-standard-vs-fifo",
+   "c15-sqs-visibility-dlq"
+  ]
+ },
+ "c15-vpc": {
+  "summary": "A Virtual Private Cloud (VPC) is your own isolated network inside AWS. You will learn how to plan its address space, split it into public and private subnets, route traffic through internet and NAT gateways, filter it with security groups and network ACLs, connect to other networks and AWS services privately, and reach private servers safely.",
+  "difficulty": "intermediate",
+  "minutes": 65,
+  "words": 5078,
+  "concepts": [
+   "c15-vpc-subnets-routing",
+   "c15-security-groups",
+   "c15-nacls",
+   "c15-vpc-peering-endpoints",
+   "c15-bastion-host"
+  ]
+ },
+ "c16-alerting": {
+  "summary": "An alert wakes a person up, so every alert has to be worth it. You will learn how alerts flow from Prometheus rules through Alertmanager to a phone, why good alerts fire on user-visible symptoms, how to cut noise with grouping, inhibition and routing, how multi-window burn-rate alerts turn an SLO into pages, and how runbooks and escalation keep on-call sustainable.",
+  "difficulty": "intermediate",
+  "minutes": 65,
+  "words": 4417,
+  "concepts": [
+   "c16-symptom-vs-cause",
+   "c16-alert-noise",
+   "c16-burn-rate-alerts",
+   "c16-runbook-links",
+   "c16-pager-hygiene"
+  ]
+ },
+ "c16-correlation-ids": {
+  "summary": "A correlation ID is one identifier that follows a request through every service, log line, message and thread it touches. You will learn how to create and forward it, how the W3C traceparent and baggage headers standardise it, how to carry it over HTTP and message brokers, how it joins logs, metrics and traces, and why it disappears on thread pools.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 4270,
+  "concepts": [
+   "c16-traceparent-baggage",
+   "c16-header-propagation",
+   "c16-log-metric-trace-join",
+   "c16-async-context"
+  ]
+ },
+ "c16-error-rates": {
+  "summary": "Error rate is the fraction of requests that fail, and it is the most direct measure of whether a service is doing its job. You will learn how to define which responses count as errors, how to turn error rate into an availability SLI and error budget, and how to alert on it without paging people for noise.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2864,
+  "concepts": [
+   "c16-availability-sli"
+  ]
+ },
+ "c16-grafana": {
+  "summary": "Grafana turns the queries you write against Prometheus, Loki, Tempo or CloudWatch into dashboards that people can read under pressure. You will learn how Grafana is put together, how to design boards that answer incident questions fast, the RED and USE layouts, variables that make one board serve every service, and how to keep dashboards in Git as code.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 3549,
+  "concepts": [
+   "c16-dashboard-design",
+   "c16-red-use-boards",
+   "c16-variables-templating",
+   "c16-dashboard-as-code"
+  ]
+ },
+ "c16-health-metrics": {
+  "summary": "Health metrics tell you whether a service instance can do its job right now, and saturation metrics warn you before it stops being able to. You will learn liveness, readiness and startup probes, Spring Boot Actuator health groups, and how to read CPU, memory, queue and pool saturation.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2537,
+  "concepts": [
+   "c16-saturation-signals"
+  ]
+ },
+ "c16-latency-percentiles": {
+  "summary": "Latency percentiles describe how long requests take across the whole distribution, not just the middle. You will learn what p50, p95 and p99 mean, why averages hide the slow requests users actually notice, and how to measure and aggregate percentiles correctly in production.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 3093,
+  "concepts": [
+   "c16-p50-p95-p99",
+   "c16-avg-lies"
+  ]
+ },
+ "c16-metrics": {
+  "summary": "Metrics turn millions of individual events into a few cheap numbers over time, so you can draw dashboards, fire alerts and set SLOs. You will learn the four metric types, how labels multiply cost, how metrics travel from your process to a database, and how Spring Boot publishes them through Micrometer.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 4930,
+  "concepts": [
+   "c16-counters-gauges",
+   "c16-histograms-summaries",
+   "c16-metric-labels",
+   "c16-pull-vs-push",
+   "c16-micrometer"
+  ]
+ },
+ "c16-observability-foundations": {
+  "summary": "Observability is the ability to explain what a running system is doing from the data it emits. You will learn the three signal types, how observability differs from classic monitoring, the USE, RED and golden-signal checklists, the pipeline telemetry travels through, and why rich, high-cardinality context is what lets you debug problems nobody predicted.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 3812,
+  "concepts": [
+   "c16-three-pillars",
+   "c16-monitoring-vs-observability",
+   "c16-use-red-golden",
+   "c16-telemetry-pipeline",
+   "c16-unknown-unknowns"
+  ]
+ },
+ "c16-otel": {
+  "summary": "OpenTelemetry is the vendor-neutral standard for producing traces, metrics and logs — an API, SDKs, auto-instrumentation, a wire protocol and a Collector. You will learn how its pieces fit together, when to use the Java agent versus the SDK, how to run a Collector pipeline, how exporters keep you independent of any vendor, and why semantic conventions matter.",
+  "difficulty": "intermediate",
+  "minutes": 50,
+  "words": 4104,
+  "concepts": [
+   "c16-otel-signals",
+   "c16-otel-sdk-auto",
+   "c16-otel-collector",
+   "c16-otel-exporters",
+   "c16-otel-semantic-conventions"
+  ]
+ },
+ "c16-prometheus": {
+  "summary": "Prometheus is the open-source metrics system most backend teams run. It scrapes numbers from your services, stores them as time series and answers questions in PromQL. You will learn how scraping and discovery work, how to write and precompute queries, why label cardinality can take the server down, and how to make it highly available and keep data for a long time.",
+  "difficulty": "intermediate",
+  "minutes": 75,
+  "words": 5291,
+  "concepts": [
+   "c16-promql-basics",
+   "c16-scrape-service-discovery",
+   "c16-recording-rules",
+   "c16-prom-cardinality",
+   "c16-prom-ha"
+  ]
+ },
+ "c16-structured-logging": {
+  "summary": "Structured logging writes each log event as a machine-readable record with named fields instead of a free-text sentence. You will learn how to design a stable JSON schema, carry request context with MDC, control volume with levels and sampling, keep secrets and personal data out of logs, and ship everything to Loki, ELK or CloudWatch Logs for querying.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 4099,
+  "concepts": [
+   "c16-json-log-schema",
+   "c16-mdc-context",
+   "c16-log-levels-sampling",
+   "c16-pii-redaction",
+   "c16-log-aggregation"
+  ]
+ },
+ "c16-throughput": {
+  "summary": "Throughput is how much work a system completes per unit of time. You will learn how to measure it, how it relates to latency and concurrency through Little's Law, why latency explodes as a system approaches its capacity, and how to use throughput for load testing and autoscaling.",
+  "difficulty": "intermediate",
+  "minutes": 45,
+  "words": 2219,
+  "concepts": [
+   "c16-rps-concurrency"
+  ]
+ },
+ "c16-tracing": {
+  "summary": "Distributed tracing records the path and timing of one request as it crosses services, as a tree of timed spans. You will learn how traces and spans are structured, what to record on a span, how sampling keeps the cost under control, which backends store traces, and how to use a trace to find the slow or failing service.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 6510,
+  "concepts": [
+   "c16-spans-traces",
+   "c16-span-attributes",
+   "c16-trace-sampling",
+   "c16-trace-backends",
+   "c16-trace-driven-debug"
   ]
  },
  "c2-bytecode": {

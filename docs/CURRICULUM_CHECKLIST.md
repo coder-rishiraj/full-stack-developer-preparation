@@ -11,10 +11,10 @@ them under an anchored heading.
 |---|---|---|---|
 | A | DSA & Problem Solving | 125 / 125 | 100% |
 | B | Frontend Engineering | 647 / 647 | 100% |
-| C | Java & Backend Engineering | 253 / 329 | 77% |
+| C | Java & Backend Engineering | 325 / 329 | 99% |
 | D | LLD, System Design & Distributed Systems | 25 / 111 | 23% |
 | E | Applied AI Engineering | 15 / 77 | 19% |
-| | **All tracks** | **1065 / 1289** | **83%** |
+| | **All tracks** | **1137 / 1289** | **88%** |
 
 Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template only · ✗ no content
 
@@ -2195,269 +2195,269 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 
 - [x] `c12-circuit-breakers` Circuit Breakers — ✅ lesson (4566 words) · nested 5/5
 
-#### C12.7 · Bulkheads & Isolation — 0/1
+#### C12.7 · Bulkheads & Isolation — 1/1
 
-- [ ] `c12-bulkheads` Bulkheads — ◐ condensed notes · nested 0/5
+- [x] `c12-bulkheads` Bulkheads — ✅ lesson (5130 words) · nested 5/5
 
-#### C12.8 · Backpressure — 0/1
+#### C12.8 · Backpressure — 1/1
 
-- [ ] `c12-backpressure` Backpressure — ◐ condensed notes · nested 0/4
+- [x] `c12-backpressure` Backpressure — ✅ lesson (4281 words) · nested 4/4
 
-#### C12.9 · Graceful Degradation & Fallbacks — 0/1
+#### C12.9 · Graceful Degradation & Fallbacks — 1/1
 
-- [ ] `c12-graceful-degradation` Graceful Degradation — ◐ condensed notes · nested 0/5
+- [x] `c12-graceful-degradation` Graceful Degradation — ✅ lesson (4429 words) · nested 5/5
 
-#### C12.10 · Health Checks & Safe Rollouts — 0/1
+#### C12.10 · Health Checks & Safe Rollouts — 1/1
 
-- [ ] `c12-health-checks` Health Checks — ◐ condensed notes · nested 0/5
+- [x] `c12-health-checks` Health Checks — ✅ lesson (5375 words) · nested 5/5
 
-#### C12.11 · Eventual Consistency & Compensation — 0/1
+#### C12.11 · Eventual Consistency & Compensation — 1/1
 
-- [ ] `c12-eventual-consistency` Eventual Consistency — ◐ condensed notes · nested 0/5
+- [x] `c12-eventual-consistency` Eventual Consistency — ✅ lesson (4686 words) · nested 5/5
 
-#### C12.12 · Failure Recovery — 0/1
+#### C12.12 · Failure Recovery — 1/1
 
-- [ ] `c12-failure-recovery` Failure Recovery — ◐ condensed notes · nested 0/5
+- [x] `c12-failure-recovery` Failure Recovery — ✅ lesson (4766 words) · nested 5/5
 
-#### C12.13 · SLOs, Error Budgets & Reliability Signals — 0/1
+#### C12.13 · SLOs, Error Budgets & Reliability Signals — 1/1
 
-- [ ] `c12-slos` SLOs & Error Budgets — ○ template only · nested 0/5
+- [x] `c12-slos` SLOs & Error Budgets — ✅ lesson (3920 words) · nested 5/5
 
-#### C12.14 · Chaos, Overload & Production Playbooks — 0/1
+#### C12.14 · Chaos, Overload & Production Playbooks — 1/1
 
-- [ ] `c12-chaos-ops` Chaos, Overload & Playbooks — ○ template only · nested 0/5
+- [x] `c12-chaos-ops` Chaos, Overload & Playbooks — ✅ lesson (3429 words) · nested 5/5
 
-#### C13.1 · Testing Strategy & the Pyramid — 0/1
+#### C13.1 · Testing Strategy & the Pyramid — 1/1
 
-- [ ] `c13-testing-strategy` Testing Strategy — ○ template only · nested 0/5
+- [x] `c13-testing-strategy` Testing Strategy — ✅ lesson (3373 words) · nested 5/5
 
-#### C13.2 · Unit Testing — 0/1
+#### C13.2 · Unit Testing — 1/1
 
-- [ ] `c13-unit-testing` Unit Testing — ◐ condensed notes · nested 0/5
+- [x] `c13-unit-testing` Unit Testing — ✅ lesson (5306 words) · nested 5/5
 
-#### C13.3 · JUnit 5 — 0/1
+#### C13.3 · JUnit 5 — 1/1
 
-- [ ] `c13-junit` JUnit — ◐ condensed notes · nested 0/5
+- [x] `c13-junit` JUnit — ✅ lesson (3952 words) · nested 5/5
 
-#### C13.4 · Mockito & Test Doubles — 0/1
+#### C13.4 · Mockito & Test Doubles — 1/1
 
-- [ ] `c13-mockito` Mockito — ◐ condensed notes · nested 0/5
+- [x] `c13-mockito` Mockito — ✅ lesson (3986 words) · nested 5/5
 
-#### C13.5 · Integration Testing — 0/1
+#### C13.5 · Integration Testing — 1/1
 
-- [ ] `c13-integration-testing` Integration Testing — ◐ condensed notes · nested 0/5
+- [x] `c13-integration-testing` Integration Testing — ✅ lesson (5350 words) · nested 5/5
 
-#### C13.6 · API & Web-Layer Testing — 0/1
+#### C13.6 · API & Web-Layer Testing — 1/1
 
-- [ ] `c13-api-testing` API Testing — ◐ condensed notes · nested 0/5
+- [x] `c13-api-testing` API Testing — ✅ lesson (4284 words) · nested 5/5
 
-#### C13.7 · Database Testing — 0/1
+#### C13.7 · Database Testing — 1/1
 
-- [ ] `c13-database-testing` Database Testing — ◐ condensed notes · nested 0/5
+- [x] `c13-database-testing` Database Testing — ✅ lesson (4138 words) · nested 5/5
 
-#### C13.8 · Testcontainers — 0/1
+#### C13.8 · Testcontainers — 1/1
 
-- [ ] `c13-testcontainers` Testcontainers — ◐ condensed notes · nested 0/5
+- [x] `c13-testcontainers` Testcontainers — ✅ lesson (4128 words) · nested 5/5
 
-#### C13.9 · Contract Testing — 0/1
+#### C13.9 · Contract Testing — 1/1
 
-- [ ] `c13-contract-testing` Contract Testing — ◐ condensed notes · nested 0/4
+- [x] `c13-contract-testing` Contract Testing — ✅ lesson (3433 words) · nested 4/4
 
-#### C13.10 · Spring Boot Test Slices & Context — 0/1
+#### C13.10 · Spring Boot Test Slices & Context — 1/1
 
-- [ ] `c13-spring-boot-testing` Spring Boot Testing — ○ template only · nested 0/5
+- [x] `c13-spring-boot-testing` Spring Boot Testing — ✅ lesson (3549 words) · nested 5/5
 
-#### C13.11 · Async, Messaging & Time — 0/1
+#### C13.11 · Async, Messaging & Time — 1/1
 
-- [ ] `c13-async-messaging-testing` Async & Messaging Tests — ○ template only · nested 0/5
+- [x] `c13-async-messaging-testing` Async & Messaging Tests — ✅ lesson (5486 words) · nested 5/5
 
-#### C13.12 · Load, Performance & Resilience Tests — 0/1
+#### C13.12 · Load, Performance & Resilience Tests — 1/1
 
-- [ ] `c13-load-testing` Load Testing — ◐ condensed notes · nested 0/5
+- [x] `c13-load-testing` Load Testing — ✅ lesson (4868 words) · nested 5/5
 
-#### C13.13 · Coverage, Mutation & Quality Gates — 0/1
+#### C13.13 · Coverage, Mutation & Quality Gates — 1/1
 
-- [ ] `c13-coverage-quality` Coverage & Quality Gates — ○ template only · nested 0/4
+- [x] `c13-coverage-quality` Coverage & Quality Gates — ✅ lesson (3305 words) · nested 4/4
 
-#### C13.14 · CI Strategy & Production Confidence — 0/1
+#### C13.14 · CI Strategy & Production Confidence — 1/1
 
-- [ ] `c13-ci-testing-strategy` CI Testing Strategy — ○ template only · nested 0/5
+- [x] `c13-ci-testing-strategy` CI Testing Strategy — ✅ lesson (6319 words) · nested 5/5
 
-#### C14.1 · DevOps Foundations & Lifecycle — 0/1
+#### C14.1 · DevOps Foundations & Lifecycle — 1/1
 
-- [ ] `c14-devops-foundations` DevOps Foundations — ○ template only · nested 0/6
+- [x] `c14-devops-foundations` DevOps Foundations — ✅ lesson (5897 words) · nested 6/6
 
-#### C14.2 · Version Control for Delivery — 0/1
+#### C14.2 · Version Control for Delivery — 1/1
 
-- [ ] `c14-version-control` Version Control for Delivery — ○ template only · nested 0/4
+- [x] `c14-version-control` Version Control for Delivery — ✅ lesson (4599 words) · nested 4/4
 
-#### C14.3 · Linux Fundamentals for Containers — 0/1
+#### C14.3 · Linux Fundamentals for Containers — 1/1
 
-- [ ] `c14-linux` Linux Fundamentals — ◐ condensed notes · nested 0/5
+- [x] `c14-linux` Linux Fundamentals — ✅ lesson (6358 words) · nested 5/5
 
-#### C14.4 · Containers & Docker Architecture — 0/1
+#### C14.4 · Containers & Docker Architecture — 1/1
 
-- [ ] `c14-containers` Containers — ◐ condensed notes · nested 0/6
+- [x] `c14-containers` Containers — ✅ lesson (4073 words) · nested 6/6
 
-#### C14.5 · Docker Images & Registries — 0/1
+#### C14.5 · Docker Images & Registries — 1/1
 
-- [ ] `c14-docker-images` Docker Images — ◐ condensed notes · nested 0/5
+- [x] `c14-docker-images` Docker Images — ✅ lesson (4187 words) · nested 5/5
 
-#### C14.6 · Dockerfile & Image Optimization — 0/2
+#### C14.6 · Dockerfile & Image Optimization — 2/2
 
-- [ ] `c14-dockerfile` Dockerfile — ◐ condensed notes · nested 0/4
-- [ ] `c14-multi-stage` Multi-stage Builds — ◐ condensed notes · nested 0/2
+- [x] `c14-dockerfile` Dockerfile — ✅ lesson (4231 words) · nested 4/4
+- [x] `c14-multi-stage` Multi-stage Builds — ✅ lesson (2661 words) · nested 2/2
 
-#### C14.7 · Docker Compose & Local Stacks — 0/1
+#### C14.7 · Docker Compose & Local Stacks — 1/1
 
-- [ ] `c14-compose` Docker Compose — ◐ condensed notes · nested 0/4
+- [x] `c14-compose` Docker Compose — ✅ lesson (3122 words) · nested 4/4
 
-#### C14.8 · Docker Networking — 0/1
+#### C14.8 · Docker Networking — 1/1
 
-- [ ] `c14-networking` Docker Networking — ◐ condensed notes · nested 0/4
+- [x] `c14-networking` Docker Networking — ✅ lesson (3431 words) · nested 4/4
 
-#### C14.9 · Volumes & Container Storage — 0/1
+#### C14.9 · Volumes & Container Storage — 1/1
 
-- [ ] `c14-volumes` Volumes — ◐ condensed notes · nested 0/4
+- [x] `c14-volumes` Volumes — ✅ lesson (4684 words) · nested 4/4
 
-#### C14.10 · CI/CD Concepts & Deployment Automation — 0/1
+#### C14.10 · CI/CD Concepts & Deployment Automation — 1/1
 
-- [ ] `c14-cicd` CI/CD Concepts — ◐ condensed notes · nested 0/5
+- [x] `c14-cicd` CI/CD Concepts — ✅ lesson (4068 words) · nested 5/5
 
-#### C14.11 · Pipeline Tools: GitHub Actions & Jenkins — 0/1
+#### C14.11 · Pipeline Tools: GitHub Actions & Jenkins — 1/1
 
-- [ ] `c14-github-actions` GitHub Actions / Jenkins — ◐ condensed notes · nested 0/4
+- [x] `c14-github-actions` GitHub Actions / Jenkins — ✅ lesson (3577 words) · nested 4/4
 
-#### C14.12 · Kubernetes Orchestration — 0/1
+#### C14.12 · Kubernetes Orchestration — 1/1
 
-- [ ] `c14-kubernetes` Kubernetes — ◐ condensed notes · nested 0/6
+- [x] `c14-kubernetes` Kubernetes — ✅ lesson (5119 words) · nested 6/6
 
-#### C14.13 · AWS ECS & Managed Containers — 0/1
+#### C14.13 · AWS ECS & Managed Containers — 1/1
 
-- [ ] `c14-ecs` AWS ECS for Container Workloads — ○ template only · nested 0/3
+- [x] `c14-ecs` AWS ECS for Container Workloads — ✅ lesson (2601 words) · nested 3/3
 
-#### C14.14 · Infrastructure as Code — 0/1
+#### C14.14 · Infrastructure as Code — 1/1
 
-- [ ] `c14-iac` Infrastructure as Code — ○ template only · nested 0/4
+- [x] `c14-iac` Infrastructure as Code — ✅ lesson (3418 words) · nested 4/4
 
-#### C14.15 · Monitoring & Logging for Delivery — 0/1
+#### C14.15 · Monitoring & Logging for Delivery — 1/1
 
-- [ ] `c14-monitoring-logging` Monitoring & Logging for Delivery — ○ template only · nested 0/4
+- [x] `c14-monitoring-logging` Monitoring & Logging for Delivery — ✅ lesson (3214 words) · nested 4/4
 
-#### C14.16 · DevSecOps & Container Security — 0/1
+#### C14.16 · DevSecOps & Container Security — 1/1
 
-- [ ] `c14-devsecops` DevSecOps & Container Security — ○ template only · nested 0/5
+- [x] `c14-devsecops` DevSecOps & Container Security — ✅ lesson (3054 words) · nested 5/5
 
-#### C15.1 · Cloud Foundations & Global Infrastructure — 0/1
+#### C15.1 · Cloud Foundations & Global Infrastructure — 1/1
 
-- [ ] `c15-cloud-foundations` Cloud Foundations & AWS — ○ template only · nested 0/6
+- [x] `c15-cloud-foundations` Cloud Foundations & AWS — ✅ lesson (3508 words) · nested 6/6
 
-#### C15.2 · IAM & Account Security — 0/1
+#### C15.2 · IAM & Account Security — 1/1
 
-- [ ] `c15-iam` IAM — ◐ condensed notes · nested 0/6
+- [x] `c15-iam` IAM — ✅ lesson (5297 words) · nested 6/6
 
-#### C15.3 · Secrets Manager & Credential Hygiene — 0/1
+#### C15.3 · Secrets Manager & Credential Hygiene — 1/1
 
-- [ ] `c15-secrets-manager` Secrets Manager — ◐ condensed notes · nested 0/4
+- [x] `c15-secrets-manager` Secrets Manager — ✅ lesson (3232 words) · nested 4/4
 
-#### C15.4 · EC2 Compute — 0/1
+#### C15.4 · EC2 Compute — 1/1
 
-- [ ] `c15-ec2` EC2 — ◐ condensed notes · nested 0/7
+- [x] `c15-ec2` EC2 — ✅ lesson (4214 words) · nested 7/7
 
-#### C15.5 · Lambda & Serverless — 0/1
+#### C15.5 · Lambda & Serverless — 1/1
 
-- [ ] `c15-lambda` Lambda — ◐ condensed notes · nested 0/5
+- [x] `c15-lambda` Lambda — ✅ lesson (5964 words) · nested 5/5
 
-#### C15.6 · Containers: ECS, EKS & ECR — 0/2
+#### C15.6 · Containers: ECS, EKS & ECR — 2/2
 
-- [ ] `c15-ecs` ECS — ◐ condensed notes · nested 0/3
-- [ ] `c15-eks` EKS — ◐ condensed notes · nested 0/2
+- [x] `c15-ecs` ECS — ✅ lesson (3872 words) · nested 3/3
+- [x] `c15-eks` EKS — ✅ lesson (3135 words) · nested 2/2
 
-#### C15.7 · S3 Object Storage — 0/1
+#### C15.7 · S3 Object Storage — 1/1
 
-- [ ] `c15-s3` S3 — ◐ condensed notes · nested 0/5
+- [x] `c15-s3` S3 — ✅ lesson (5465 words) · nested 5/5
 
-#### C15.8 · EBS, EFS & Storage Comparison — 0/1
+#### C15.8 · EBS, EFS & Storage Comparison — 1/1
 
-- [ ] `c15-ebs-efs` EBS, EFS & Storage Choices — ○ template only · nested 0/5
+- [x] `c15-ebs-efs` EBS, EFS & Storage Choices — ✅ lesson (5007 words) · nested 5/5
 
-#### C15.9 · VPC Networking & Security — 0/1
+#### C15.9 · VPC Networking & Security — 1/1
 
-- [ ] `c15-vpc` VPC Fundamentals — ◐ condensed notes · nested 0/5
+- [x] `c15-vpc` VPC Fundamentals — ✅ lesson (5078 words) · nested 5/5
 
-#### C15.10 · Load Balancing & Auto Scaling — 0/2
+#### C15.10 · Load Balancing & Auto Scaling — 2/2
 
-- [ ] `c15-load-balancers` Load Balancers (AWS) — ◐ condensed notes · nested 0/3
-- [ ] `c15-auto-scaling` Auto Scaling — ◐ condensed notes · nested 0/2
+- [x] `c15-load-balancers` Load Balancers (AWS) — ✅ lesson (5634 words) · nested 3/3
+- [x] `c15-auto-scaling` Auto Scaling — ✅ lesson (4161 words) · nested 2/2
 
-#### C15.11 · Route 53 & CloudFront — 0/2
+#### C15.11 · Route 53 & CloudFront — 2/2
 
-- [ ] `c15-route53` Route 53 — ◐ condensed notes · nested 0/2
-- [ ] `c15-cloudfront` CloudFront — ◐ condensed notes · nested 0/2
+- [x] `c15-route53` Route 53 — ✅ lesson (3962 words) · nested 2/2
+- [x] `c15-cloudfront` CloudFront — ✅ lesson (4149 words) · nested 2/2
 
-#### C15.12 · RDS & Aurora — 0/1
+#### C15.12 · RDS & Aurora — 1/1
 
-- [ ] `c15-rds` RDS — ◐ condensed notes · nested 0/5
+- [x] `c15-rds` RDS — ✅ lesson (5774 words) · nested 5/5
 
-#### C15.13 · DynamoDB & Managed Data Stores — 0/1
+#### C15.13 · DynamoDB & Managed Data Stores — 1/1
 
-- [ ] `c15-dynamodb` DynamoDB — ○ template only · nested 0/5
+- [x] `c15-dynamodb` DynamoDB — ✅ lesson (5117 words) · nested 5/5
 
-#### C15.14 · SQS, SNS & Application Integration — 0/2
+#### C15.14 · SQS, SNS & Application Integration — 2/2
 
-- [ ] `c15-sqs` SQS — ◐ condensed notes · nested 0/2
-- [ ] `c15-sns` SNS — ◐ condensed notes · nested 0/3
+- [x] `c15-sqs` SQS — ✅ lesson (4345 words) · nested 2/2
+- [x] `c15-sns` SNS — ✅ lesson (3808 words) · nested 3/3
 
-#### C15.15 · CloudWatch, CloudTrail & Operations — 0/1
+#### C15.15 · CloudWatch, CloudTrail & Operations — 1/1
 
-- [ ] `c15-cloudwatch` CloudWatch — ◐ condensed notes · nested 0/5
+- [x] `c15-cloudwatch` CloudWatch — ✅ lesson (5101 words) · nested 5/5
 
-#### C15.16 · Cost, IaC & Well-Architected — 0/1
+#### C15.16 · Cost, IaC & Well-Architected — 1/1
 
-- [ ] `c15-cost-governance` Cost, IaC & Well-Architected — ○ template only · nested 0/5
+- [x] `c15-cost-governance` Cost, IaC & Well-Architected — ✅ lesson (4472 words) · nested 5/5
 
-#### C16.1 · Observability Foundations — 0/1
+#### C16.1 · Observability Foundations — 1/1
 
-- [ ] `c16-observability-foundations` Observability Foundations — ○ template only · nested 0/5
+- [x] `c16-observability-foundations` Observability Foundations — ✅ lesson (3812 words) · nested 5/5
 
-#### C16.2 · Structured Logging — 0/1
+#### C16.2 · Structured Logging — 1/1
 
-- [ ] `c16-structured-logging` Structured Logging — ◐ condensed notes · nested 0/5
+- [x] `c16-structured-logging` Structured Logging — ✅ lesson (4099 words) · nested 5/5
 
-#### C16.3 · Metrics Fundamentals — 0/1
+#### C16.3 · Metrics Fundamentals — 1/1
 
-- [ ] `c16-metrics` Metrics — ◐ condensed notes · nested 0/5
+- [x] `c16-metrics` Metrics — ✅ lesson (4930 words) · nested 5/5
 
-#### C16.4 · Golden Signals & SLIs — 0/4
+#### C16.4 · Golden Signals & SLIs — 4/4
 
-- [ ] `c16-latency-percentiles` Latency Percentiles — ◐ condensed notes · nested 0/2
-- [ ] `c16-error-rates` Error Rates — ◐ condensed notes · nested 0/1
-- [ ] `c16-throughput` Throughput — ◐ condensed notes · nested 0/1
-- [ ] `c16-health-metrics` Health Metrics — ◐ condensed notes · nested 0/1
+- [x] `c16-latency-percentiles` Latency Percentiles — ✅ lesson (3093 words) · nested 2/2
+- [x] `c16-error-rates` Error Rates — ✅ lesson (2864 words) · nested 1/1
+- [x] `c16-throughput` Throughput — ✅ lesson (2219 words) · nested 1/1
+- [x] `c16-health-metrics` Health Metrics — ✅ lesson (2537 words) · nested 1/1
 
-#### C16.5 · Distributed Tracing — 0/1
+#### C16.5 · Distributed Tracing — 1/1
 
-- [ ] `c16-tracing` Distributed Tracing — ◐ condensed notes · nested 0/5
+- [x] `c16-tracing` Distributed Tracing — ✅ lesson (6510 words) · nested 5/5
 
-#### C16.6 · Correlation & Context Propagation — 0/1
+#### C16.6 · Correlation & Context Propagation — 1/1
 
-- [ ] `c16-correlation-ids` Correlation IDs — ◐ condensed notes · nested 0/4
+- [x] `c16-correlation-ids` Correlation IDs — ✅ lesson (4270 words) · nested 4/4
 
-#### C16.7 · OpenTelemetry — 0/1
+#### C16.7 · OpenTelemetry — 1/1
 
-- [ ] `c16-otel` OpenTelemetry Concepts — ◐ condensed notes · nested 0/5
+- [x] `c16-otel` OpenTelemetry Concepts — ✅ lesson (4104 words) · nested 5/5
 
-#### C16.8 · Prometheus — 0/1
+#### C16.8 · Prometheus — 1/1
 
-- [ ] `c16-prometheus` Prometheus — ◐ condensed notes · nested 0/5
+- [x] `c16-prometheus` Prometheus — ✅ lesson (5291 words) · nested 5/5
 
-#### C16.9 · Grafana, Dashboards & Visualization — 0/1
+#### C16.9 · Grafana, Dashboards & Visualization — 1/1
 
-- [ ] `c16-grafana` Grafana — ◐ condensed notes · nested 0/4
+- [x] `c16-grafana` Grafana — ✅ lesson (3549 words) · nested 4/4
 
-#### C16.10 · Alerting & On-Call — 0/1
+#### C16.10 · Alerting & On-Call — 1/1
 
-- [ ] `c16-alerting` Alerting & On-Call — ○ template only · nested 0/5
+- [x] `c16-alerting` Alerting & On-Call — ✅ lesson (4417 words) · nested 5/5
 
 #### C16.11 · Frontend, RUM & Full-Stack Telemetry — 0/1
 
