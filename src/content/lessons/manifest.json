@@ -11280,40 +11280,143 @@
   "words": 5390,
   "concepts": []
  },
+ "d3-atm": {
+  "summary": "The ATM is the low-level design problem where software meets hardware and money at once. You will model a card session as a state machine, keep the bank as the only authority on balances, plan which notes to dispense when the machine is running low, and handle the hard case interviewers always ask about — the bank has taken the money and the cash jams.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 5105,
+  "concepts": []
+ },
+ "d3-cache": {
+  "summary": "Designing an in-memory cache is the low-level design question that ties data structures to concurrency. You will build a bounded cache in Java with pluggable LRU, LFU and FIFO eviction in constant time, time-to-live expiry, hit-rate statistics and a loader that fetches each missing key only once, then compare the policies on a real access pattern and reason about memory and failure.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 5111,
+  "concepts": []
+ },
+ "d3-chess": {
+  "summary": "Chess is the low-level design problem where behaviour, not only data, differs between objects, and where one rule (never leave your own king in check) cuts across every piece. You will design and build a complete, rule-correct chess engine core in Java, prove it correct with perft counts, and handle undo, draws and two players moving at once in an online game.",
+  "difficulty": "advanced",
+  "minutes": 75,
+  "words": 9057,
+  "concepts": []
+ },
  "d3-elevator": {
   "summary": "The elevator problem is a state machine that has to make scheduling decisions — which floor next, which car answers a call — while requests keep arriving. You will model an elevator as states plus ordered stop sets, implement the LOOK scheduling rule and a nearest-car dispatcher in runnable Java, and learn how to reason about starvation, door safety, capacity and concurrent button presses.",
   "difficulty": "intermediate",
   "minutes": 55,
-  "words": 5215,
+  "words": 5978,
+  "concepts": []
+ },
+ "d3-food-delivery": {
+  "summary": "Food delivery is the low-level design problem where one order passes between three independent parties — customer, restaurant and rider — and each can be slow, change their mind or disappear. You will model the order as a state machine, match riders to orders without ever giving one rider two jobs, and handle the timeouts, declines and cancellations an interviewer will throw at the design, all in runnable Java.",
+  "difficulty": "intermediate",
+  "minutes": 70,
+  "words": 8030,
   "concepts": []
  },
  "d3-library": {
   "summary": "A library management system is the classic low-level design problem about business rules — who may borrow what, for how long, and who gets a book when it comes back. You will learn the key modelling insight (a book title is not a physical copy), implement borrowing, renewals, fines and a reservation queue in runnable Java, and see how the same design maps to database tables and survives two members reaching for the last copy.",
   "difficulty": "intermediate",
   "minutes": 50,
-  "words": 4634,
+  "words": 5356,
+  "concepts": []
+ },
+ "d3-logging-framework": {
+  "summary": "Designing a logging framework is a compact tour of good object-oriented design — a facade, strategies for formatting, decorators for asynchronous output, and a hierarchy of loggers that inherit settings by name. You will build a working one in Java, learn why real libraries such as Logback and Log4j look the way they do, and handle the performance and safety problems interviewers ask about.",
+  "difficulty": "intermediate",
+  "minutes": 55,
+  "words": 5176,
+  "concepts": []
+ },
+ "d3-movie-ticket-booking": {
+  "summary": "Movie ticket booking is the low-level design problem about one thing above all — two people must never get the same seat. You will model shows, seats and bookings in Java, build a seat hold that expires on its own, survive slow and failed payments, and learn the locking options an interviewer expects you to compare.",
+  "difficulty": "intermediate",
+  "minutes": 70,
+  "words": 8969,
+  "concepts": []
+ },
+ "d3-notification-service": {
+  "summary": "A notification service turns \"an order shipped\" into an email, a text message and a push alert, sent once, in the right words, only to people who want them, and retried sensibly when a provider fails. You will design it as a low-level module in Java with Strategy, Builder and Observer, and learn the delivery problems — duplicates, retries, dead letters, preferences and crashes — that follow it into every high-level design.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 4989,
   "concepts": []
  },
  "d3-parking-lot": {
   "summary": "The parking lot is the most common low-level design interview problem, and it is the best place to learn the method that every other design problem reuses. You will turn a vague prompt into requirements, classes and working Java code, then handle the parts interviewers probe hardest — spot-assignment policy, pricing, testable time and two gates parking cars at the same moment.",
   "difficulty": "intermediate",
   "minutes": 55,
-  "words": 5696,
+  "words": 6473,
+  "concepts": []
+ },
+ "d3-rate-limiter-lld": {
+  "summary": "A rate limiter decides, many thousands of times a second, whether one more request from a client is allowed. You will design it as an in-process Java component — a clean interface, four interchangeable algorithms, per-key state that is safe under concurrency and does not leak memory — and see in one runnable comparison exactly how fixed windows, sliding logs, sliding counters and token buckets differ.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 4950,
+  "concepts": []
+ },
+ "d3-splitwise": {
+  "summary": "Splitwise is the low-level design problem about shared money. You will model groups, expenses and four ways of splitting a bill, keep an exact ledger of who owes whom without losing a cent to rounding, make repeated requests harmless, and simplify a tangle of debts into a few payments, including why the obvious greedy plan is not always the shortest.",
+  "difficulty": "intermediate",
+  "minutes": 60,
+  "words": 5982,
   "concepts": []
  },
  "d3-tic-tac-toe": {
   "summary": "Tic-tac-toe is the gateway game-design problem — small enough to finish in an interview, rich enough to show whether you can separate a board's rules from a game's turn order and plug in different kinds of player. You will build a complete N-by-N version in Java with constant-time win detection, undo and an unbeatable minimax player, and learn how the design stretches to bigger boards and online play.",
   "difficulty": "beginner",
   "minutes": 45,
-  "words": 4592,
+  "words": 5411,
   "concepts": []
  },
  "d3-vending-machine": {
   "summary": "A vending machine is small enough to design in half an hour and still tests the ideas interviewers care most about — a state machine that rejects illegal actions, money handled exactly, and a purchase that either completes fully or leaves everything as it was. You will build one in runnable Java with the State pattern, an escrow for inserted coins, a change algorithm that works when coins run out, and compensation when the motor jams.",
   "difficulty": "intermediate",
   "minutes": 45,
-  "words": 4668,
+  "words": 5465,
   "concepts": []
+ },
+ "d4-design-constraints": {
+  "summary": "Every system design starts by turning a vague request into requirements you can design against — what the system must do, how well it must do it, what the traffic and data look like, and what is deliberately left out. This lesson teaches how to write functional and non-functional requirements, set measurable targets (SLOs), describe a workload in numbers, reason about the latency–freshness–availability–cost trade-offs those numbers force, and state scope and assumptions so a design can be judged fairly.",
+  "difficulty": "beginner",
+  "minutes": 65,
+  "words": 6124,
+  "concepts": [
+   "d4-functional-requirements",
+   "d4-non-functional-requirements",
+   "d4-workload-shape",
+   "d4-latency-freshness-cost",
+   "d4-scope-assumptions"
+  ]
+ },
+ "d4-scale-journey": {
+  "summary": "Almost every large web system grew the same way — one server, then separate tiers, then many stateless servers behind a load balancer, replicated databases, caches, a CDN and finally several data centres. This lesson walks that path one step at a time, showing which limit forces each change, what each change costs, and how to reason about vertical versus horizontal scaling, stateless versus stateful services, redundancy and multi-datacenter designs with real numbers and runnable simulations.",
+  "difficulty": "intermediate",
+  "minutes": 80,
+  "words": 7946,
+  "concepts": [
+   "d4-single-server",
+   "d4-separate-web-data-tier",
+   "d4-horizontal-vs-vertical",
+   "d4-stateless-vs-stateful",
+   "d4-redundancy-every-tier",
+   "d4-multi-datacenter-evolution"
+  ]
+ },
+ "d4-system-design-foundations": {
+  "summary": "System design is the work of deciding which parts a software system needs, how they talk, where data lives and what happens when something breaks. This lesson gives you the vocabulary and the habits every later system design topic builds on — the line between high-level and low-level design, thinking in components and data flow, the four qualities every design is judged on, and the discipline of letting requirements, not fashion, pick the parts.",
+  "difficulty": "beginner",
+  "minutes": 70,
+  "words": 7535,
+  "concepts": [
+   "d4-what-is-system-design",
+   "d4-hld-vs-lld",
+   "d4-components-data-flow",
+   "d4-design-goals",
+   "d4-design-for-requirements"
+  ]
  },
  "e1-ai-landscape": {
   "summary": "\"AI\" covers everything from hand-written rules to large language models, and an engineer who builds with it needs precise vocabulary and sound judgement. This lesson maps the field — how AI, machine learning, deep learning and generative AI relate, what foundation and multimodal models are, who does what on an AI team, how the model ecosystem is organised — and teaches the most important decision of all, whether a problem needs AI in the first place.",

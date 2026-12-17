@@ -12,9 +12,9 @@ them under an anchored heading.
 | A | DSA & Problem Solving | 125 / 125 | 100% |
 | B | Frontend Engineering | 647 / 647 | 100% |
 | C | Java & Backend Engineering | 328 / 329 | 100% |
-| D | LLD, System Design & Distributed Systems | 25 / 111 | 23% |
+| D | LLD, System Design & Distributed Systems | 37 / 111 | 33% |
 | E | Applied AI Engineering | 15 / 77 | 19% |
-| | **All tracks** | **1140 / 1289** | **88%** |
+| | **All tracks** | **1152 / 1289** | **89%** |
 
 Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template only · ✗ no content
 
@@ -2503,34 +2503,34 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 - [x] `d2-proxy` Proxy — ✅ lesson (3829 words)
 - [x] `d2-visitor` Visitor — ✅ lesson (5390 words)
 
-#### D3 · LLD Interview Problems — 5/14
+#### D3 · LLD Interview Problems — 14/14
 
-- [x] `d3-parking-lot` Parking Lot — ✅ lesson (5696 words)
-- [x] `d3-elevator` Elevator — ✅ lesson (5215 words)
-- [x] `d3-library` Library — ✅ lesson (4634 words)
-- [x] `d3-vending-machine` Vending Machine — ✅ lesson (4668 words)
-- [x] `d3-tic-tac-toe` Tic-Tac-Toe — ✅ lesson (4592 words)
-- [ ] `d3-chess` Chess — ◐ condensed notes
-- [ ] `d3-splitwise` Splitwise — ◐ condensed notes
-- [ ] `d3-atm` ATM — ◐ condensed notes
-- [ ] `d3-notification-service` Notification Service (LLD) — ◐ condensed notes
-- [ ] `d3-logging-framework` Logging Framework — ◐ condensed notes
-- [ ] `d3-rate-limiter-lld` Rate Limiter (LLD) — ◐ condensed notes
-- [ ] `d3-cache` Cache (LLD) — ◐ condensed notes
-- [ ] `d3-movie-ticket-booking` Movie Ticket Booking (LLD) — ◐ condensed notes
-- [ ] `d3-food-delivery` Food Delivery (LLD) — ◐ condensed notes
+- [x] `d3-parking-lot` Parking Lot — ✅ lesson (6473 words)
+- [x] `d3-elevator` Elevator — ✅ lesson (5978 words)
+- [x] `d3-library` Library — ✅ lesson (5356 words)
+- [x] `d3-vending-machine` Vending Machine — ✅ lesson (5465 words)
+- [x] `d3-tic-tac-toe` Tic-Tac-Toe — ✅ lesson (5411 words)
+- [x] `d3-chess` Chess — ✅ lesson (9057 words)
+- [x] `d3-splitwise` Splitwise — ✅ lesson (5982 words)
+- [x] `d3-atm` ATM — ✅ lesson (5105 words)
+- [x] `d3-notification-service` Notification Service (LLD) — ✅ lesson (4989 words)
+- [x] `d3-logging-framework` Logging Framework — ✅ lesson (5176 words)
+- [x] `d3-rate-limiter-lld` Rate Limiter (LLD) — ✅ lesson (4950 words)
+- [x] `d3-cache` Cache (LLD) — ✅ lesson (5111 words)
+- [x] `d3-movie-ticket-booking` Movie Ticket Booking (LLD) — ✅ lesson (8969 words)
+- [x] `d3-food-delivery` Food Delivery (LLD) — ✅ lesson (8030 words)
 
-#### D4.1 · System Design Foundations, HLD & LLD Boundaries — 0/1
+#### D4.1 · System Design Foundations, HLD & LLD Boundaries — 1/1
 
-- [ ] `d4-system-design-foundations` System Design Foundations — ○ template only · nested 0/5
+- [x] `d4-system-design-foundations` System Design Foundations — ✅ lesson (7535 words) · nested 5/5
 
-#### D4.2 · Requirements, Constraints & Trade-offs — 0/1
+#### D4.2 · Requirements, Constraints & Trade-offs — 1/1
 
-- [ ] `d4-design-constraints` Requirements & Constraints — ○ template only · nested 0/5
+- [x] `d4-design-constraints` Requirements & Constraints — ✅ lesson (6124 words) · nested 5/5
 
-#### D4.3 · Scale from One Server to Millions — 0/1
+#### D4.3 · Scale from One Server to Millions — 1/1
 
-- [ ] `d4-scale-journey` Scale from One Server to Millions — ○ template only · nested 0/6
+- [x] `d4-scale-journey` Scale from One Server to Millions — ✅ lesson (7946 words) · nested 6/6
 
 #### D4.4 · Latency, Throughput & Performance Budgets — 0/1
 
