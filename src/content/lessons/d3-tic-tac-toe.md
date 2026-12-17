@@ -582,12 +582,174 @@ Questions to expect:
 
 ## Practice
 
-1. **Last-move scan.** Replace the counters with a check of only the row, column and diagonals through the last move. Confirm the demo prints the same output.
-2. **Gomoku.** Make the win rule a strategy passed to `Board` and implement five-in-a-row on 15×15 using `completesRun`.
-3. **Memoization.** Add a `HashMap` from board position (plus the player to move) to score in the unpruned search — with alpha-beta, a cut-off returns a bound rather than an exact score, so caching it naively gives wrong answers. How many entries does the map hold after choosing the first move on 3×3? Compare with the 5,478 legal positions.
-4. **Console player.** Implement a `Player` that reads "row col" from a `Scanner`, re-prompting on malformed input. Note that illegal cells are still rejected by `Board`, not by the player.
-5. **Depth-limited AI.** Give `MinimaxPlayer` a maximum depth and a heuristic for unfinished positions (for example, lines still open for each player). Play it on 4×4.
-6. **Redo.** Add redo alongside undo. What must happen to the redo stack when a new move is played after an undo?
+Each exercise builds on `TicTacToeDemo`. Try it before opening the hint.
+
+### Easy: redo
+
+Add `redo()` alongside `undo()`. What must happen to the redo history when a new move is played after an undo?
+
+> [!HINT] Hint
+> Undo already pops a move from `history`; push it onto a second stack instead of discarding it. Then think about a word processor: after you undo and type something new, can you still redo the old text?
+
+**Solution.** `undo` pushes the move it removes onto a `redo` stack, and `redo` replays the top of that stack. A new move from a player clears the stack, because the old future no longer follows from the board. Replaying must not clear it, so the shared logic moves into a private `apply` that both call:
+
+```java
+private final Deque<Move> redo = new ArrayDeque<>();
+
+void play(Move m) {
+    apply(m);
+    redo.clear();                       // a new move ends the old future
+}
+
+private void apply(Move m) {
+    if (status != Status.IN_PROGRESS) {
+        throw new IllegalMoveException("game is over: " + status);
+    }
+    boolean won = board.place(m, turn);
+    history.push(m);
+    if (won) status = turn == Mark.X ? Status.X_WON : Status.O_WON;
+    else if (board.isFull()) status = Status.DRAW;
+    else turn = turn.opponent();
+}
+
+void undo() {
+    if (history.isEmpty()) throw new IllegalMoveException("nothing to undo");
+    Move last = history.pop();
+    board.clear(last);
+    if (status == Status.IN_PROGRESS) turn = turn.opponent();
+    status = Status.IN_PROGRESS;
+    redo.push(last);
+}
+
+void redo() {
+    if (redo.isEmpty()) throw new IllegalMoveException("nothing to redo");
+    apply(redo.pop());                  // not play(): keep the rest of the redo stack
+}
+```
+
+Playing (1,1), (0,0) and (0,2), then undoing twice, leaves O to move; one redo restores (0,0) and makes it X's turn. Playing (2,2) instead of redoing (0,2) clears the stack, so the next `redo()` fails with `nothing to redo`, and the board shows X at (1,1) and (2,2) with O at (0,0). This is the [[d2-command]] pattern's classic pair of stacks.
+
+### Medium: a pluggable win rule for Gomoku
+
+Gomoku is played on a 15×15 board and won by five in a row, so "a whole line" no longer means "a win". Make the win rule a strategy passed to `Board`, with tic-tac-toe as one configuration and Gomoku as another, and check that the 3×3 demo still prints exactly the same output.
+
+> [!HINT] Hint
+> The `completesRun` method from the section on large boards already counts k in a row through the last move. Is "a full line on an n×n board" a special case of "k in a row" for some k?
+
+**Solution.** A full line of an n×n board is exactly n in a row, so one rule covers both games: `KInARow(n)` for tic-tac-toe and `KInARow(5)` for Gomoku. The board loses its line counters and asks the rule after each placement.
+
+```java
+/** Decides whether the mark just placed at `last` wins. */
+interface WinRule {
+    boolean isWin(Mark[][] cells, Move last);
+}
+
+/** k in a row through the last move, in any of the four directions: O(k) per move. */
+record KInARow(int k) implements WinRule {
+    private static final int[][] DIRECTIONS = {{0, 1}, {1, 0}, {1, 1}, {1, -1}};
+
+    public boolean isWin(Mark[][] cells, Move last) {
+        for (int[] d : DIRECTIONS) {
+            int count = 1 + run(cells, last, d[0], d[1]) + run(cells, last, -d[0], -d[1]);
+            if (count >= k) return true;
+        }
+        return false;
+    }
+
+    private static int run(Mark[][] cells, Move from, int dr, int dc) {
+        Mark me = cells[from.row()][from.col()];
+        int count = 0;
+        for (int r = from.row() + dr, c = from.col() + dc;
+                r >= 0 && r < cells.length && c >= 0 && c < cells.length && cells[r][c] == me;
+                r += dr, c += dc) count++;
+        return count;
+    }
+}
+
+// in Board: the counters are gone
+private final WinRule rule;
+Board(int n) { this(n, new KInARow(n)); }      // tic-tac-toe: a whole line of n
+Board(int n, WinRule rule) { this.n = n; this.rule = rule; cells = new Mark[n][n]; }
+
+boolean place(Move m, Mark mark) {
+    if (!inBounds(m)) throw new IllegalMoveException(m + " is off the board");
+    if (!isEmpty(m)) throw new IllegalMoveException(m + " is taken");
+    cells[m.row()][m.col()] = mark;
+    filled++;
+    return rule.isWin(cells, m);
+}
+
+void clear(Move m) { cells[m.row()][m.col()] = null; filled--; }
+```
+
+With `Game` given a second constructor that accepts a `Board`, the original `main` prints output identical to the lesson's, including both minimax node counts, which is a quick regression check that the rule agrees with the counters. On a 15×15 board with `KInARow(5)`, X playing (5,5), (6,6), (8,8) and (9,9) and then (7,7) wins: the last stone is in the middle of the diagonal, so it counts two stones in each direction. The trade-off is speed: the counters answered in O(1), while the rule scans up to 2(k − 1) cells per direction. For a game played by people that is irrelevant; for a search that places millions of stones, a rule could keep its own counters.
+
+### Hard: memoizing minimax correctly
+
+Add a `HashMap` from position to score to the *unpruned* minimax search. How many entries does the map hold after choosing the first move on an empty 3×3 board, and how does that compare with the 5,478 legal tic-tac-toe positions? Why would caching the alpha-beta search's results naively give wrong answers?
+
+> [!HINT] Hint
+> In tic-tac-toe, whose turn it is can be worked out from the marks, so the board alone can be the key. For the count, think about which positions the search function is never called on. For alpha-beta, what does a search that was cut off actually return?
+
+**Solution.** Look up the position before searching and store the exact score after:
+
+```java
+/** Plain minimax (no pruning) that caches each position's exact score. */
+static final class MemoMinimaxPlayer implements Player {
+    final Map<String, Integer> memo = new HashMap<>();
+    long nodes;
+
+    public Move chooseMove(Board board, Mark me) {
+        Move best = null;
+        int bestScore = Integer.MIN_VALUE;
+        for (Move m : board.emptyCells()) {
+            int score = board.place(m, me)
+                    ? 10 + board.emptyCells().size()
+                    : -search(board, me.opponent());
+            board.clear(m);
+            if (score > bestScore) { bestScore = score; best = m; }
+        }
+        return best;
+    }
+
+    private int search(Board board, Mark toMove) {
+        String key = board.render();          // whose turn follows from the marks
+        Integer known = memo.get(key);
+        if (known != null) return known;
+        nodes++;
+        List<Move> moves = board.emptyCells();
+        int best = moves.isEmpty() ? 0 : -1000;
+        for (Move m : moves) {
+            int score = board.place(m, toMove)
+                    ? 10 + board.emptyCells().size()
+                    : -search(board, toMove.opponent());
+            board.clear(m);
+            best = Math.max(best, score);
+        }
+        memo.put(key, best);
+        return best;
+    }
+}
+```
+
+Choosing the first move searches 4,535 positions and leaves 4,535 entries in the map, against 340,857 searches without the cache and 22,320 with alpha-beta. It picks the same first move, (0,0), as the uncached version, and two memoizing players still draw. The number is not a coincidence. Of the 5,478 legal positions, the empty board is handled by `chooseMove` rather than `search`, and the 942 positions that are already won are scored where the winning mark is placed, never searched. 5,478 − 1 − 942 = 4,535: every other legal position is searched exactly once.
+
+Alpha-beta breaks this because a search that is cut off does not return the position's score. It returns a **bound**: "at least this good" or "at most this good", only valid for the alpha and beta it was called with. Storing that bound as if it were exact and reusing it under a different window gives wrong scores. Chess engines solve this with transposition tables that store a flag with each score (exact, lower bound or upper bound) and use an entry only when the flag and the current window allow it.
+
+```quiz
+Q: Before memoizing minimax for 4×4 tic-tac-toe, you estimate the worst case. Each of 16 cells is empty, X or O, and a `HashMap` entry with a `String` key and an `Integer` value costs roughly 100 bytes or more. What does the estimate tell you?
+- [ ] About 43,000 keys and 4 MB: memoization is free
+- [x] At most 3^16 ≈ 43 million keys, so up to about 4 GB with string keys: a compact key, such as 2 bits per cell packed into an `int`, and the far smaller number of legal positions make it practical
+- [ ] About 16! keys, so memoization is impossible
+- [ ] Exactly 43 million keys are always stored, so a 4×4 search needs a database
+> 3^16 = 43,046,721 is an upper bound on boards, because many are unreachable (mark counts must differ by at most one, and play stops at a win). Multiplying by about 100 bytes gives roughly 4.3 GB, which is the warning: string keys and boxed integers are expensive. Packing each cell into 2 bits makes the key a 32-bit `int`, and only legal, non-terminal positions are stored. 16! counts move orders, not positions, which is exactly the duplication memoization removes.
+```
+
+### More exercises
+
+1. **Last-move scan.** Replace the counters with a check of only the row, column and diagonals through the last move, and confirm the demo prints the same output.
+2. **Console player.** Implement a `Player` that reads "row col" from a `Scanner`, re-prompting on malformed input. Illegal cells are still rejected by `Board`, not by the player.
+3. **Depth-limited AI.** Give `MinimaxPlayer` a maximum depth and a heuristic for unfinished positions (for example, lines still open for each player), and play it on 4×4.
 
 ## Quick revision {#quick-revision}
 

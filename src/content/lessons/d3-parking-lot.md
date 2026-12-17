@@ -704,12 +704,213 @@ Questions you should be ready for:
 
 ## Practice
 
-1. **First-fit strategy.** Implement `FirstFitStrategy` and rerun the demo with it. Which vehicle is now refused, and why?
-2. **Nearest-to-gate strategy.** Give each spot a distance from each gate and implement a strategy that picks the nearest compatible spot for the requesting gate. What has to change in the interface?
-3. **Weekend pricing.** Write a `FeePolicy` that charges a flat $5.00 per started day for stays that begin on a Saturday or Sunday (in the lot's local time zone) and delegates to `HourlyFeePolicy` otherwise. Which class needs to know the time zone?
-4. **Free-spot index.** Replace the linear scan with per-size `TreeSet`s and make sure `unpark` returns the spot to the right set. Write a test that parks and unparks 1,000 random vehicles and checks that the index always matches the spots' occupancy.
-5. **Lost ticket.** Add `unparkByPlate(String plate)` that charges the daily cap when the ticket is lost. Where should "lost ticket costs the daily cap" live?
-6. **Database model.** Sketch tables for spots and tickets, including the constraint that a spot has at most one active ticket. Write the `UPDATE` that claims a spot.
+Each exercise builds on `ParkingLotDemo`. Try it before opening the hint.
+
+### Easy: first fit
+
+Implement `FirstFitStrategy`, which returns the first free spot that fits, scanning levels in order and spots in the order each level lists them (small, then medium, then large). Plug it into the demo instead of `BestFitStrategy`. Which vehicle is refused now, and why?
+
+> [!HINT] Hint
+> The strategy is one nested loop. To predict the result, trace the first three arrivals by hand: which spot does the second car take on level 0?
+
+**Solution.**
+
+```java
+static final class FirstFitStrategy implements SpotAssignmentStrategy {
+    public Optional<ParkingSpot> choose(List<Level> levels, Vehicle v) {
+        for (Level level : levels)
+            for (ParkingSpot spot : level.spots())
+                if (spot.isFree() && spot.canFit(v)) return Optional.of(spot);
+        return Optional.empty();
+    }
+}
+```
+
+With it, the first car gets `L0-M1`, the motorcycle `L0-S1`, and the second car `L0-L1`, the large spot, because it is the first fitting spot on level 0 and level 1 is never reached. The truck that follows (`KA-04`) is then refused with `no spot for TRUCK`, although two medium spots on level 1 are still free. Best fit avoided this by preferring the smallest fitting size across all levels. This is the fragmentation problem from the spot-selection section, reproduced in four arrivals, and it is why the strategy is a replaceable policy rather than a loop inside `ParkingLot`.
+
+### Medium: weekend pricing
+
+Write a `FeePolicy` that charges a flat 500 cents per started day for stays that begin on a Saturday or Sunday in the lot's local time zone, and delegates to the weekday policy otherwise. Which class must know the time zone, and what must change in the `FeePolicy` interface?
+
+> [!HINT] Hint
+> The current interface receives only the vehicle type and the duration. Can a policy tell whether a stay began on a Saturday from a duration? And "Saturday" in which zone: the server's, UTC, or the lot's?
+
+**Solution.** A duration has no date, so the interface must also receive the entry instant; `ParkingLot.unpark` passes `t.entry()`, and `HourlyFeePolicy` ignores the new parameter. The time zone belongs to the policy that needs it, configured when the lot is built. Neither the clock nor the ticket should carry it: tickets store an `Instant`, which is the same moment everywhere, and only the rule "weekend" needs to know where the lot is.
+
+```java title="WeekendPricing.java"
+// @fold imports and the types this exercise needs
+import java.time.*;
+
+public class WeekendPricing {
+    enum VehicleType { MOTORCYCLE, CAR, TRUCK }
+
+// @endfold
+    /** The policy now receives the entry instant, because "weekend" depends on it. */
+    interface FeePolicy {
+        long feeCents(VehicleType type, Instant entry, Duration parked);
+    }
+
+    /** Flat rate per started day for stays that begin on Saturday or Sunday. */
+    static final class WeekendFeePolicy implements FeePolicy {
+        private final FeePolicy weekday;
+        private final ZoneId zone;          // the lot's local time zone, not the server's
+        private final long perDayCents;
+
+        WeekendFeePolicy(FeePolicy weekday, ZoneId zone, long perDayCents) {
+            this.weekday = weekday; this.zone = zone; this.perDayCents = perDayCents;
+        }
+
+        public long feeCents(VehicleType type, Instant entry, Duration parked) {
+            DayOfWeek day = entry.atZone(zone).getDayOfWeek();
+            if (day != DayOfWeek.SATURDAY && day != DayOfWeek.SUNDAY)
+                return weekday.feeCents(type, entry, parked);
+            long minutes = parked.toMinutes();
+            long startedDays = Math.max(1, (minutes + 24 * 60 - 1) / (24 * 60));
+            return startedDays * perDayCents;
+        }
+    }
+    // @fold main: four stays priced in Asia/Kolkata (UTC+05:30)
+    public static void main(String[] args) {
+        FeePolicy weekday = (type, entry, parked) -> 300 * ((parked.toMinutes() + 59) / 60);
+        FeePolicy fees = new WeekendFeePolicy(weekday, ZoneId.of("Asia/Kolkata"), 500);
+        Instant fridayEvening = Instant.parse("2026-03-06T12:00:00Z");   // 17:30 Friday local
+        Instant fridayLate = Instant.parse("2026-03-06T19:00:00Z");      // 00:30 Saturday local
+        Instant saturday = Instant.parse("2026-03-07T05:00:00Z");        // 10:30 Saturday local
+        show(fees, "Friday 3h", fridayEvening, 3);
+        show(fees, "Late 3h", fridayLate, 3);
+        show(fees, "Saturday 3h", saturday, 3);
+        show(fees, "Saturday 25h", saturday, 25);
+    }
+
+    static void show(FeePolicy fees, String label, Instant entry, int hours) {
+        long cents = fees.feeCents(VehicleType.CAR, entry, Duration.ofHours(hours));
+        System.out.printf("%-13s %d cents%n", label + ":", cents);
+    }
+}
+// @endfold
+```
+
+```output
+Friday 3h:    900 cents
+Late 3h:      500 cents
+Saturday 3h:  500 cents
+Saturday 25h: 1000 cents
+```
+
+The second line is the case that justifies the design. The car entered at 19:00 UTC on Friday, which is 00:30 on Saturday in a lot in India (UTC+05:30), so the weekend rate applies. A policy that used UTC or the server's default zone would have charged the weekday price. The 25-hour Saturday stay covers two started days, so it costs 1,000 cents.
+
+### Hard: a free-spot index with a model-based test
+
+Replace the linear scan with a **free-spot index**: one `TreeSet` of free spots per size, ordered by level and then ID, so best fit becomes "the first element of the smallest set that fits". Then prove the index never drifts from the spots' real state with a randomised test of 1,000 park and unpark operations.
+
+> [!HINT] Hint
+> `pollFirst()` both finds and removes the best spot. For the test, keep a simple reference model (a set of occupied spots) next to the index, and after every step compare the index with what the model says should be free. Use a fixed `Random` seed so a failure can be replayed.
+
+**Solution.** The index is self-contained, so the test below uses a small `Spot` record instead of the full lot. In `ParkingLot`, `park` would call `claim` and `unpark` would call `release`, both inside the existing `synchronized` methods so the index and the spots change together.
+
+```java title="FreeSpotIndexTest.java"
+// @fold imports
+import java.util.*;
+
+// @endfold
+public class FreeSpotIndexTest {
+    enum SpotSize { SMALL, MEDIUM, LARGE }
+    record Spot(String id, int level, SpotSize size) {}
+
+    /** Free spots per size, each set ordered by level then id: best fit in O(log n). */
+    static final class FreeSpotIndex {
+        private static final Comparator<Spot> ORDER =
+                Comparator.comparingInt(Spot::level).thenComparing(Spot::id);
+        private final Map<SpotSize, TreeSet<Spot>> free = new EnumMap<>(SpotSize.class);
+
+        FreeSpotIndex(List<Spot> spots) {
+            for (SpotSize s : SpotSize.values()) free.put(s, new TreeSet<>(ORDER));
+            for (Spot s : spots) free.get(s.size()).add(s);
+        }
+
+        /** Smallest size that fits, lowest level first; removes the spot from the index. */
+        Optional<Spot> claim(SpotSize minimum) {
+            for (SpotSize size : SpotSize.values()) {
+                if (size.compareTo(minimum) < 0) continue;
+                Spot s = free.get(size).pollFirst();
+                if (s != null) return Optional.of(s);
+            }
+            return Optional.empty();
+        }
+
+        void release(Spot s) {
+            if (!free.get(s.size()).add(s)) throw new IllegalStateException(s.id() + " already free");
+        }
+
+        Set<Spot> allFree() {
+            Set<Spot> all = new HashSet<>();
+            free.values().forEach(all::addAll);
+            return all;
+        }
+    }
+
+    public static void main(String[] args) {
+        List<Spot> spots = new ArrayList<>();
+        for (int level = 0; level < 3; level++)
+            for (SpotSize size : SpotSize.values())
+                for (int i = 1; i <= 4; i++)
+                    spots.add(new Spot("L" + level + "-" + size.name().charAt(0) + i, level, size));
+
+        FreeSpotIndex index = new FreeSpotIndex(spots);
+        Set<Spot> occupied = new HashSet<>();              // the reference model
+        Random random = new Random(42);                    // fixed seed: same run every time
+        int claims = 0, releases = 0, refusals = 0;
+
+        for (int step = 0; step < 1000; step++) {
+            if (occupied.isEmpty() || random.nextInt(100) < 60) {
+                SpotSize need = SpotSize.values()[random.nextInt(3)];
+                Optional<Spot> expected = spots.stream()   // linear best fit, the old way
+                        .filter(s -> !occupied.contains(s) && s.size().compareTo(need) >= 0)
+                        .min(Comparator.comparing(Spot::size)
+                                .thenComparingInt(Spot::level).thenComparing(Spot::id));
+                Optional<Spot> actual = index.claim(need);
+                if (!expected.equals(actual))
+                    throw new AssertionError("step " + step + ": " + expected + " vs " + actual);
+                if (actual.isPresent()) { occupied.add(actual.get()); claims++; } else refusals++;
+            } else {
+                List<Spot> parked = new ArrayList<>(occupied);
+                parked.sort(Comparator.comparing(Spot::id));    // deterministic pick
+                Spot leaving = parked.get(random.nextInt(parked.size()));
+                occupied.remove(leaving);
+                index.release(leaving);
+                releases++;
+            }
+            Set<Spot> expectedFree = new HashSet<>(spots);
+            expectedFree.removeAll(occupied);
+            if (!expectedFree.equals(index.allFree())) throw new AssertionError("drift at " + step);
+        }
+        System.out.println("claims=" + claims + " releases=" + releases + " refusals=" + refusals);
+        System.out.println("index matched the linear scan on all 1000 steps");
+    }
+}
+```
+
+```output
+claims=429 releases=402 refusals=169
+index matched the linear scan on all 1000 steps
+```
+
+Each claim checks the index's answer against the old linear best fit, and each step checks that the set of free spots matches the model, so both the choice and the bookkeeping are verified. `claim` costs O(log n) per size instead of O(n) for the scan. This style of test, where a slow but trustworthy model checks a fast implementation on random operations, is the same idea as perft in [[d3-chess]], and it is the standard way to test a data structure whose bugs only appear after long operation sequences.
+
+```quiz
+Q: A 2,000-spot garage peaks at about 3 arrivals per second. Is `BestFitStrategy`'s linear scan the bottleneck worth fixing first?
+- [ ] Yes: 2,000 spots per arrival is far too slow for 3 arrivals per second
+- [x] No: about 6,000 cheap spot checks per second take well under a millisecond in total; the lock and any database round trip dominate
+- [ ] Yes, because the scan holds the lot's lock for several seconds
+- [ ] No, because Java streams run in parallel by default
+> 2,000 × 3 = 6,000 comparisons per second; a modern CPU does each in nanoseconds, so the scan costs microseconds per arrival. The index pays off with far larger lots or much higher arrival rates, or when the scan runs inside a lock that many gates contend for. Streams are sequential unless you ask for `parallel()`.
+```
+
+### More exercises
+
+1. **Nearest-to-gate strategy.** Give each spot a distance from each gate and pick the nearest compatible spot for the requesting gate. What has to change in the interface?
+2. **Lost ticket.** Add `unparkByPlate(String plate)` that charges the daily cap when the ticket is lost. Where should "lost ticket costs the daily cap" live?
+3. **Database model.** Sketch tables for spots and tickets, including the constraint that a spot has at most one active ticket, and write the `UPDATE` that claims a spot.
 
 ## Quick revision {#quick-revision}
 

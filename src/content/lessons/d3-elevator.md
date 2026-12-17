@@ -553,12 +553,209 @@ Questions to expect:
 
 ## Practice
 
-1. **SCAN variant.** Change `chooseDirection()` so the car always travels to the top or bottom floor before reversing. Rerun the scenario and compare when each passenger is picked up.
-2. **Load-aware dispatcher.** Give each car a pending-stop count and implement a dispatcher whose cost is `floors + 3 × pendingStops`. Construct a scenario where it chooses a different car from `NearestCarDispatcher`.
-3. **Capacity.** Add a passenger count and a capacity of 8. A full car must skip hall calls. Which methods change?
-4. **Door class.** Extract the door into its own class with states CLOSED, OPENING, OPEN and CLOSING, a dwell time of two ticks, and an `obstruct()` method that reopens it. Prove (by a test) that the car never moves unless the door is CLOSED.
-5. **Maintenance mode.** Add a way to take a car out of service. What happens to the hall calls already assigned to it?
-6. **Starvation test.** Write a scenario that starves floor 20 under a shortest-seek-first rule, and show that LOOK serves it within two sweeps.
+Each exercise builds on `ElevatorDemo`. Try it before opening the hint.
+
+### Easy: a load-aware dispatcher
+
+`NearestCarDispatcher` ignores how busy a car is. Write a dispatcher whose cost is the nearest-car cost plus `3 × pendingStops`, where `pendingStops` counts the car's stops and hall calls. Construct two cars for which the two dispatchers choose differently.
+
+> [!HINT] Hint
+> Reuse `NearestCarDispatcher.cost` rather than copying it. For the scenario, you want one car that is close but already has several stops, and one that is farther away but idle.
+
+**Solution.** Add `pendingStops()` to `Elevator` and a dispatcher that adds the penalty:
+
+```java
+// in Elevator
+int pendingStops() { return carStops.size() + upCalls.size() + downCalls.size(); }
+
+static final class LoadAwareDispatcher implements Dispatcher {
+    private final int weight;           // floors' worth of delay charged per pending stop
+    LoadAwareDispatcher(int weight) { this.weight = weight; }
+
+    public Elevator choose(List<Elevator> elevators, int floor, Direction wanted) {
+        return elevators.stream()
+                .min(Comparator.comparingInt((Elevator e) ->
+                                NearestCarDispatcher.cost(e, floor, wanted)
+                                        + weight * e.pendingStops())
+                        .thenComparing(Elevator::id))
+                .orElseThrow();
+    }
+}
+```
+
+Scenario: car A starts at floor 2 with car stops at 4, 5 and 6 and takes one `step()`, so it is at floor 3 going up; car B is idle at floor 0. For an UP hall call at floor 4, `NearestCarDispatcher` picks A (cost 1 against 4), while `LoadAwareDispatcher(3)` picks B (A costs 1 + 3 × 3 = 10, B costs 4). Both outputs were checked by running them. Which is better depends on what the building values: A arrives sooner, but the passenger then rides through three more stops, and every extra stop also delays A's existing passengers. The weight is a tuning knob, which is exactly why dispatching is a strategy.
+
+### Medium: taking a car out of service
+
+Add `Controller.takeOutOfService(String id)`. The car must stop receiving new hall calls, hall calls already assigned to it must be handed to other cars, and passengers already inside must still be dropped off.
+
+> [!HINT] Hint
+> Separate the two kinds of request. People waiting in a lobby (hall calls) can be served by any car; people inside (car stops) can only be served by this car. What order of operations prevents the car from winning its own re-dispatched calls?
+
+**Solution.** The car hands back its hall calls and keeps its car stops; the controller marks the car unavailable *before* re-dispatching, then routes each returned call through the normal `hallCall` path, which now considers only cars in service.
+
+```java
+record HallCall(int floor, Direction direction) {}
+
+// in Elevator
+List<HallCall> drainHallCalls() {
+    List<HallCall> calls = new ArrayList<>();
+    upCalls.forEach(f -> calls.add(new HallCall(f, Direction.UP)));
+    downCalls.forEach(f -> calls.add(new HallCall(f, Direction.DOWN)));
+    upCalls.clear();
+    downCalls.clear();
+    return calls;
+}
+
+// in Controller
+private final Set<String> outOfService = new HashSet<>();
+
+void takeOutOfService(String id) {
+    Elevator car = elevators.stream()
+            .filter(e -> e.id().equals(id)).findFirst().orElseThrow();
+    outOfService.add(id);                       // first, so it cannot win the re-dispatch
+    for (HallCall call : car.drainHallCalls()) hallCall(call.floor(), call.direction());
+}
+
+void hallCall(int floor, Direction wanted) {
+    List<Elevator> available = elevators.stream()
+            .filter(e -> !outOfService.contains(e.id())).toList();
+    if (available.isEmpty()) throw new IllegalStateException("no car in service");
+    Elevator e = dispatcher.choose(available, floor, wanted);
+    e.addHallCall(floor, wanted);
+    System.out.println("      hall call " + floor + " " + wanted + " -> " + e.id());
+}
+```
+
+Running the demo's script with `takeOutOfService("B")` at tick 6 prints `hall call 4 DOWN -> A` immediately, and the later `hall call 2 UP` also goes to A. Car B then passes floor 4 without stopping, opens its doors at floor 1 for the passenger who boarded at 7, and goes idle. Car A finishes its sweep to floor 8 and turns down to collect the reassigned calls. The order inside `takeOutOfService` matters: if the car were marked after draining, `hallCall` could hand floor 4 straight back to B.
+
+### Hard: the door as a state machine
+
+Extract the door into its own class with states `CLOSED`, `OPENING`, `OPEN` and `CLOSING`, a dwell of two ticks while open, and an `obstruct()` method that sends an open or closing door back to fully open. Then write a test that obstructs the door at random and proves the car never changes floor unless the door was `CLOSED`.
+
+> [!HINT] Hint
+> The car should ask the door before moving, and while the door is not closed the car's whole tick is "advance the door". For the test, record the door state and the floor *before* each tick and compare with the floor after; use a seeded `Random` so a failure can be replayed.
+
+**Solution.** The door owns its states and timer; the car's `tick` gives the door priority, so movement is reachable only when the door is closed. The test checks the safety rule from outside the car, which is what makes it a test rather than a restatement of the code.
+
+```java title="DoorTest.java"
+// @fold imports
+import java.util.*;
+
+// @endfold
+public class DoorTest {
+    enum DoorState { CLOSED, OPENING, OPEN, CLOSING }
+
+    /** The door is its own state machine; the car asks it before moving. */
+    static final class Door {
+        private static final int DWELL_TICKS = 2;
+        private DoorState state = DoorState.CLOSED;
+        private int dwell;
+
+        void requestOpen() { if (state == DoorState.CLOSED) state = DoorState.OPENING; }
+
+        /** A beam is broken: an open or closing door goes back to fully open. */
+        boolean obstruct() {
+            if (state != DoorState.OPEN && state != DoorState.CLOSING) return false;
+            state = DoorState.OPEN;
+            dwell = DWELL_TICKS;                         // restart the wait
+            return true;
+        }
+
+        void tick() {
+            switch (state) {
+                case OPENING -> { state = DoorState.OPEN; dwell = DWELL_TICKS; }
+                case OPEN -> { if (--dwell == 0) state = DoorState.CLOSING; }
+                case CLOSING -> state = DoorState.CLOSED;
+                case CLOSED -> { }
+            }
+        }
+
+        DoorState state() { return state; }
+    }
+
+    /** A car going up that serves a set of stops; it moves only behind a closed door. */
+    static final class Car {
+        final Door door = new Door();
+        final TreeSet<Integer> stops;
+        int floor;
+
+        Car(Collection<Integer> stops) { this.stops = new TreeSet<>(stops); }
+
+        String tick() {
+            if (door.state() != DoorState.CLOSED) { door.tick(); return "door " + door.state(); }
+            if (stops.remove(floor)) { door.requestOpen(); return "door OPENING"; }
+            if (stops.isEmpty()) return "idle";
+            floor++;
+            return "move to " + floor;
+        }
+    }
+
+    public static void main(String[] args) {
+        Car car = new Car(List.of(2, 3, 6));
+        Random random = new Random(7);                   // fixed seed: replayable
+        int obstructions = 0;
+        for (int t = 0; t < 40; t++) {
+            if (random.nextInt(3) == 0 && car.door.obstruct()) obstructions++;
+            DoorState before = car.door.state();
+            int floorBefore = car.floor;
+            String action = car.tick();
+            if (car.floor != floorBefore && before != DoorState.CLOSED)   // the invariant
+                throw new AssertionError("t=" + t + ": moved while door " + before);
+            if (t < 14) System.out.printf("t=%02d floor %d  %s%n", t, car.floor, action);
+            if (action.equals("idle")) {
+                System.out.println("idle at floor " + car.floor + " after " + t + " ticks, "
+                        + obstructions + " obstructions; never moved unless CLOSED");
+                break;
+            }
+        }
+    }
+}
+```
+
+```output
+t=00 floor 1  move to 1
+t=01 floor 2  move to 2
+t=02 floor 2  door OPENING
+t=03 floor 2  door OPEN
+t=04 floor 2  door OPEN
+t=05 floor 2  door CLOSING
+t=06 floor 2  door CLOSED
+t=07 floor 3  move to 3
+t=08 floor 3  door OPENING
+t=09 floor 3  door OPEN
+t=10 floor 3  door OPEN
+t=11 floor 3  door OPEN
+t=12 floor 3  door OPEN
+t=13 floor 3  door CLOSING
+idle at floor 6 after 25 ticks, 4 obstructions; never moved unless CLOSED
+```
+
+At tick 9 to 12 the door stays open for four ticks instead of two, because obstructions restarted the dwell. The invariant check looks redundant while the code is correct, and that is its job: delete the first line of `Car.tick` (so the car stops deferring to the door) and the test fails at once with `t=3: moved while door OPENING`. As the warning above says, a real elevator enforces this in certified hardware too; the software check is a second line of defence, not the only one.
+
+```quiz
+Q: A 20-floor office building has 4 cars. A typical round trip during the morning peak (up from the lobby with 6 stops, then back down) takes about 2 seconds per floor travelled and 10 seconds per stop. Roughly how long does a passenger wait in the lobby on average?
+- [ ] About 2 minutes, the length of one round trip
+- [ ] About 34 seconds, a quarter of the round trip
+- [x] About 17 seconds: round trip ≈ 136 s, a car leaves every ≈ 34 s, and the average wait is about half that interval
+- [ ] About 5 seconds, because one car is always at the lobby
+> Travel: 19 floors up and 19 down at 2 s each is 76 s. Stops: 6 × 10 = 60 s, ignoring the time spent loading at the lobby. The round trip is about 136 s. With 4 cars evenly spread, one leaves the lobby about every 136 / 4 ≈ 34 s, and a passenger arriving at a random moment waits half the interval on average, about 17 s. This is a back-of-the-envelope model (it ignores bunching and boarding time), but it shows why tall buildings add cars or split floors into zones.
+```
+
+```quiz
+Q: Buttons are pressed on many threads while each car's control loop reads and changes its stop sets. Which design keeps the `TreeSet`s safe with the least locking?
+- [ ] Wrap each `TreeSet` in `Collections.synchronizedSortedSet`
+- [ ] Make the `TreeSet` fields `volatile`
+- [x] Confine each car's state to its control thread and send button presses to it through a thread-safe queue
+- [ ] Put `synchronized` on every public method of `Elevator`
+> Thread confinement means only one thread ever touches the sets, so they need no locks; the `BlockingQueue` is the one shared object and is built for hand-offs. Synchronised wrappers protect single calls but not compound sequences such as "check `higher(floor)` then decide", and iteration still needs external locking. `volatile` only makes the reference visible, not the set's contents safe. Locking every method works but couples button threads to the control loop's timing.
+```
+
+### More exercises
+
+1. **SCAN variant.** Change `chooseDirection()` so the car always travels to the top or bottom floor before reversing, and compare pickup times with LOOK on the demo's scenario.
+2. **Capacity.** Add a passenger count and a capacity of 8; a full car must skip hall calls but honour car calls. Which methods change?
+3. **Starvation test.** Write a scenario that starves floor 20 under a shortest-seek-first rule, and show that LOOK serves it within two sweeps.
 
 ## Quick revision {#quick-revision}
 

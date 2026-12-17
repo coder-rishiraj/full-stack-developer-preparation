@@ -673,12 +673,143 @@ Questions to prepare:
 
 ## Practice
 
+Each exercise builds on `LibraryDemo`. Try it before opening the hint.
+
+### Easy: reservation rules
+
+`reserve` currently accepts any reservation. Refuse it when a copy of the title is on the shelf (the member should borrow it instead), and when the member already has that title on loan.
+
+> [!HINT] Hint
+> Both checks need data that `Library` already holds: the member's active loans and the copies of the title. Which class owns both? Put the checks next to the existing "already reserved" check.
+
+**Solution.** Both rules need the member's loans and the title's copies, and only `Library` sees both, so the checks go in `reserve`:
+
+```java
+synchronized void reserve(String memberId, String isbn) {
+    Member m = member(memberId);
+    Deque<String> queue = holdQueue.computeIfAbsent(isbn, k -> new ArrayDeque<>());
+    if (queue.contains(memberId)) throw new LibraryException("already reserved");
+    boolean hasIt = m.activeLoans.stream().anyMatch(l -> l.item.book.isbn().equals(isbn));
+    if (hasIt) throw new LibraryException(memberId + " already has this title");
+    boolean onShelf = copiesByIsbn.getOrDefault(isbn, List.of()).stream()
+            .anyMatch(c -> c.status == ItemStatus.AVAILABLE);
+    if (onShelf) throw new LibraryException("a copy is available: borrow it instead");
+    queue.addLast(memberId);
+}
+```
+
+With the demo's catalogue, Bob reserving *Clean Code* while `CC-1` is on the shelf is refused with `a copy is available: borrow it instead`. After Alice borrows it, Alice reserving the same title is refused with `alice already has this title`, and Bob's reservation is accepted. Note that the checks run inside the same `synchronized` method as the queue update; otherwise a copy could be returned between the "on the shelf?" check and the enqueue.
+
+### Medium: lost and found
+
+Add `declareLost(barcode, replacementCents)`, which closes the loan, charges the member the replacement fee and marks the copy `LOST`. Then add `found(barcode)`, which refunds the fee and returns the copy to circulation. Make sure `found` cannot refund twice.
+
+> [!HINT] Hint
+> `found` must know who was charged and how much, after the loan is gone. Where can that be remembered? And when the copy comes back, should it go straight to `AVAILABLE`?
+
+**Solution.** Record the charge when the copy is declared lost, keyed by barcode; `found` removes that record, so a second call finds nothing to refund. The copy re-enters circulation through `offerToNextInQueue`, so members waiting for the title get it first, the same path as a normal return.
+
+```java
+record LostCharge(Member member, long cents) {}
+
+// in Library
+private final Map<String, LostCharge> lostCharges = new HashMap<>();
+
+synchronized long declareLost(String barcode, long replacementCents) {
+    Loan loan = activeLoan(barcode);
+    loanByBarcode.remove(barcode);
+    loan.member.activeLoans.remove(loan);
+    loan.member.finesOwedCents += replacementCents;
+    loan.item.status = ItemStatus.LOST;
+    lostCharges.put(barcode, new LostCharge(loan.member, replacementCents));
+    return replacementCents;
+}
+
+synchronized void found(String barcode) {
+    BookItem item = itemsByBarcode.get(barcode);
+    LostCharge charge = lostCharges.remove(barcode);
+    if (item.status != ItemStatus.LOST || charge == null)
+        throw new LibraryException(barcode + " is not lost");
+    charge.member().finesOwedCents -= charge.cents();
+    offerToNextInQueue(item);                  // waiting members come first
+}
+```
+
+Continuing from the easy exercise (Alice has `CC-1`, Bob is queued for it): Alice declares it lost for 4,000 cents, so `CC-1` is `LOST` and she owes 4,000, which also blocks her next `borrow` with `alice owes 4000 cents` because the demo's limit is 500. When the copy is found, Bob is notified, `CC-1` becomes `ON_HOLD for bob`, and Alice owes 0. Calling `found("CC-1")` again is refused with `CC-1 is not lost`. In production the refund would be a separate ledger entry rather than an edit to a balance, so the history of the charge survives.
+
+### Hard: due-date reminders that survive a real scheduler
+
+Add a daily job, `sendDueReminders(listener)`, that tells members when a loan is due within two days. It must work with a real scheduler, which means: a day on which the job did not run must not lose a reminder, a job that runs twice on one day must not send duplicates, and a renewal must earn a fresh reminder for the new due date. Test it with the manual clock.
+
+> [!HINT] Hint
+> "Due in exactly two days" loses the reminder whenever the job misses that one day; a window ("due within two days and not yet reminded") does not. To prevent duplicates, remember which reminders were sent. What should the key be so that a renewal counts as new?
+
+**Solution.** The job selects loans due within the window and sends each reminder at most once per loan **and due date**. Using the due date in the key makes a renewal a new reminder, while repeated runs on the same day find the key already present. The listener is an [[d2-observer]], so email, SMS or an app push can subscribe without the library knowing about them.
+
+```java
+interface ReminderListener { void dueSoon(String memberId, String barcode, LocalDate due); }
+
+// in Library
+private final Set<String> reminded = new HashSet<>();
+
+synchronized void sendDueReminders(ReminderListener listener) {
+    for (Loan loan : loanByBarcode.values()) {
+        long daysLeft = ChronoUnit.DAYS.between(today(), loan.dueOn);
+        if (daysLeft < 0 || daysLeft > 2) continue;
+        String key = loan.id + "@" + loan.dueOn;      // a renewal earns a new reminder
+        if (reminded.add(key))
+            listener.dueSoon(loan.member.id, loan.item.barcode, loan.dueOn);
+    }
+}
+```
+
+The test borrows `RF-1` on 4 May (due 18 May), then advances the clock one day at a time for 28 days. On 16 May the job does not run; on 17 May it runs twice and then Alice renews:
+
+```java
+ReminderListener print = (member, code, due) -> System.out.println(
+        LocalDate.now(clock) + " remind " + member + ": " + code + " due " + due);
+Loan loan = lib.borrow("alice", "978-0134757599");
+System.out.println("alice borrows " + loan.item.barcode + ", due " + loan.dueOn);
+for (int day = 1; day <= 28; day++) {
+    clock.plusDays(1);
+    LocalDate today = LocalDate.now(clock);
+    if (today.equals(LocalDate.parse("2026-05-16"))) {
+        System.out.println(today + " job did not run");
+        continue;
+    }
+    lib.sendDueReminders(print);
+    if (today.equals(LocalDate.parse("2026-05-17"))) {
+        lib.sendDueReminders(print);                    // a retry runs the job twice
+        lib.renew(loan.item.barcode);
+        System.out.println(today + " renewed, now due " + loan.dueOn);
+    }
+}
+```
+
+```output
+alice borrows RF-1, due 2026-05-18
+2026-05-16 job did not run
+2026-05-17 remind alice: RF-1 due 2026-05-18
+2026-05-17 renewed, now due 2026-06-01
+2026-05-30 remind alice: RF-1 due 2026-06-01
+```
+
+The missed run on 16 May is caught up on 17 May because of the window; the second run that day sends nothing; and the renewal produces exactly one reminder for 1 June. With several servers running the job, the in-memory `reminded` set would no longer be shared; the same idea becomes a `reminder_sent (loan_id, due_on)` table with a unique key, where a duplicate insert fails and the reminder is skipped (see [[c12-idempotency]]).
+
+```quiz
+Q: A city library network has 300 branches and about 200,000 loans a day, with 15% of them in the busiest hour. Each borrow is one short transaction. Is a single relational database enough for borrowing?
+- [ ] No: 200,000 transactions a day needs sharding by branch
+- [x] Yes: the busiest hour has about 30,000 borrows, roughly 8 per second, which one database handles easily; correctness under concurrency is the real design problem
+- [ ] No: each borrow must lock the whole title, so throughput collapses
+- [ ] Yes, but only if the hold queue moves to a cache
+> 15% of 200,000 is 30,000 in an hour, and 30,000 / 3,600 ≈ 8.3 borrows per second. A short transaction that updates one copy row and inserts one loan row takes milliseconds, so one database instance has orders of magnitude of headroom. The design effort belongs in the atomic claim of a copy (a conditional update or `SKIP LOCKED`), which locks one copy row, not the title.
+```
+
+### More exercises
+
 1. **Membership types.** Add `STUDENT` and `CHILD` membership types with different limits and loan periods, and a `FinePolicy` that charges children nothing. Which classes change?
-2. **Reservation rules.** Refuse a reservation when a copy is currently available, and refuse reserving a title the member already has on loan. Where do these checks belong?
-3. **Declare lost.** Add `declareLost(barcode)` that closes the loan, charges a replacement fee from configuration and marks the copy `LOST`. Then add `found(barcode)` that reverses the fee.
-4. **Due-date reminders.** Add a daily job that finds loans due in two days and publishes a reminder event. Make it testable with the manual clock.
-5. **Database version.** Write the SQL for `borrow` as one transaction: claim a copy (respecting holds for this member first), insert the loan, and fail cleanly if no copy is claimable.
-6. **Branches.** Add a branch to each copy and an `IN_TRANSIT` status. Draw the new state diagram before writing code.
+2. **Database version.** Write the SQL for `borrow` as one transaction: claim a copy (respecting holds for this member first), insert the loan, and fail cleanly if no copy is claimable.
+3. **Branches.** Add a branch to each copy and an `IN_TRANSIT` status. Draw the new state diagram before writing code.
 
 ## Quick revision {#quick-revision}
 

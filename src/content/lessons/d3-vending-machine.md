@@ -532,12 +532,187 @@ Questions to expect:
 
 ## Practice
 
-1. **Fewest coins.** Replace the backtracking search with a bounded coin-change DP that returns the fewest coins possible from the coins in stock. Compare results on 30 cents with one quarter and three dimes.
-2. **Asynchronous dispensing.** Make `releaseProduct` start the motor and report success or failure later through a callback. Add a `Dispensing` state that rejects coins and selections until the callback arrives.
-3. **Card payment.** Introduce a `Payment` interface with `CoinPayment` and `CardPayment`. Implement authorise, capture and void with a fake processor, and add a `WaitingForAuthorisation` state.
-4. **Accept-coin policy.** Refuse a dollar coin when the machine could not make change for the cheapest item from it. Where does the rule live?
-5. **Change IOU.** Make `releaseCoins` able to fail after the product has dropped. Record the amount owed and expose it to an operator in maintenance mode.
-6. **Enum version.** Rewrite the machine with an enum and `switch` expressions. Which version is easier to extend with a maintenance mode that allows restocking?
+Each exercise builds on `VendingDemo`. Try it before opening the hint.
+
+### Easy: a maintenance state for restocking
+
+Add a maintenance mode in which an operator can restock slots, and in which customers cannot insert coins or buy. The machine may enter maintenance only when no sale is in progress.
+
+> [!HINT] Hint
+> This is one more state object. Which `State` methods need new defaults so that every existing state rejects restocking without being edited? Where does the "no sale in progress" rule belong?
+
+**Solution.** Add `restock` and `exitMaintenance` to `State` with rejecting defaults, so `idle`, `hasMoney` and `outOfService` refuse them without any change. The new state overrides only the operator actions, and its rejection message covers everything a customer tries.
+
+```java
+// in State
+default void restock(String code, int quantity) {
+    throw new IllegalStateException(rejection());
+}
+default void exitMaintenance() { throw new IllegalStateException(rejection()); }
+
+// in VendingMachine
+private final State maintenance = new State() {
+    public void restock(String code, int quantity) {
+        Slot slot = slots.get(code);
+        if (slot == null) throw new IllegalArgumentException("no slot " + code);
+        slot.quantity += quantity;
+    }
+    public void exitMaintenance() { state = idle; }
+    public String rejection() { return "in maintenance"; }
+};
+
+void enterMaintenance() {
+    if (state != idle) throw new IllegalStateException("finish or cancel the sale first");
+    state = maintenance;
+}
+void restock(String code, int quantity) { state.restock(code, quantity); }
+void exitMaintenance() { state.exitMaintenance(); }
+```
+
+In a test run, inserting a dime during maintenance is rejected with `in maintenance`; restocking `A1` with 4 and exiting leaves the machine idle with 4 bottles of water; and inserting a quarter and then calling `enterMaintenance()` is rejected with `finish or cancel the sale first`, so an operator can never take a customer's credit into maintenance mode. The transition guard lives on the machine rather than in a state because it is about leaving *any* state, which is the one kind of rule the per-state objects cannot express alone.
+
+### Medium: refuse coins the machine cannot change
+
+A customer inserts a dollar for a 65-cent bottle of water, and only then learns that the machine cannot give change. Refuse a coin at insertion time when, with that coin added, the machine could not make change for the cheapest item in stock. Where does the rule live?
+
+> [!HINT] Hint
+> You already have `CoinBox.change(amount, extra)`, which can include the customer's escrow coins. Which amount must be changeable after the new coin: credit minus the price of which product?
+
+**Solution.** The rule runs when a coin is inserted in `idle` and `hasMoney`, and it needs slots, escrow and the coin box, so it is a private method on the machine that both states call:
+
+```java
+/** Take a coin only if the machine could still make change for the cheapest item. */
+private void acceptOrReturn(Coin c) {
+    int cheapest = slots.values().stream().filter(s -> s.quantity > 0)
+            .mapToInt(s -> s.product.priceCents()).min().orElse(Integer.MAX_VALUE);
+    int newCredit = credit() + c.cents;
+    if (newCredit > cheapest) {
+        Map<Coin, Integer> escrow = new EnumMap<>(Coin.class);
+        for (Coin i : inserted) escrow.merge(i, 1, Integer::sum);
+        escrow.merge(c, 1, Integer::sum);
+        if (box.change(newCredit - cheapest, escrow).isEmpty()) {
+            dispenser.releaseCoins(List.of(c));          // give this coin straight back
+            throw new IllegalStateException("cannot make change for " + c);
+        }
+    }
+    inserted.add(c);
+}
+```
+
+`idle.insertCoin` becomes `acceptOrReturn(c); state = hasMoney;` and `hasMoney.insertCoin` becomes `acceptOrReturn(c);`. With one quarter in the coin box and water (65 cents) as the cheapest item, a dollar is handed back at once, because 35 cents cannot be made from a quarter alone; two quarters, a dime and a nickel are accepted and buy the water. If the exception fires in `idle`, the assignment to `hasMoney` never runs, so the machine stays idle. The check is deliberately conservative: it guarantees change for the cheapest item, not for whatever the customer later chooses, which `purchase` still verifies. Real machines show an "exact change only" light for the same reason.
+
+### Hard: asynchronous dispensing
+
+In real hardware, `releaseProduct` does not return a result: it starts a motor, and a sensor reports success or a jam some time later, often on a different thread. Change the dispenser to `startRelease(code, whenDone)` and add a `Dispensing` state that rejects coins, selections and cancel until the callback arrives. A late or duplicate callback must be harmless.
+
+> [!HINT] Hint
+> Between starting the motor and the callback, the machine must remember the reserved slot and the planned change. Set the new state *before* starting the motor: what could happen if the callback arrived before the state was set? And which methods now need `synchronized`?
+
+**Solution.** `purchase` stops after reserving the item: it stores a `PendingSale`, moves to `dispensing`, and starts the motor. The callback routes through the current state, so only `dispensing` accepts it; everywhere else the default rejects it, which makes a duplicate callback harmless. `finishPurchase` contains what used to follow `releaseProduct`: commit the sale and pay change, or compensate and refund.
+
+```java
+interface Dispenser {
+    void startRelease(String code, Consumer<Boolean> whenDone);   // java.util.function
+    void releaseCoins(List<Coin> coins);
+}
+
+// in State
+default void dispensed(boolean ok) { throw new IllegalStateException("not dispensing"); }
+
+// in VendingMachine
+private record PendingSale(Slot slot, List<Coin> change) {}
+private PendingSale pending;
+
+private final State dispensing = new State() {
+    public void dispensed(boolean ok) { finishPurchase(ok); }
+    public String rejection() { return "please wait, dispensing"; }
+};
+
+// the end of purchase(), replacing the synchronous release
+slot.quantity--;                                   // reserve the item
+pending = new PendingSale(slot, change);
+state = dispensing;                                // set before starting the motor
+dispenser.startRelease(code, ok -> dispensed(ok));
+
+synchronized void dispensed(boolean ok) { state.dispensed(ok); }
+
+private void finishPurchase(boolean ok) {
+    PendingSale sale = pending;
+    pending = null;
+    state = idle;
+    if (!ok) {
+        sale.slot().quantity++;                    // compensate: undo and refund
+        refundAll("dispense failed");
+        return;
+    }
+    box.add(inserted);                             // the sale is final now
+    inserted.clear();
+    box.remove(sale.change());
+    if (!sale.change().isEmpty()) dispenser.releaseCoins(sale.change());
+}
+```
+
+`insertCoin`, `select` and `cancel` also become `synchronized`, so a callback on the hardware thread and a button press on the user-interface thread cannot interleave inside a transition. Java monitors are re-entrant, so even hardware that calls back immediately, inside `startRelease`, works: the state is already `dispensing`. A test with a fake dispenser that holds the callback until the test calls `finish` (the coin box starts with one quarter and two dimes):
+
+```java
+attempt("insert $1, select A1", () -> { vm.insertCoin(Coin.DOLLAR); vm.select("A1"); });
+attempt("insert a quarter while dispensing", () -> vm.insertCoin(Coin.QUARTER));
+attempt("cancel while dispensing", vm::cancel);
+attempt("motor finishes", () -> hw.finish(true));
+attempt("insert 3 quarters, select A1", () -> {
+    vm.insertCoin(Coin.QUARTER); vm.insertCoin(Coin.QUARTER);
+    vm.insertCoin(Coin.QUARTER); vm.select("A1"); });
+attempt("motor jams", () -> hw.finish(false));
+attempt("a late duplicate callback", () -> vm.dispensed(true));
+System.out.println("  Water left " + slots.get("A1").quantity + ", coin box " + vm.coinBox());
+```
+
+```output
+insert $1, select A1
+  motor started for A1
+insert a quarter while dispensing
+  rejected: please wait, dispensing
+cancel while dispensing
+  rejected: please wait, dispensing
+motor finishes
+  motor reports success
+  coins out [QUARTER, DIME]
+insert 3 quarters, select A1
+  motor started for A1
+motor jams
+  motor reports jam
+  refund (dispense failed): [QUARTER, QUARTER, QUARTER]
+  coins out [QUARTER, QUARTER, QUARTER]
+a late duplicate callback
+  rejected: not dispensing
+  Water left 4, coin box {DOLLAR=1, QUARTER=0, DIME=1, NICKEL=0}
+```
+
+Cancel is refused while the motor runs: the item may already be falling, so refunding at that moment could give away both the product and the money. The jam path restores the water and refunds all three quarters, and the late duplicate callback is rejected by `idle` instead of paying change twice. The same "remember the pending operation, accept its completion exactly once" shape appears in payment systems, where an authorisation result can arrive late or twice.
+
+```quiz
+Q: A hardware sensor reports "dispensed" on its own thread at the same moment the customer presses cancel on the user-interface thread. With the asynchronous design, what prevents the customer being refunded for an item they also received?
+- [ ] The `Dispensing` state alone, because state objects are thread-safe
+- [x] The `Dispensing` state rejects cancel, and `synchronized` on the machine's entry points makes each transition atomic, so cancel sees either `Dispensing` (rejected) or the finished sale
+- [ ] Making the `state` field `volatile`
+- [ ] Refunding first and charging again if the sensor later reports success
+> The state pattern decides what each event means, but it does not stop two threads from running transitions at the same time. With both entry points synchronised on the machine, the callback's transition and the cancel run one after the other. Whichever order they take, cancel is either rejected in `Dispensing` or arrives in `idle` with no credit to refund. `volatile` gives visibility, not atomicity, and "refund then re-charge" is impossible with coins.
+```
+
+```quiz
+Q: A machine has 8 slots of 10 items and sells about 120 items a day, but the most popular slot takes a quarter of all sales. If the machine is restocked once a day, roughly when does that slot run out, and what is the cheapest fix?
+- [ ] It never runs out: 80 items is more than enough for 120 sales
+- [x] After about 8 hours: it sells about 30 a day, so 10 items last a third of a day; give the popular product two or three slots
+- [ ] After about 2 hours, so the machine needs a bigger coin box
+- [ ] After about 16 hours; restock twice a day
+> A quarter of 120 is 30 items a day, or 1.25 an hour, so a 10-item slot lasts about 8 hours. Total capacity (80) exceeds daily sales, so the problem is distribution, not size. Mapping one product to several slots fixes it without extra visits; the design consequence is that a product is not the same thing as a slot, which this lesson's `Slot` already separates.
+```
+
+### More exercises
+
+1. **Card payment.** Introduce a `Payment` interface with `CoinPayment` and `CardPayment`. Implement authorise, capture and void with a fake processor, and add a `WaitingForAuthorisation` state.
+2. **Change IOU.** Make `releaseCoins` able to fail after the product has dropped. Record the amount owed and expose it to an operator in maintenance mode.
+3. **Enum version.** Rewrite the machine with an enum and `switch` expressions. Which version is easier to extend with the maintenance mode from the easy exercise?
 
 ## Quick revision {#quick-revision}
 
