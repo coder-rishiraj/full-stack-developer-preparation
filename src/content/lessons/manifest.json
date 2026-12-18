@@ -11189,6 +11189,28 @@
   "words": 3907,
   "concepts": []
  },
+ "d10-chat": {
+  "summary": "A chat system delivers messages between people in real time, keeps them in order, never loses one it has acknowledged, and catches up every device that was offline. This lesson designs a WhatsApp- or Messenger-style service end to end, then goes deep on WebSocket gateways and session routing, ordering and delivery guarantees with receipts, and presence, offline delivery and multi-device sync, ending with a 45-minute interview walkthrough.",
+  "difficulty": "advanced",
+  "minutes": 120,
+  "words": 7643,
+  "concepts": [
+   "d10-chat-websocket-gateway",
+   "d10-chat-ordering-delivery",
+   "d10-chat-presence-offline"
+  ]
+ },
+ "d10-drive": {
+  "summary": "A file sync service such as Dropbox or Google Drive keeps a user's files identical across devices, uploads only what changed, never loses a version, and survives two devices editing the same file offline. This lesson designs one end to end, then goes deep on chunking, deduplication and resumable upload, on change sync and conflict resolution, and on splitting metadata from blob storage, ending with a 45-minute interview walkthrough.",
+  "difficulty": "advanced",
+  "minutes": 120,
+  "words": 7165,
+  "concepts": [
+   "d10-drive-chunking-dedup",
+   "d10-drive-sync-conflicts",
+   "d10-drive-metadata-blob"
+  ]
+ },
  "d10-key-value-store": {
   "summary": "Design a distributed key-value store that holds terabytes across dozens of machines, stays writable when machines fail, and lets each application choose how consistent its reads must be. The lesson covers requirements, estimates, API and architecture, then goes deep on partitioning and replication with consistent hashing, on quorums, versions and conflict resolution, and on the log-structured storage engine inside each node, with runnable simulations of all three.",
   "difficulty": "advanced",
@@ -11264,6 +11286,17 @@
    "d10-url-id-generation",
    "d10-url-read-heavy-cache",
    "d10-url-expiry-abuse"
+  ]
+ },
+ "d10-youtube": {
+  "summary": "A video platform such as YouTube accepts huge uploads, turns each one into many streamable versions, and plays them to a billion people with fast start-up and few stalls, while counting views and serving metadata at enormous scale. This lesson designs one end to end, then goes deep on the upload and transcoding pipeline, CDN delivery with adaptive bitrate streaming, and metadata, view counting and the boundary with recommendations, ending with a 45-minute interview walkthrough.",
+  "difficulty": "advanced",
+  "minutes": 120,
+  "words": 6641,
+  "concepts": [
+   "d10-video-upload-transcode",
+   "d10-video-cdn-abr",
+   "d10-video-metadata-counter"
   ]
  },
  "d2-adapter": {

@@ -12,9 +12,9 @@ them under an anchored heading.
 | A | DSA & Problem Solving | 125 / 125 | 100% |
 | B | Frontend Engineering | 647 / 647 | 100% |
 | C | Java & Backend Engineering | 328 / 329 | 100% |
-| D | LLD, System Design & Distributed Systems | 88 / 111 | 79% |
+| D | LLD, System Design & Distributed Systems | 91 / 111 | 82% |
 | E | Applied AI Engineering | 15 / 77 | 19% |
-| | **All tracks** | **1203 / 1289** | **93%** |
+| | **All tracks** | **1206 / 1289** | **94%** |
 
 Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template only · ✗ no content
 
@@ -2736,17 +2736,17 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 
 - [x] `d10-news-feed` Twitter / News Feed — ✅ lesson (8378 words) · nested 3/3
 
-#### D10.8 · Design a Chat System — 0/1
+#### D10.8 · Design a Chat System — 1/1
 
-- [ ] `d10-chat` Chat System — ◐ condensed notes · nested 0/3
+- [x] `d10-chat` Chat System — ✅ lesson (7643 words) · nested 3/3
 
-#### D10.9 · Design Google Drive / Dropbox — 0/1
+#### D10.9 · Design Google Drive / Dropbox — 1/1
 
-- [ ] `d10-drive` Dropbox / Google Drive — ◐ condensed notes · nested 0/3
+- [x] `d10-drive` Dropbox / Google Drive — ✅ lesson (7165 words) · nested 3/3
 
-#### D10.10 · Design YouTube / Video Streaming — 0/1
+#### D10.10 · Design YouTube / Video Streaming — 1/1
 
-- [ ] `d10-youtube` YouTube / Video Streaming — ◐ condensed notes · nested 0/3
+- [x] `d10-youtube` YouTube / Video Streaming — ✅ lesson (6641 words) · nested 3/3
 
 #### D10.11 · Design Search Autocomplete — 0/1
 
