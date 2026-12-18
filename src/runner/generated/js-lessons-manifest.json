@@ -4285,11 +4285,6 @@
         "env": "node"
       },
       {
-        "hash": "8f904c7c",
-        "lang": "js",
-        "env": "node"
-      },
-      {
         "hash": "d6ff27f7",
         "lang": "js",
         "env": "node"
@@ -7888,11 +7883,6 @@
       },
       {
         "hash": "bec98ea5",
-        "lang": "js",
-        "env": "node"
-      },
-      {
-        "hash": "0871df02",
         "lang": "js",
         "env": "node"
       },
@@ -15524,6 +15514,11 @@
         "env": "node"
       },
       {
+        "hash": "a5e1f664",
+        "lang": "js",
+        "env": "node"
+      },
+      {
         "hash": "12341555",
         "lang": "js",
         "env": "page"
@@ -21236,6 +21231,145 @@
         "env": "node"
       }
     ],
+    "d10-key-value-store": [
+      {
+        "hash": "db21028a",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "b5235d2a",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "b4fb2cc7",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d10-news-feed": [
+      {
+        "hash": "84bd2047",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "0a828bba",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "7f44b7ed",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "59ede5a1",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d10-notification-system": [
+      {
+        "hash": "95f34457",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "7d065a05",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d10-pastebin": [
+      {
+        "hash": "2a18c073",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "55c6d6b0",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "854a1503",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "ccff0793",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d10-rate-limiter": [
+      {
+        "hash": "da173bc3",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "647db038",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "81f96ecc",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d10-unique-id": [
+      {
+        "hash": "3cb47b77",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "b9753fde",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "753b9da1",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d10-url-shortener": [
+      {
+        "hash": "5c1d6b3a",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "23dbd068",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "e37e0cec",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "3ad35b87",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "83b44d63",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "f981075a",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
     "d2-observer": [
       {
         "hash": "f1624f5a",
@@ -21248,6 +21382,67 @@
         "env": "node"
       }
     ],
+    "d4-availability": [
+      {
+        "hash": "ea8d8ec7",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "3977adc1",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d4-cap": [
+      {
+        "hash": "533d7133",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "e047c553",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "f315003a",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d4-consensus": [
+      {
+        "hash": "038bde33",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "bfd911fa",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "89858c9a",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "4f180fee",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "9a4c1dc9",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "bf639eec",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
     "d4-design-constraints": [
       {
         "hash": "e3287e4a",
@@ -21256,6 +21451,143 @@
       },
       {
         "hash": "7f4aaf05",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d4-distributed-transactions": [
+      {
+        "hash": "9f529fb9",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "527e8d12",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "9481662d",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d4-idempotency": [
+      {
+        "hash": "5b90c2bc",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "081c44fe",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "5041e4d0",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "49de670f",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "a9655a37",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d4-load-balancing": [
+      {
+        "hash": "b25996e8",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "0df6e530",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "d13ba065",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d4-partitioning": [
+      {
+        "hash": "cb960569",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "a095514e",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "c6af57e4",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "431d2569",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "06f45199",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "6bf0921f",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d4-performance-fundamentals": [
+      {
+        "hash": "53656c0d",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "495e47bc",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "36ded6cd",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "1f39a1bc",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "676d8a0f",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d4-replication": [
+      {
+        "hash": "409142e2",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "9b155345",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "6a80cbff",
         "lang": "js",
         "env": "node"
       }
@@ -21280,6 +21612,871 @@
     "d4-system-design-foundations": [
       {
         "hash": "2e59bcf6",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d5-caching": [
+      {
+        "hash": "ce51823b",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "2e8f4eb5",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "5c2ce2c8",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "5f9c1b48",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "ff4bfc07",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d5-cdn": [
+      {
+        "hash": "8f450243",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "2e5fef04",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "499638d6",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "36a9a970",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "834796de",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d5-data-modeling": [
+      {
+        "hash": "9ccb632d",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "68f00ae8",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "040ede60",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "9496a05d",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "39c98ccf",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d5-db-replication": [
+      {
+        "hash": "2dcba22a",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "ed82e4be",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "52e46ce0",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "e1a580f8",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d5-object-storage": [
+      {
+        "hash": "39a7e601",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "ec9254f2",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "32338a60",
+        "lang": "js",
+        "env": "page"
+      }
+    ],
+    "d5-queues": [
+      {
+        "hash": "60e96e16",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "70dbb4f1",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "27020a28",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "88343b23",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d5-search": [
+      {
+        "hash": "3a7977ad",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "82ac091a",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "008645c7",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "3920cba8",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "2ea5bd70",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "c0498eef",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d5-sharding": [
+      {
+        "hash": "014e4e84",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "64799ad0",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "2e830a41",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "ac3ae8e5",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "62705982",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "4a54e00d",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d5-sql-vs-nosql": [
+      {
+        "hash": "ef53478b",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "0dd040ed",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "efec49c0",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "f3b671f9",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "9d16c59d",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "d134a369",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d5-streams": [
+      {
+        "hash": "50c31507",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "8d4202cb",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "7aa6d2c8",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "ea6cda65",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "c3d97f25",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d6-api-edge": [
+      {
+        "hash": "b1674ade",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d6-api-foundations": [
+      {
+        "hash": "2fc8fe2a",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "74034490",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "7a179d5d",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "bb2d96fd",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d6-pagination": [
+      {
+        "hash": "7b202e0b",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "381be042",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "c1632f0e",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "b72f700c",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "ed6525c0",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "54510449",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d6-resource-modelling": [
+      {
+        "hash": "8098e0b7",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "c8f0c39b",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "e068a282",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d6-service-communication": [
+      {
+        "hash": "0cc68ffb",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "78b4b138",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "1562f00c",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "be13490a",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d6-websockets": [
+      {
+        "hash": "23f5b4a2",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "c8451f37",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "b914b3f6",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "886edbb3",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "1dc461d3",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "4fa4c80c",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d7-architecture-styles": [
+      {
+        "hash": "73ddca30",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "fc2e05c2",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "b2284d25",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "cd75ba0e",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "0c615fce",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d7-caching-strategies": [
+      {
+        "hash": "929b603e",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "fedf7223",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "d6d851bd",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "ce912e6a",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "856af0c1",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d7-failure-containment": [
+      {
+        "hash": "6bd3fbc2",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "eeb7e5c5",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "d0ff1b3f",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "6a864435",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "d14fb597",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d7-high-availability": [
+      {
+        "hash": "e58ee63b",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "257b7b53",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "5fae378e",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "16847092",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d7-multi-region": [
+      {
+        "hash": "194fd2e3",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "db9d2528",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "e10a2092",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "ad80ce44",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "f158551c",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d7-nonfunctional-architecture": [
+      {
+        "hash": "977a2062",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "17cb2fba",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "f853eef3",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d7-overload-control": [
+      {
+        "hash": "6d480cad",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "1780c430",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "4c290177",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "e4c5a34f",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "39e2485c",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d7-sli": [
+      {
+        "hash": "b09c4e02",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "482d92c3",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "709d050c",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "d226feb8",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d8-estimation-method": [
+      {
+        "hash": "46d9d9cc",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "f94ca930",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "b19f97e5",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "38b8c230",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d8-qps": [
+      {
+        "hash": "c5abe9bd",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "140f508c",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "d8fa72b3",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "ed2abcc1",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d8-server-requirements": [
+      {
+        "hash": "c68c5f13",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "c6e3d68b",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "9e747c3a",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "2f5c5acb",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "5e9332e3",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d8-storage": [
+      {
+        "hash": "1f460a6e",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "5b664ade",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "2346bcc9",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "d7bee570",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "dbc62206",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "66f9f92a",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d9-capacity": [
+      {
+        "hash": "88c7dc1d",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "e40293d3",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "702031f9",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "4730dd12",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d9-deep-dives": [
+      {
+        "hash": "c5b410ee",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "cb6f84fd",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "04d06af2",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "ac0f4d75",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "5aab62bc",
+        "lang": "js",
+        "env": "page"
+      },
+      {
+        "hash": "0749c35b",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "8cd61132",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d9-deliberate-practice": [
+      {
+        "hash": "3f68a96a",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "6b09efa8",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "ccdc8e13",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d9-hla": [
+      {
+        "hash": "bc838129",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "67b15566",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "4bc4c2d4",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "6e08ad93",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d9-interview-framework": [
+      {
+        "hash": "6cef4e9e",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "2c4575f1",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "34196425",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d9-requirements": [
+      {
+        "hash": "83437b55",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "d0e71b0e",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "3a660793",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "0542b109",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "310c00bd",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d9-tradeoffs": [
+      {
+        "hash": "4cb32fb1",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "ddfc1ea8",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "211f8a55",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "b7c425dd",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "3bae851a",
         "lang": "js",
         "env": "node"
       }
@@ -21399,14 +22596,14 @@
         "title": "debounce-basic.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"624 ms: search \\\"react\\\"\", runner \"631 ms: search \\\"react\\\"\")"
+        "reason": "prints different output (line 1: Node \"622 ms: search \\\"react\\\"\", runner \"635 ms: search \\\"react\\\"\")"
       },
       {
         "hash": "113f4c87",
         "title": "debounce.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 2: Node \"7 ms: both     0\", runner \"2 ms: both     0\")"
+        "reason": "prints different output (line 2: Node \"6 ms: both     0\", runner \"1 ms: both     0\")"
       },
       {
         "hash": "ade6ea8b",
@@ -21420,7 +22617,7 @@
         "title": "compare.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"  1 ms  throttle handled event @0\", runner \"  2 ms  throttle handled event @0\")"
+        "reason": "prints different output (line 1: Node \"  1 ms  throttle handled event @0\", runner \"  3 ms  throttle handled event @0\")"
       }
     ],
     "b1-devtools": [
@@ -21676,6 +22873,15 @@
         "reason": "fails in the runner: Error: Cannot find module 'module' (the browser runner has no Node modules or files)"
       }
     ],
+    "b1-impl-debounce-throttle": [
+      {
+        "hash": "8f904c7c",
+        "title": "throttle-basic.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "prints different output (line 2: Node \"handle scroll event 4\", runner \"handle scroll event 3\")"
+      }
+    ],
     "b1-impl-event-emitter": [
       {
         "hash": "3c9e8264",
@@ -21866,7 +23072,7 @@
         "title": "reuse.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"toLocaleDateString 4512 ms\", runner \"toLocaleDateString 4306 ms\")"
+        "reason": "prints different output (line 1: Node \"toLocaleDateString 3540 ms\", runner \"toLocaleDateString 3573 ms\")"
       }
     ],
     "b1-js-engine": [
@@ -21891,21 +23097,21 @@
         "title": "blocking.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 2: Node \"timer due at 10 ms ran at 207 ms\", runner \"timer due at 10 ms ran at 212 ms\")"
+        "reason": "prints different output (line 2: Node \"timer due at 10 ms ran at 206 ms\", runner \"timer due at 10 ms ran at 214 ms\")"
       },
       {
         "hash": "026ada25",
         "title": "chunked.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"timer due at 10 ms ran at 27 ms\", runner \"timer due at 10 ms ran at 284 ms\")"
+        "reason": "prints different output (line 1: Node \"timer due at 10 ms ran at 20 ms\", runner \"timer due at 10 ms ran at 288 ms\")"
       },
       {
         "hash": "086d41c1",
         "title": "await-does-not-yield.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"work finished at 208 ms\", runner \"work finished at 218 ms\")"
+        "reason": "prints different output (line 1: Node \"work finished at 206 ms\", runner \"work finished at 239 ms\")"
       },
       {
         "hash": "e09d2c0e",
@@ -22055,7 +23261,7 @@
         "title": "all-order.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"[ 'slow', 'fast', 42 ] after 70 ms\", runner \"[ 'slow', 'fast', 42 ] after 60 ms\")"
+        "reason": "prints different output (line 1: Node \"[ 'slow', 'fast', 42 ] after 60 ms\", runner \"[ 'slow', 'fast', 42 ] after 70 ms\")"
       },
       {
         "hash": "431e1689",
@@ -22080,7 +23286,7 @@
         "title": "backtracking.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"20 81 ms\", runner \"20 68 ms\")"
+        "reason": "prints different output (line 1: Node \"20 76 ms\", runner \"20 79 ms\")"
       }
     ],
     "b1-requestanimationframe-js": [
@@ -22160,23 +23366,30 @@
         "title": "checkout.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 10: Node \"} at 200 ms\", runner \"} at 190 ms\")"
+        "reason": "prints different output (line 4: Node \"  recs done at 180 ms\", runner \"  recs done at 170 ms\")"
       }
     ],
     "b1-setinterval": [
+      {
+        "hash": "0871df02",
+        "title": "cross-clear.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "prints different output (line 3: Node \"cleared with clearTimeout\", runner \"x\")"
+      },
       {
         "hash": "4c0a6523",
         "title": "overrun.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"run 1 started at 51 ms\", runner \"run 1 started at 55 ms\")"
+        "reason": "prints different output (line 1: Node \"run 1 started at 52 ms\", runner \"run 1 started at 51 ms\")"
       },
       {
         "hash": "17aacffa",
         "title": "drift.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"tick 5: 7.2 ms behind schedule\", runner \"tick 5: 2.4 ms behind schedule\")"
+        "reason": "prints different output (line 1: Node \"tick 5: 7.5 ms behind schedule\", runner \"tick 5: 1.4 ms behind schedule\")"
       }
     ],
     "b1-settimeout": [
@@ -22192,7 +23405,7 @@
         "title": "nested-zero.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"1.5  1.4  0.4  1.3  1.4  1.3  1.6  1.4  1.5  1.6\", runner \"1.9  1.6  2.2  1.3  1.1  1.1  1.1  1.1  1.3  1.1\")"
+        "reason": "prints different output (line 1: Node \"1.3  1.3  1.3  1.3  1.1  1.3  1.1  1.5  1.6  1.4\", runner \"1.4  1.1  1.2  1.1  1.1  1.0  1.0  1.0  1.2  1.1\")"
       }
     ],
     "b1-source-maps": [
@@ -22295,7 +23508,7 @@
         "title": "detect.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"Temporal not available; falling back to Date 2026-12-17T20:41:44.531Z\", runner \"Temporal not available; falling back to Date 2026-12-17T20:41:44.583Z\")"
+        "reason": "prints different output (line 1: Node \"Temporal not available; falling back to Date 2026-12-18T10:45:28.696Z\", runner \"Temporal not available; falling back to Date 2026-12-18T10:45:28.748Z\")"
       }
     ],
     "b1-ternary": [
@@ -22313,14 +23526,14 @@
         "title": "throttle-timestamp.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 2: Node \"107 ms: scrollY = 105\", runner \"108 ms: scrollY = 105\")"
+        "reason": "prints different output (line 1: Node \"3 ms: scrollY = 0\", runner \"4 ms: scrollY = 0\")"
       },
       {
         "hash": "a1b1aa65",
         "title": "throttle.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"3 ms: scrollY = 0\", runner \"2 ms: scrollY = 0\")"
+        "reason": "prints different output (line 2: Node \"108 ms: scrollY = 105\", runner \"104 ms: scrollY = 70\")"
       }
     ],
     "b1-tostringtag": [
@@ -23170,7 +24383,7 @@
         "title": "timing.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"sort: 113.324ms\", runner \"sort: 122.468ms\")"
+        "reason": "prints different output (line 1: Node \"sort: 80.795ms\", runner \"sort: 94.882ms\")"
       }
     ],
     "b3-contenteditable": [
@@ -23202,7 +24415,7 @@
         "title": "signed-cookie.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 2: Node \"uid=42\", runner \"\")"
+        "reason": "prints different output (line 3: Node \"null\", runner \"\")"
       }
     ],
     "b3-cookie-storage-api": [
@@ -23322,13 +24535,6 @@
         "lang": "js",
         "env": "page",
         "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'textContent')"
-      },
-      {
-        "hash": "a5e1f664",
-        "title": "csp-hash.js",
-        "lang": "js",
-        "env": "node",
-        "reason": "prints different output (line 2: Node \"'sha256-6ezK3o1dDnHbyd9ZgBLo9XVYdu9J/kMTm1lpwAycDHo='\", runner \"\")"
       },
       {
         "hash": "f30a6b56",
@@ -24776,7 +25982,7 @@
         "title": "yield-by-deadline.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 2: Node \"yields: 2 (depends on how fast this machine is)\", runner \"yields: 8 (depends on how fast this machine is)\")"
+        "reason": "prints different output (line 2: Node \"yields: 2 (depends on how fast this machine is)\", runner \"yields: 9 (depends on how fast this machine is)\")"
       }
     ],
     "b3-media-devices": [
@@ -26336,7 +27542,7 @@
         "title": "measureCalculation.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"sort: 39.285ms\", runner \"sort: 38.075ms\")"
+        "reason": "prints different output (line 1: Node \"sort: 33.53ms\", runner \"sort: 38.086ms\")"
       }
     ],
     "b4-modern-react-rules": [
@@ -28185,6 +29391,33 @@
         "lang": "js",
         "env": "node",
         "reason": "prints different output (line 2: Node \"getPrice(MUG) took 3ms\", runner \"getPrice(MUG) took 0ms\")"
+      }
+    ],
+    "d4-availability": [
+      {
+        "hash": "32a8a5df",
+        "title": "correlated-failures.js",
+        "lang": "js",
+        "env": "node",
+        "reason": "the runner did not finish ()"
+      }
+    ],
+    "d6-api-edge": [
+      {
+        "hash": "fafc9b94",
+        "title": "rate-limit-algorithms.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Class constructor TokenBucket cannot be invoked without 'new'"
+      }
+    ],
+    "d7-failure-containment": [
+      {
+        "hash": "747c59a3",
+        "title": "circuit-breaker.js",
+        "lang": "js",
+        "env": "page",
+        "reason": "fails in the preview: TypeError: Class constructor CircuitBreaker cannot be invoked without 'new'"
       }
     ]
   }

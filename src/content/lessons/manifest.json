@@ -11189,6 +11189,83 @@
   "words": 3907,
   "concepts": []
  },
+ "d10-key-value-store": {
+  "summary": "Design a distributed key-value store that holds terabytes across dozens of machines, stays writable when machines fail, and lets each application choose how consistent its reads must be. The lesson covers requirements, estimates, API and architecture, then goes deep on partitioning and replication with consistent hashing, on quorums, versions and conflict resolution, and on the log-structured storage engine inside each node, with runnable simulations of all three.",
+  "difficulty": "advanced",
+  "minutes": 120,
+  "words": 8171,
+  "concepts": [
+   "d10-kv-partition-replication",
+   "d10-kv-consistency",
+   "d10-kv-storage-engine"
+  ]
+ },
+ "d10-news-feed": {
+  "summary": "A news feed shows each person the recent posts of everyone they follow, ranked and paged, within a fraction of a second. This lesson designs a Twitter-style home timeline end to end, with estimates, an API, a data model and a diagram, then goes deep on fan-out on write versus read, the celebrity problem and ranked, cached, cursor-paginated reads, finishing with a 45-minute interview walkthrough.",
+  "difficulty": "advanced",
+  "minutes": 120,
+  "words": 8378,
+  "concepts": [
+   "d10-feed-fanout-write-read",
+   "d10-feed-celebrity",
+   "d10-feed-ranking-pagination"
+  ]
+ },
+ "d10-notification-system": {
+  "summary": "Design a notification platform that sends about a billion push, email, SMS and in-app notifications a day for many product teams, delivers one-time passcodes within seconds even during a marketing blast, never spams users who opted out, and survives provider outages without losing or duplicating messages more than it must. The lesson covers requirements, estimates, API, data model and architecture, then goes deep on channels, on priority, retries, dead-letter queues and deduplication, and on preferences, templates and rate limits, with runnable simulations.",
+  "difficulty": "advanced",
+  "minutes": 110,
+  "words": 7590,
+  "concepts": [
+   "d10-notification-channels",
+   "d10-notification-priority-retry",
+   "d10-notification-preferences"
+  ]
+ },
+ "d10-pastebin": {
+  "summary": "Pastebin lets anyone upload a block of text and share it through a short link, optionally with an expiry time. Designing it teaches the split between small metadata in a database and large content in object storage, how to delete expired data without hurting the live system, and how a CDN turns a viral paste from an origin problem into a cache hit. This lesson designs it end to end with estimates, a data model, diagrams, runnable simulations and a 45-minute interview walkthrough.",
+  "difficulty": "intermediate",
+  "minutes": 105,
+  "words": 6144,
+  "concepts": [
+   "d10-paste-object-storage",
+   "d10-paste-expiration",
+   "d10-paste-hot-content"
+  ]
+ },
+ "d10-rate-limiter": {
+  "summary": "Design a rate limiter that enforces per-client quotas across a fleet of API servers with a sub-millisecond decision, predictable behaviour under flash-sale load, and an explicit plan for when its own store fails. The lesson works through requirements, estimates, API, data model and architecture, then goes deep on the algorithms, on keeping shared counters correct, and on fail-open versus fail-closed, with runnable simulations of each.",
+  "difficulty": "advanced",
+  "minutes": 110,
+  "words": 8799,
+  "concepts": [
+   "d10-rate-limit-algorithms",
+   "d10-rate-limit-distributed-state",
+   "d10-rate-limit-fail-open"
+  ]
+ },
+ "d10-unique-id": {
+  "summary": "Design a generator that hands out unique, roughly time-ordered 64-bit IDs to thousands of servers at millions of IDs per second without a central bottleneck. The lesson compares UUIDs, database sequences and Snowflake-style IDs, designs the timestamp, node and sequence bit layout, and works through the hardest failure cases, a clock that moves backwards and two servers that think they have the same worker ID, with runnable JavaScript and Java generators.",
+  "difficulty": "intermediate",
+  "minutes": 90,
+  "words": 7169,
+  "concepts": [
+   "d10-id-uuid-snowflake",
+   "d10-id-clock-node-sequence",
+   "d10-id-clock-rollback"
+  ]
+ },
+ "d10-url-shortener": {
+  "summary": "A URL shortener turns a long link into a short code and sends anyone who opens the code to the original address. It looks trivial, but at billions of redirects a day it becomes a compact lesson in key generation, read-heavy caching, HTTP redirect semantics, asynchronous analytics and abuse prevention. This lesson designs one end to end, with estimates, a data model, a diagram, deep dives on the three hardest parts and a 45-minute interview walkthrough.",
+  "difficulty": "intermediate",
+  "minutes": 110,
+  "words": 7472,
+  "concepts": [
+   "d10-url-id-generation",
+   "d10-url-read-heavy-cache",
+   "d10-url-expiry-abuse"
+  ]
+ },
  "d2-adapter": {
   "summary": "Adapter wraps a class whose interface does not fit, so your code can use it through the interface it already expects. You will learn how to write an adapter that translates units, data and errors rather than merely renaming methods, where adapters belong in an architecture, and how Adapter differs from Facade, Decorator and Proxy.",
   "difficulty": "intermediate",
@@ -11378,6 +11455,50 @@
   "words": 5465,
   "concepts": []
  },
+ "d4-availability": {
+  "summary": "Availability is the share of time, or of requests, for which a system does its job. This lesson separates availability from reliability, classifies the ways components fail, explains why partial failure is the normal state of a distributed system, shows how to find and remove single points of failure, and teaches the arithmetic — series, parallel, k-of-n, MTBF and MTTR, correlated failures — with simulations that show where the textbook formulas break.",
+  "difficulty": "intermediate",
+  "minutes": 100,
+  "words": 7534,
+  "concepts": [
+   "d4-reliability-vs-availability",
+   "d4-failure-modes",
+   "d4-partial-failure",
+   "d4-spof",
+   "d4-fault-tolerance",
+   "d4-availability-math"
+  ]
+ },
+ "d4-cap": {
+  "summary": "When data is copied to several machines, the copies can disagree, and the network between them can fail. This lesson teaches what \"consistent\" can precisely mean (linearizable, causal, session guarantees, eventual), what the CAP theorem really says and what it does not, how PACELC adds the everyday latency cost, and how to choose a consistency level per feature instead of per company.",
+  "difficulty": "intermediate",
+  "minutes": 95,
+  "words": 9737,
+  "concepts": [
+   "d4-consistency",
+   "d4-strong-consistency",
+   "d4-eventual-consistency",
+   "d4-pacelc",
+   "d4-session-guarantees",
+   "d4-causal-consistency",
+   "d4-linearizability-serializability"
+  ]
+ },
+ "d4-consensus": {
+  "summary": "Distributed systems have no shared clock and no instant messages, so deciding \"what happened first\" and \"who is in charge\" takes deliberate protocols. This lesson explains why physical clocks cannot order events across machines, how Lamport and vector clocks capture causality, the difference between total and partial order, how consensus lets a group agree despite crashes, how leader election and Raft work in detail, how gossip spreads membership and failure information, and how leases and fencing tokens stop a deposed leader from causing split brain.",
+  "difficulty": "advanced",
+  "minutes": 115,
+  "words": 12554,
+  "concepts": [
+   "d4-distributed-time",
+   "d4-logical-clocks",
+   "d4-total-partial-order",
+   "d4-leader-election",
+   "d4-raft",
+   "d4-gossip",
+   "d4-split-brain-fencing"
+  ]
+ },
  "d4-design-constraints": {
   "summary": "Every system design starts by turning a vague request into requirements you can design against — what the system must do, how well it must do it, what the traffic and data look like, and what is deliberately left out. This lesson teaches how to write functional and non-functional requirements, set measurable targets (SLOs), describe a workload in numbers, reason about the latency–freshness–availability–cost trade-offs those numbers force, and state scope and assumptions so a design can be judged fairly.",
   "difficulty": "beginner",
@@ -11389,6 +11510,88 @@
    "d4-workload-shape",
    "d4-latency-freshness-cost",
    "d4-scope-assumptions"
+  ]
+ },
+ "d4-distributed-transactions": {
+  "summary": "When one business action changes data in several services or databases, no single database transaction can make it all-or-nothing. This lesson teaches the tools engineers use instead, from two-phase commit and its blocking problem to the transactional outbox, sagas with compensations, and durable workflow engines, and how to choose between them.",
+  "difficulty": "advanced",
+  "minutes": 115,
+  "words": 10483,
+  "concepts": [
+   "d4-2pc",
+   "d4-outbox-cdc",
+   "d4-saga",
+   "d4-compensation",
+   "d4-workflow-engines"
+  ]
+ },
+ "d4-idempotency": {
+  "summary": "In a distributed system every message and request can arrive twice, or arrive and never be answered, so the only safe design is one where repeating an operation does no extra harm. This lesson teaches idempotency end to end, from delivery guarantees and acknowledgement timing to idempotency keys, inbox tables, safe retries, ordering, and what \"exactly once\" really promises.",
+  "difficulty": "intermediate",
+  "minutes": 110,
+  "words": 11932,
+  "concepts": [
+   "d4-delivery-semantics",
+   "d4-deduplication",
+   "d4-retries-side-effects",
+   "d4-ordering-duplicates",
+   "d4-exactly-once-scope"
+  ]
+ },
+ "d4-load-balancing": {
+  "summary": "A load balancer spreads requests across many servers, steers around broken ones and gives clients one stable address. This lesson explains what balancers at layer 4 and layer 7 can and cannot see, how the common routing algorithms behave under uneven load, how health checks and draining remove and return servers, why sticky sessions are a trap, how proxies differ, and how traffic is routed between regions with DNS and anycast — with simulations you can run.",
+  "difficulty": "intermediate",
+  "minutes": 95,
+  "words": 8833,
+  "concepts": [
+   "d4-l4-vs-l7",
+   "d4-lb-algorithms",
+   "d4-health-check-routing",
+   "d4-sticky-sessions",
+   "d4-forward-reverse-proxy",
+   "d4-geo-dns-routing"
+  ]
+ },
+ "d4-partitioning": {
+  "summary": "Partitioning (sharding) splits one dataset across many machines so storage, writes and reads can grow past what a single machine can hold or serve. This lesson teaches how keys are mapped to partitions (by range, by hash, by lookup), how to choose a partition key, how to handle hot keys and skew, how to add machines and move data while the system stays online, how consistent hashing and virtual nodes keep movement small and load even, and what queries, joins and transactions cost once data spans shards.",
+  "difficulty": "intermediate",
+  "minutes": 110,
+  "words": 12672,
+  "concepts": [
+   "d4-range-hash-partitioning",
+   "d4-shard-key-selection",
+   "d4-hot-partitions",
+   "d4-resharding",
+   "d4-consistent-hashing",
+   "d4-virtual-nodes",
+   "d4-cross-shard-queries"
+  ]
+ },
+ "d4-performance-fundamentals": {
+  "summary": "Latency is how long one request takes and throughput is how many requests a system finishes per second. This lesson teaches how to measure both properly with percentiles, how concurrency, utilisation and queueing tie them together through Little's law, why systems fall apart as they approach full load, and the three biggest levers for speed — keeping data in faster memory, batching work and cutting round trips.",
+  "difficulty": "intermediate",
+  "minutes": 95,
+  "words": 8256,
+  "concepts": [
+   "d4-latency-percentiles",
+   "d4-throughput-concurrency",
+   "d4-queueing-saturation",
+   "d4-memory-vs-latency",
+   "d4-batching-compression"
+  ]
+ },
+ "d4-replication": {
+  "summary": "Replication keeps copies of the same data on several machines so a system survives failures, serves more reads and sits closer to its users. This lesson teaches how copies are kept in step (leaders, followers and replication logs), what synchronous and asynchronous replication each risk, when multiple leaders or no leader at all make sense, how read and write quorums work and where they fall short, how to measure and live with replication lag, and how conflicting writes are detected and merged.",
+  "difficulty": "intermediate",
+  "minutes": 100,
+  "words": 9412,
+  "concepts": [
+   "d4-leader-follower",
+   "d4-sync-async-replication",
+   "d4-single-multi-leader",
+   "d4-quorums",
+   "d4-replication-lag",
+   "d4-conflict-resolution"
   ]
  },
  "d4-scale-journey": {
@@ -11416,6 +11619,470 @@
    "d4-components-data-flow",
    "d4-design-goals",
    "d4-design-for-requirements"
+  ]
+ },
+ "d5-caching": {
+  "summary": "A cache keeps copies of expensive-to-get data somewhere fast so most requests never reach the slow system behind it. This lesson teaches where caches live and how to size them, local versus distributed caches, the read and write patterns (cache-aside, read-through, write-through, write-behind), eviction policies, invalidation and freshness, the failure modes that take systems down (stampedes, penetration, hot keys, cold starts) and how to design around each one.",
+  "difficulty": "intermediate",
+  "minutes": 120,
+  "words": 11413,
+  "concepts": [
+   "d5-local-distributed-cache",
+   "d5-cache-aside-read-through",
+   "d5-write-back-cache",
+   "d5-eviction-policies",
+   "d5-cache-invalidation",
+   "d5-cache-stampede",
+   "d5-cold-warm-cache"
+  ]
+ },
+ "d5-cdn": {
+  "summary": "A Content Delivery Network (CDN) answers user requests from caches spread around the world instead of from your servers, cutting latency, origin load and bandwidth cost. This lesson explains edge locations and origins, how cache keys decide what counts as the same response, how TTLs, purges and versioned assets keep content fresh, what static and dynamic content can safely be cached, how origin shielding and stale serving protect the origin and survive outages, and what edge compute adds.",
+  "difficulty": "intermediate",
+  "minutes": 105,
+  "words": 9000,
+  "concepts": [
+   "d5-edge-origin",
+   "d5-cdn-ttl-invalidation",
+   "d5-static-dynamic-cdn",
+   "d5-cdn-fallback",
+   "d5-edge-compute"
+  ]
+ },
+ "d5-data-modeling": {
+  "summary": "A data model decides what a system can answer quickly, what it can keep correct, and what it costs to run for years. This lesson teaches how to model data for real systems, starting from entities and the rules that must always hold, then designing keys and tables from the queries the system must serve, choosing where to normalize and where to duplicate, paying for secondary indexes knowingly, and planning how data ages, moves and is finally deleted.",
+  "difficulty": "intermediate",
+  "minutes": 105,
+  "words": 11224,
+  "concepts": [
+   "d5-entities-relationships",
+   "d5-access-patterns",
+   "d5-normalization-denormalization",
+   "d5-secondary-indexes",
+   "d5-data-lifecycle",
+   "d5-retention"
+  ]
+ },
+ "d5-db-replication": {
+  "summary": "Database replication keeps live copies of a database on other machines so it survives failures, serves more reads and sits closer to users. This lesson turns the theory into operating practice for real databases such as PostgreSQL, MySQL and their managed versions, covering how many read replicas you need and how to route reads to them, how to stop users seeing stale copies of their own changes, what happens minute by minute when the primary fails and how much data you can lose, and how replication across regions changes latency, bandwidth and recovery.",
+  "difficulty": "intermediate",
+  "minutes": 105,
+  "words": 9372,
+  "concepts": [
+   "d5-read-replicas",
+   "d5-read-after-write",
+   "d5-replica-failover",
+   "d5-multi-region-replication"
+  ]
+ },
+ "d5-object-storage": {
+  "summary": "Object storage is where modern systems keep their photos, videos, backups, logs and data-lake files. This lesson explains how it differs from block and file storage, how objects, keys and metadata work, how clients upload and download directly with pre-signed URLs, how huge files are moved safely with multipart uploads and checksums, and how providers reach eleven nines of durability with replication and erasure coding.",
+  "difficulty": "intermediate",
+  "minutes": 110,
+  "words": 10722,
+  "concepts": [
+   "d5-block-file-object",
+   "d5-object-metadata",
+   "d5-presigned-upload",
+   "d5-large-file-multipart",
+   "d5-storage-durability"
+  ]
+ },
+ "d5-queues": {
+  "summary": "A message queue lets one part of a system hand work to another without waiting for it, so spikes are absorbed, failures are retried and services can be scaled and deployed on their own. This lesson teaches how producers, brokers and consumers cooperate, when to use a work queue and when to fan events out with publish/subscribe, how acknowledgements, visibility timeouts and dead-letter queues give at-least-once delivery, how ordering is kept per key with partitions and consumer groups, and how to retry, park and replay messages that fail.",
+  "difficulty": "intermediate",
+  "minutes": 110,
+  "words": 11027,
+  "concepts": [
+   "d5-queue-vs-pubsub",
+   "d5-producer-consumer",
+   "d5-load-buffering",
+   "d5-ack-visibility-dlq",
+   "d5-ordering-partitions",
+   "d5-poison-replay"
+  ]
+ },
+ "d5-search": {
+  "summary": "Search systems answer \"which of millions of documents best match these words?\" in milliseconds by building specialised indexes beside the primary database. This lesson teaches how an inverted index and its analyzers work, how candidates are retrieved and ranked with BM25 and later stages and how relevance is measured, how tries power autocomplete, how Bloom filters answer \"definitely not here\" cheaply, how an indexing pipeline keeps the index fresh within about a second, and how search clusters shard and replicate to scale queries and survive failures.",
+  "difficulty": "intermediate",
+  "minutes": 120,
+  "words": 10785,
+  "concepts": [
+   "d5-inverted-index",
+   "d5-search-ranking",
+   "d5-trie-autocomplete",
+   "d5-bloom-filter",
+   "d5-search-indexing-pipeline",
+   "d5-search-sharding"
+  ]
+ },
+ "d5-sharding": {
+  "summary": "Sharding splits one database's data across many independent databases so that writes, storage and load can grow beyond a single machine. This lesson teaches how to decide whether you need it, how to choose a shard key and partitioning scheme, how to find and cool hot shards, how requests find the right shard, how to query by fields other than the shard key, and how to change schemas and move data between shards without downtime.",
+  "difficulty": "advanced",
+  "minutes": 115,
+  "words": 10153,
+  "concepts": [
+   "d5-data-partitioning",
+   "d5-hot-partitions",
+   "d5-shard-router",
+   "d5-global-secondary-index",
+   "d5-online-migrations"
+  ]
+ },
+ "d5-sql-vs-nosql": {
+  "summary": "Every system has to decide where its data lives, and the choice between a relational database and the NoSQL families (key-value, document, wide-column, graph) shapes what queries are cheap, which rules the database can enforce for you and how the system grows. This lesson teaches each model from the inside, how to choose from access patterns and invariants rather than labels, and what it really costs to run several databases side by side.",
+  "difficulty": "intermediate",
+  "minutes": 110,
+  "words": 10478,
+  "concepts": [
+   "d5-relational",
+   "d5-key-value",
+   "d5-document",
+   "d5-wide-column",
+   "d5-graph-databases",
+   "d5-polyglot-persistence"
+  ]
+ },
+ "d5-streams": {
+  "summary": "An event stream is an ordered, durable log of things that happened, which many consumers read independently, at their own pace, and can re-read from any point. This lesson teaches how an append-only log differs from a queue, how partitions, consumer groups and offsets give ordered, scalable and replayable consumption, how stream processing handles time, windows and late data compared with batch jobs, and how event sourcing, change data capture and materialized views use streams to keep many systems in step, ending with the Lambda and Kappa architectures.",
+  "difficulty": "intermediate",
+  "minutes": 115,
+  "words": 10550,
+  "concepts": [
+   "d5-log-vs-queue",
+   "d5-event-streaming",
+   "d5-batch-vs-stream",
+   "d5-event-sourcing",
+   "d5-cdc-materialized-views",
+   "d5-lambda-kappa"
+  ]
+ },
+ "d6-api-edge": {
+  "summary": "Every public API needs a front door that decides who may come in, how often, with what, and where they go next. This lesson teaches what an API gateway does and how it differs from a load balancer, then the edge controls behind it, each in depth - authentication and authorization, rate limiting, idempotency keys, request validation, quotas and the web application firewall - with runnable simulations, sizing and failure walkthroughs.",
+  "difficulty": "intermediate",
+  "minutes": 110,
+  "words": 10510,
+  "concepts": [
+   "d6-gateway-vs-load-balancer",
+   "d6-authentication",
+   "d6-rate-limiting",
+   "d6-idempotency",
+   "d6-request-validation-waf"
+  ]
+ },
+ "d6-api-foundations": {
+  "summary": "An API is a contract between teams and programs, and the protocol you pick shapes what that contract can promise. This lesson teaches what goes into an API contract, how REST, gRPC and GraphQL each model operations, data and errors, how to choose between them with numbers, and when an operation should answer immediately or accept the work and finish it later.",
+  "difficulty": "intermediate",
+  "minutes": 95,
+  "words": 9758,
+  "concepts": [
+   "d6-rest",
+   "d6-grpc",
+   "d6-graphql",
+   "d6-rest-vs-grpc-vs-graphql",
+   "d6-sync-vs-async-api"
+  ]
+ },
+ "d6-pagination": {
+  "summary": "Any API that returns a list must decide how to hand it out in pieces, how clients narrow and order it, and what happens when the list changes while someone is reading it. This lesson teaches offset and cursor (keyset) pagination with their costs, safe filtering and sorting, why every sort needs a unique tie-breaker, what each method guarantees under concurrent writes, and how to serve result sets too large to page through with asynchronous exports.",
+  "difficulty": "intermediate",
+  "minutes": 95,
+  "words": 8725,
+  "concepts": [
+   "d6-offset-vs-cursor",
+   "d6-filtering",
+   "d6-sorting",
+   "d6-pagination-consistency",
+   "d6-export-jobs"
+  ]
+ },
+ "d6-resource-modelling": {
+  "summary": "The shape of an API's resources, its errors and its rules for change decide whether clients can rely on it for years. This lesson teaches how to model resources, identifiers, relationships and state changes; how to version and deprecate; how to design machine-readable errors; which changes are backward and forward compatible; how schemas and validation enforce the contract; and how bulk operations report partial success.",
+  "difficulty": "intermediate",
+  "minutes": 100,
+  "words": 9884,
+  "concepts": [
+   "d6-versioning",
+   "d6-error-modelling",
+   "d6-backward-compatibility",
+   "d6-schema-contracts",
+   "d6-partial-failures-api"
+  ]
+ },
+ "d6-service-communication": {
+  "summary": "Once a system is split into services, every feature becomes a conversation over the network between programs that move, scale, fail and change independently. This lesson teaches how services call each other and what that costs, how they find each other (service discovery, client-side and server-side), how they know who is alive (heartbeats, leases, health checks and fencing), what a service mesh adds, and how consumer-driven contract tests stop one team's change from breaking another's.",
+  "difficulty": "intermediate",
+  "minutes": 105,
+  "words": 9507,
+  "concepts": [
+   "d6-service-discovery",
+   "d6-client-server-discovery",
+   "d6-heartbeats-leases",
+   "d6-service-mesh",
+   "d6-contract-testing"
+  ]
+ },
+ "d6-websockets": {
+  "summary": "Some features cannot wait for the user to ask again. This lesson teaches the four ways a server gets fresh data to a client (polling, long polling, Server-Sent Events and WebSockets), how each works on the wire, and how to run millions of open connections in production with gateways, fan-out, presence, heartbeats and a reconnect protocol that does not lose messages.",
+  "difficulty": "intermediate",
+  "minutes": 100,
+  "words": 10556,
+  "concepts": [
+   "d6-polling-long-polling",
+   "d6-sse",
+   "d6-websocket-scaling",
+   "d6-reconnect-resume"
+  ]
+ },
+ "d7-architecture-styles": {
+  "summary": "An architecture style is the shape a system takes - one deployable or many, calls or events, servers or functions - and the shape decides how fast teams can change it, how it fails and what it costs. This lesson teaches the monolith and modular monolith, microservices, event-driven and serverless architectures, how to draw service boundaries (and why they end up mirroring teams), and how to migrate from a monolith safely with the strangler pattern, with runnable models of each trade-off.",
+  "difficulty": "intermediate",
+  "minutes": 120,
+  "words": 10211,
+  "concepts": [
+   "d7-monolith-modular-monolith",
+   "d7-microservices",
+   "d7-monolith-vs-microservices",
+   "d7-event-driven",
+   "d7-serverless",
+   "d7-boundaries-conways-law",
+   "d7-strangler-migration"
+  ]
+ },
+ "d7-caching-strategies": {
+  "summary": "A single cache is a building block; a caching strategy is a system-wide plan for which layers hold copies, how each copy is filled, written, invalidated and kept consistent, and what happens when a cache layer fails. This lesson teaches how to choose read and write policies, design invalidation that survives lost messages and races, stack browser, CDN, service and database caches, and keep the system standing when the cache tier is slow, empty or gone.",
+  "difficulty": "advanced",
+  "minutes": 110,
+  "words": 8180,
+  "concepts": [
+   "d7-cache-invalidation",
+   "d7-multi-layer-cache",
+   "d7-cache-consistency",
+   "d7-cache-failure"
+  ]
+ },
+ "d7-failure-containment": {
+  "summary": "In a system of many services, one slow or broken dependency can take down everything that calls it. This lesson teaches the patterns that stop that from happening — timeouts and deadline propagation, retries with backoff and jitter, circuit breakers, bulkheads, cascading-failure analysis, and fallbacks — with the arithmetic and simulations that show why each one works and how they fit together.",
+  "difficulty": "intermediate",
+  "minutes": 110,
+  "words": 9419,
+  "concepts": [
+   "d7-timeouts-deadlines",
+   "d7-retry-strategies",
+   "d7-circuit-breakers",
+   "d7-bulkheads",
+   "d7-cascading-failures",
+   "d7-fallbacks"
+  ]
+ },
+ "d7-high-availability": {
+  "summary": "High availability is the engineering of a system that keeps serving when its parts fail. This lesson teaches how to find single points of failure, how to add redundancy that really is independent, how failover works and how it goes wrong, how active/active and active/passive designs compare, and how disaster recovery, RTO, RPO, backups and restore testing protect you when everything else has failed.",
+  "difficulty": "intermediate",
+  "minutes": 110,
+  "words": 7356,
+  "concepts": [
+   "d7-spof",
+   "d7-redundancy",
+   "d7-failover",
+   "d7-active-active-passive",
+   "d7-disaster-recovery",
+   "d7-rto-rpo"
+  ]
+ },
+ "d7-multi-region": {
+  "summary": "Running one system in several geographic regions buys lower latency for distant users, survival when a whole region fails, and a way to keep data inside a jurisdiction, at the price of physics, money and much harder data problems. This lesson teaches how traffic is steered between regions, how data residency shapes the architecture, how data is replicated across regions and how conflicts are resolved, how to evacuate a region safely, and how cells limit the blast radius of failures inside and across regions.",
+  "difficulty": "advanced",
+  "minutes": 120,
+  "words": 9730,
+  "concepts": [
+   "d7-global-traffic",
+   "d7-data-residency",
+   "d7-cross-region-data",
+   "d7-region-evacuation",
+   "d7-cell-architecture"
+  ]
+ },
+ "d7-nonfunctional-architecture": {
+  "summary": "Security, privacy, cost and sustainability are not features you add to one component; they are properties of the whole system that are cheap to design in and very expensive to retrofit. This lesson teaches how to find threats with a threat model and trust boundaries, how zero trust and least privilege limit damage, how encryption and key management actually protect data, how to build retention and right-to-delete into the data architecture, and how to reason about cost and carbon as design constraints alongside latency and availability.",
+  "difficulty": "advanced",
+  "minutes": 115,
+  "words": 9217,
+  "concepts": [
+   "d7-threat-modeling",
+   "d7-zero-trust",
+   "d7-encryption-key-management",
+   "d7-privacy-deletion",
+   "d7-cost-performance",
+   "d7-sustainability"
+  ]
+ },
+ "d7-overload-control": {
+  "summary": "Every system has a maximum rate of useful work, and demand will sometimes exceed it. Overload control is the set of mechanisms that keep a system doing useful work at that point instead of collapsing - distributed rate limits, load shedding, backpressure, bounded queues with admission control, and priority and fairness between tenants. This lesson teaches each mechanism, where it sits, how to size it, and how they fit together, with runnable simulations of collapse and recovery.",
+  "difficulty": "advanced",
+  "minutes": 115,
+  "words": 9068,
+  "concepts": [
+   "d7-rate-limiting",
+   "d7-load-shedding",
+   "d7-backpressure",
+   "d7-bounded-queues",
+   "d7-priority-fairness"
+  ]
+ },
+ "d7-sli": {
+  "summary": "Reliability work needs numbers that match what users experience. This lesson teaches how to define Service Level Indicators (SLIs) that measure user happiness, set Service Level Objectives (SLOs) and read contractual SLAs, calculate availability and allowed downtime, turn an SLO into an error budget with burn-rate alerts and a release policy, monitor the four golden signals, and decide whether a service is ready for production.",
+  "difficulty": "intermediate",
+  "minutes": 100,
+  "words": 7099,
+  "concepts": [
+   "d7-slo",
+   "d7-sla",
+   "d7-availability-calc",
+   "d7-error-budgets",
+   "d7-golden-signals",
+   "d7-production-readiness"
+  ]
+ },
+ "d8-estimation-method": {
+  "summary": "Back-of-the-envelope estimation turns a vague product description into numbers you can design with - requests per second, storage, bandwidth, memory and servers - in a few minutes and with round arithmetic. This lesson teaches the method step by step, the powers of two and latency numbers it relies on, how to get from averages to peaks with safety margins, how to build estimates on stated assumptions, and why an answer that is right to within a factor of two or three is worth more than a precise-looking wrong one.",
+  "difficulty": "intermediate",
+  "minutes": 95,
+  "words": 6719,
+  "concepts": [
+   "d8-powers-of-two",
+   "d8-average-vs-peak",
+   "d8-assumption-driven-estimates",
+   "d8-order-of-magnitude"
+  ]
+ },
+ "d8-qps": {
+  "summary": "Requests per second is the number that turns \"how many users\" into \"how many machines\". This lesson teaches how to derive average and peak QPS from daily active users, split it into reads and writes, convert it into concurrent connections with Little's law, and follow it through the system as fan-out multiplies one user action into many internal requests.",
+  "difficulty": "intermediate",
+  "minutes": 95,
+  "words": 7415,
+  "concepts": [
+   "d8-dau-to-qps",
+   "d8-read-write-ratios",
+   "d8-concurrent-connections",
+   "d8-fanout-amplification"
+  ]
+ },
+ "d8-server-requirements": {
+  "summary": "Server requirements turn a traffic and storage estimate into a fleet — how many instances of what size, how much headroom, and what it will cost. This lesson teaches how to find the resource that limits a server first, why servers must run well below 100% utilisation, how to build a capacity model and prove it with a load test, and how to express the result as cost per request and per user.",
+  "difficulty": "intermediate",
+  "minutes": 85,
+  "words": 6343,
+  "concepts": [
+   "d8-cpu-memory-io",
+   "d8-utilization-headroom",
+   "d8-capacity-model",
+   "d8-cost-envelope"
+  ]
+ },
+ "d8-storage": {
+  "summary": "Storage estimation turns \"users upload photos\" into terabytes, gigabits per second and gigabytes of cache, and into the year the database disk fills. This lesson teaches the core storage formula, bandwidth and egress, cache sizing from a working set, database growth over time, the overheads that multiply raw bytes (replicas, indexes, metadata, free space), and how hot, warm and cold tiers keep the bill proportional to how often data is read.",
+  "difficulty": "intermediate",
+  "minutes": 100,
+  "words": 7318,
+  "concepts": [
+   "d8-bandwidth",
+   "d8-cache-sizing",
+   "d8-db-growth",
+   "d8-replication-overhead",
+   "d8-retention-tiers"
+  ]
+ },
+ "d9-capacity": {
+  "summary": "After requirements, a design interview needs three short, concrete artefacts — a capacity estimate, an API and a data model — and each must earn its place by driving a design decision. This lesson teaches how to estimate only the numbers that change the design, how to write a compact API with idempotent writes, cursor pagination and a consistent error contract, and how to derive a schema, keys and indexes from the critical access patterns, using a photo-sharing service as the running example.",
+  "difficulty": "intermediate",
+  "minutes": 115,
+  "words": 9556,
+  "concepts": [
+   "d9-estimate-only-decisions",
+   "d9-api-design",
+   "d9-api-idempotency-pagination",
+   "d9-data-modelling",
+   "d9-schema-access-patterns"
+  ]
+ },
+ "d9-deep-dives": {
+  "summary": "After the high-level diagram, a system design interview zooms in. This lesson teaches how to pick and run a component deep dive, then the six angles interviewers probe - scaling the bottleneck, reliability, node and region failure, consistency, security and observability - each with worked numbers, runnable simulations and the failure walkthroughs that show the design holds up.",
+  "difficulty": "advanced",
+  "minutes": 130,
+  "words": 9915,
+  "concepts": [
+   "d9-scaling",
+   "d9-reliability",
+   "d9-failure-handling",
+   "d9-consistency",
+   "d9-security",
+   "d9-observability"
+  ]
+ },
+ "d9-deliberate-practice": {
+  "summary": "Reading about system design does not make you good at doing it under a clock. This lesson turns preparation into a training loop - fast diagramming, timed mocks with structured feedback, a gap log with spaced re-testing, solving one problem several ways, calibrating to the company and level, and building small systems you load, break and rebuild - so that every hour of practice fixes a specific weakness.",
+  "difficulty": "intermediate",
+  "minutes": 80,
+  "words": 7123,
+  "concepts": [
+   "d9-whiteboard-speed",
+   "d9-mock-interviews",
+   "d9-design-retrospective",
+   "d9-multiple-solutions",
+   "d9-company-calibration",
+   "d9-build-break-measure"
+  ]
+ },
+ "d9-hla": {
+  "summary": "The high-level architecture is the one diagram that shows how your design meets its requirements - the boxes, the arrows between them, and which arrows the user waits on. This lesson teaches how to build it in an interview, how to trace the critical read and write paths through it, where to draw the line between synchronous and asynchronous work, how to give every component one clear job and owner, and how to draw a diagram an interviewer can read at a glance.",
+  "difficulty": "intermediate",
+  "minutes": 100,
+  "words": 9451,
+  "concepts": [
+   "d9-critical-read-path",
+   "d9-critical-write-path",
+   "d9-sync-async-boundaries",
+   "d9-component-responsibilities",
+   "d9-diagram-legibility"
+  ]
+ },
+ "d9-interview-framework": {
+  "summary": "A system design interview is a 45–60 minute conversation in which you design a large system out loud with an interviewer. This lesson gives you a repeatable framework for that conversation — how to budget the clock, why clarifying comes before boxes, how to grow a design from a simple working version, how to lead while collaborating, and how to keep a visible log of assumptions and decisions — and shows the whole framework on a worked problem.",
+  "difficulty": "intermediate",
+  "minutes": 100,
+  "words": 8486,
+  "concepts": [
+   "d9-time-budget",
+   "d9-clarify-before-boxes",
+   "d9-top-down-iteration",
+   "d9-drive-collaboration",
+   "d9-running-decisions"
+  ]
+ },
+ "d9-requirements": {
+  "summary": "Requirements gathering is the first phase of a design interview, where a one-line prompt becomes a precise, agreed problem. This lesson teaches how to write functional requirements as actors and actions, turn vague quality wishes into measurable non-functional targets, pick the few core use cases worth designing for, pin down scale, geography and tenancy, and set consistency, latency and availability targets per operation — with the arithmetic and simulations that show why each one changes the design.",
+  "difficulty": "intermediate",
+  "minutes": 110,
+  "words": 8837,
+  "concepts": [
+   "d9-functional",
+   "d9-non-functional",
+   "d9-core-use-cases",
+   "d9-scale-geography",
+   "d9-consistency-latency-needs"
+  ]
+ },
+ "d9-tradeoffs": {
+  "summary": "There is no best architecture, only the best fit for a set of requirements, constraints and people. This lesson teaches how to compare viable alternatives with numbers, name the risks you are accepting and the signals that would make you revisit them, resist complexity you do not need yet, defend a decision under pushback without becoming rigid, and count the cost of owning, migrating and operating what you build.",
+  "difficulty": "advanced",
+  "minutes": 105,
+  "words": 7559,
+  "concepts": [
+   "d9-compare-alternatives",
+   "d9-residual-risk",
+   "d9-no-premature-complexity",
+   "d9-defend-adapt",
+   "d9-ownership-operations"
   ]
  },
  "e1-ai-landscape": {

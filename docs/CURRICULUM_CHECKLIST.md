@@ -12,9 +12,9 @@ them under an anchored heading.
 | A | DSA & Problem Solving | 125 / 125 | 100% |
 | B | Frontend Engineering | 647 / 647 | 100% |
 | C | Java & Backend Engineering | 328 / 329 | 100% |
-| D | LLD, System Design & Distributed Systems | 37 / 111 | 33% |
+| D | LLD, System Design & Distributed Systems | 88 / 111 | 79% |
 | E | Applied AI Engineering | 15 / 77 | 19% |
-| | **All tracks** | **1152 / 1289** | **89%** |
+| | **All tracks** | **1203 / 1289** | **93%** |
 
 Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template only · ✗ no content
 
@@ -2532,209 +2532,209 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 
 - [x] `d4-scale-journey` Scale from One Server to Millions — ✅ lesson (7946 words) · nested 6/6
 
-#### D4.4 · Latency, Throughput & Performance Budgets — 0/1
+#### D4.4 · Latency, Throughput & Performance Budgets — 1/1
 
-- [ ] `d4-performance-fundamentals` Latency & Throughput — ○ template only · nested 0/5
+- [x] `d4-performance-fundamentals` Latency & Throughput — ✅ lesson (8256 words) · nested 5/5
 
-#### D4.5 · Load Balancing, Proxies & Traffic Routing — 0/1
+#### D4.5 · Load Balancing, Proxies & Traffic Routing — 1/1
 
-- [ ] `d4-load-balancing` Load Balancing — ◐ condensed notes · nested 0/6
+- [x] `d4-load-balancing` Load Balancing — ✅ lesson (8833 words) · nested 6/6
 
-#### D4.6 · Availability, Reliability & Failure Models — 0/1
+#### D4.6 · Availability, Reliability & Failure Models — 1/1
 
-- [ ] `d4-availability` Availability — ◐ condensed notes · nested 0/6
+- [x] `d4-availability` Availability — ✅ lesson (7534 words) · nested 6/6
 
-#### D4.7 · CAP, PACELC & Consistency Models — 0/1
+#### D4.7 · CAP, PACELC & Consistency Models — 1/1
 
-- [ ] `d4-cap` CAP Theorem — ◐ condensed notes · nested 0/7
+- [x] `d4-cap` CAP Theorem — ✅ lesson (9737 words) · nested 7/7
 
-#### D4.8 · Replication, Leaders & Quorums — 0/1
+#### D4.8 · Replication, Leaders & Quorums — 1/1
 
-- [ ] `d4-replication` Replication — ◐ condensed notes · nested 0/6
+- [x] `d4-replication` Replication — ✅ lesson (9412 words) · nested 6/6
 
-#### D4.9 · Partitioning, Sharding & Consistent Hashing — 0/1
+#### D4.9 · Partitioning, Sharding & Consistent Hashing — 1/1
 
-- [ ] `d4-partitioning` Partitioning & Sharding — ◐ condensed notes · nested 0/7
+- [x] `d4-partitioning` Partitioning & Sharding — ✅ lesson (12672 words) · nested 7/7
 
-#### D4.10 · Distributed Time, Ordering & Consensus — 0/1
+#### D4.10 · Distributed Time, Ordering & Consensus — 1/1
 
-- [ ] `d4-consensus` Consensus Concepts — ◐ condensed notes · nested 0/7
+- [x] `d4-consensus` Consensus Concepts — ✅ lesson (12554 words) · nested 7/7
 
-#### D4.11 · Delivery Semantics & Idempotency — 0/1
+#### D4.11 · Delivery Semantics & Idempotency — 1/1
 
-- [ ] `d4-idempotency` Idempotency in Distributed Systems — ◐ condensed notes · nested 0/5
+- [x] `d4-idempotency` Idempotency in Distributed Systems — ✅ lesson (11932 words) · nested 5/5
 
-#### D4.12 · Distributed Transactions & Workflows — 0/1
+#### D4.12 · Distributed Transactions & Workflows — 1/1
 
-- [ ] `d4-distributed-transactions` Distributed Transactions — ◐ condensed notes · nested 0/5
+- [x] `d4-distributed-transactions` Distributed Transactions — ✅ lesson (10483 words) · nested 5/5
 
-#### D5.1 · Data Modeling & Access-Pattern-First Design — 0/1
+#### D5.1 · Data Modeling & Access-Pattern-First Design — 1/1
 
-- [ ] `d5-data-modeling` Data Modeling for Systems — ○ template only · nested 0/6
+- [x] `d5-data-modeling` Data Modeling for Systems — ✅ lesson (11224 words) · nested 6/6
 
-#### D5.2 · SQL, NoSQL & Database Selection — 0/1
+#### D5.2 · SQL, NoSQL & Database Selection — 1/1
 
-- [ ] `d5-sql-vs-nosql` SQL vs NoSQL — ◐ condensed notes · nested 0/6
+- [x] `d5-sql-vs-nosql` SQL vs NoSQL — ✅ lesson (10478 words) · nested 6/6
 
-#### D5.3 · Database Replication & Read Scaling — 0/1
+#### D5.3 · Database Replication & Read Scaling — 1/1
 
-- [ ] `d5-db-replication` Database Replication — ◐ condensed notes · nested 0/4
+- [x] `d5-db-replication` Database Replication — ✅ lesson (9372 words) · nested 4/4
 
-#### D5.4 · Database Partitioning & Sharding — 0/1
+#### D5.4 · Database Partitioning & Sharding — 1/1
 
-- [ ] `d5-sharding` Database Sharding — ◐ condensed notes · nested 0/5
+- [x] `d5-sharding` Database Sharding — ✅ lesson (10153 words) · nested 5/5
 
-#### D5.5 · Block, File & Object Storage — 0/1
+#### D5.5 · Block, File & Object Storage — 1/1
 
-- [ ] `d5-object-storage` Blob & Object Storage — ◐ condensed notes · nested 0/5
+- [x] `d5-object-storage` Blob & Object Storage — ✅ lesson (10722 words) · nested 5/5
 
-#### D5.6 · Caching Architecture & Invalidation — 0/1
+#### D5.6 · Caching Architecture & Invalidation — 1/1
 
-- [ ] `d5-caching` Caching — ◐ condensed notes · nested 0/7
+- [x] `d5-caching` Caching — ✅ lesson (11413 words) · nested 7/7
 
-#### D5.7 · CDN & Edge Delivery — 0/1
+#### D5.7 · CDN & Edge Delivery — 1/1
 
-- [ ] `d5-cdn` Content Delivery Networks — ◐ condensed notes · nested 0/5
+- [x] `d5-cdn` Content Delivery Networks — ✅ lesson (9000 words) · nested 5/5
 
-#### D5.8 · Queues, Pub/Sub & Async Work — 0/1
+#### D5.8 · Queues, Pub/Sub & Async Work — 1/1
 
-- [ ] `d5-queues` Message Queues — ◐ condensed notes · nested 0/6
+- [x] `d5-queues` Message Queues — ✅ lesson (11027 words) · nested 6/6
 
-#### D5.9 · Event Streams & Data Pipelines — 0/1
+#### D5.9 · Event Streams & Data Pipelines — 1/1
 
-- [ ] `d5-streams` Event Streams — ◐ condensed notes · nested 0/6
+- [x] `d5-streams` Event Streams — ✅ lesson (10550 words) · nested 6/6
 
-#### D5.10 · Search, Indexes & Probabilistic Structures — 0/1
+#### D5.10 · Search, Indexes & Probabilistic Structures — 1/1
 
-- [ ] `d5-search` Search Systems — ◐ condensed notes · nested 0/6
+- [x] `d5-search` Search Systems — ✅ lesson (10785 words) · nested 6/6
 
-#### D6.1 · API Contracts & Protocol Selection — 0/1
+#### D6.1 · API Contracts & Protocol Selection — 1/1
 
-- [ ] `d6-api-foundations` API Design Foundations — ○ template only · nested 0/5
+- [x] `d6-api-foundations` API Design Foundations — ✅ lesson (9758 words) · nested 5/5
 
-#### D6.2 · Resource Modeling, Errors & Compatibility — 0/1
+#### D6.2 · Resource Modeling, Errors & Compatibility — 1/1
 
-- [ ] `d6-resource-modelling` Resource Modeling — ◐ condensed notes · nested 0/5
+- [x] `d6-resource-modelling` Resource Modeling — ✅ lesson (9884 words) · nested 5/5
 
-#### D6.3 · Pagination, Filtering & Large Results — 0/1
+#### D6.3 · Pagination, Filtering & Large Results — 1/1
 
-- [ ] `d6-pagination` Pagination — ◐ condensed notes · nested 0/5
+- [x] `d6-pagination` Pagination — ✅ lesson (8725 words) · nested 5/5
 
-#### D6.4 · Real-Time Communication — 0/1
+#### D6.4 · Real-Time Communication — 1/1
 
-- [ ] `d6-websockets` WebSockets — ◐ condensed notes · nested 0/4
+- [x] `d6-websockets` WebSockets — ✅ lesson (10556 words) · nested 4/4
 
-#### D6.5 · API Gateway, Security & Rate Limiting — 0/1
+#### D6.5 · API Gateway, Security & Rate Limiting — 1/1
 
-- [ ] `d6-api-edge` API Gateway & Edge Controls — ○ template only · nested 0/5
+- [x] `d6-api-edge` API Gateway & Edge Controls — ✅ lesson (10510 words) · nested 5/5
 
-#### D6.6 · Service Communication & Discovery — 0/1
+#### D6.6 · Service Communication & Discovery — 1/1
 
-- [ ] `d6-service-communication` Service Communication — ○ template only · nested 0/5
+- [x] `d6-service-communication` Service Communication — ✅ lesson (9507 words) · nested 5/5
 
-#### D7.1 · Architecture Styles & Service Boundaries — 0/1
+#### D7.1 · Architecture Styles & Service Boundaries — 1/1
 
-- [ ] `d7-architecture-styles` Architecture Styles — ○ template only · nested 0/7
+- [x] `d7-architecture-styles` Architecture Styles — ✅ lesson (10211 words) · nested 7/7
 
-#### D7.2 · Caching Strategy at System Scale — 0/1
+#### D7.2 · Caching Strategy at System Scale — 1/1
 
-- [ ] `d7-caching-strategies` Caching Strategies — ◐ condensed notes · nested 0/4
+- [x] `d7-caching-strategies` Caching Strategies — ✅ lesson (8180 words) · nested 4/4
 
-#### D7.3 · Overload Protection & Backpressure — 0/1
+#### D7.3 · Overload Protection & Backpressure — 1/1
 
-- [ ] `d7-overload-control` Overload Control — ○ template only · nested 0/5
+- [x] `d7-overload-control` Overload Control — ✅ lesson (9068 words) · nested 5/5
 
-#### D7.4 · Timeouts, Retries & Circuit Breakers — 0/1
+#### D7.4 · Timeouts, Retries & Circuit Breakers — 1/1
 
-- [ ] `d7-failure-containment` Failure Containment — ○ template only · nested 0/6
+- [x] `d7-failure-containment` Failure Containment — ✅ lesson (9419 words) · nested 6/6
 
-#### D7.5 · High Availability, Failover & Disaster Recovery — 0/1
+#### D7.5 · High Availability, Failover & Disaster Recovery — 1/1
 
-- [ ] `d7-high-availability` High Availability — ○ template only · nested 0/6
+- [x] `d7-high-availability` High Availability — ✅ lesson (7356 words) · nested 6/6
 
-#### D7.6 · SLIs, SLOs & Production Readiness — 0/1
+#### D7.6 · SLIs, SLOs & Production Readiness — 1/1
 
-- [ ] `d7-sli` SLI, SLO & SLA Concepts — ◐ condensed notes · nested 0/6
+- [x] `d7-sli` SLI, SLO & SLA Concepts — ✅ lesson (7099 words) · nested 6/6
 
-#### D7.7 · Multi-Region Architecture — 0/1
+#### D7.7 · Multi-Region Architecture — 1/1
 
-- [ ] `d7-multi-region` Multi-Region Architecture — ○ template only · nested 0/5
+- [x] `d7-multi-region` Multi-Region Architecture — ✅ lesson (9730 words) · nested 5/5
 
-#### D7.8 · Security, Privacy, Cost & Sustainability — 0/1
+#### D7.8 · Security, Privacy, Cost & Sustainability — 1/1
 
-- [ ] `d7-nonfunctional-architecture` Cross-Cutting Architecture Concerns — ○ template only · nested 0/6
+- [x] `d7-nonfunctional-architecture` Cross-Cutting Architecture Concerns — ✅ lesson (9217 words) · nested 6/6
 
-#### D8.1 · Back-of-the-Envelope Estimation Method — 0/1
+#### D8.1 · Back-of-the-Envelope Estimation Method — 1/1
 
-- [ ] `d8-estimation-method` Back-of-the-Envelope Estimation — ○ template only · nested 0/4
+- [x] `d8-estimation-method` Back-of-the-Envelope Estimation — ✅ lesson (6719 words) · nested 4/4
 
-#### D8.2 · Traffic, QPS & Concurrency Estimation — 0/1
+#### D8.2 · Traffic, QPS & Concurrency Estimation — 1/1
 
-- [ ] `d8-qps` Requests per Second — ◐ condensed notes · nested 0/4
+- [x] `d8-qps` Requests per Second — ✅ lesson (7415 words) · nested 4/4
 
-#### D8.3 · Storage, Bandwidth & Cache Estimation — 0/1
+#### D8.3 · Storage, Bandwidth & Cache Estimation — 1/1
 
-- [ ] `d8-storage` Storage Estimation — ◐ condensed notes · nested 0/5
+- [x] `d8-storage` Storage Estimation — ✅ lesson (7318 words) · nested 5/5
 
-#### D8.4 · Capacity Planning & Bottleneck Analysis — 0/1
+#### D8.4 · Capacity Planning & Bottleneck Analysis — 1/1
 
-- [ ] `d8-server-requirements` Server & Capacity Requirements — ◐ condensed notes · nested 0/4
+- [x] `d8-server-requirements` Server & Capacity Requirements — ✅ lesson (6343 words) · nested 4/4
 
-#### D9.1 · The 45–60 Minute Interview Framework — 0/1
+#### D9.1 · The 45–60 Minute Interview Framework — 1/1
 
-- [ ] `d9-interview-framework` System Design Interview Framework — ○ template only · nested 0/5
+- [x] `d9-interview-framework` System Design Interview Framework — ✅ lesson (8486 words) · nested 5/5
 
-#### D9.2 · Requirements & Scope in Interviews — 0/1
+#### D9.2 · Requirements & Scope in Interviews — 1/1
 
-- [ ] `d9-requirements` Requirements Gathering — ◐ condensed notes · nested 0/5
+- [x] `d9-requirements` Requirements Gathering — ✅ lesson (8837 words) · nested 5/5
 
-#### D9.3 · Estimation, APIs & Data Model in Interviews — 0/1
+#### D9.3 · Estimation, APIs & Data Model in Interviews — 1/1
 
-- [ ] `d9-capacity` Capacity Estimation in Interviews — ◐ condensed notes · nested 0/5
+- [x] `d9-capacity` Capacity Estimation in Interviews — ✅ lesson (9556 words) · nested 5/5
 
-#### D9.4 · High-Level Architecture & Request Flows — 0/1
+#### D9.4 · High-Level Architecture & Request Flows — 1/1
 
-- [ ] `d9-hla` High-Level Architecture — ◐ condensed notes · nested 0/5
+- [x] `d9-hla` High-Level Architecture — ✅ lesson (9451 words) · nested 5/5
 
-#### D9.5 · Deep Dives, Scaling & Failure Handling — 0/1
+#### D9.5 · Deep Dives, Scaling & Failure Handling — 1/1
 
-- [ ] `d9-deep-dives` Component Deep Dives — ◐ condensed notes · nested 0/6
+- [x] `d9-deep-dives` Component Deep Dives — ✅ lesson (9915 words) · nested 6/6
 
-#### D9.6 · Trade-offs & Senior-Level Communication — 0/1
+#### D9.6 · Trade-offs & Senior-Level Communication — 1/1
 
-- [ ] `d9-tradeoffs` Trade-off Analysis — ◐ condensed notes · nested 0/5
+- [x] `d9-tradeoffs` Trade-off Analysis — ✅ lesson (7559 words) · nested 5/5
 
-#### D9.7 · Mocks, Deliberate Practice & Company Calibration — 0/1
+#### D9.7 · Mocks, Deliberate Practice & Company Calibration — 1/1
 
-- [ ] `d9-deliberate-practice` System Design Deliberate Practice — ○ template only · nested 0/6
+- [x] `d9-deliberate-practice` System Design Deliberate Practice — ✅ lesson (7123 words) · nested 6/6
 
-#### D10.1 · Design a URL Shortener — 0/1
+#### D10.1 · Design a URL Shortener — 1/1
 
-- [ ] `d10-url-shortener` URL Shortener — ◐ condensed notes · nested 0/3
+- [x] `d10-url-shortener` URL Shortener — ✅ lesson (7472 words) · nested 3/3
 
-#### D10.2 · Design Pastebin — 0/1
+#### D10.2 · Design Pastebin — 1/1
 
-- [ ] `d10-pastebin` Pastebin — ◐ condensed notes · nested 0/3
+- [x] `d10-pastebin` Pastebin — ✅ lesson (6144 words) · nested 3/3
 
-#### D10.3 · Design a Distributed Rate Limiter — 0/1
+#### D10.3 · Design a Distributed Rate Limiter — 1/1
 
-- [ ] `d10-rate-limiter` Distributed Rate Limiter — ◐ condensed notes · nested 0/3
+- [x] `d10-rate-limiter` Distributed Rate Limiter — ✅ lesson (8799 words) · nested 3/3
 
-#### D10.4 · Design a Key-Value Store — 0/1
+#### D10.4 · Design a Key-Value Store — 1/1
 
-- [ ] `d10-key-value-store` Distributed Key-Value Store — ○ template only · nested 0/3
+- [x] `d10-key-value-store` Distributed Key-Value Store — ✅ lesson (8171 words) · nested 3/3
 
-#### D10.5 · Design a Unique ID Generator — 0/1
+#### D10.5 · Design a Unique ID Generator — 1/1
 
-- [ ] `d10-unique-id` Distributed Unique ID Generator — ○ template only · nested 0/3
+- [x] `d10-unique-id` Distributed Unique ID Generator — ✅ lesson (7169 words) · nested 3/3
 
-#### D10.6 · Design a Notification System — 0/1
+#### D10.6 · Design a Notification System — 1/1
 
-- [ ] `d10-notification-system` Notification System — ◐ condensed notes · nested 0/3
+- [x] `d10-notification-system` Notification System — ✅ lesson (7590 words) · nested 3/3
 
-#### D10.7 · Design a News Feed — 0/1
+#### D10.7 · Design a News Feed — 1/1
 
-- [ ] `d10-news-feed` Twitter / News Feed — ◐ condensed notes · nested 0/3
+- [x] `d10-news-feed` Twitter / News Feed — ✅ lesson (8378 words) · nested 3/3
 
 #### D10.8 · Design a Chat System — 0/1
 
