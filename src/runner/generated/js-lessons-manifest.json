@@ -4285,6 +4285,11 @@
         "env": "node"
       },
       {
+        "hash": "8f904c7c",
+        "lang": "js",
+        "env": "node"
+      },
+      {
         "hash": "d6ff27f7",
         "lang": "js",
         "env": "node"
@@ -6849,11 +6854,6 @@
     ],
     "b1-promise-combinators": [
       {
-        "hash": "4880211e",
-        "lang": "js",
-        "env": "node"
-      },
-      {
         "hash": "bdb276f7",
         "lang": "js",
         "env": "node"
@@ -6875,11 +6875,6 @@
       },
       {
         "hash": "da7587b4",
-        "lang": "js",
-        "env": "node"
-      },
-      {
-        "hash": "4d5f2f53",
         "lang": "js",
         "env": "node"
       }
@@ -15524,6 +15519,11 @@
         "env": "node"
       },
       {
+        "hash": "a5e1f664",
+        "lang": "js",
+        "env": "node"
+      },
+      {
         "hash": "12341555",
         "lang": "js",
         "env": "page"
@@ -16307,6 +16307,11 @@
       }
     ],
     "b3-input-delay": [
+      {
+        "hash": "6daaa3be",
+        "lang": "js",
+        "env": "node"
+      },
       {
         "hash": "44593035",
         "lang": "js",
@@ -21231,6 +21236,45 @@
         "env": "node"
       }
     ],
+    "d10-ad-aggregation": [
+      {
+        "hash": "c89151ec",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "fdd40a1d",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "04b3a716",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d10-autocomplete": [
+      {
+        "hash": "10625752",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "360d990b",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "ed96f822",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "3f063353",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
     "d10-chat": [
       {
         "hash": "10b1bb79",
@@ -21258,6 +21302,45 @@
         "env": "node"
       }
     ],
+    "d10-digital-wallet": [
+      {
+        "hash": "ba201634",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "17e0a0e7",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "f818682f",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d10-distributed-cache": [
+      {
+        "hash": "49c43212",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "fdbb46c7",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "50a59709",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "71c34456",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
     "d10-drive": [
       {
         "hash": "52e8b0f1",
@@ -21280,6 +21363,45 @@
         "env": "node"
       }
     ],
+    "d10-email-service": [
+      {
+        "hash": "e2e309d9",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "4c49d53d",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "e266b268",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d10-job-scheduler": [
+      {
+        "hash": "5018abf2",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "5708eb68",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "32dbb022",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "a44ffc97",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
     "d10-key-value-store": [
       {
         "hash": "db21028a",
@@ -21293,6 +21415,94 @@
       },
       {
         "hash": "b4fb2cc7",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d10-leaderboard": [
+      {
+        "hash": "c6b2ccb4",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "633497f9",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "247f0dc3",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d10-maps": [
+      {
+        "hash": "be8be520",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "8c7ab5e0",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "aec20e7b",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "e8670ce5",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d10-message-queue": [
+      {
+        "hash": "e07d144c",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "38c0f635",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "9787d4e7",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "7c870b50",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d10-monitoring": [
+      {
+        "hash": "376f4cc5",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "a6b8cdf9",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "f1a6e0fb",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "ea011534",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "1394863b",
         "lang": "js",
         "env": "node"
       }
@@ -21331,6 +21541,23 @@
         "env": "node"
       }
     ],
+    "d10-object-storage": [
+      {
+        "hash": "d0f7b89f",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "491c93e1",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "db98fd30",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
     "d10-pastebin": [
       {
         "hash": "2a18c073",
@@ -21353,6 +21580,55 @@
         "env": "node"
       }
     ],
+    "d10-payments": [
+      {
+        "hash": "b77bb9a8",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "36e188db",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "14310ae1",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "3616ff8c",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d10-proximity-service": [
+      {
+        "hash": "c1f15830",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "d9d1cbb7",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "dacb60a5",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "defec7cd",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "8483c58b",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
     "d10-rate-limiter": [
       {
         "hash": "da173bc3",
@@ -21366,6 +21642,55 @@
       },
       {
         "hash": "81f96ecc",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d10-ticket-booking": [
+      {
+        "hash": "8e142841",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "c356801d",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "e889f33a",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "c408c5e3",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d10-uber": [
+      {
+        "hash": "09e43b67",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "22170bcf",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "2649a878",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "0c04f792",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "88b84dae",
         "lang": "js",
         "env": "node"
       }
@@ -21415,6 +21740,28 @@
       },
       {
         "hash": "f981075a",
+        "lang": "js",
+        "env": "node"
+      }
+    ],
+    "d10-web-crawler": [
+      {
+        "hash": "a1e1c08b",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "b9e633ea",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "1a0e74c8",
+        "lang": "js",
+        "env": "node"
+      },
+      {
+        "hash": "c565f572",
         "lang": "js",
         "env": "node"
       }
@@ -22667,14 +23014,14 @@
         "title": "debounce-basic.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"622 ms: search \\\"react\\\"\", runner \"639 ms: search \\\"react\\\"\")"
+        "reason": "prints different output (line 1: Node \"622 ms: search \\\"react\\\"\", runner \"635 ms: search \\\"react\\\"\")"
       },
       {
         "hash": "113f4c87",
         "title": "debounce.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 2: Node \"7 ms: both     0\", runner \"3 ms: both     0\")"
+        "reason": "prints different output (line 1: Node \"2 ms: leading  0\", runner \"3 ms: leading  0\")"
       },
       {
         "hash": "ade6ea8b",
@@ -22688,7 +23035,7 @@
         "title": "compare.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 2: Node \"106 ms  throttle handled event @105\", runner \"107 ms  throttle handled event @105\")"
+        "reason": "prints different output (line 2: Node \"107 ms  throttle handled event @105\", runner \"108 ms  throttle handled event @105\")"
       }
     ],
     "b1-devtools": [
@@ -22944,15 +23291,6 @@
         "reason": "fails in the runner: Error: Cannot find module 'module' (the browser runner has no Node modules or files)"
       }
     ],
-    "b1-impl-debounce-throttle": [
-      {
-        "hash": "8f904c7c",
-        "title": "throttle-basic.js",
-        "lang": "js",
-        "env": "node",
-        "reason": "prints different output (line 2: Node \"handle scroll event 4\", runner \"handle scroll event 3\")"
-      }
-    ],
     "b1-impl-event-emitter": [
       {
         "hash": "3c9e8264",
@@ -23143,7 +23481,7 @@
         "title": "reuse.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"toLocaleDateString 3440 ms\", runner \"toLocaleDateString 3477 ms\")"
+        "reason": "prints different output (line 1: Node \"toLocaleDateString 3959 ms\", runner \"toLocaleDateString 4089 ms\")"
       }
     ],
     "b1-js-engine": [
@@ -23168,21 +23506,21 @@
         "title": "blocking.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 2: Node \"timer due at 10 ms ran at 204 ms\", runner \"timer due at 10 ms ran at 211 ms\")"
+        "reason": "prints different output (line 1: Node \"busy work finished at 204 ms\", runner \"busy work finished at 200 ms\")"
       },
       {
         "hash": "026ada25",
         "title": "chunked.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"timer due at 10 ms ran at 22 ms\", runner \"timer due at 10 ms ran at 286 ms\")"
+        "reason": "prints different output (line 1: Node \"timer due at 10 ms ran at 21 ms\", runner \"timer due at 10 ms ran at 285 ms\")"
       },
       {
         "hash": "086d41c1",
         "title": "await-does-not-yield.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"work finished at 217 ms\", runner \"work finished at 215 ms\")"
+        "reason": "prints different output (line 1: Node \"work finished at 203 ms\", runner \"work finished at 207 ms\")"
       },
       {
         "hash": "e09d2c0e",
@@ -23328,11 +23666,25 @@
     ],
     "b1-promise-combinators": [
       {
+        "hash": "4880211e",
+        "title": "all-order.mjs",
+        "lang": "js",
+        "env": "node",
+        "reason": "prints different output (line 1: Node \"[ 'slow', 'fast', 42 ] after 60 ms\", runner \"[ 'slow', 'fast', 42 ] after 70 ms\")"
+      },
+      {
         "hash": "431e1689",
         "title": "race.mjs",
         "lang": "js",
         "env": "node",
         "reason": "prints different output (line 4: Node \"empty race still pending: Promise { <pending> }\", runner \"empty race still pending: Promise { <unknown> }\")"
+      },
+      {
+        "hash": "4d5f2f53",
+        "title": "dashboard.mjs",
+        "lang": "js",
+        "env": "node",
+        "reason": "prints different output (line 2: Node \"  recommendations cancelled at 140 ms\", runner \"  recommendations cancelled at 130 ms\")"
       }
     ],
     "b1-prototype-pollution": [
@@ -23350,7 +23702,7 @@
         "title": "backtracking.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"20 38 ms\", runner \"20 56 ms\")"
+        "reason": "prints different output (line 1: Node \"20 64 ms\", runner \"20 76 ms\")"
       }
     ],
     "b1-requestanimationframe-js": [
@@ -23446,7 +23798,7 @@
         "title": "drift.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"tick 5: 10.1 ms behind schedule\", runner \"tick 5: 1.7 ms behind schedule\")"
+        "reason": "prints different output (line 1: Node \"tick 5: 8.4 ms behind schedule\", runner \"tick 5: 2.5 ms behind schedule\")"
       }
     ],
     "b1-settimeout": [
@@ -23462,7 +23814,7 @@
         "title": "nested-zero.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"1.3  1.3  1.3  1.3  1.2  1.3  1.3  1.5  1.6  1.5\", runner \"1.3  1.1  1.2  1.1  1.1  1.1  1.1  1.0  1.2  1.1\")"
+        "reason": "prints different output (line 1: Node \"1.5  1.4  1.4  1.3  1.2  1.3  1.3  1.4  1.6  1.5\", runner \"1.5  1.4  1.4  1.3  1.2  1.2  1.2  1.2  1.4  1.1\")"
       }
     ],
     "b1-source-maps": [
@@ -23565,7 +23917,7 @@
         "title": "detect.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"Temporal not available; falling back to Date 2026-12-18T10:55:35.858Z\", runner \"Temporal not available; falling back to Date 2026-12-18T10:55:35.881Z\")"
+        "reason": "prints different output (line 1: Node \"Temporal not available; falling back to Date 2026-12-19T13:33:54.419Z\", runner \"Temporal not available; falling back to Date 2026-12-19T13:33:54.431Z\")"
       }
     ],
     "b1-ternary": [
@@ -23583,14 +23935,14 @@
         "title": "throttle-timestamp.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"1 ms: scrollY = 0\", runner \"2 ms: scrollY = 0\")"
+        "reason": "prints different output (line 1: Node \"1 ms: scrollY = 0\", runner \"5 ms: scrollY = 0\")"
       },
       {
         "hash": "a1b1aa65",
         "title": "throttle.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"1 ms: scrollY = 0\", runner \"3 ms: scrollY = 0\")"
+        "reason": "prints different output (line 1: Node \"2 ms: scrollY = 0\", runner \"3 ms: scrollY = 0\")"
       }
     ],
     "b1-tostringtag": [
@@ -24292,7 +24644,7 @@
         "title": "gzip-blob.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 2: Node \"true\", runner \"\")"
+        "reason": "prints different output (line 1: Node \"120000 true\", runner \"\")"
       }
     ],
     "b3-bom": [
@@ -24440,7 +24792,7 @@
         "title": "timing.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"sort: 89.677ms\", runner \"sort: 126.746ms\")"
+        "reason": "prints different output (line 1: Node \"sort: 102.726ms\", runner \"sort: 138.231ms\")"
       }
     ],
     "b3-contenteditable": [
@@ -24592,13 +24944,6 @@
         "lang": "js",
         "env": "page",
         "reason": "fails in the preview: TypeError: Cannot read properties of null (reading 'textContent')"
-      },
-      {
-        "hash": "a5e1f664",
-        "title": "csp-hash.js",
-        "lang": "js",
-        "env": "node",
-        "reason": "prints different output (line 2: Node \"'sha256-6ezK3o1dDnHbyd9ZgBLo9XVYdu9J/kMTm1lpwAycDHo='\", runner \"\")"
       },
       {
         "hash": "f30a6b56",
@@ -25758,13 +26103,6 @@
       }
     ],
     "b3-input-delay": [
-      {
-        "hash": "6daaa3be",
-        "title": "input-delay-sim.js",
-        "lang": "js",
-        "env": "node",
-        "reason": "prints different output (line 2: Node \"input delay ~130 ms\", runner \"input delay ~120 ms\")"
-      },
       {
         "hash": "bff618df",
         "title": "observe-events.js (browser)",
@@ -27613,7 +27951,7 @@
         "title": "measureCalculation.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"sort: 34.651ms\", runner \"sort: 32.673ms\")"
+        "reason": "prints different output (line 1: Node \"sort: 41.664ms\", runner \"sort: 35.891ms\")"
       }
     ],
     "b4-modern-react-rules": [
@@ -29407,7 +29745,7 @@
         "title": "yield-demo.js",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 1: Node \"one long task: click handled after ~220 ms\", runner \"one long task: click handled after ~0 ms\")"
+        "reason": "prints different output (line 1: Node \"one long task: click handled after ~200 ms\", runner \"one long task: click handled after ~0 ms\")"
       }
     ],
     "c13-load-testing": [
@@ -29461,7 +29799,7 @@
         "title": "fnDecorators.mjs",
         "lang": "js",
         "env": "node",
-        "reason": "prints different output (line 2: Node \"getPrice(MUG) took 3ms\", runner \"getPrice(MUG) took 0ms\")"
+        "reason": "prints different output (line 2: Node \"getPrice(MUG) took 2ms\", runner \"getPrice(MUG) took 0ms\")"
       }
     ],
     "d4-availability": [

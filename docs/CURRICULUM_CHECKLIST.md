@@ -12,9 +12,9 @@ them under an anchored heading.
 | A | DSA & Problem Solving | 125 / 125 | 100% |
 | B | Frontend Engineering | 647 / 647 | 100% |
 | C | Java & Backend Engineering | 328 / 329 | 100% |
-| D | LLD, System Design & Distributed Systems | 91 / 111 | 82% |
+| D | LLD, System Design & Distributed Systems | 107 / 111 | 96% |
 | E | Applied AI Engineering | 15 / 77 | 19% |
-| | **All tracks** | **1206 / 1289** | **94%** |
+| | **All tracks** | **1222 / 1289** | **95%** |
 
 Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template only · ✗ no content
 
@@ -2748,69 +2748,69 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 
 - [x] `d10-youtube` YouTube / Video Streaming — ✅ lesson (6641 words) · nested 3/3
 
-#### D10.11 · Design Search Autocomplete — 0/1
+#### D10.11 · Design Search Autocomplete — 1/1
 
-- [ ] `d10-autocomplete` Search Autocomplete — ◐ condensed notes · nested 0/3
+- [x] `d10-autocomplete` Search Autocomplete — ✅ lesson (7613 words) · nested 3/3
 
-#### D10.12 · Design a Ticket Booking System — 0/1
+#### D10.12 · Design a Ticket Booking System — 1/1
 
-- [ ] `d10-ticket-booking` Ticket Booking System — ◐ condensed notes · nested 0/3
+- [x] `d10-ticket-booking` Ticket Booking System — ✅ lesson (7491 words) · nested 3/3
 
-#### D10.13 · Design Uber / Ride Hailing — 0/1
+#### D10.13 · Design Uber / Ride Hailing — 1/1
 
-- [ ] `d10-uber` Uber / Ride Hailing — ◐ condensed notes · nested 0/3
+- [x] `d10-uber` Uber / Ride Hailing — ✅ lesson (7401 words) · nested 3/3
 
-#### D10.14 · Design a Payment System — 0/1
+#### D10.14 · Design a Payment System — 1/1
 
-- [ ] `d10-payments` Payment System — ◐ condensed notes · nested 0/3
+- [x] `d10-payments` Payment System — ✅ lesson (6983 words) · nested 3/3
 
-#### D10.15 · Design a Distributed Job Scheduler — 0/1
+#### D10.15 · Design a Distributed Job Scheduler — 1/1
 
-- [ ] `d10-job-scheduler` Distributed Job Scheduler — ◐ condensed notes · nested 0/3
+- [x] `d10-job-scheduler` Distributed Job Scheduler — ✅ lesson (9974 words) · nested 3/3
 
-#### D10.16 · Design a Monitoring & Alerting Platform — 0/1
+#### D10.16 · Design a Monitoring & Alerting Platform — 1/1
 
-- [ ] `d10-monitoring` Metrics Monitoring & Alerting Platform — ◐ condensed notes · nested 0/3
+- [x] `d10-monitoring` Metrics Monitoring & Alerting Platform — ✅ lesson (9774 words) · nested 3/3
 
-#### D10.17 · Design a Distributed Cache — 0/1
+#### D10.17 · Design a Distributed Cache — 1/1
 
-- [ ] `d10-distributed-cache` Distributed Cache — ◐ condensed notes · nested 0/3
+- [x] `d10-distributed-cache` Distributed Cache — ✅ lesson (8713 words) · nested 3/3
 
-#### D10.18 · Design an Ad-Click Aggregation System — 0/1
+#### D10.18 · Design an Ad-Click Aggregation System — 1/1
 
-- [ ] `d10-ad-aggregation` Ad-Click Event Aggregation — ◐ condensed notes · nested 0/3
+- [x] `d10-ad-aggregation` Ad-Click Event Aggregation — ✅ lesson (7720 words) · nested 3/3
 
-#### D10.19 · Design a Web Crawler — 0/1
+#### D10.19 · Design a Web Crawler — 1/1
 
-- [ ] `d10-web-crawler` Web Crawler — ◐ condensed notes · nested 0/3
+- [x] `d10-web-crawler` Web Crawler — ✅ lesson (9114 words) · nested 3/3
 
-#### D10.20 · Design a Proximity / Nearby Service — 0/1
+#### D10.20 · Design a Proximity / Nearby Service — 1/1
 
-- [ ] `d10-proximity-service` Proximity / Nearby Service — ○ template only · nested 0/3
+- [x] `d10-proximity-service` Proximity / Nearby Service — ✅ lesson (7391 words) · nested 3/3
 
-#### D10.21 · Design Google Maps — 0/1
+#### D10.21 · Design Google Maps — 1/1
 
-- [ ] `d10-maps` Maps & Navigation — ○ template only · nested 0/3
+- [x] `d10-maps` Maps & Navigation — ✅ lesson (7396 words) · nested 3/3
 
-#### D10.22 · Design a Distributed Message Queue — 0/1
+#### D10.22 · Design a Distributed Message Queue — 1/1
 
-- [ ] `d10-message-queue` Distributed Message Queue — ○ template only · nested 0/3
+- [x] `d10-message-queue` Distributed Message Queue — ✅ lesson (7025 words) · nested 3/3
 
-#### D10.23 · Design a Distributed Email Service — 0/1
+#### D10.23 · Design a Distributed Email Service — 1/1
 
-- [ ] `d10-email-service` Distributed Email Service — ○ template only · nested 0/3
+- [x] `d10-email-service` Distributed Email Service — ✅ lesson (10132 words) · nested 3/3
 
-#### D10.24 · Design S3-Like Object Storage — 0/1
+#### D10.24 · Design S3-Like Object Storage — 1/1
 
-- [ ] `d10-object-storage` S3-Like Object Storage — ○ template only · nested 0/3
+- [x] `d10-object-storage` S3-Like Object Storage — ✅ lesson (8866 words) · nested 3/3
 
-#### D10.25 · Design a Real-Time Leaderboard — 0/1
+#### D10.25 · Design a Real-Time Leaderboard — 1/1
 
-- [ ] `d10-leaderboard` Real-Time Gaming Leaderboard — ○ template only · nested 0/3
+- [x] `d10-leaderboard` Real-Time Gaming Leaderboard — ✅ lesson (7400 words) · nested 3/3
 
-#### D10.26 · Design a Digital Wallet — 0/1
+#### D10.26 · Design a Digital Wallet — 1/1
 
-- [ ] `d10-digital-wallet` Digital Wallet — ○ template only · nested 0/3
+- [x] `d10-digital-wallet` Digital Wallet — ✅ lesson (7837 words) · nested 3/3
 
 #### D10.27 · Design a Stock Exchange — 0/1
 

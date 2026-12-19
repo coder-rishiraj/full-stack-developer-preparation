@@ -11189,6 +11189,28 @@
   "words": 3907,
   "concepts": []
  },
+ "d10-ad-aggregation": {
+  "summary": "Design an ad-click aggregation system that takes in about ten billion clicks a day, shows advertisers per-minute click counts within a minute, and produces bills that are correct to within a hundredth of a percent despite duplicates, late events, hot ads and fraud. The lesson covers requirements, estimates, API, data model and architecture, then goes deep on event ingestion and partitioning, windowed aggregation and late events, and deduplication and batch reconciliation, with runnable simulations of each.",
+  "difficulty": "advanced",
+  "minutes": 100,
+  "words": 7720,
+  "concepts": [
+   "d10-ad-ingestion",
+   "d10-ad-window-aggregation",
+   "d10-ad-dedup-reconcile"
+  ]
+ },
+ "d10-autocomplete": {
+  "summary": "Search autocomplete suggests completions while a person is still typing, so every keystroke becomes a lookup that must return ranked, safe, fresh suggestions in a few tens of milliseconds. This lesson designs a Google-style typeahead service end to end, then goes deep on the trie and top-k prefix index, on ranking with freshness and personalization, and on caching, sharding and hot prefixes, ending with a 45-minute interview walkthrough.",
+  "difficulty": "advanced",
+  "minutes": 110,
+  "words": 7613,
+  "concepts": [
+   "d10-autocomplete-trie",
+   "d10-autocomplete-ranking",
+   "d10-autocomplete-cache-shard"
+  ]
+ },
  "d10-chat": {
   "summary": "A chat system delivers messages between people in real time, keeps them in order, never loses one it has acknowledged, and catches up every device that was offline. This lesson designs a WhatsApp- or Messenger-style service end to end, then goes deep on WebSocket gateways and session routing, ordering and delivery guarantees with receipts, and presence, offline delivery and multi-device sync, ending with a 45-minute interview walkthrough.",
   "difficulty": "advanced",
@@ -11198,6 +11220,28 @@
    "d10-chat-websocket-gateway",
    "d10-chat-ordering-delivery",
    "d10-chat-presence-offline"
+  ]
+ },
+ "d10-digital-wallet": {
+  "summary": "Design a digital wallet where 200 million users hold balances, top up from cards and banks, send money to each other in seconds and withdraw, without ever creating or losing a cent. The lesson covers requirements, estimates, API, data model and architecture, then goes deep on the ledger versus derived balances, on transfers with idempotency and sagas across shards, and on audit, reconciliation and fraud controls, with runnable simulations.",
+  "difficulty": "advanced",
+  "minutes": 110,
+  "words": 7837,
+  "concepts": [
+   "d10-wallet-ledger-balance",
+   "d10-wallet-transfer-saga",
+   "d10-wallet-audit-reconcile"
+  ]
+ },
+ "d10-distributed-cache": {
+  "summary": "Design a distributed in-memory cache that serves about a million reads a second with sub-millisecond latency, holds a 100 GB working set spread over many nodes, keeps serving when nodes die, and protects the database behind it from hot keys and stampedes. The lesson covers requirements, estimates, API, data model and architecture, then goes deep on partitioning, replication and rebalancing, on eviction, hot keys and stampedes, and on consistency and node failure, with runnable simulations of each.",
+  "difficulty": "advanced",
+  "minutes": 100,
+  "words": 8713,
+  "concepts": [
+   "d10-cache-partition-replicate",
+   "d10-cache-eviction-hotkey",
+   "d10-cache-consistency-failure"
   ]
  },
  "d10-drive": {
@@ -11211,6 +11255,28 @@
    "d10-drive-metadata-blob"
   ]
  },
+ "d10-email-service": {
+  "summary": "Design an outbound email platform that sends about a billion transactional and marketing emails a day for many customers, gets password resets into inboxes within seconds while a ten-million-recipient campaign is going out, and keeps the sending domains and IP addresses trusted by Gmail, Outlook and Yahoo. The lesson covers requirements, estimates, API, data model and architecture, then goes deep on queues and provider routing, on rate limits, reputation and bounces, and on templates, tracking and idempotency, with runnable simulations.",
+  "difficulty": "advanced",
+  "minutes": 115,
+  "words": 10132,
+  "concepts": [
+   "d10-email-queue-priority",
+   "d10-email-reputation",
+   "d10-email-template-tracking"
+  ]
+ },
+ "d10-job-scheduler": {
+  "summary": "Design a distributed job scheduler that holds about ten million one-shot and recurring jobs, starts up to 50,000 runs a second at the top of the hour, fires each run within a minute of its time, and keeps going when scheduler nodes and workers die. The lesson covers requirements, estimates, API, data model and architecture, then goes deep on the scheduling index and timing wheels, on leases, ownership and failover, and on retries, deduplication and misfires, with runnable simulations of each.",
+  "difficulty": "advanced",
+  "minutes": 105,
+  "words": 9974,
+  "concepts": [
+   "d10-scheduler-timing-wheel",
+   "d10-scheduler-leases",
+   "d10-scheduler-retry-dedup"
+  ]
+ },
  "d10-key-value-store": {
   "summary": "Design a distributed key-value store that holds terabytes across dozens of machines, stays writable when machines fail, and lets each application choose how consistent its reads must be. The lesson covers requirements, estimates, API and architecture, then goes deep on partitioning and replication with consistent hashing, on quorums, versions and conflict resolution, and on the log-structured storage engine inside each node, with runnable simulations of all three.",
   "difficulty": "advanced",
@@ -11220,6 +11286,50 @@
    "d10-kv-partition-replication",
    "d10-kv-consistency",
    "d10-kv-storage-engine"
+  ]
+ },
+ "d10-leaderboard": {
+  "summary": "Design a real-time leaderboard for a game with tens of millions of players that shows the global top 100, each player's exact rank and the players around them, updated within a second of every match. The lesson covers requirements, estimates, API, data model and architecture, then goes deep on sorted sets and rank queries, on sharding, top-K and global merges, and on seasons, ties and anti-cheat, with runnable simulations including a skip list with rank spans.",
+  "difficulty": "advanced",
+  "minutes": 105,
+  "words": 7400,
+  "concepts": [
+   "d10-leaderboard-sorted-set",
+   "d10-leaderboard-sharding",
+   "d10-leaderboard-season"
+  ]
+ },
+ "d10-maps": {
+  "summary": "A maps and navigation service draws the world at any zoom level on a billion screens, finds the fastest route across a continent in milliseconds, and keeps arrival times honest as traffic changes. This lesson designs one like Google Maps, then goes deep on map tiles served from object storage and CDNs, the road graph with routing algorithms and precomputation, and live traffic with ETA updates, ending with a 45-minute interview walkthrough.",
+  "difficulty": "advanced",
+  "minutes": 115,
+  "words": 7396,
+  "concepts": [
+   "d10-maps-tiles",
+   "d10-maps-routing-graph",
+   "d10-maps-live-traffic"
+  ]
+ },
+ "d10-message-queue": {
+  "summary": "A distributed message queue lets services hand work and events to each other durably, absorbing bursts and failures, at millions of messages a second. This lesson designs a log-based queue in the style of Apache Kafka, then goes deep on partitions, ordering and replication, offsets, acknowledgements and consumer groups, and retention, replay and rebalancing, comparing it with classic queues such as RabbitMQ and Amazon SQS, and ends with a 45-minute interview walkthrough.",
+  "difficulty": "advanced",
+  "minutes": 115,
+  "words": 7025,
+  "concepts": [
+   "d10-mq-partitions-replication",
+   "d10-mq-offsets-ack",
+   "d10-mq-retention-rebalance"
+  ]
+ },
+ "d10-monitoring": {
+  "summary": "Design a metrics monitoring and alerting platform that collects about ten million active time series from thousands of services, stores them for a year at low cost, answers dashboard queries in under two seconds, and pages the right person within a minute or two of a real problem without burying them in noise. The lesson covers requirements, estimates, API, data model and architecture, then goes deep on high-throughput ingestion, time-series storage and downsampling, and alert evaluation, routing and deduplication, with runnable simulations of each.",
+  "difficulty": "advanced",
+  "minutes": 105,
+  "words": 9774,
+  "concepts": [
+   "d10-monitoring-ingestion",
+   "d10-monitoring-tsdb",
+   "d10-monitoring-alert-evaluation"
   ]
  },
  "d10-news-feed": {
@@ -11244,6 +11354,17 @@
    "d10-notification-preferences"
   ]
  },
+ "d10-object-storage": {
+  "summary": "Design an S3-like object store that keeps tens of petabytes of files safe for years, serves hundreds of thousands of requests per second, and never returns a half-written or stale object after a successful write. The lesson covers requirements, estimates, API, data model and architecture, then goes deep on separating the metadata plane from the data plane, on chunk placement, replication and erasure coding, and on consistency, checksums and repair, with runnable simulations including a working Reed-Solomon code.",
+  "difficulty": "advanced",
+  "minutes": 120,
+  "words": 8866,
+  "concepts": [
+   "d10-object-metadata-data",
+   "d10-object-chunks-erasure",
+   "d10-object-consistency-repair"
+  ]
+ },
  "d10-pastebin": {
   "summary": "Pastebin lets anyone upload a block of text and share it through a short link, optionally with an expiry time. Designing it teaches the split between small metadata in a database and large content in object storage, how to delete expired data without hurting the live system, and how a CDN turns a viral paste from an origin problem into a cache hit. This lesson designs it end to end with estimates, a data model, diagrams, runnable simulations and a 45-minute interview walkthrough.",
   "difficulty": "intermediate",
@@ -11255,6 +11376,28 @@
    "d10-paste-hot-content"
   ]
  },
+ "d10-payments": {
+  "summary": "A payment system moves money between customers, merchants and banks, and must never charge twice, never lose a payment and always be able to explain every cent. This lesson designs a Stripe-style payment platform end to end, then goes deep on the double-entry ledger, on idempotency and exactly-once business effects across an unreliable payment provider, and on the provider workflow, reconciliation and refunds, ending with a 45-minute interview walkthrough.",
+  "difficulty": "advanced",
+  "minutes": 115,
+  "words": 6983,
+  "concepts": [
+   "d10-payment-ledger",
+   "d10-payment-idempotency",
+   "d10-payment-reconciliation"
+  ]
+ },
+ "d10-proximity-service": {
+  "summary": "A proximity service answers \"what is near me?\" in tens of milliseconds over hundreds of millions of places, the core of apps like Yelp, Google Maps search and food delivery. This lesson designs one end to end, then goes deep on spatial indexes (geohash, quadtrees, S2 and H3 cells), correct radius search across cell boundaries, and keeping moving locations, hot areas and caches under control, ending with a 45-minute interview walkthrough.",
+  "difficulty": "advanced",
+  "minutes": 100,
+  "words": 7391,
+  "concepts": [
+   "d10-proximity-geohash",
+   "d10-proximity-radius",
+   "d10-proximity-hotspots"
+  ]
+ },
  "d10-rate-limiter": {
   "summary": "Design a rate limiter that enforces per-client quotas across a fleet of API servers with a sub-millisecond decision, predictable behaviour under flash-sale load, and an explicit plan for when its own store fails. The lesson works through requirements, estimates, API, data model and architecture, then goes deep on the algorithms, on keeping shared counters correct, and on fail-open versus fail-closed, with runnable simulations of each.",
   "difficulty": "advanced",
@@ -11264,6 +11407,28 @@
    "d10-rate-limit-algorithms",
    "d10-rate-limit-distributed-state",
    "d10-rate-limit-fail-open"
+  ]
+ },
+ "d10-ticket-booking": {
+  "summary": "A ticket booking system sells a fixed number of seats to far more people than there are seats, often all in the same few minutes, and must never sell one seat twice. This lesson designs a Ticketmaster- or BookMyShow-style service end to end, then goes deep on seat holds with expiry, on preventing overselling under concurrency, and on flash-sale waiting rooms, fairness and idempotent payment, ending with a 45-minute interview walkthrough.",
+  "difficulty": "advanced",
+  "minutes": 115,
+  "words": 7491,
+  "concepts": [
+   "d10-ticket-holds-locks",
+   "d10-ticket-oversell",
+   "d10-ticket-flash-sale"
+  ]
+ },
+ "d10-uber": {
+  "summary": "A ride-hailing service matches a rider with a nearby driver within seconds, tracks the car live, and charges a fair price at the end, across millions of drivers whose positions change every few seconds. This lesson designs an Uber- or Lyft-style system end to end, then goes deep on location updates and geospatial indexing, on driver matching and dispatch, and on the trip state machine, pricing and event flow, ending with a 45-minute interview walkthrough.",
+  "difficulty": "advanced",
+  "minutes": 115,
+  "words": 7401,
+  "concepts": [
+   "d10-uber-location-index",
+   "d10-uber-matching",
+   "d10-uber-trip-state"
   ]
  },
  "d10-unique-id": {
@@ -11286,6 +11451,17 @@
    "d10-url-id-generation",
    "d10-url-read-heavy-cache",
    "d10-url-expiry-abuse"
+  ]
+ },
+ "d10-web-crawler": {
+  "summary": "A web crawler discovers and downloads pages from the public web, politely and without end, so that a search engine, archive or dataset always has a fresh copy. This lesson designs one that fetches a billion pages a month, then goes deep on the URL frontier and politeness, URL and content deduplication with Bloom filters and SimHash, and running a distributed fetcher fleet that survives failures, ending with a 45-minute interview walkthrough.",
+  "difficulty": "advanced",
+  "minutes": 110,
+  "words": 9114,
+  "concepts": [
+   "d10-crawler-frontier",
+   "d10-crawler-dedup",
+   "d10-crawler-failure-scale"
   ]
  },
  "d10-youtube": {
