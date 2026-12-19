@@ -1994,5 +1994,29 @@
       "100 20\n3 7 1 997\n",
       "1 1\n1 1 1 1\n"
     ]
+  },
+  "cses-sliding-window-xor": {
+    "check": "exact",
+    "samples": [
+      {
+        "label": "Example 1",
+        "input": "6 3\n3 5 2 11\n",
+        "output": "2\n"
+      },
+      {
+        "label": "Example 2",
+        "input": "5 1\n3 5 2 11\n",
+        "output": "14\n"
+      },
+      {
+        "label": "Example 3",
+        "input": "4 4\n10 0 7 8\n",
+        "output": "13\n"
+      }
+    ],
+    "extraInputs": [
+      "100 20\n3 7 1 997\n",
+      "2 1\n2 3 4 5\n"
+    ]
   }
 }
