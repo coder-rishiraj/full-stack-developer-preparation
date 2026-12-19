@@ -8659,6 +8659,19 @@
    "c16-saturation-signals"
   ]
  },
+ "c16-incident-debugging": {
+  "summary": "Dashboards, logs, traces and profiles only help in an incident if you use them in a disciplined order. You will learn the symptom-signal-hypothesis-proof loop, how to put customer impact and mitigation before root cause, how to follow a problem across service boundaries, how to turn an incident's blind spots into telemetry fixes, and how to answer observability questions in interviews.",
+  "difficulty": "advanced",
+  "minutes": 60,
+  "words": 7119,
+  "concepts": [
+   "c16-debug-loop",
+   "c16-customer-impact-first",
+   "c16-cross-service-investigation",
+   "c16-post-incident-telemetry",
+   "c16-observability-checklist"
+  ]
+ },
  "c16-latency-percentiles": {
   "summary": "Latency percentiles describe how long requests take across the whole distribution, not just the middle. You will learn what p50, p95 and p99 mean, why averages hide the slow requests users actually notice, and how to measure and aggregate percentiles correctly in production.",
   "difficulty": "intermediate",
@@ -11222,6 +11235,40 @@
    "d10-chat-presence-offline"
   ]
  },
+ "d10-coding-judge": {
+  "summary": "Design an online coding judge like LeetCode or Codeforces, where millions of users submit untrusted code in many languages and get a verdict in seconds, even during a contest when tens of thousands submit at once. The lesson covers requirements, estimates, API, data model and architecture, then goes deep on secure sandboxing, the submission queue and language workers, and test storage, scoring and result streaming, with runnable simulations.",
+  "difficulty": "advanced",
+  "minutes": 100,
+  "words": 7488,
+  "concepts": [
+   "d10-judge-sandbox",
+   "d10-judge-queue-workers",
+   "d10-judge-tests-results"
+  ]
+ },
+ "d10-collaborative-docs": {
+  "summary": "Design a collaborative document editor like Google Docs, where many people type into the same document at once, see each other's cursors, keep working offline, and can browse the full version history. The lesson covers requirements, estimates, API, data model and architecture, then goes deep on operational transformation versus CRDTs, presence and offline synchronisation, and snapshots, history and compaction, with runnable simulations.",
+  "difficulty": "advanced",
+  "minutes": 105,
+  "words": 7116,
+  "concepts": [
+   "d10-docs-ot-crdt",
+   "d10-docs-presence-sync",
+   "d10-docs-snapshots-history"
+  ]
+ },
+ "d10-commerce-delivery": {
+  "summary": "Design a platform like Amazon, Swiggy or DoorDash where millions of people browse a catalogue, search, order, pay and track a delivery in real time, and where a flash sale can send a million buyers at a hundred items in the same second. The lesson covers requirements, estimates, API, data model and architecture, then goes deep on catalogue, search and inventory, the order saga with payment and fulfilment, flash sales with hot keys and fair admission, and delivery tracking with event-driven updates, with runnable simulations.",
+  "difficulty": "advanced",
+  "minutes": 120,
+  "words": 8448,
+  "concepts": [
+   "d10-commerce-catalog-search",
+   "d10-commerce-order-saga",
+   "d10-commerce-flash-sale",
+   "d10-commerce-tracking"
+  ]
+ },
  "d10-digital-wallet": {
   "summary": "Design a digital wallet where 200 million users hold balances, top up from cards and banks, send money to each other in seconds and withdraw, without ever creating or losing a cent. The lesson covers requirements, estimates, API, data model and architecture, then goes deep on the ledger versus derived balances, on transfers with idempotency and sagas across shards, and on audit, reconciliation and fraud controls, with runnable simulations.",
   "difficulty": "advanced",
@@ -11407,6 +11454,17 @@
    "d10-rate-limit-algorithms",
    "d10-rate-limit-distributed-state",
    "d10-rate-limit-fail-open"
+  ]
+ },
+ "d10-stock-exchange": {
+  "summary": "Design a stock exchange that accepts buy and sell orders, matches them fairly in microseconds, never loses or reorders an acknowledged order, and streams every change to thousands of subscribers. The lesson covers requirements, estimates, API, data model and architecture, then goes deep on the order book and price-time priority, deterministic matching with a sequencer and replicated journal, and market data fan-out with durability and audit, with runnable simulations.",
+  "difficulty": "advanced",
+  "minutes": 110,
+  "words": 8386,
+  "concepts": [
+   "d10-exchange-order-book",
+   "d10-exchange-matching",
+   "d10-exchange-market-data"
   ]
  },
  "d10-ticket-booking": {

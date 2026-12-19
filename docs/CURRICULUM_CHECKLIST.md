@@ -11,10 +11,10 @@ them under an anchored heading.
 |---|---|---|---|
 | A | DSA & Problem Solving | 125 / 125 | 100% |
 | B | Frontend Engineering | 647 / 647 | 100% |
-| C | Java & Backend Engineering | 328 / 329 | 100% |
-| D | LLD, System Design & Distributed Systems | 107 / 111 | 96% |
+| C | Java & Backend Engineering | 329 / 329 | 100% |
+| D | LLD, System Design & Distributed Systems | 111 / 111 | 100% |
 | E | Applied AI Engineering | 15 / 77 | 19% |
-| | **All tracks** | **1222 / 1289** | **95%** |
+| | **All tracks** | **1227 / 1289** | **95%** |
 
 Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template only · ✗ no content
 
@@ -2471,9 +2471,9 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 
 - [x] `c16-profiling` Profiling & Continuous Diagnostics — ✅ lesson (4007 words) · nested 4/4
 
-#### C16.14 · Incident Debugging Playbooks — 0/1
+#### C16.14 · Incident Debugging Playbooks — 1/1
 
-- [ ] `c16-incident-debugging` Incident Debugging Playbooks — ○ template only · nested 0/5
+- [x] `c16-incident-debugging` Incident Debugging Playbooks — ✅ lesson (7119 words) · nested 5/5
 
 ### Track D — LLD, System Design & Distributed Systems
 
@@ -2812,21 +2812,21 @@ Legend: ✅ lesson written · ◐ condensed notes only · ○ generic template o
 
 - [x] `d10-digital-wallet` Digital Wallet — ✅ lesson (7837 words) · nested 3/3
 
-#### D10.27 · Design a Stock Exchange — 0/1
+#### D10.27 · Design a Stock Exchange — 1/1
 
-- [ ] `d10-stock-exchange` Stock Exchange — ○ template only · nested 0/3
+- [x] `d10-stock-exchange` Stock Exchange — ✅ lesson (8386 words) · nested 3/3
 
-#### D10.28 · Design an Online Coding Judge — 0/1
+#### D10.28 · Design an Online Coding Judge — 1/1
 
-- [ ] `d10-coding-judge` Online Coding Judge — ○ template only · nested 0/3
+- [x] `d10-coding-judge` Online Coding Judge — ✅ lesson (7488 words) · nested 3/3
 
-#### D10.29 · Design Collaborative Documents — 0/1
+#### D10.29 · Design Collaborative Documents — 1/1
 
-- [ ] `d10-collaborative-docs` Google Docs / Collaborative Editing — ○ template only · nested 0/3
+- [x] `d10-collaborative-docs` Google Docs / Collaborative Editing — ✅ lesson (7116 words) · nested 3/3
 
-#### D10.30 · Design an E-Commerce / Food Delivery Platform — 0/1
+#### D10.30 · Design an E-Commerce / Food Delivery Platform — 1/1
 
-- [ ] `d10-commerce-delivery` E-Commerce & Food Delivery Platform — ○ template only · nested 0/4
+- [x] `d10-commerce-delivery` E-Commerce & Food Delivery Platform — ✅ lesson (8448 words) · nested 4/4
 
 ### Track E — Applied AI Engineering
 
