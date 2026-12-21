@@ -7,7 +7,7 @@
     "bit-manipulation": "8ca37aabab270341",
     "graphs": "c598890b81ece350",
     "introductory": "5334ecfdefa14d96",
-    "math-geometry": "aac4e5996115b8d0",
+    "math-geometry": "708ba3957a6fa7e9",
     "range-queries": "f1359f006c69da67",
     "sliding-window": "37332c1e6567553a",
     "sorting-searching": "e9509831390c9271",
@@ -2619,6 +2619,33 @@
         }
       ]
     },
+    "nc-rotate-image": {
+      "chunk": "math-geometry",
+      "format": "leetcode",
+      "hint": "One value per parameter of rotate(int[][] matrix), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-rotate-image#1",
+          "title": "Alternative: rotated copy (breaks the no-second-matrix rule)",
+          "hash": "de79589a"
+        },
+        {
+          "key": "nc-rotate-image#2",
+          "title": "Approach 1: turn each ring one step at a time",
+          "hash": "50e7c378"
+        },
+        {
+          "key": "nc-rotate-image#3",
+          "title": "Approach 2: transpose, then reverse each row (recommended)",
+          "hash": "03466212"
+        },
+        {
+          "key": "nc-rotate-image#4",
+          "title": "Approach 3: rotate four cells at a time",
+          "hash": "dc797da0"
+        }
+      ]
+    },
     "nc-search-a-2d-matrix": {
       "chunk": "binary-search",
       "format": "leetcode",
@@ -2704,6 +2731,38 @@
           "key": "nc-search-insert-position#4",
           "title": "Alternative: Arrays.binarySearch",
           "hash": "e7d6bb56"
+        }
+      ]
+    },
+    "nc-set-matrix-zeroes": {
+      "chunk": "math-geometry",
+      "format": "leetcode",
+      "hint": "One value per parameter of setZeroes(int[][] matrix), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-set-matrix-zeroes#1",
+          "title": "Approach 1: read from a full copy",
+          "hash": "d9118ef2"
+        },
+        {
+          "key": "nc-set-matrix-zeroes#2",
+          "title": "Approach 2: a marker value proven absent",
+          "hash": "ef8ee0f3"
+        },
+        {
+          "key": "nc-set-matrix-zeroes#3",
+          "title": "Approach 3: row and column flags",
+          "hash": "b38cfebb"
+        },
+        {
+          "key": "nc-set-matrix-zeroes#4",
+          "title": "Approach 4: first row and column as flags (recommended)",
+          "hash": "555d4953"
+        },
+        {
+          "key": "nc-set-matrix-zeroes#5",
+          "title": "Variation: one boolean, clearing from the bottom up",
+          "hash": "c9ea6fb8"
         }
       ]
     },
@@ -2797,6 +2856,38 @@
           "key": "nc-sort-colors#3",
           "title": "Dutch national flag in one loop",
           "hash": "8bfc81d7"
+        }
+      ]
+    },
+    "nc-spiral-matrix": {
+      "chunk": "math-geometry",
+      "format": "leetcode",
+      "hint": "One value per parameter of spiralOrder(int[][] matrix), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-spiral-matrix#1",
+          "title": "Approach 1: peel the top row, rotate the rest",
+          "hash": "e8c3d6c7"
+        },
+        {
+          "key": "nc-spiral-matrix#2",
+          "title": "Approach 2: direction simulation with a visited grid",
+          "hash": "22b5580d"
+        },
+        {
+          "key": "nc-spiral-matrix#3",
+          "title": "Approach 3: alternating run lengths",
+          "hash": "d3237d5d"
+        },
+        {
+          "key": "nc-spiral-matrix#4",
+          "title": "Approach 4: ring by ring",
+          "hash": "c788c6a4"
+        },
+        {
+          "key": "nc-spiral-matrix#5",
+          "title": "Approach 5: shrinking boundaries (recommended)",
+          "hash": "fb336665"
         }
       ]
     },
@@ -2902,6 +2993,33 @@
           "key": "nc-top-k-frequent-elements#4",
           "title": "Alternative: quickselect on counts",
           "hash": "19fc2ed9"
+        }
+      ]
+    },
+    "nc-transpose-matrix": {
+      "chunk": "math-geometry",
+      "format": "leetcode",
+      "hint": "One value per parameter of transpose(int[][] matrix), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-transpose-matrix#1",
+          "title": "Approach 1: build the answer one row at a time",
+          "hash": "77c1df1c"
+        },
+        {
+          "key": "nc-transpose-matrix#2",
+          "title": "Approach 2: read the input one row at a time (recommended)",
+          "hash": "5c6d9afa"
+        },
+        {
+          "key": "nc-transpose-matrix#3",
+          "title": "Approach 3: swap in place when the matrix is square",
+          "hash": "d18e35ce"
+        },
+        {
+          "key": "nc-transpose-matrix#4",
+          "title": "Approach 4: cache-blocked transpose",
+          "hash": "ecab8852"
         }
       ]
     },

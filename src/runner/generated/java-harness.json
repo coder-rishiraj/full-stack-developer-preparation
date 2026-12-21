@@ -779,6 +779,60 @@
  "nc-roman-to-integer#2": {
   "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s = runner.In.toStr(runner.In.arg(in, 0, \"s\"));\n        int result = new Solution().romanToInt(s);\n        System.out.println(runner.Show.of(result));\n    }\n}"
  },
+ "nc-rotate-image#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] matrix = runner.In.toIntArray2(runner.In.arg(in, 0, \"matrix\"));\n        new Solution().rotate(matrix);\n        System.out.println(\"matrix = \" + runner.Show.of(matrix));\n    }\n}"
+ },
+ "nc-rotate-image#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] matrix = runner.In.toIntArray2(runner.In.arg(in, 0, \"matrix\"));\n        new Solution().rotate(matrix);\n        System.out.println(\"matrix = \" + runner.Show.of(matrix));\n    }\n}"
+ },
+ "nc-rotate-image#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] matrix = runner.In.toIntArray2(runner.In.arg(in, 0, \"matrix\"));\n        new Solution().rotate(matrix);\n        System.out.println(\"matrix = \" + runner.Show.of(matrix));\n    }\n}"
+ },
+ "nc-rotate-image#4": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] matrix = runner.In.toIntArray2(runner.In.arg(in, 0, \"matrix\"));\n        new Solution().rotate(matrix);\n        System.out.println(\"matrix = \" + runner.Show.of(matrix));\n    }\n}"
+ },
+ "nc-set-matrix-zeroes#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] matrix = runner.In.toIntArray2(runner.In.arg(in, 0, \"matrix\"));\n        new Solution().setZeroes(matrix);\n        System.out.println(\"matrix = \" + runner.Show.of(matrix));\n    }\n}"
+ },
+ "nc-set-matrix-zeroes#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] matrix = runner.In.toIntArray2(runner.In.arg(in, 0, \"matrix\"));\n        new Solution().setZeroes(matrix);\n        System.out.println(\"matrix = \" + runner.Show.of(matrix));\n    }\n}"
+ },
+ "nc-set-matrix-zeroes#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] matrix = runner.In.toIntArray2(runner.In.arg(in, 0, \"matrix\"));\n        new Solution().setZeroes(matrix);\n        System.out.println(\"matrix = \" + runner.Show.of(matrix));\n    }\n}"
+ },
+ "nc-set-matrix-zeroes#4": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] matrix = runner.In.toIntArray2(runner.In.arg(in, 0, \"matrix\"));\n        new Solution().setZeroes(matrix);\n        System.out.println(\"matrix = \" + runner.Show.of(matrix));\n    }\n}"
+ },
+ "nc-set-matrix-zeroes#5": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] matrix = runner.In.toIntArray2(runner.In.arg(in, 0, \"matrix\"));\n        new Solution().setZeroes(matrix);\n        System.out.println(\"matrix = \" + runner.Show.of(matrix));\n    }\n}"
+ },
+ "nc-spiral-matrix#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] matrix = runner.In.toIntArray2(runner.In.arg(in, 0, \"matrix\"));\n        java.util.List<Integer> result = new Solution().spiralOrder(matrix);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-spiral-matrix#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] matrix = runner.In.toIntArray2(runner.In.arg(in, 0, \"matrix\"));\n        java.util.List<Integer> result = new Solution().spiralOrder(matrix);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-spiral-matrix#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] matrix = runner.In.toIntArray2(runner.In.arg(in, 0, \"matrix\"));\n        java.util.List<Integer> result = new Solution().spiralOrder(matrix);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-spiral-matrix#4": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] matrix = runner.In.toIntArray2(runner.In.arg(in, 0, \"matrix\"));\n        java.util.List<Integer> result = new Solution().spiralOrder(matrix);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-spiral-matrix#5": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] matrix = runner.In.toIntArray2(runner.In.arg(in, 0, \"matrix\"));\n        java.util.List<Integer> result = new Solution().spiralOrder(matrix);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-transpose-matrix#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] matrix = runner.In.toIntArray2(runner.In.arg(in, 0, \"matrix\"));\n        int[][] result = new Solution().transpose(matrix);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-transpose-matrix#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] matrix = runner.In.toIntArray2(runner.In.arg(in, 0, \"matrix\"));\n        int[][] result = new Solution().transpose(matrix);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-transpose-matrix#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] matrix = runner.In.toIntArray2(runner.In.arg(in, 0, \"matrix\"));\n        int[][] result = new Solution().transpose(matrix);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-transpose-matrix#4": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] matrix = runner.In.toIntArray2(runner.In.arg(in, 0, \"matrix\"));\n        int[][] result = new Solution().transpose(matrix);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
  "nc-missing-number#1": {
   "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int result = new Solution().missingNumber(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
  },
