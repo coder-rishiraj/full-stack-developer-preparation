@@ -9,8 +9,8 @@
     "introductory": "5334ecfdefa14d96",
     "math-geometry": "aac4e5996115b8d0",
     "range-queries": "f1359f006c69da67",
-    "sliding-window": "54a8abccf7ee3b68",
-    "sorting-searching": "bf19ff0c8b125b52",
+    "sliding-window": "37332c1e6567553a",
+    "sorting-searching": "e9509831390c9271",
     "stack": "05f64d081954c9c5",
     "two-pointers": "dd7b702f4f8cc77c"
   },
@@ -253,6 +253,75 @@
         }
       ]
     },
+    "cses-distinct-values-subarrays": {
+      "chunk": "sorting-searching",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-distinct-values-subarrays#1",
+          "title": "Alternative: test every subarray separately (O(n³), too slow at n = 2 · 10^5)",
+          "hash": "2b3cf830"
+        },
+        {
+          "key": "cses-distinct-values-subarrays#2",
+          "title": "Alternative: grow from every start (O(n²), too slow at n = 2 · 10^5)",
+          "hash": "c0dae4c2"
+        },
+        {
+          "key": "cses-distinct-values-subarrays#3",
+          "title": "Approach 1: sliding window with a set",
+          "hash": "3ed8a396"
+        },
+        {
+          "key": "cses-distinct-values-subarrays#4",
+          "title": "Approach 2: last-seen map with a jump (recommended)",
+          "hash": "bc121233"
+        },
+        {
+          "key": "cses-distinct-values-subarrays#5",
+          "title": "Approach 3: coordinate compression and a last-seen array",
+          "hash": "75a9a081"
+        },
+        {
+          "key": "cses-distinct-values-subarrays#6",
+          "title": "Distinct Values Subarrays: count by right end",
+          "hash": "125dfa00"
+        }
+      ]
+    },
+    "cses-distinct-values-subarrays-ii": {
+      "chunk": "sorting-searching",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-distinct-values-subarrays-ii#1",
+          "title": "Alternative: every subarray, a fresh set each time (O(n³), too slow at n = 2 · 10^5)",
+          "hash": "bf210227"
+        },
+        {
+          "key": "cses-distinct-values-subarrays-ii#2",
+          "title": "Alternative: grow from each start (O(n²), too slow at n = 2 · 10^5)",
+          "hash": "1f3c6d96"
+        },
+        {
+          "key": "cses-distinct-values-subarrays-ii#3",
+          "title": "Approach 1: sliding window with a HashMap of counts",
+          "hash": "e29f4320"
+        },
+        {
+          "key": "cses-distinct-values-subarrays-ii#4",
+          "title": "Approach 2: coordinate compression + array of counts (recommended)",
+          "hash": "441b7037"
+        },
+        {
+          "key": "cses-distinct-values-subarrays-ii#5",
+          "title": "Distinct Values Subarrays II, compressed counting window",
+          "hash": "f826b7b7"
+        }
+      ]
+    },
     "cses-distinct-values-subsequences": {
       "chunk": "sorting-searching",
       "format": "stdin",
@@ -479,6 +548,43 @@
         }
       ]
     },
+    "cses-playlist": {
+      "chunk": "sorting-searching",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-playlist#1",
+          "title": "Alternative: check every run separately (O(n³), too slow at n = 2 · 10^5)",
+          "hash": "08bf6fc7"
+        },
+        {
+          "key": "cses-playlist#2",
+          "title": "Alternative: grow a run from every start (O(n²), too slow at n = 2 · 10^5)",
+          "hash": "350a3b18"
+        },
+        {
+          "key": "cses-playlist#3",
+          "title": "Approach 1: sliding window with a set",
+          "hash": "0f67dca5"
+        },
+        {
+          "key": "cses-playlist#4",
+          "title": "Approach 2: last-seen map with a jump (recommended)",
+          "hash": "060c6ffa"
+        },
+        {
+          "key": "cses-playlist#5",
+          "title": "Approach 3: coordinate compression and a last-seen array",
+          "hash": "11f500db"
+        },
+        {
+          "key": "cses-playlist#6",
+          "title": "Playlist: last-seen jump",
+          "hash": "bb8e2a34"
+        }
+      ]
+    },
     "cses-range-xor-queries": {
       "chunk": "range-queries",
       "format": "stdin",
@@ -525,6 +631,188 @@
           "key": "cses-repetitions#3",
           "title": "Repetitions in a few lines",
           "hash": "8e31e742"
+        }
+      ]
+    },
+    "cses-sliding-window-distinct-values": {
+      "chunk": "sliding-window",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-sliding-window-distinct-values#1",
+          "title": "Alternative: recount every window (O(n · k), too slow for large k)",
+          "hash": "f750a282"
+        },
+        {
+          "key": "cses-sliding-window-distinct-values#2",
+          "title": "Approach 1: slide a hash map of counts",
+          "hash": "a1af3f68"
+        },
+        {
+          "key": "cses-sliding-window-distinct-values#3",
+          "title": "Approach 2: slide a TreeMap of counts",
+          "hash": "9ba959dd"
+        },
+        {
+          "key": "cses-sliding-window-distinct-values#4",
+          "title": "Approach 3: coordinate compression and a count array (recommended)",
+          "hash": "a707d33d"
+        }
+      ]
+    },
+    "cses-sliding-window-mex": {
+      "chunk": "sliding-window",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-sliding-window-mex#1",
+          "title": "Alternative: recompute every window (O(n · k), too slow for large k)",
+          "hash": "57a50d23"
+        },
+        {
+          "key": "cses-sliding-window-mex#2",
+          "title": "Alternative: slide counts and walk a mex pointer (O(n · k) on bad inputs)",
+          "hash": "ef4c004a"
+        },
+        {
+          "key": "cses-sliding-window-mex#3",
+          "title": "Approach 1: hash map of counts and a TreeSet of missing values",
+          "hash": "2b901a4b"
+        },
+        {
+          "key": "cses-sliding-window-mex#4",
+          "title": "Approach 2: count array over 0..k and a TreeSet of missing values (recommended)",
+          "hash": "36798d08"
+        },
+        {
+          "key": "cses-sliding-window-mex#5",
+          "title": "Approach 3: count array and a three-level bit set of missing values",
+          "hash": "914d6317"
+        }
+      ]
+    },
+    "cses-sliding-window-mode": {
+      "chunk": "sliding-window",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-sliding-window-mode#1",
+          "title": "Alternative: recount every window (O(n · k), too slow for large k)",
+          "hash": "88025094"
+        },
+        {
+          "key": "cses-sliding-window-mode#2",
+          "title": "Approach 1: hash map of counts and an ordered set of packed (count, value) keys",
+          "hash": "8f0c55d5"
+        },
+        {
+          "key": "cses-sliding-window-mode#3",
+          "title": "Approach 2: count buckets with a pointer to the top count",
+          "hash": "7cb97ef9"
+        },
+        {
+          "key": "cses-sliding-window-mode#4",
+          "title": "Approach 3: ranks and a segment tree for the leftmost maximum (recommended)",
+          "hash": "6fd5880a"
+        }
+      ]
+    },
+    "cses-sliding-window-or": {
+      "chunk": "sliding-window",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-sliding-window-or#1",
+          "title": "Alternative: recompute every window (O(n·k), too slow when k is near n/2)",
+          "hash": "0d7a7ce2"
+        },
+        {
+          "key": "cses-sliding-window-or#2",
+          "title": "Approach 1: per-bit counts",
+          "hash": "b865fab4"
+        },
+        {
+          "key": "cses-sliding-window-or#3",
+          "title": "Approach 2: block prefix and suffix ORs",
+          "hash": "e9fe7909"
+        },
+        {
+          "key": "cses-sliding-window-or#4",
+          "title": "Approach 3: two stacks in a ring buffer (recommended)",
+          "hash": "232c6220"
+        },
+        {
+          "key": "cses-sliding-window-or#5",
+          "title": "Sliding Window Or, two stacks in a ring buffer",
+          "hash": "3a127ce3"
+        }
+      ]
+    },
+    "cses-sliding-window-sum": {
+      "chunk": "sliding-window",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-sliding-window-sum#1",
+          "title": "Alternative: recompute every window (O(n·k), too slow when k is near n/2)",
+          "hash": "7f265518"
+        },
+        {
+          "key": "cses-sliding-window-sum#2",
+          "title": "Approach 1: prefix sums",
+          "hash": "fb24ca92"
+        },
+        {
+          "key": "cses-sliding-window-sum#3",
+          "title": "Approach 2: running window sum (recommended)",
+          "hash": "6f218bca"
+        },
+        {
+          "key": "cses-sliding-window-sum#4",
+          "title": "Approach 3: two generators, no array",
+          "hash": "e04c36b5"
+        },
+        {
+          "key": "cses-sliding-window-sum#5",
+          "title": "Sliding Window Sum, running sum",
+          "hash": "466503a9"
+        }
+      ]
+    },
+    "cses-sliding-window-xor": {
+      "chunk": "sliding-window",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-sliding-window-xor#1",
+          "title": "Alternative: recompute every window (O(n·k), too slow when k is near n/2)",
+          "hash": "3d11dc74"
+        },
+        {
+          "key": "cses-sliding-window-xor#2",
+          "title": "Approach 1: prefix xors",
+          "hash": "d426cfaf"
+        },
+        {
+          "key": "cses-sliding-window-xor#3",
+          "title": "Approach 2: running window xor (recommended)",
+          "hash": "1af15ab9"
+        },
+        {
+          "key": "cses-sliding-window-xor#4",
+          "title": "Approach 3: count the windows covering each element",
+          "hash": "55e37504"
+        },
+        {
+          "key": "cses-sliding-window-xor#5",
+          "title": "Sliding Window Xor, running xor",
+          "hash": "ca5a0d54"
         }
       ]
     },
@@ -638,6 +926,43 @@
           "key": "cses-subarray-sum-constraints#4",
           "title": "Subarray Sum Constraints, BFS potentials",
           "hash": "8ae6622e"
+        }
+      ]
+    },
+    "cses-subarray-sums-i": {
+      "chunk": "sorting-searching",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-subarray-sums-i#1",
+          "title": "Alternative: every subarray from scratch (O(n³), too slow at n = 2 · 10^5)",
+          "hash": "1043b94a"
+        },
+        {
+          "key": "cses-subarray-sums-i#2",
+          "title": "Alternative: prefix sums over every pair (O(n²), too slow at n = 2 · 10^5)",
+          "hash": "6ea02658"
+        },
+        {
+          "key": "cses-subarray-sums-i#3",
+          "title": "Approach 1: prefix sum + hash map of counts",
+          "hash": "0a55c639"
+        },
+        {
+          "key": "cses-subarray-sums-i#4",
+          "title": "Approach 2: sorted prefix sums + binary search",
+          "hash": "d028cca9"
+        },
+        {
+          "key": "cses-subarray-sums-i#5",
+          "title": "Approach 3: two-pointer window (recommended)",
+          "hash": "d2721be8"
+        },
+        {
+          "key": "cses-subarray-sums-i#6",
+          "title": "Subarray Sums I, two-pointer window",
+          "hash": "06b91772"
         }
       ]
     },

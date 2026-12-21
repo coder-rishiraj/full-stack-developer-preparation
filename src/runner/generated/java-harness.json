@@ -1,4 +1,91 @@
 {
+ "nc-best-time-to-buy-and-sell-stock#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] prices = runner.In.toIntArray(runner.In.arg(in, 0, \"prices\"));\n        int result = new Solution().maxProfit(prices);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-best-time-to-buy-and-sell-stock#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] prices = runner.In.toIntArray(runner.In.arg(in, 0, \"prices\"));\n        int result = new Solution().maxProfit(prices);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-best-time-to-buy-and-sell-stock#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] prices = runner.In.toIntArray(runner.In.arg(in, 0, \"prices\"));\n        int result = new Solution().maxProfit(prices);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-best-time-to-buy-and-sell-stock#4": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] prices = runner.In.toIntArray(runner.In.arg(in, 0, \"prices\"));\n        int result = new Solution().maxProfit(prices);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-contains-duplicate-ii#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int k = runner.In.toInt(runner.In.arg(in, 1, \"k\"));\n        boolean result = new Solution().containsNearbyDuplicate(nums, k);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-contains-duplicate-ii#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int k = runner.In.toInt(runner.In.arg(in, 1, \"k\"));\n        boolean result = new Solution().containsNearbyDuplicate(nums, k);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-contains-duplicate-ii#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int k = runner.In.toInt(runner.In.arg(in, 1, \"k\"));\n        boolean result = new Solution().containsNearbyDuplicate(nums, k);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-contains-duplicate-ii#4": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int k = runner.In.toInt(runner.In.arg(in, 1, \"k\"));\n        boolean result = new Solution().containsNearbyDuplicate(nums, k);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-find-k-closest-elements#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] arr = runner.In.toIntArray(runner.In.arg(in, 0, \"arr\"));\n        int k = runner.In.toInt(runner.In.arg(in, 1, \"k\"));\n        int x = runner.In.toInt(runner.In.arg(in, 2, \"x\"));\n        java.util.List<Integer> result = new Solution().findClosestElements(arr, k, x);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-find-k-closest-elements#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] arr = runner.In.toIntArray(runner.In.arg(in, 0, \"arr\"));\n        int k = runner.In.toInt(runner.In.arg(in, 1, \"k\"));\n        int x = runner.In.toInt(runner.In.arg(in, 2, \"x\"));\n        java.util.List<Integer> result = new Solution().findClosestElements(arr, k, x);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-find-k-closest-elements#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] arr = runner.In.toIntArray(runner.In.arg(in, 0, \"arr\"));\n        int k = runner.In.toInt(runner.In.arg(in, 1, \"k\"));\n        int x = runner.In.toInt(runner.In.arg(in, 2, \"x\"));\n        java.util.List<Integer> result = new Solution().findClosestElements(arr, k, x);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-longest-repeating-character-replacement#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s = runner.In.toStr(runner.In.arg(in, 0, \"s\"));\n        int k = runner.In.toInt(runner.In.arg(in, 1, \"k\"));\n        int result = new Solution().characterReplacement(s, k);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-longest-repeating-character-replacement#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s = runner.In.toStr(runner.In.arg(in, 0, \"s\"));\n        int k = runner.In.toInt(runner.In.arg(in, 1, \"k\"));\n        int result = new Solution().characterReplacement(s, k);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-longest-repeating-character-replacement#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s = runner.In.toStr(runner.In.arg(in, 0, \"s\"));\n        int k = runner.In.toInt(runner.In.arg(in, 1, \"k\"));\n        int result = new Solution().characterReplacement(s, k);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-longest-substring-without-repeating-characters#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s = runner.In.toStr(runner.In.arg(in, 0, \"s\"));\n        int result = new Solution().lengthOfLongestSubstring(s);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-longest-substring-without-repeating-characters#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s = runner.In.toStr(runner.In.arg(in, 0, \"s\"));\n        int result = new Solution().lengthOfLongestSubstring(s);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-longest-substring-without-repeating-characters#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s = runner.In.toStr(runner.In.arg(in, 0, \"s\"));\n        int result = new Solution().lengthOfLongestSubstring(s);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-longest-substring-without-repeating-characters#4": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s = runner.In.toStr(runner.In.arg(in, 0, \"s\"));\n        int result = new Solution().lengthOfLongestSubstring(s);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-longest-substring-without-repeating-characters#5": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s = runner.In.toStr(runner.In.arg(in, 0, \"s\"));\n        int result = new Solution().lengthOfLongestSubstring(s);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-minimum-size-subarray-sum#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int target = runner.In.toInt(runner.In.arg(in, 0, \"target\"));\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 1, \"nums\"));\n        int result = new Solution().minSubArrayLen(target, nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-minimum-size-subarray-sum#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int target = runner.In.toInt(runner.In.arg(in, 0, \"target\"));\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 1, \"nums\"));\n        int result = new Solution().minSubArrayLen(target, nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-minimum-window-substring#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s = runner.In.toStr(runner.In.arg(in, 0, \"s\"));\n        String t = runner.In.toStr(runner.In.arg(in, 1, \"t\"));\n        String result = new Solution().minWindow(s, t);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-minimum-window-substring#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s = runner.In.toStr(runner.In.arg(in, 0, \"s\"));\n        String t = runner.In.toStr(runner.In.arg(in, 1, \"t\"));\n        String result = new Solution().minWindow(s, t);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-permutation-in-string#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s1 = runner.In.toStr(runner.In.arg(in, 0, \"s1\"));\n        String s2 = runner.In.toStr(runner.In.arg(in, 1, \"s2\"));\n        boolean result = new Solution().checkInclusion(s1, s2);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-permutation-in-string#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s1 = runner.In.toStr(runner.In.arg(in, 0, \"s1\"));\n        String s2 = runner.In.toStr(runner.In.arg(in, 1, \"s2\"));\n        boolean result = new Solution().checkInclusion(s1, s2);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-permutation-in-string#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s1 = runner.In.toStr(runner.In.arg(in, 0, \"s1\"));\n        String s2 = runner.In.toStr(runner.In.arg(in, 1, \"s2\"));\n        boolean result = new Solution().checkInclusion(s1, s2);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-sliding-window-maximum#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int k = runner.In.toInt(runner.In.arg(in, 1, \"k\"));\n        int[] result = new Solution().maxSlidingWindow(nums, k);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-sliding-window-maximum#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int k = runner.In.toInt(runner.In.arg(in, 1, \"k\"));\n        int[] result = new Solution().maxSlidingWindow(nums, k);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-sliding-window-maximum#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int k = runner.In.toInt(runner.In.arg(in, 1, \"k\"));\n        int[] result = new Solution().maxSlidingWindow(nums, k);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
  "nc-3sum#1": {
   "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        java.util.List<java.util.List<Integer>> result = new Solution().threeSum(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
  },
@@ -253,93 +340,6 @@
  },
  "nc-valid-parentheses#3": {
   "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s = runner.In.toStr(runner.In.arg(in, 0, \"s\"));\n        boolean result = new Solution().isValid(s);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-best-time-to-buy-and-sell-stock#1": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] prices = runner.In.toIntArray(runner.In.arg(in, 0, \"prices\"));\n        int result = new Solution().maxProfit(prices);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-best-time-to-buy-and-sell-stock#2": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] prices = runner.In.toIntArray(runner.In.arg(in, 0, \"prices\"));\n        int result = new Solution().maxProfit(prices);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-best-time-to-buy-and-sell-stock#3": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] prices = runner.In.toIntArray(runner.In.arg(in, 0, \"prices\"));\n        int result = new Solution().maxProfit(prices);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-best-time-to-buy-and-sell-stock#4": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] prices = runner.In.toIntArray(runner.In.arg(in, 0, \"prices\"));\n        int result = new Solution().maxProfit(prices);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-contains-duplicate-ii#1": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int k = runner.In.toInt(runner.In.arg(in, 1, \"k\"));\n        boolean result = new Solution().containsNearbyDuplicate(nums, k);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-contains-duplicate-ii#2": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int k = runner.In.toInt(runner.In.arg(in, 1, \"k\"));\n        boolean result = new Solution().containsNearbyDuplicate(nums, k);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-contains-duplicate-ii#3": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int k = runner.In.toInt(runner.In.arg(in, 1, \"k\"));\n        boolean result = new Solution().containsNearbyDuplicate(nums, k);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-contains-duplicate-ii#4": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int k = runner.In.toInt(runner.In.arg(in, 1, \"k\"));\n        boolean result = new Solution().containsNearbyDuplicate(nums, k);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-find-k-closest-elements#1": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] arr = runner.In.toIntArray(runner.In.arg(in, 0, \"arr\"));\n        int k = runner.In.toInt(runner.In.arg(in, 1, \"k\"));\n        int x = runner.In.toInt(runner.In.arg(in, 2, \"x\"));\n        java.util.List<Integer> result = new Solution().findClosestElements(arr, k, x);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-find-k-closest-elements#2": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] arr = runner.In.toIntArray(runner.In.arg(in, 0, \"arr\"));\n        int k = runner.In.toInt(runner.In.arg(in, 1, \"k\"));\n        int x = runner.In.toInt(runner.In.arg(in, 2, \"x\"));\n        java.util.List<Integer> result = new Solution().findClosestElements(arr, k, x);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-find-k-closest-elements#3": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] arr = runner.In.toIntArray(runner.In.arg(in, 0, \"arr\"));\n        int k = runner.In.toInt(runner.In.arg(in, 1, \"k\"));\n        int x = runner.In.toInt(runner.In.arg(in, 2, \"x\"));\n        java.util.List<Integer> result = new Solution().findClosestElements(arr, k, x);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-longest-repeating-character-replacement#1": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s = runner.In.toStr(runner.In.arg(in, 0, \"s\"));\n        int k = runner.In.toInt(runner.In.arg(in, 1, \"k\"));\n        int result = new Solution().characterReplacement(s, k);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-longest-repeating-character-replacement#2": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s = runner.In.toStr(runner.In.arg(in, 0, \"s\"));\n        int k = runner.In.toInt(runner.In.arg(in, 1, \"k\"));\n        int result = new Solution().characterReplacement(s, k);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-longest-repeating-character-replacement#3": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s = runner.In.toStr(runner.In.arg(in, 0, \"s\"));\n        int k = runner.In.toInt(runner.In.arg(in, 1, \"k\"));\n        int result = new Solution().characterReplacement(s, k);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-longest-substring-without-repeating-characters#1": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s = runner.In.toStr(runner.In.arg(in, 0, \"s\"));\n        int result = new Solution().lengthOfLongestSubstring(s);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-longest-substring-without-repeating-characters#2": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s = runner.In.toStr(runner.In.arg(in, 0, \"s\"));\n        int result = new Solution().lengthOfLongestSubstring(s);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-longest-substring-without-repeating-characters#3": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s = runner.In.toStr(runner.In.arg(in, 0, \"s\"));\n        int result = new Solution().lengthOfLongestSubstring(s);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-longest-substring-without-repeating-characters#4": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s = runner.In.toStr(runner.In.arg(in, 0, \"s\"));\n        int result = new Solution().lengthOfLongestSubstring(s);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-longest-substring-without-repeating-characters#5": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s = runner.In.toStr(runner.In.arg(in, 0, \"s\"));\n        int result = new Solution().lengthOfLongestSubstring(s);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-minimum-size-subarray-sum#1": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int target = runner.In.toInt(runner.In.arg(in, 0, \"target\"));\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 1, \"nums\"));\n        int result = new Solution().minSubArrayLen(target, nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-minimum-size-subarray-sum#2": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int target = runner.In.toInt(runner.In.arg(in, 0, \"target\"));\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 1, \"nums\"));\n        int result = new Solution().minSubArrayLen(target, nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-minimum-window-substring#1": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s = runner.In.toStr(runner.In.arg(in, 0, \"s\"));\n        String t = runner.In.toStr(runner.In.arg(in, 1, \"t\"));\n        String result = new Solution().minWindow(s, t);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-minimum-window-substring#2": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s = runner.In.toStr(runner.In.arg(in, 0, \"s\"));\n        String t = runner.In.toStr(runner.In.arg(in, 1, \"t\"));\n        String result = new Solution().minWindow(s, t);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-permutation-in-string#1": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s1 = runner.In.toStr(runner.In.arg(in, 0, \"s1\"));\n        String s2 = runner.In.toStr(runner.In.arg(in, 1, \"s2\"));\n        boolean result = new Solution().checkInclusion(s1, s2);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-permutation-in-string#2": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s1 = runner.In.toStr(runner.In.arg(in, 0, \"s1\"));\n        String s2 = runner.In.toStr(runner.In.arg(in, 1, \"s2\"));\n        boolean result = new Solution().checkInclusion(s1, s2);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-permutation-in-string#3": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s1 = runner.In.toStr(runner.In.arg(in, 0, \"s1\"));\n        String s2 = runner.In.toStr(runner.In.arg(in, 1, \"s2\"));\n        boolean result = new Solution().checkInclusion(s1, s2);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-sliding-window-maximum#1": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int k = runner.In.toInt(runner.In.arg(in, 1, \"k\"));\n        int[] result = new Solution().maxSlidingWindow(nums, k);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-sliding-window-maximum#2": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int k = runner.In.toInt(runner.In.arg(in, 1, \"k\"));\n        int[] result = new Solution().maxSlidingWindow(nums, k);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-sliding-window-maximum#3": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int k = runner.In.toInt(runner.In.arg(in, 1, \"k\"));\n        int[] result = new Solution().maxSlidingWindow(nums, k);\n        System.out.println(runner.Show.of(result));\n    }\n}"
  },
  "nc-best-time-to-buy-sell-stock-ii#1": {
   "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] prices = runner.In.toIntArray(runner.In.arg(in, 0, \"prices\"));\n        int result = new Solution().maxProfit(prices);\n        System.out.println(runner.Show.of(result));\n    }\n}"

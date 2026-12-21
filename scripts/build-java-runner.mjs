@@ -323,7 +323,10 @@ for (const id of Object.keys(config).sort()) {
   if (!existsSync(path.join(pageDir, `${id}.md`))) throw new Error(`run-samples.json lists ${id}, but ${id}.md does not exist`)
   const chunk = category[id]
   if (!chunk) throw new Error(`${id}: not found in src/content/problems`)
-  const programs = pagePrograms(id, config[id])
+  // A block repeated verbatim (e.g. the revision card restating the recommended program) is built once.
+  const programs = pagePrograms(id, config[id]).filter(
+    (p, i, all) => all.findIndex((q) => codeHash(q.code) === codeHash(p.code)) === i,
+  )
   pages[id] = { chunk, format: id.startsWith('cses-') ? 'stdin' : 'leetcode', hint: programs[0].hint, programs: [] }
   programs.forEach((p, i) => {
     const key = `${id}#${i + 1}`
