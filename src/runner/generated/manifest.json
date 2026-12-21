@@ -1,6 +1,6 @@
 {
   "chunks": {
-    "additional-1": "051ac02ce7869f72",
+    "additional-1": "6a1bd7fbff44bbf1",
     "additional-2": "49392d201522fbb2",
     "arrays-hashing": "aca8d95abdf692f0",
     "binary-search": "66395616ccddb5fe",
@@ -11,7 +11,7 @@
     "math-geometry": "708ba3957a6fa7e9",
     "range-queries": "f1359f006c69da67",
     "sliding-window": "37332c1e6567553a",
-    "sorting-searching": "e9509831390c9271",
+    "sorting-searching": "eb42db8cd9c93771",
     "stack": "05f64d081954c9c5",
     "two-pointers": "dd7b702f4f8cc77c"
   },
@@ -45,6 +45,48 @@
           "key": "cses-apartments#5",
           "title": "Apartments, sort both and two pointers",
           "hash": "ecbca9e8"
+        }
+      ]
+    },
+    "cses-array-division": {
+      "chunk": "sorting-searching",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-array-division#1",
+          "title": "Alternative: try every set of cuts (exponential)",
+          "hash": "58cc3541"
+        },
+        {
+          "key": "cses-array-division#2",
+          "title": "Alternative: DP, all starts of the last piece (O(k · n²))",
+          "hash": "46ee3fb4"
+        },
+        {
+          "key": "cses-array-division#3",
+          "title": "Alternative: DP with a moving start (O(k · n))",
+          "hash": "bebba3ad"
+        },
+        {
+          "key": "cses-array-division#4",
+          "title": "Alternative: raise the limit one by one (too slow for large sums)",
+          "hash": "39cf6aa2"
+        },
+        {
+          "key": "cses-array-division#5",
+          "title": "Approach 1: binary search on the limit (recommended)",
+          "hash": "5f9aa7cd"
+        },
+        {
+          "key": "cses-array-division#6",
+          "title": "Approach 2: prefix sums and jumps",
+          "hash": "50e93cc6"
+        },
+        {
+          "key": "cses-array-division#7",
+          "title": "Array Division, binary search on the limit",
+          "hash": "704b9811"
         }
       ]
     },
@@ -350,6 +392,38 @@
         }
       ]
     },
+    "cses-factory-machines": {
+      "chunk": "sorting-searching",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-factory-machines#1",
+          "title": "Alternative: test every second (too slow for large answers)",
+          "hash": "f0dbcc9b"
+        },
+        {
+          "key": "cses-factory-machines#2",
+          "title": "Alternative: simulate completions with a heap (too slow for large t)",
+          "hash": "429cfb8c"
+        },
+        {
+          "key": "cses-factory-machines#3",
+          "title": "Approach 1: binary search on the time (recommended)",
+          "hash": "4e69746b"
+        },
+        {
+          "key": "cses-factory-machines#4",
+          "title": "Approach 2: start at the average-rate time, finish with a heap",
+          "hash": "21e2e457"
+        },
+        {
+          "key": "cses-factory-machines#5",
+          "title": "Factory Machines, binary search on the time",
+          "hash": "81f54d9b"
+        }
+      ]
+    },
     "cses-ferris-wheel": {
       "chunk": "sorting-searching",
       "format": "stdin",
@@ -512,6 +586,43 @@
           "key": "cses-missing-number#8",
           "title": "Missing Number, sum formula",
           "hash": "607bbc8b"
+        }
+      ]
+    },
+    "cses-multiplication-table": {
+      "chunk": "additional-1",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-multiplication-table#1",
+          "title": "Alternative: sort the whole table (needs n² memory)",
+          "hash": "b3555c1b"
+        },
+        {
+          "key": "cses-multiplication-table#2",
+          "title": "Alternative: merge the rows with a heap (too slow for large n)",
+          "hash": "62019e62"
+        },
+        {
+          "key": "cses-multiplication-table#3",
+          "title": "Approach 1: binary search on the value (recommended)",
+          "hash": "90068b20"
+        },
+        {
+          "key": "cses-multiplication-table#4",
+          "title": "Approach 2: count with symmetry",
+          "hash": "a7227901"
+        },
+        {
+          "key": "cses-multiplication-table#5",
+          "title": "Alternative: walk along the border curve",
+          "hash": "a7d8c181"
+        },
+        {
+          "key": "cses-multiplication-table#6",
+          "title": "Multiplication Table, binary search on the value",
+          "hash": "2411e122"
         }
       ]
     },
