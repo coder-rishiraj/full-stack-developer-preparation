@@ -1,13 +1,16 @@
 import type { Runnable } from '../context'
 import type { RunResult } from '../worker-run'
 import { runOnJvm } from './cheerpj'
-import { harnessUnit, programUnit, topTypes, type CompileUnit } from './prepare'
+import { harnessUnit, judgedProgram, programUnit, topTypes, type CompileUnit } from './prepare'
 
 export type SourceRun = { errors: string[]; run: RunResult | null; message?: string }
 
-let harnesses: Promise<Record<string, { main: string; extra?: string }>> | null = null
+/** `interactive`: `extra` holds a judge that talks to a whole program while it runs. */
+type Harness = { main: string; extra?: string; interactive?: boolean }
+
+let harnesses: Promise<Record<string, Harness>> | null = null
 const loadHarnesses = () =>
-  (harnesses ??= import('../generated/java-harness.json').then((m) => m.default as Record<string, { main: string; extra?: string }>))
+  (harnesses ??= import('../generated/java-harness.json').then((m) => m.default as Record<string, Harness>))
 
 /**
  * Earlier blocks of the lesson that a program may build on: nearest first, each type name
@@ -41,7 +44,7 @@ export async function runJavaSource(
   if (runnable?.format === 'leetcode') {
     const harness = (await loadHarnesses())[runnable.key]
     if (!harness) return { errors: [], run: null, message: 'This program has no harness to run it.' }
-    unit = harnessUnit(source, harness.main, harness.extra)
+    unit = harnessUnit(harness.interactive ? judgedProgram(source) : source, harness.main, harness.extra)
   } else {
     unit = programUnit(source)
   }

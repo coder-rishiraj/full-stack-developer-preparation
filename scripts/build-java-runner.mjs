@@ -238,6 +238,18 @@ function combine(parts) {
 }
 
 
+/**
+ * An interactive CSES program, wired to the page's judge: its class makes room for the generated
+ * Main, and its standard streams are the judge's. Keep in step with `judgedProgram` in
+ * src/runner/java/prepare.ts, which does the same to code the reader has edited.
+ */
+function judgedProgram(code) {
+  return code
+    .replace(/^public\s+(?=(?:final\s+)?class\s+Main\b)/m, '')
+    .replace(/\bMain\b/g, 'Program')
+    .replace(/\bSystem\.(in|out)\b/g, 'Judge.$1')
+}
+
 /** The runnable programs of one page: [{ title, code (page block), source (JVM Main.java) }]. */
 function pagePrograms(id, entry) {
   const md = readFileSync(path.join(pageDir, `${id}.md`), 'utf8')
@@ -245,6 +257,23 @@ function pagePrograms(id, entry) {
   if (id.startsWith('cses-')) {
     const found = blocks.filter((b) => isStdinProgram(b.code))
     if (found.length === 0) throw new Error(`${id}: no whole Java program (public class Main) to run`)
+    // Interactive problems: run/<id>.java holds a judge that talks to the program while it runs.
+    const judgeFile = path.join(harnessDir, `${id}.java`)
+    if (existsSync(judgeFile)) {
+      const judge = readFileSync(judgeFile, 'utf8')
+      const example = judge.match(/^\/\/ Input: (.*?)\.?\s*(?:Prints|$)/m)?.[1]
+      if (!example) throw new Error(`run/${id}.java: its second line must be "// Input: <example>. Prints …"`)
+      const main = wrapMain(['        Harness.run(in);'])
+      return found.map((b) => ({
+        title: b.title,
+        code: b.code,
+        hint: `What the judge hides, for example ${example}. The judge answers the program's questions while it runs.`,
+        source: combine([judgedProgram(b.code), judge, main]),
+        harnessMain: main,
+        harnessExtra: judge,
+        interactive: true,
+      }))
+    }
     return found.map((b) => ({ title: b.title, code: b.code, source: b.code, hint: 'Standard input, exactly as the judge sends it.' }))
   }
   const harnessFile = path.join(harnessDir, `${id}.java`)
@@ -327,7 +356,7 @@ for (const id of Object.keys(config).sort()) {
   const programs = pagePrograms(id, config[id]).filter(
     (p, i, all) => all.findIndex((q) => codeHash(q.code) === codeHash(p.code)) === i,
   )
-  pages[id] = { chunk, format: id.startsWith('cses-') ? 'stdin' : 'leetcode', hint: programs[0].hint, programs: [] }
+  pages[id] = { chunk, format: id.startsWith('cses-') && !programs[0].interactive ? 'stdin' : 'leetcode', hint: programs[0].hint, programs: [] }
   programs.forEach((p, i) => {
     const key = `${id}#${i + 1}`
     const pkg = `p_${id.replace(/[^a-z0-9]/g, '_')}_${i + 1}`
@@ -419,7 +448,7 @@ writeFileSync(manifestPath, JSON.stringify({ chunks: chunkState, pages }, null, 
 // LeetCode-style program, compiled with the reader's edited Solution on the in-browser JVM (CheerpJ).
 const harnesses = {}
 for (const programs of Object.values(chunks)) {
-  for (const p of programs) if (p.harnessMain) harnesses[p.key] = { main: p.harnessMain, ...(p.harnessExtra ? { extra: p.harnessExtra } : {}) }
+  for (const p of programs) if (p.harnessMain) harnesses[p.key] = { main: p.harnessMain, ...(p.harnessExtra ? { extra: p.harnessExtra } : {}), ...(p.interactive ? { interactive: true } : {}) }
 }
 writeFileSync(path.join(outDir, 'java-harness.json'), JSON.stringify(harnesses, null, 1) + '\n')
 if (!builtOk) {

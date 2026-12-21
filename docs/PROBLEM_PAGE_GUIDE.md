@@ -210,6 +210,12 @@ For a new page, add an entry to `src/content/problem-pages/run-samples.json`:
   is not a plain parameter) or a special call gets `run/<id>.java`, with a `class Harness` whose
   `static void run(java.util.List<Object> in)` reads the values with `runner.In` and prints.
   Start its second line with `// Input: <example>.`, which becomes the panel's input hint.
+- An **interactive CSES problem** also gets `run/<id>.java`. Next to `Harness` it has a
+  `class Judge` with static `in` and `out` streams that answers the program's questions while it
+  runs and enforces the limits. The build renames the page's `Main` to `Program` and points
+  `System.in`/`System.out` at the judge (`judgedProgram`, also applied to edited code). The
+  sample input is what the judge hides, and `check` is `"first-line"`. See
+  `run/cses-hidden-integer.java`.
 
 Then run `npm run problems:runner`. It compiles the programs with TeaVM into
 `src/runner/generated/<category>.js`, one bundle per problem category, and fails unless every

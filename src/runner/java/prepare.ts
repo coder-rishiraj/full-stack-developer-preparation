@@ -50,6 +50,19 @@ export function programUnit(code: string, companions: string[] = []): CompileUni
 }
 
 /**
+ * An interactive CSES program, wired to the page's judge (`class Judge` in run/<id>.java): its
+ * class makes room for the generated Main, and its standard streams are the judge's. Lines are
+ * kept, so javac's line numbers stay the reader's. The build does the same to the code as
+ * written: keep in step with `judgedProgram` in scripts/build-java-runner.mjs.
+ */
+export function judgedProgram(code: string): string {
+  return code
+    .replace(/^public\s+(?=(?:final\s+)?class\s+Main\b)/m, '')
+    .replace(/\bMain\b/g, 'Program')
+    .replace(/\bSystem\.(in|out)\b/g, 'Judge.$1')
+}
+
+/**
  * A LeetCode-style page: the reader's Solution (or design class) plus the generated harness
  * `Main` that reads the input and calls it, its judge types, and runner.In / runner.Show.
  */

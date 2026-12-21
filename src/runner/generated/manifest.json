@@ -6,6 +6,7 @@
     "binary-search": "66395616ccddb5fe",
     "bit-manipulation": "8ca37aabab270341",
     "graphs": "c598890b81ece350",
+    "interactive": "b405f36dc73c9027",
     "introductory": "5334ecfdefa14d96",
     "math-geometry": "708ba3957a6fa7e9",
     "range-queries": "f1359f006c69da67",
@@ -405,6 +406,43 @@
           "key": "cses-forest-queries#4",
           "title": "Forest Queries, 2D prefix sums",
           "hash": "89a16b33"
+        }
+      ]
+    },
+    "cses-hidden-integer": {
+      "chunk": "interactive",
+      "format": "leetcode",
+      "hint": "What the judge hides, for example x = 7. The judge answers the program's questions while it runs.",
+      "programs": [
+        {
+          "key": "cses-hidden-integer#1",
+          "title": "Alternative: ask 1, 2, 3, … (breaks the 30-question limit)",
+          "hash": "042eeabb"
+        },
+        {
+          "key": "cses-hidden-integer#2",
+          "title": "Alternative: jump in blocks, then scan one block (breaks the limit)",
+          "hash": "81474a21"
+        },
+        {
+          "key": "cses-hidden-integer#3",
+          "title": "Alternative: double, then halve (breaks the limit when x > 32,768)",
+          "hash": "90df4d65"
+        },
+        {
+          "key": "cses-hidden-integer#4",
+          "title": "Approach 1: halve the range (recommended)",
+          "hash": "1b244e46"
+        },
+        {
+          "key": "cses-hidden-integer#5",
+          "title": "Approach 2: build x − 1 bit by bit",
+          "hash": "968d211c"
+        },
+        {
+          "key": "cses-hidden-integer#6",
+          "title": "Hidden Integer, compact version",
+          "hash": "4da69a7f"
         }
       ]
     },
