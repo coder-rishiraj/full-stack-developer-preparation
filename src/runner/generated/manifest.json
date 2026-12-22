@@ -22,7 +22,9 @@
     "sliding-window": "a5faaf2b6a4c8bfb",
     "sorting-searching": "5fd1b63acc9127c2",
     "stack": "2bf3c43310976496",
+    "string-algorithms": "114a46e109de9606",
     "trees": "8879c74a921544ce",
+    "trie": "a7af00069ac08033",
     "two-pointers": "8e0ace82f8508a4a"
   },
   "pages": {
@@ -2991,6 +2993,38 @@
         }
       ]
     },
+    "cses-word-combinations": {
+      "chunk": "string-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-word-combinations#1",
+          "title": "Approach 1: try every way to split (only for small texts)",
+          "hash": "c2337568"
+        },
+        {
+          "key": "cses-word-combinations#2",
+          "title": "Approach 2: one number per position, compare with every word",
+          "hash": "0d10d538"
+        },
+        {
+          "key": "cses-word-combinations#3",
+          "title": "Approach 3: cut out pieces and look them up in a hash set",
+          "hash": "470d77d0"
+        },
+        {
+          "key": "cses-word-combinations#4",
+          "title": "Approach 4: one number per position, with a trie in arrays (recommended)",
+          "hash": "cc3c3a7f"
+        },
+        {
+          "key": "cses-word-combinations#5",
+          "title": "Word Combinations, compact",
+          "hash": "d74eb63e"
+        }
+      ]
+    },
     "nc-3sum": {
       "chunk": "two-pointers",
       "format": "leetcode",
@@ -3906,6 +3940,38 @@
         }
       ]
     },
+    "nc-design-add-search-words": {
+      "chunk": "trie",
+      "format": "leetcode",
+      "hint": "Line 1: the WordDictionary operations to call. Line 2: their arguments, LeetCode style.",
+      "programs": [
+        {
+          "key": "nc-design-add-search-words#1",
+          "title": "Approach 1: compare with every word",
+          "hash": "8d073e55"
+        },
+        {
+          "key": "nc-design-add-search-words#2",
+          "title": "Approach 2: words grouped by length",
+          "hash": "3602f281"
+        },
+        {
+          "key": "nc-design-add-search-words#3",
+          "title": "Approach 3: fill the dots with letters, ask a hash set",
+          "hash": "4351d4d1"
+        },
+        {
+          "key": "nc-design-add-search-words#4",
+          "title": "Approach 4: trie with a depth-first search at the dots (recommended)",
+          "hash": "12eff0ea"
+        },
+        {
+          "key": "nc-design-add-search-words#5",
+          "title": "Trie with wildcard search, compact",
+          "hash": "b0fad22b"
+        }
+      ]
+    },
     "nc-design-circular-queue": {
       "chunk": "linked-list",
       "format": "leetcode",
@@ -4193,6 +4259,28 @@
           "key": "nc-excel-sheet-column-title#2",
           "title": "Approach 2: subtract one, then divide (recommended)",
           "hash": "a1248a6a"
+        }
+      ]
+    },
+    "nc-extra-characters-in-a-string": {
+      "chunk": "trie",
+      "format": "leetcode",
+      "hint": "One value per parameter of minExtraChar(String s, String[] dictionary), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-extra-characters-in-a-string#1",
+          "title": "Approach 1: decide letter by letter (only for small strings)",
+          "hash": "dbfa84eb"
+        },
+        {
+          "key": "nc-extra-characters-in-a-string#2",
+          "title": "Approach 2: one number per position, with a hash set (recommended here)",
+          "hash": "04288fb7"
+        },
+        {
+          "key": "nc-extra-characters-in-a-string#3",
+          "title": "Approach 3: one number per position, with a trie",
+          "hash": "e0ed54e6"
         }
       ]
     },
@@ -4635,6 +4723,43 @@
           "key": "nc-implement-stack-using-queues#4",
           "title": "One-queue stack, core",
           "hash": "ca5a4ff0"
+        }
+      ]
+    },
+    "nc-implement-trie": {
+      "chunk": "trie",
+      "format": "leetcode",
+      "hint": "Line 1: the Trie operations to call. Line 2: their arguments, LeetCode style.",
+      "programs": [
+        {
+          "key": "nc-implement-trie#1",
+          "title": "Approach 1: a list of words",
+          "hash": "779bfb14"
+        },
+        {
+          "key": "nc-implement-trie#2",
+          "title": "Approach 2: a hash set of words",
+          "hash": "b9fb0fbd"
+        },
+        {
+          "key": "nc-implement-trie#3",
+          "title": "Approach 3: a set of all prefixes",
+          "hash": "c91d43e3"
+        },
+        {
+          "key": "nc-implement-trie#4",
+          "title": "Approach 4: trie with an array of children (recommended)",
+          "hash": "f8452b87"
+        },
+        {
+          "key": "nc-implement-trie#5",
+          "title": "Alternative: children in a hash map",
+          "hash": "5326efe9"
+        },
+        {
+          "key": "nc-implement-trie#6",
+          "title": "Trie, the complete core",
+          "hash": "ae5cdc2f"
         }
       ]
     },
@@ -7571,6 +7696,38 @@
           "key": "nc-word-search#5",
           "title": "Word Search: mark, try four directions, restore",
           "hash": "ec63390a"
+        }
+      ]
+    },
+    "nc-word-search-ii": {
+      "chunk": "trie",
+      "format": "leetcode",
+      "hint": "One value per parameter of findWords(char[][] board, String[] words), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-word-search-ii#1",
+          "title": "Approach 1: search for each word on its own",
+          "hash": "a9209555"
+        },
+        {
+          "key": "nc-word-search-ii#2",
+          "title": "Approach 2: one walk, with a set of all prefixes",
+          "hash": "978641aa"
+        },
+        {
+          "key": "nc-word-search-ii#3",
+          "title": "Approach 3: walk through the grid and a trie together",
+          "hash": "5b944dd5"
+        },
+        {
+          "key": "nc-word-search-ii#4",
+          "title": "Approach 4: cut off what is used up (recommended)",
+          "hash": "f19c8be6"
+        },
+        {
+          "key": "nc-word-search-ii#5",
+          "title": "Word Search II, compact",
+          "hash": "eb1b215b"
         }
       ]
     }
