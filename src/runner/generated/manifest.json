@@ -1,7 +1,7 @@
 {
   "chunks": {
-    "additional-1": "de0fc13e34c870ee",
-    "additional-2": "b47c37d9925a8b9f",
+    "additional-1": "c19999a4723b778e",
+    "additional-2": "2262780eb7daf8dd",
     "advanced-graphs": "9b086ff7cdabed19",
     "advanced-techniques": "52496eecd90066a7",
     "arrays-hashing": "3015921a60fe04a9",
@@ -10,16 +10,17 @@
     "bit-manipulation": "8ca37aabab270341",
     "dynamic-programming": "f69aeaae1727ed45",
     "graphs": "c598890b81ece350",
+    "greedy": "4e86a9773c970bac",
     "heap": "42a8b74d650ab1dc",
     "interactive": "b405f36dc73c9027",
     "intervals": "829b1f3092677478",
-    "introductory": "77d3583796c01f51",
+    "introductory": "6adcac47ed2ec0d1",
     "linked-list": "d0eeefec15ef279c",
     "math-geometry": "8bcbc79f279d5990",
     "mathematics": "8fd798b0f0ce7080",
     "range-queries": "f64a621c428c2212",
     "sliding-window": "a5faaf2b6a4c8bfb",
-    "sorting-searching": "683bee1504768a1e",
+    "sorting-searching": "5fd1b63acc9127c2",
     "stack": "2bf3c43310976496",
     "trees": "8879c74a921544ce",
     "two-pointers": "8e0ace82f8508a4a"
@@ -283,6 +284,33 @@
           "key": "cses-chessboard-and-queens#6",
           "title": "Chessboard and Queens: one row per call, three marks",
           "hash": "cb766f61"
+        }
+      ]
+    },
+    "cses-coin-arrangement": {
+      "chunk": "additional-2",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-coin-arrangement#1",
+          "title": "Approach 1: all assignments of coins to cells (only for small n)",
+          "hash": "df3497b7"
+        },
+        {
+          "key": "cses-coin-arrangement#2",
+          "title": "Approach 2: table over the surplus of the top row (only for small n)",
+          "hash": "3513efac"
+        },
+        {
+          "key": "cses-coin-arrangement#3",
+          "title": "Approach 3: one sweep, cancel opposite signs at once (recommended)",
+          "hash": "37a2b609"
+        },
+        {
+          "key": "cses-coin-arrangement#4",
+          "title": "Coin Arrangement: the core",
+          "hash": "4f4c5fe2"
         }
       ]
     },
@@ -637,6 +665,43 @@
           "key": "cses-ferris-wheel#5",
           "title": "Ferris Wheel, heaviest with lightest",
           "hash": "93a112de"
+        }
+      ]
+    },
+    "cses-food-division": {
+      "chunk": "additional-2",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-food-division#1",
+          "title": "Approach 1: try every amount (only for small amounts)",
+          "hash": "a09df41f"
+        },
+        {
+          "key": "cses-food-division#2",
+          "title": "Approach 2: try the prefix sums (only for small n)",
+          "hash": "e839ca0e"
+        },
+        {
+          "key": "cses-food-division#3",
+          "title": "Approach 3: median of the prefix sums (recommended)",
+          "hash": "adbd04e1"
+        },
+        {
+          "key": "cses-food-division#4",
+          "title": "Approach 4: median with quickselect",
+          "hash": "5bda81de"
+        },
+        {
+          "key": "cses-food-division#5",
+          "title": "Alternative: binary search for the lowest cost",
+          "hash": "09253771"
+        },
+        {
+          "key": "cses-food-division#6",
+          "title": "Food Division: the core",
+          "hash": "7663077b"
         }
       ]
     },
@@ -1098,6 +1163,38 @@
         }
       ]
     },
+    "cses-missing-coin-sum": {
+      "chunk": "sorting-searching",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-missing-coin-sum#1",
+          "title": "Approach 1: all subset sums, O(n · 2^n) (only for small n)",
+          "hash": "c23e9a6c"
+        },
+        {
+          "key": "cses-missing-coin-sum#2",
+          "title": "Approach 2: table of payable amounts, O(n · S) (only for small sums)",
+          "hash": "00a1c5af"
+        },
+        {
+          "key": "cses-missing-coin-sum#3",
+          "title": "Approach 3: sort and extend (O(n log n))",
+          "hash": "57aff6b3"
+        },
+        {
+          "key": "cses-missing-coin-sum#4",
+          "title": "Approach 4: one group per power of two (O(n))",
+          "hash": "e50506d1"
+        },
+        {
+          "key": "cses-missing-coin-sum#5",
+          "title": "Missing Coin Sum: sort and extend",
+          "hash": "a21ae6cf"
+        }
+      ]
+    },
     "cses-missing-number": {
       "chunk": "introductory",
       "format": "stdin",
@@ -1556,6 +1653,38 @@
         }
       ]
     },
+    "cses-programmers-and-artists": {
+      "chunk": "additional-2",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-programmers-and-artists#1",
+          "title": "Approach 1: all three roles (only for small n)",
+          "hash": "5a394dbd"
+        },
+        {
+          "key": "cses-programmers-and-artists#2",
+          "title": "Approach 2: table over the numbers hired (only for small n)",
+          "hash": "ed15b704"
+        },
+        {
+          "key": "cses-programmers-and-artists#3",
+          "title": "Approach 3: sort by difference, try every border (only for small n)",
+          "hash": "62e56cc6"
+        },
+        {
+          "key": "cses-programmers-and-artists#4",
+          "title": "Approach 4: one heap from the left and one from the right (recommended)",
+          "hash": "9f5e5339"
+        },
+        {
+          "key": "cses-programmers-and-artists#5",
+          "title": "Programmers and Artists: the core",
+          "hash": "1f984dc4"
+        }
+      ]
+    },
     "cses-projects": {
       "chunk": "dynamic-programming",
       "format": "stdin",
@@ -1612,6 +1741,33 @@
           "key": "cses-range-xor-queries#4",
           "title": "Range Xor Queries, prefix XOR",
           "hash": "41d26b52"
+        }
+      ]
+    },
+    "cses-reading-books": {
+      "chunk": "sorting-searching",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-reading-books#1",
+          "title": "Approach 1: search over all plans, O((2n)!) (only for small n)",
+          "hash": "06c710d8"
+        },
+        {
+          "key": "cses-reading-books#2",
+          "title": "Approach 2: simulate one good plan (O(n))",
+          "hash": "23033fa0"
+        },
+        {
+          "key": "cses-reading-books#3",
+          "title": "Approach 3: larger of sum and twice the longest (O(n))",
+          "hash": "00fda518"
+        },
+        {
+          "key": "cses-reading-books#4",
+          "title": "Reading Books: larger of two bounds",
+          "hash": "0de919ae"
         }
       ]
     },
@@ -1693,6 +1849,33 @@
           "key": "cses-room-allocation#4",
           "title": "Room Allocation: the core",
           "hash": "8ed4a84a"
+        }
+      ]
+    },
+    "cses-shortest-subsequence": {
+      "chunk": "additional-1",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-shortest-subsequence#1",
+          "title": "Approach 1: try all strings, short ones first (only for small inputs)",
+          "hash": "b5267889"
+        },
+        {
+          "key": "cses-shortest-subsequence#2",
+          "title": "Approach 2: the shortest missing string for every suffix",
+          "hash": "9c4ef154"
+        },
+        {
+          "key": "cses-shortest-subsequence#3",
+          "title": "Approach 3: cut into blocks with all four letters (recommended)",
+          "hash": "9b49fcb5"
+        },
+        {
+          "key": "cses-shortest-subsequence#4",
+          "title": "Shortest Subsequence: the core",
+          "hash": "4084bb12"
         }
       ]
     },
@@ -2139,6 +2322,75 @@
         }
       ]
     },
+    "cses-stick-lengths": {
+      "chunk": "sorting-searching",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-stick-lengths#1",
+          "title": "Approach 1: try every length in the range, O(n · R) (only for small ranges)",
+          "hash": "d9e780d0"
+        },
+        {
+          "key": "cses-stick-lengths#2",
+          "title": "Approach 2: try every stick as the target, O(n²) (only for small n)",
+          "hash": "5f7ee268"
+        },
+        {
+          "key": "cses-stick-lengths#3",
+          "title": "Approach 3: sort, then one running sum (O(n log n))",
+          "hash": "8da68143"
+        },
+        {
+          "key": "cses-stick-lengths#4",
+          "title": "Approach 4: the median after sorting (O(n log n))",
+          "hash": "ce04111e"
+        },
+        {
+          "key": "cses-stick-lengths#5",
+          "title": "Alternative: quickselect, O(n) expected",
+          "hash": "239952a3"
+        },
+        {
+          "key": "cses-stick-lengths#6",
+          "title": "Stick Lengths: the median",
+          "hash": "a15e362c"
+        }
+      ]
+    },
+    "cses-string-reorder": {
+      "chunk": "introductory",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-string-reorder#1",
+          "title": "Approach 1: all orders in dictionary order (only for small strings)",
+          "hash": "bde40934"
+        },
+        {
+          "key": "cses-string-reorder#2",
+          "title": "Approach 2: test each letter by building the rest (only for small n)",
+          "hash": "b0c9b2b8"
+        },
+        {
+          "key": "cses-string-reorder#3",
+          "title": "Approach 3: test each letter with the counts",
+          "hash": "6a276e18"
+        },
+        {
+          "key": "cses-string-reorder#4",
+          "title": "Approach 4: look for the forced letter (recommended)",
+          "hash": "06ea28d3"
+        },
+        {
+          "key": "cses-string-reorder#5",
+          "title": "String Reorder: the core",
+          "hash": "ab01f928"
+        }
+      ]
+    },
     "cses-subarray-divisibility": {
       "chunk": "sorting-searching",
       "format": "stdin",
@@ -2372,6 +2624,33 @@
           "key": "cses-swap-round-sorting#4",
           "title": "Swap Round Sorting, mirror then read",
           "hash": "f3ee6cd3"
+        }
+      ]
+    },
+    "cses-tasks-and-deadlines": {
+      "chunk": "sorting-searching",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-tasks-and-deadlines#1",
+          "title": "Approach 1: all orders, O(n · n!) (only for small n)",
+          "hash": "272da5f7"
+        },
+        {
+          "key": "cses-tasks-and-deadlines#2",
+          "title": "Approach 2: best reward per set, O(n · 2^n) (only for small n)",
+          "hash": "bfee2471"
+        },
+        {
+          "key": "cses-tasks-and-deadlines#3",
+          "title": "Approach 3: shortest task first (O(n log n))",
+          "hash": "3597cf06"
+        },
+        {
+          "key": "cses-tasks-and-deadlines#4",
+          "title": "Tasks and Deadlines: shortest first",
+          "hash": "6d17ab47"
         }
       ]
     },
@@ -3134,6 +3413,33 @@
         }
       ]
     },
+    "nc-candy": {
+      "chunk": "greedy",
+      "format": "leetcode",
+      "hint": "One value per parameter of candy(int[] ratings), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-candy#1",
+          "title": "Approach 1: repair until nothing is broken (O(n²), too slow for the largest input)",
+          "hash": "595ad9bb"
+        },
+        {
+          "key": "nc-candy#2",
+          "title": "Approach 2: serve the lowest ratings first",
+          "hash": "5feae4f2"
+        },
+        {
+          "key": "nc-candy#3",
+          "title": "Approach 3: two walks (recommended)",
+          "hash": "5d81bb5c"
+        },
+        {
+          "key": "nc-candy#4",
+          "title": "Approach 4: one walk, counting slopes",
+          "hash": "b1ddb68c"
+        }
+      ]
+    },
     "nc-capacity-to-ship-packages-within-d-days": {
       "chunk": "binary-search",
       "format": "leetcode",
@@ -3792,6 +4098,33 @@
         }
       ]
     },
+    "nc-dota2-senate": {
+      "chunk": "greedy",
+      "format": "leetcode",
+      "hint": "One value per parameter of predictPartyVictory(String senate), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-dota2-senate#1",
+          "title": "Approach 1: play the rounds literally",
+          "hash": "e5193c7e"
+        },
+        {
+          "key": "nc-dota2-senate#2",
+          "title": "Approach 2: sorted sets of active seats",
+          "hash": "f3d118a8"
+        },
+        {
+          "key": "nc-dota2-senate#3",
+          "title": "Approach 3: two queues of turn numbers (recommended)",
+          "hash": "cf333edc"
+        },
+        {
+          "key": "nc-dota2-senate#4",
+          "title": "Alternative: one queue and spoken bans",
+          "hash": "57607518"
+        }
+      ]
+    },
     "nc-encode-and-decode-strings": {
       "chunk": "arrays-hashing",
       "format": "leetcode",
@@ -4035,6 +4368,33 @@
         }
       ]
     },
+    "nc-gas-station": {
+      "chunk": "greedy",
+      "format": "leetcode",
+      "hint": "One value per parameter of canCompleteCircuit(int[] gas, int[] cost), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-gas-station#1",
+          "title": "Approach 1: drive from every station (O(n²), too slow at n = 10^5)",
+          "hash": "27459e76"
+        },
+        {
+          "key": "nc-gas-station#2",
+          "title": "Approach 2: skip every station of a failed drive",
+          "hash": "b189af6e"
+        },
+        {
+          "key": "nc-gas-station#3",
+          "title": "Approach 3: one pass with a total and a tank (recommended)",
+          "hash": "40aa54d7"
+        },
+        {
+          "key": "nc-gas-station#4",
+          "title": "Alternative: start behind the lowest point",
+          "hash": "dacdba59"
+        }
+      ]
+    },
     "nc-generate-parentheses": {
       "chunk": "backtracking",
       "format": "leetcode",
@@ -4145,6 +4505,33 @@
           "key": "nc-guess-number-higher-or-lower#4",
           "title": "Guess the number, closed range",
           "hash": "a95ed7e4"
+        }
+      ]
+    },
+    "nc-hand-of-straights": {
+      "chunk": "greedy",
+      "format": "leetcode",
+      "hint": "One value per parameter of isNStraightHand(int[] hand, int groupSize), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-hand-of-straights#1",
+          "title": "Approach 1: try every group for the next card (only for small hands)",
+          "hash": "4061ec9f"
+        },
+        {
+          "key": "nc-hand-of-straights#2",
+          "title": "Approach 2: always start with the smallest card (O(n²))",
+          "hash": "58ed428c"
+        },
+        {
+          "key": "nc-hand-of-straights#3",
+          "title": "Approach 3: sorted counts (recommended)",
+          "hash": "f53e5949"
+        },
+        {
+          "key": "nc-hand-of-straights#4",
+          "title": "Approach 4: walk down to the start of the run",
+          "hash": "2d719e90"
         }
       ]
     },
@@ -4363,6 +4750,60 @@
           "key": "nc-ipo#4",
           "title": "Alternative: two heaps",
           "hash": "4db00cf8"
+        }
+      ]
+    },
+    "nc-jump-game": {
+      "chunk": "greedy",
+      "format": "leetcode",
+      "hint": "One value per parameter of canJump(int[] nums), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-jump-game#1",
+          "title": "Approach 1: try every jump (only for small n)",
+          "hash": "75ec86c5"
+        },
+        {
+          "key": "nc-jump-game#2",
+          "title": "Approach 2: a table of good positions, from right to left",
+          "hash": "3f86373b"
+        },
+        {
+          "key": "nc-jump-game#3",
+          "title": "Approach 3: remember only the nearest good position",
+          "hash": "fbd1bf07"
+        },
+        {
+          "key": "nc-jump-game#4",
+          "title": "Approach 4: furthest reach from the left (recommended)",
+          "hash": "1acc758f"
+        }
+      ]
+    },
+    "nc-jump-game-ii": {
+      "chunk": "greedy",
+      "format": "leetcode",
+      "hint": "One value per parameter of jump(int[] nums), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-jump-game-ii#1",
+          "title": "Approach 1: try every jump and take the minimum (only for small n)",
+          "hash": "ba8a4b1f"
+        },
+        {
+          "key": "nc-jump-game-ii#2",
+          "title": "Approach 2: a table of fewest jumps, from right to left",
+          "hash": "16e8ca98"
+        },
+        {
+          "key": "nc-jump-game-ii#3",
+          "title": "Approach 3: breadth-first search with a queue",
+          "hash": "55895758"
+        },
+        {
+          "key": "nc-jump-game-ii#4",
+          "title": "Approach 4: levels as windows, one pass (recommended)",
+          "hash": "997af265"
         }
       ]
     },
@@ -4594,6 +5035,23 @@
           "key": "nc-lca-of-a-bst#5",
           "title": "Approach 5: send both down together, iterative (recommended)",
           "hash": "6fa7f059"
+        }
+      ]
+    },
+    "nc-lemonade-change": {
+      "chunk": "greedy",
+      "format": "leetcode",
+      "hint": "One value per parameter of lemonadeChange(int[] bills), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-lemonade-change#1",
+          "title": "Approach 1: try both kinds of change, exponential (only for small n)",
+          "hash": "384603f5"
+        },
+        {
+          "key": "nc-lemonade-change#2",
+          "title": "Approach 2: two counters, ten first (O(n))",
+          "hash": "fd78935f"
         }
       ]
     },
@@ -5231,6 +5689,28 @@
         }
       ]
     },
+    "nc-merge-triplets-to-form-target-triplet": {
+      "chunk": "greedy",
+      "format": "leetcode",
+      "hint": "One value per parameter of mergeTriplets(int[][] triplets, int[] target), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-merge-triplets-to-form-target-triplet#1",
+          "title": "Approach 1: try every group of triplets (only for small n)",
+          "hash": "7607ff7c"
+        },
+        {
+          "key": "nc-merge-triplets-to-form-target-triplet#2",
+          "title": "Approach 2: at most three triplets (only for small n)",
+          "hash": "4029279d"
+        },
+        {
+          "key": "nc-merge-triplets-to-form-target-triplet#3",
+          "title": "Approach 3: skip harmful triplets, then check the three places (recommended)",
+          "hash": "1f5fb804"
+        }
+      ]
+    },
     "nc-merge-two-sorted-lists": {
       "chunk": "linked-list",
       "format": "leetcode",
@@ -5577,6 +6057,33 @@
           "key": "nc-palindrome-partitioning#5",
           "title": "Palindrome Partitioning with a table",
           "hash": "5d07176a"
+        }
+      ]
+    },
+    "nc-partition-labels": {
+      "chunk": "greedy",
+      "format": "leetcode",
+      "hint": "One value per parameter of partitionLabels(String s), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-partition-labels#1",
+          "title": "Approach 1: test every place for a cut",
+          "hash": "51b3fed9"
+        },
+        {
+          "key": "nc-partition-labels#2",
+          "title": "Approach 2: let each piece grow to the last occurrence",
+          "hash": "f9359fb9"
+        },
+        {
+          "key": "nc-partition-labels#3",
+          "title": "Approach 3: table of last occurrences, one scan (recommended)",
+          "hash": "28c5384f"
+        },
+        {
+          "key": "nc-partition-labels#4",
+          "title": "Alternative: merge the spans of the letters",
+          "hash": "e442c502"
         }
       ]
     },
@@ -6919,6 +7426,33 @@
           "key": "nc-valid-parentheses#3",
           "title": "Valid Parentheses with a char array as the stack",
           "hash": "43e81ba7"
+        }
+      ]
+    },
+    "nc-valid-parenthesis-string": {
+      "chunk": "greedy",
+      "format": "leetcode",
+      "hint": "One value per parameter of checkValidString(String s), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-valid-parenthesis-string#1",
+          "title": "Approach 1: try three meanings for every star (only for small numbers of stars)",
+          "hash": "abffcc8f"
+        },
+        {
+          "key": "nc-valid-parenthesis-string#2",
+          "title": "Approach 2: the set of possible counts",
+          "hash": "28cf760a"
+        },
+        {
+          "key": "nc-valid-parenthesis-string#3",
+          "title": "Approach 3: two stacks of positions",
+          "hash": "909473ae"
+        },
+        {
+          "key": "nc-valid-parenthesis-string#4",
+          "title": "Approach 4: the range of possible counts (recommended)",
+          "hash": "81b4c0c0"
         }
       ]
     },

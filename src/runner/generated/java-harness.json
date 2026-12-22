@@ -1455,6 +1455,117 @@
  "nc-time-based-key-value-store#4": {
   "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        java.util.List<Object> ops = runner.In.list(runner.In.arg(in, 0, \"operations\"));\n        java.util.List<Object> argv = in.size() > 1 ? runner.In.list(in.get(1)) : new java.util.ArrayList<Object>();\n        StringBuilder out = new StringBuilder(\"[\");\n        TimeMap obj = null;\n        for (int i = 0; i < ops.size(); i++) {\n            String op = runner.In.toStr(ops.get(i));\n            java.util.List<Object> a = i < argv.size() ? runner.In.list(argv.get(i)) : new java.util.ArrayList<Object>();\n            if (i > 0) out.append(\", \");\n            switch (op) {\n                case \"TimeMap\": obj = new TimeMap(); out.append(\"null\"); break;\n                case \"set\": need(obj); obj.set(runner.In.toStr(runner.In.arg(a, 0, \"key\")), runner.In.toStr(runner.In.arg(a, 1, \"value\")), runner.In.toInt(runner.In.arg(a, 2, \"timestamp\"))); out.append(\"null\"); break;\n                case \"get\": need(obj); out.append(runner.Show.of(obj.get(runner.In.toStr(runner.In.arg(a, 0, \"key\")), runner.In.toInt(runner.In.arg(a, 1, \"timestamp\"))))); break;\n                default: throw new IllegalArgumentException(\"unknown operation \" + op);\n            }\n        }\n        System.out.println(out.append(\"]\"));\n    }\n    private static void need(Object obj) {\n        if (obj == null) throw new IllegalStateException(\"the first operation must be \\\"TimeMap\\\"\");\n    }\n}"
  },
+ "nc-candy#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] ratings = runner.In.toIntArray(runner.In.arg(in, 0, \"ratings\"));\n        int result = new Solution().candy(ratings);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-candy#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] ratings = runner.In.toIntArray(runner.In.arg(in, 0, \"ratings\"));\n        int result = new Solution().candy(ratings);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-candy#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] ratings = runner.In.toIntArray(runner.In.arg(in, 0, \"ratings\"));\n        int result = new Solution().candy(ratings);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-candy#4": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] ratings = runner.In.toIntArray(runner.In.arg(in, 0, \"ratings\"));\n        int result = new Solution().candy(ratings);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-dota2-senate#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String senate = runner.In.toStr(runner.In.arg(in, 0, \"senate\"));\n        String result = new Solution().predictPartyVictory(senate);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-dota2-senate#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String senate = runner.In.toStr(runner.In.arg(in, 0, \"senate\"));\n        String result = new Solution().predictPartyVictory(senate);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-dota2-senate#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String senate = runner.In.toStr(runner.In.arg(in, 0, \"senate\"));\n        String result = new Solution().predictPartyVictory(senate);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-dota2-senate#4": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String senate = runner.In.toStr(runner.In.arg(in, 0, \"senate\"));\n        String result = new Solution().predictPartyVictory(senate);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-gas-station#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] gas = runner.In.toIntArray(runner.In.arg(in, 0, \"gas\"));\n        int[] cost = runner.In.toIntArray(runner.In.arg(in, 1, \"cost\"));\n        int result = new Solution().canCompleteCircuit(gas, cost);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-gas-station#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] gas = runner.In.toIntArray(runner.In.arg(in, 0, \"gas\"));\n        int[] cost = runner.In.toIntArray(runner.In.arg(in, 1, \"cost\"));\n        int result = new Solution().canCompleteCircuit(gas, cost);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-gas-station#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] gas = runner.In.toIntArray(runner.In.arg(in, 0, \"gas\"));\n        int[] cost = runner.In.toIntArray(runner.In.arg(in, 1, \"cost\"));\n        int result = new Solution().canCompleteCircuit(gas, cost);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-gas-station#4": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] gas = runner.In.toIntArray(runner.In.arg(in, 0, \"gas\"));\n        int[] cost = runner.In.toIntArray(runner.In.arg(in, 1, \"cost\"));\n        int result = new Solution().canCompleteCircuit(gas, cost);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-hand-of-straights#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] hand = runner.In.toIntArray(runner.In.arg(in, 0, \"hand\"));\n        int groupSize = runner.In.toInt(runner.In.arg(in, 1, \"groupSize\"));\n        boolean result = new Solution().isNStraightHand(hand, groupSize);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-hand-of-straights#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] hand = runner.In.toIntArray(runner.In.arg(in, 0, \"hand\"));\n        int groupSize = runner.In.toInt(runner.In.arg(in, 1, \"groupSize\"));\n        boolean result = new Solution().isNStraightHand(hand, groupSize);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-hand-of-straights#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] hand = runner.In.toIntArray(runner.In.arg(in, 0, \"hand\"));\n        int groupSize = runner.In.toInt(runner.In.arg(in, 1, \"groupSize\"));\n        boolean result = new Solution().isNStraightHand(hand, groupSize);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-hand-of-straights#4": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] hand = runner.In.toIntArray(runner.In.arg(in, 0, \"hand\"));\n        int groupSize = runner.In.toInt(runner.In.arg(in, 1, \"groupSize\"));\n        boolean result = new Solution().isNStraightHand(hand, groupSize);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-jump-game#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        boolean result = new Solution().canJump(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-jump-game#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        boolean result = new Solution().canJump(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-jump-game#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        boolean result = new Solution().canJump(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-jump-game#4": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        boolean result = new Solution().canJump(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-jump-game-ii#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int result = new Solution().jump(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-jump-game-ii#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int result = new Solution().jump(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-jump-game-ii#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int result = new Solution().jump(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-jump-game-ii#4": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int result = new Solution().jump(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-lemonade-change#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] bills = runner.In.toIntArray(runner.In.arg(in, 0, \"bills\"));\n        boolean result = new Solution().lemonadeChange(bills);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-lemonade-change#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] bills = runner.In.toIntArray(runner.In.arg(in, 0, \"bills\"));\n        boolean result = new Solution().lemonadeChange(bills);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-merge-triplets-to-form-target-triplet#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] triplets = runner.In.toIntArray2(runner.In.arg(in, 0, \"triplets\"));\n        int[] target = runner.In.toIntArray(runner.In.arg(in, 1, \"target\"));\n        boolean result = new Solution().mergeTriplets(triplets, target);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-merge-triplets-to-form-target-triplet#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] triplets = runner.In.toIntArray2(runner.In.arg(in, 0, \"triplets\"));\n        int[] target = runner.In.toIntArray(runner.In.arg(in, 1, \"target\"));\n        boolean result = new Solution().mergeTriplets(triplets, target);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-merge-triplets-to-form-target-triplet#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] triplets = runner.In.toIntArray2(runner.In.arg(in, 0, \"triplets\"));\n        int[] target = runner.In.toIntArray(runner.In.arg(in, 1, \"target\"));\n        boolean result = new Solution().mergeTriplets(triplets, target);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-partition-labels#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s = runner.In.toStr(runner.In.arg(in, 0, \"s\"));\n        java.util.List<Integer> result = new Solution().partitionLabels(s);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-partition-labels#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s = runner.In.toStr(runner.In.arg(in, 0, \"s\"));\n        java.util.List<Integer> result = new Solution().partitionLabels(s);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-partition-labels#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s = runner.In.toStr(runner.In.arg(in, 0, \"s\"));\n        java.util.List<Integer> result = new Solution().partitionLabels(s);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-partition-labels#4": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s = runner.In.toStr(runner.In.arg(in, 0, \"s\"));\n        java.util.List<Integer> result = new Solution().partitionLabels(s);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-valid-parenthesis-string#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s = runner.In.toStr(runner.In.arg(in, 0, \"s\"));\n        boolean result = new Solution().checkValidString(s);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-valid-parenthesis-string#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s = runner.In.toStr(runner.In.arg(in, 0, \"s\"));\n        boolean result = new Solution().checkValidString(s);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-valid-parenthesis-string#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s = runner.In.toStr(runner.In.arg(in, 0, \"s\"));\n        boolean result = new Solution().checkValidString(s);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-valid-parenthesis-string#4": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s = runner.In.toStr(runner.In.arg(in, 0, \"s\"));\n        boolean result = new Solution().checkValidString(s);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
  "nc-car-pooling#1": {
   "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] trips = runner.In.toIntArray2(runner.In.arg(in, 0, \"trips\"));\n        int capacity = runner.In.toInt(runner.In.arg(in, 1, \"capacity\"));\n        boolean result = new Solution().carPooling(trips, capacity);\n        System.out.println(runner.Show.of(result));\n    }\n}"
  },
