@@ -11,8 +11,8 @@
     "linked-list": "5f7ea2df28f69ae8",
     "math-geometry": "708ba3957a6fa7e9",
     "range-queries": "f1359f006c69da67",
-    "sliding-window": "f5413e753120130b",
-    "sorting-searching": "6e827966667b0da9",
+    "sliding-window": "e1337954a5be64e4",
+    "sorting-searching": "0cd86aa1c8035dfb",
     "stack": "2bf3c43310976496",
     "two-pointers": "8e0ace82f8508a4a"
   },
@@ -659,6 +659,38 @@
         }
       ]
     },
+    "cses-maximum-subarray-sum-ii": {
+      "chunk": "sorting-searching",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-maximum-subarray-sum-ii#1",
+          "title": "Approach 1: add up every allowed piece (only for small n)",
+          "hash": "8d63a7b2"
+        },
+        {
+          "key": "cses-maximum-subarray-sum-ii#2",
+          "title": "Approach 2: prefix sums, scan the allowed starts (too slow for large ranges)",
+          "hash": "99fe7d61"
+        },
+        {
+          "key": "cses-maximum-subarray-sum-ii#3",
+          "title": "Approach 3: min-heap with lazy deletion",
+          "hash": "da997158"
+        },
+        {
+          "key": "cses-maximum-subarray-sum-ii#4",
+          "title": "Approach 4: prefix sums with a monotonic deque (recommended)",
+          "hash": "d46a4eee"
+        },
+        {
+          "key": "cses-maximum-subarray-sum-ii#5",
+          "title": "Maximum Subarray Sum II, monotonic deque",
+          "hash": "3b2505db"
+        }
+      ]
+    },
     "cses-missing-number": {
       "chunk": "introductory",
       "format": "stdin",
@@ -1030,6 +1062,43 @@
           "key": "cses-sliding-window-mex#5",
           "title": "Approach 5: count array and a three-level bit set of missing values",
           "hash": "914d6317"
+        }
+      ]
+    },
+    "cses-sliding-window-minimum": {
+      "chunk": "sliding-window",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-sliding-window-minimum#1",
+          "title": "Approach 1: scan every window (O(n·k), too slow when k is near n/2)",
+          "hash": "f9035a29"
+        },
+        {
+          "key": "cses-sliding-window-minimum#2",
+          "title": "Approach 2: remember the minimum, rescan when it leaves (O(n·k) worst case)",
+          "hash": "e9d2eacb"
+        },
+        {
+          "key": "cses-sliding-window-minimum#3",
+          "title": "Approach 3: min-heap with lazy deletion",
+          "hash": "22d29636"
+        },
+        {
+          "key": "cses-sliding-window-minimum#4",
+          "title": "Approach 4: monotonic deque in a ring buffer (recommended)",
+          "hash": "0fc5f82f"
+        },
+        {
+          "key": "cses-sliding-window-minimum#5",
+          "title": "Alternative: two stacks in a ring buffer",
+          "hash": "235ad3fb"
+        },
+        {
+          "key": "cses-sliding-window-minimum#6",
+          "title": "Sliding Window Minimum, monotonic deque in a ring buffer",
+          "hash": "4168bc4a"
         }
       ]
     },
