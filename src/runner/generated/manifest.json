@@ -2,6 +2,7 @@
   "chunks": {
     "additional-1": "de0fc13e34c870ee",
     "additional-2": "5ba62735be3f3e6a",
+    "advanced-graphs": "9b086ff7cdabed19",
     "advanced-techniques": "52496eecd90066a7",
     "arrays-hashing": "3015921a60fe04a9",
     "backtracking": "68a1dbc3754b693c",
@@ -16,7 +17,7 @@
     "sliding-window": "e1337954a5be64e4",
     "sorting-searching": "0cd86aa1c8035dfb",
     "stack": "2bf3c43310976496",
-    "trees": "92c6eea9f47efa77",
+    "trees": "8879c74a921544ce",
     "two-pointers": "8e0ace82f8508a4a"
   },
   "pages": {
@@ -1167,6 +1168,38 @@
         }
       ]
     },
+    "cses-pr-fer-code": {
+      "chunk": "advanced-graphs",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-pr-fer-code#1",
+          "title": "Approach 1: search the rest of the code (only for small n)",
+          "hash": "bbfe9769"
+        },
+        {
+          "key": "cses-pr-fer-code#2",
+          "title": "Approach 2: degrees, search from 1 every time (only for small n)",
+          "hash": "f6040575"
+        },
+        {
+          "key": "cses-pr-fer-code#3",
+          "title": "Approach 3: min-heap of leaves",
+          "hash": "1b5a7517"
+        },
+        {
+          "key": "cses-pr-fer-code#4",
+          "title": "Approach 4: a pointer that never goes back (recommended)",
+          "hash": "6fc3576b"
+        },
+        {
+          "key": "cses-pr-fer-code#5",
+          "title": "Prüfer code, decoded with one pointer",
+          "hash": "d82defe5"
+        }
+      ]
+    },
     "cses-range-xor-queries": {
       "chunk": "range-queries",
       "format": "stdin",
@@ -1850,6 +1883,107 @@
           "key": "cses-trailing-zeros#4",
           "title": "Trailing Zeros in a few lines",
           "hash": "dcaecfae"
+        }
+      ]
+    },
+    "cses-tree-isomorphism-i": {
+      "chunk": "advanced-graphs",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-tree-isomorphism-i#1",
+          "title": "Approach 1: try every pairing (only for small trees)",
+          "hash": "223edd80"
+        },
+        {
+          "key": "cses-tree-isomorphism-i#2",
+          "title": "Approach 2: the first partner that fits is final (only for small trees)",
+          "hash": "042eb22a"
+        },
+        {
+          "key": "cses-tree-isomorphism-i#3",
+          "title": "Approach 3: sorted bracket names (only for small or flat trees)",
+          "hash": "2671807a"
+        },
+        {
+          "key": "cses-tree-isomorphism-i#4",
+          "title": "Approach 4: numbers for shapes, one map for both trees (recommended)",
+          "hash": "a36fd3d4"
+        },
+        {
+          "key": "cses-tree-isomorphism-i#5",
+          "title": "Alternative: random hashing, two rounds",
+          "hash": "7d85dc76"
+        },
+        {
+          "key": "cses-tree-isomorphism-i#6",
+          "title": "Tree Isomorphism I: numbers for shapes",
+          "hash": "fe3ac4b8"
+        }
+      ]
+    },
+    "cses-tree-isomorphism-ii": {
+      "chunk": "advanced-graphs",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-tree-isomorphism-ii#1",
+          "title": "Approach 1: try every renaming (only for small trees)",
+          "hash": "9046cba1"
+        },
+        {
+          "key": "cses-tree-isomorphism-ii#2",
+          "title": "Approach 2: every root of the second tree (only for small trees)",
+          "hash": "0ba6e3d7"
+        },
+        {
+          "key": "cses-tree-isomorphism-ii#3",
+          "title": "Approach 3: hang both trees from their centres (recommended)",
+          "hash": "ca1feebb"
+        },
+        {
+          "key": "cses-tree-isomorphism-ii#4",
+          "title": "Tree Isomorphism II: centres and numbers for shapes",
+          "hash": "9ce24970"
+        }
+      ]
+    },
+    "cses-tree-traversals": {
+      "chunk": "advanced-graphs",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-tree-traversals#1",
+          "title": "Approach 1: cut the lists and join the answers (only for small n)",
+          "hash": "50326456"
+        },
+        {
+          "key": "cses-tree-traversals#2",
+          "title": "Approach 2: index ranges, and write the root last (only for small n)",
+          "hash": "813428f7"
+        },
+        {
+          "key": "cses-tree-traversals#3",
+          "title": "Approach 3: look the places up (only for small heights)",
+          "hash": "0577cda0"
+        },
+        {
+          "key": "cses-tree-traversals#4",
+          "title": "Approach 4: fill the output from the back with a stack of parts (recommended)",
+          "hash": "2e2b7e2a"
+        },
+        {
+          "key": "cses-tree-traversals#5",
+          "title": "Approach 5: one walk with two stacks",
+          "hash": "98d36edb"
+        },
+        {
+          "key": "cses-tree-traversals#6",
+          "title": "Postorder from preorder and inorder",
+          "hash": "44eea080"
         }
       ]
     },
@@ -2579,6 +2713,38 @@
           "key": "nc-construct-quad-tree#4",
           "title": "Quad tree: children first, then merge",
           "hash": "46e4a019"
+        }
+      ]
+    },
+    "nc-construct-tree-from-pre-inorder": {
+      "chunk": "trees",
+      "format": "leetcode",
+      "hint": "One value per line, for example preorder = [3, 9, 20, 15, 7], inorder = [9, 3, 15, 20, 7].",
+      "programs": [
+        {
+          "key": "nc-construct-tree-from-pre-inorder#1",
+          "title": "Approach 1: copy the four parts",
+          "hash": "cf012d86"
+        },
+        {
+          "key": "nc-construct-tree-from-pre-inorder#2",
+          "title": "Approach 2: index ranges and a linear search",
+          "hash": "a4ea26dc"
+        },
+        {
+          "key": "nc-construct-tree-from-pre-inorder#3",
+          "title": "Approach 3: index ranges and a map (recommended)",
+          "hash": "efc7faf9"
+        },
+        {
+          "key": "nc-construct-tree-from-pre-inorder#4",
+          "title": "Approach 4: two pointers and a stop value",
+          "hash": "296b3e24"
+        },
+        {
+          "key": "nc-construct-tree-from-pre-inorder#5",
+          "title": "Build a tree from preorder and inorder",
+          "hash": "1adba560"
         }
       ]
     },
@@ -4960,6 +5126,38 @@
           "key": "nc-search-insert-position#4",
           "title": "Alternative: Arrays.binarySearch",
           "hash": "e7d6bb56"
+        }
+      ]
+    },
+    "nc-serialize-deserialize-tree": {
+      "chunk": "trees",
+      "format": "leetcode",
+      "hint": "One value per line, for example root = [1, 2, 3, null, null, 4, 5]. One Codec writes the tree and a second one reads the text.",
+      "programs": [
+        {
+          "key": "nc-serialize-deserialize-tree#1",
+          "title": "Approach 1: give every node an address",
+          "hash": "82d78b6c"
+        },
+        {
+          "key": "nc-serialize-deserialize-tree#2",
+          "title": "Approach 2: preorder with markers for missing children",
+          "hash": "3bf70dd2"
+        },
+        {
+          "key": "nc-serialize-deserialize-tree#3",
+          "title": "Approach 3: level by level with a queue (recommended)",
+          "hash": "a04c83e3"
+        },
+        {
+          "key": "nc-serialize-deserialize-tree#4",
+          "title": "Alternative: one character per entry",
+          "hash": "affc72b4"
+        },
+        {
+          "key": "nc-serialize-deserialize-tree#5",
+          "title": "Write and read a tree level by level",
+          "hash": "fa9c754d"
         }
       ]
     },
