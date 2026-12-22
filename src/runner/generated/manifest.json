@@ -8,16 +8,18 @@
     "backtracking": "68a1dbc3754b693c",
     "binary-search": "8782821db2c11d5c",
     "bit-manipulation": "8ca37aabab270341",
+    "dynamic-programming": "f69aeaae1727ed45",
     "graphs": "c598890b81ece350",
-    "heap": "ac6c3fe2a04099b4",
+    "heap": "42a8b74d650ab1dc",
     "interactive": "b405f36dc73c9027",
+    "intervals": "829b1f3092677478",
     "introductory": "77d3583796c01f51",
     "linked-list": "d0eeefec15ef279c",
     "math-geometry": "8bcbc79f279d5990",
     "mathematics": "8fd798b0f0ce7080",
-    "range-queries": "f1359f006c69da67",
+    "range-queries": "f64a621c428c2212",
     "sliding-window": "a5faaf2b6a4c8bfb",
-    "sorting-searching": "923b82a8dd56355f",
+    "sorting-searching": "683bee1504768a1e",
     "stack": "2bf3c43310976496",
     "trees": "8879c74a921544ce",
     "two-pointers": "8e0ace82f8508a4a"
@@ -1143,6 +1145,102 @@
         }
       ]
     },
+    "cses-movie-festival": {
+      "chunk": "sorting-searching",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-movie-festival#1",
+          "title": "Approach 1: try every next movie, O(n · 2^n) (only for small n)",
+          "hash": "89f142a0"
+        },
+        {
+          "key": "cses-movie-festival#2",
+          "title": "Approach 2: earliest end by repeated scanning, O(n²) (only for small n)",
+          "hash": "b03551d8"
+        },
+        {
+          "key": "cses-movie-festival#3",
+          "title": "Approach 3: sort by end, one pass (O(n log n))",
+          "hash": "8583022c"
+        },
+        {
+          "key": "cses-movie-festival#4",
+          "title": "Alternative: take or skip, table and binary search (O(n log n))",
+          "hash": "73972a51"
+        },
+        {
+          "key": "cses-movie-festival#5",
+          "title": "Movie Festival, sort by end",
+          "hash": "9355daea"
+        }
+      ]
+    },
+    "cses-movie-festival-ii": {
+      "chunk": "sorting-searching",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-movie-festival-ii#1",
+          "title": "Approach 1: try every assignment, O((k + 1)^n) (only for small n and k)",
+          "hash": "f7476e6f"
+        },
+        {
+          "key": "cses-movie-festival-ii#2",
+          "title": "Approach 2: greedy, scan all members, O(n · k) (only for small n · k)",
+          "hash": "66223c9e"
+        },
+        {
+          "key": "cses-movie-festival-ii#3",
+          "title": "Approach 3: greedy with a TreeMap as multiset (O(n log n))",
+          "hash": "ec5eaed0"
+        },
+        {
+          "key": "cses-movie-festival-ii#4",
+          "title": "Alternative: order by start, drop the latest end (O(n log n))",
+          "hash": "bfd33d0b"
+        },
+        {
+          "key": "cses-movie-festival-ii#5",
+          "title": "Movie Festival II, greedy with a multiset",
+          "hash": "ebcc486a"
+        }
+      ]
+    },
+    "cses-movie-festival-queries": {
+      "chunk": "range-queries",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-movie-festival-queries#1",
+          "title": "Approach 1: greedy pass per query, O(n · q) (only for small n · q)",
+          "hash": "c97f0e8a"
+        },
+        {
+          "key": "cses-movie-festival-queries#2",
+          "title": "Approach 2: one pointer per time, O(T + n + answers) (only for small answers)",
+          "hash": "28d196a6"
+        },
+        {
+          "key": "cses-movie-festival-queries#3",
+          "title": "Approach 3: binary lifting over times (O((T + q) log n))",
+          "hash": "ecee2dde"
+        },
+        {
+          "key": "cses-movie-festival-queries#4",
+          "title": "Alternative: offline, path compression by leaving time",
+          "hash": "4d4f28b4"
+        },
+        {
+          "key": "cses-movie-festival-queries#5",
+          "title": "Movie Festival Queries, binary lifting",
+          "hash": "94cc6512"
+        }
+      ]
+    },
     "cses-multiplication-table": {
       "chunk": "additional-1",
       "format": "stdin",
@@ -1209,6 +1307,65 @@
           "key": "cses-nearest-smaller-values#5",
           "title": "Nearest Smaller Values, monotonic stack",
           "hash": "68299921"
+        }
+      ]
+    },
+    "cses-nested-ranges-check": {
+      "chunk": "sorting-searching",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-nested-ranges-check#1",
+          "title": "Approach 1: compare all pairs (only for small n)",
+          "hash": "b1d02fed"
+        },
+        {
+          "key": "cses-nested-ranges-check#2",
+          "title": "Approach 2: sort by left end, search the neighbours (only for small n)",
+          "hash": "c3642073"
+        },
+        {
+          "key": "cses-nested-ranges-check#3",
+          "title": "Approach 3: sort, then the largest and the smallest right end (recommended)",
+          "hash": "8cb9bcd4"
+        },
+        {
+          "key": "cses-nested-ranges-check#4",
+          "title": "Nested ranges: one order, two passes",
+          "hash": "2bd02f7a"
+        }
+      ]
+    },
+    "cses-nested-ranges-count": {
+      "chunk": "sorting-searching",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-nested-ranges-count#1",
+          "title": "Approach 1: compare all pairs (only for small n)",
+          "hash": "456bc799"
+        },
+        {
+          "key": "cses-nested-ranges-count#2",
+          "title": "Approach 2: sort by left end, sorted list of right ends (too slow in the worst case)",
+          "hash": "f2fcfee3"
+        },
+        {
+          "key": "cses-nested-ranges-count#3",
+          "title": "Approach 3: Fenwick tree over the ranks of the right ends (recommended)",
+          "hash": "d219b3b0"
+        },
+        {
+          "key": "cses-nested-ranges-count#4",
+          "title": "Alternative: count while merging",
+          "hash": "3c71273e"
+        },
+        {
+          "key": "cses-nested-ranges-count#5",
+          "title": "Nested ranges: count with a Fenwick tree over ranks",
+          "hash": "ff9ea95f"
         }
       ]
     },
@@ -1399,6 +1556,38 @@
         }
       ]
     },
+    "cses-projects": {
+      "chunk": "dynamic-programming",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-projects#1",
+          "title": "Approach 1: take or skip every project, O(n · 2^n) (only for small n)",
+          "hash": "8d0dd169"
+        },
+        {
+          "key": "cses-projects#2",
+          "title": "Approach 2: table with a scan, O(n²) (only for small n)",
+          "hash": "ae844b53"
+        },
+        {
+          "key": "cses-projects#3",
+          "title": "Approach 3: table and binary search (O(n log n))",
+          "hash": "edb845b0"
+        },
+        {
+          "key": "cses-projects#4",
+          "title": "Alternative: one value per occurring day (O(n log n))",
+          "hash": "c8abd010"
+        },
+        {
+          "key": "cses-projects#5",
+          "title": "Projects, table and binary search",
+          "hash": "96fc266f"
+        }
+      ]
+    },
     "cses-range-xor-queries": {
       "chunk": "range-queries",
       "format": "stdin",
@@ -1450,6 +1639,60 @@
           "key": "cses-repetitions#4",
           "title": "Repetitions in a few lines",
           "hash": "8e31e742"
+        }
+      ]
+    },
+    "cses-restaurant-customers": {
+      "chunk": "sorting-searching",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-restaurant-customers#1",
+          "title": "Approach 1: count the customers at every arrival (only for small n)",
+          "hash": "c579a131"
+        },
+        {
+          "key": "cses-restaurant-customers#2",
+          "title": "Approach 2: one sorted list of events",
+          "hash": "ef9445b6"
+        },
+        {
+          "key": "cses-restaurant-customers#3",
+          "title": "Approach 3: sorted arrivals and sorted departures (recommended)",
+          "hash": "38253fdb"
+        },
+        {
+          "key": "cses-restaurant-customers#4",
+          "title": "Restaurant Customers: the core",
+          "hash": "0a985ae9"
+        }
+      ]
+    },
+    "cses-room-allocation": {
+      "chunk": "sorting-searching",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-room-allocation#1",
+          "title": "Approach 1: search all rooms (only for small n)",
+          "hash": "8df55cff"
+        },
+        {
+          "key": "cses-room-allocation#2",
+          "title": "Approach 2: min-heap of rooms by departure day (recommended)",
+          "hash": "cf1f475f"
+        },
+        {
+          "key": "cses-room-allocation#3",
+          "title": "Approach 3: sorted departures and a stack of empty rooms",
+          "hash": "4b0c7457"
+        },
+        {
+          "key": "cses-room-allocation#4",
+          "title": "Room Allocation: the core",
+          "hash": "8ed4a84a"
         }
       ]
     },
@@ -2940,6 +3183,33 @@
         }
       ]
     },
+    "nc-car-pooling": {
+      "chunk": "heap",
+      "format": "leetcode",
+      "hint": "One value per parameter of carPooling(int[][] trips, int capacity), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-car-pooling#1",
+          "title": "Approach 1: add each group to every kilometre",
+          "hash": "efd846e3"
+        },
+        {
+          "key": "nc-car-pooling#2",
+          "title": "Approach 2: heap of the groups in the car",
+          "hash": "20a5f5ef"
+        },
+        {
+          "key": "nc-car-pooling#3",
+          "title": "Approach 3: one sorted list of changes",
+          "hash": "ca9dd62d"
+        },
+        {
+          "key": "nc-car-pooling#4",
+          "title": "Approach 4: difference array over the road (recommended)",
+          "hash": "9de66b02"
+        }
+      ]
+    },
     "nc-combination-sum": {
       "chunk": "backtracking",
       "format": "leetcode",
@@ -4003,6 +4273,28 @@
         }
       ]
     },
+    "nc-insert-interval": {
+      "chunk": "intervals",
+      "format": "leetcode",
+      "hint": "One value per parameter of insert(int[][] intervals, int[] newInterval), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-insert-interval#1",
+          "title": "Approach 1: append, then sort and merge",
+          "hash": "bacc3df3"
+        },
+        {
+          "key": "nc-insert-interval#2",
+          "title": "Approach 2: one pass with three phases (recommended)",
+          "hash": "02f6c3d9"
+        },
+        {
+          "key": "nc-insert-interval#3",
+          "title": "Alternative: binary search for both borders",
+          "hash": "e639023e"
+        }
+      ]
+    },
     "nc-insert-into-a-bst": {
       "chunk": "trees",
       "format": "leetcode",
@@ -4750,6 +5042,109 @@
         }
       ]
     },
+    "nc-meeting-rooms": {
+      "chunk": "intervals",
+      "format": "leetcode",
+      "hint": "One value per parameter of canAttendMeetings(int[][] intervals), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-meeting-rooms#1",
+          "title": "Approach 1: check every pair",
+          "hash": "627accc3"
+        },
+        {
+          "key": "nc-meeting-rooms#2",
+          "title": "Approach 2: sort by start, compare neighbours (recommended)",
+          "hash": "da333275"
+        },
+        {
+          "key": "nc-meeting-rooms#3",
+          "title": "Alternative: a timeline of busy units",
+          "hash": "b3de7f8b"
+        }
+      ]
+    },
+    "nc-meeting-rooms-ii": {
+      "chunk": "intervals",
+      "format": "leetcode",
+      "hint": "One value per parameter of minMeetingRooms(int[][] intervals), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-meeting-rooms-ii#1",
+          "title": "Approach 1: count at every start (only for small n)",
+          "hash": "ff76c112"
+        },
+        {
+          "key": "nc-meeting-rooms-ii#2",
+          "title": "Approach 2: one sorted list of starts and ends",
+          "hash": "12c44f83"
+        },
+        {
+          "key": "nc-meeting-rooms-ii#3",
+          "title": "Approach 3: min-heap with one end time per room (recommended)",
+          "hash": "aa14f535"
+        },
+        {
+          "key": "nc-meeting-rooms-ii#4",
+          "title": "Approach 4: two sorted arrays",
+          "hash": "45c1af6e"
+        },
+        {
+          "key": "nc-meeting-rooms-ii#5",
+          "title": "Alternative: a difference array over the time",
+          "hash": "68b2cf7e"
+        }
+      ]
+    },
+    "nc-meeting-rooms-iii": {
+      "chunk": "intervals",
+      "format": "leetcode",
+      "hint": "One value per parameter of mostBooked(int n, int[][] meetings), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-meeting-rooms-iii#1",
+          "title": "Approach 1: let a clock tick (only for small times)",
+          "hash": "ae7832d0"
+        },
+        {
+          "key": "nc-meeting-rooms-iii#2",
+          "title": "Approach 2: one loop over the meetings, look at every room",
+          "hash": "f42b519e"
+        },
+        {
+          "key": "nc-meeting-rooms-iii#3",
+          "title": "Approach 3: two heaps, free rooms and occupied rooms (recommended)",
+          "hash": "06bdaacc"
+        }
+      ]
+    },
+    "nc-merge-intervals": {
+      "chunk": "intervals",
+      "format": "leetcode",
+      "hint": "One value per parameter of merge(int[][] intervals), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-merge-intervals#1",
+          "title": "Approach 1: merge any overlapping pair, start over (only for small n)",
+          "hash": "85c32271"
+        },
+        {
+          "key": "nc-merge-intervals#2",
+          "title": "Approach 2: grow one block at a time",
+          "hash": "e5260fd7"
+        },
+        {
+          "key": "nc-merge-intervals#3",
+          "title": "Approach 3: sort by start, extend the last block (recommended)",
+          "hash": "a4134ed6"
+        },
+        {
+          "key": "nc-merge-intervals#4",
+          "title": "Alternative: count open intervals along a timeline",
+          "hash": "29a0fbe6"
+        }
+      ]
+    },
     "nc-merge-k-sorted-lists": {
       "chunk": "linked-list",
       "format": "leetcode",
@@ -4887,6 +5282,38 @@
           "key": "nc-min-stack#5",
           "title": "Min stack, core",
           "hash": "7002f3eb"
+        }
+      ]
+    },
+    "nc-minimum-interval-to-include-each-query": {
+      "chunk": "intervals",
+      "format": "leetcode",
+      "hint": "One value per parameter of minInterval(int[][] intervals, int[] queries), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-minimum-interval-to-include-each-query#1",
+          "title": "Approach 1: check every interval for every query (only for small inputs)",
+          "hash": "373d5a05"
+        },
+        {
+          "key": "nc-minimum-interval-to-include-each-query#2",
+          "title": "Approach 2: sort the intervals by size, stop at the first hit (only for small inputs)",
+          "hash": "5ff12968"
+        },
+        {
+          "key": "nc-minimum-interval-to-include-each-query#3",
+          "title": "Approach 3: smallest interval first, it answers all open queries inside",
+          "hash": "aa1c8087"
+        },
+        {
+          "key": "nc-minimum-interval-to-include-each-query#4",
+          "title": "Approach 4: sort both, min-heap by size (recommended)",
+          "hash": "6b98f436"
+        },
+        {
+          "key": "nc-minimum-interval-to-include-each-query#5",
+          "title": "Alternative: smallest interval first, union-find for the open queries",
+          "hash": "3fbfecbc"
         }
       ]
     },
@@ -5064,6 +5491,38 @@
           "key": "nc-n-queens-ii#6",
           "title": "N-Queens II with three masks",
           "hash": "794134e2"
+        }
+      ]
+    },
+    "nc-non-overlapping-intervals": {
+      "chunk": "intervals",
+      "format": "leetcode",
+      "hint": "One value per parameter of eraseOverlapIntervals(int[][] intervals), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-non-overlapping-intervals#1",
+          "title": "Approach 1: try both choices for every interval (only for small n)",
+          "hash": "0de73413"
+        },
+        {
+          "key": "nc-non-overlapping-intervals#2",
+          "title": "Approach 2: best chain ending at each interval (O(n²), too slow at n = 10^5)",
+          "hash": "5a8ff3d8"
+        },
+        {
+          "key": "nc-non-overlapping-intervals#3",
+          "title": "Approach 3: sort by end, DP with binary search",
+          "hash": "55b9190c"
+        },
+        {
+          "key": "nc-non-overlapping-intervals#4",
+          "title": "Approach 4: greedy by earliest end (recommended)",
+          "hash": "56fe48f5"
+        },
+        {
+          "key": "nc-non-overlapping-intervals#5",
+          "title": "Alternative: sort by start, drop the one that ends later",
+          "hash": "bddb0dca"
         }
       ]
     },
