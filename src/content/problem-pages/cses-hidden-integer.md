@@ -138,9 +138,9 @@ Open a hint only after two minutes without progress. After each hint, close it a
 
 Every rung below uses the same helper, `isLess(y)`: it prints `? y`, flushes, reads one line, and returns true for `YES`. The rungs differ only in which y they ask about.
 
-Three of them ask too many questions for the real judge, so they are marked as alternatives. You can still run them here with a small x, because the Run panel plays the judge. Try `x = 987654321` to see the judge stop them after question 30, and to watch the later approaches succeed.
+The first three ask too many questions for the real judge; they are there to show how the idea grows. You can still run them here with a small x, because the Run panel plays the judge. Try `x = 987654321` to see the judge stop them after question 30, and to watch the later approaches succeed.
 
-### Alternative: ask 1, 2, 3, … in order
+### Approach 1: Ask 1, 2, 3, … in order (too many questions)
 
 #### What I say out loud
 
@@ -185,7 +185,7 @@ x = 7:
 
 #### Java code
 
-```java title="Alternative: ask 1, 2, 3, … (breaks the 30-question limit)"
+```java title="Approach 1: ask 1, 2, 3, … (breaks the 30-question limit)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -229,7 +229,7 @@ public class Main {
 
 > "Each question here removes a single candidate when the answer is YES. That's the waste: after 'YES, 1 is less than x', I ask about 2, whose YES tells me almost nothing new. A YES to a larger y would remove everything up to y in one go. So let me take bigger steps, and look closely only at the end."
 
-### Alternative: jump in blocks, then scan one block
+### Approach 2: Jump in blocks, then scan one block (too many questions)
 
 #### What I say out loud
 
@@ -265,7 +265,7 @@ Eight questions, one more than before: for a tiny x the jump does not help. For 
 
 #### Java code
 
-```java title="Alternative: jump in blocks, then scan one block (breaks the limit)"
+```java title="Approach 2: jump in blocks, then scan one block (breaks the limit)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -316,7 +316,7 @@ public class Main {
 
 > "The jumps have a fixed size, so I need many of them for a large x. After one YES at B, why ask about 2B next? If x is huge, I should speed up. What if every step is twice as long as the last one? Then 30 doublings pass a billion. And inside the final block, scanning one by one is the same waste again. There I can ask about the middle and throw away half of the block, whatever the answer is."
 
-### Alternative: double, then halve
+### Approach 3: Double, then halve (too many questions)
 
 #### What I say out loud
 
@@ -353,7 +353,7 @@ Six questions, the fewest so far.
 
 #### Java code
 
-```java title="Alternative: double, then halve (breaks the limit when x > 32,768)"
+```java title="Approach 3: double, then halve (breaks the limit when x > 32,768)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -407,7 +407,7 @@ public class Main {
 
 > "Logarithmic, but about twice as many questions as I'm allowed. Where do they go? Half of them find an upper bound for x. But I already have one: the statement says x is at most a billion. So the doubling phase answers a question that nobody asked. I drop it and start halving from the full range."
 
-### Approach 1: Halve the range (recommended)
+### Approach 4: Halve the range (recommended)
 
 #### What I say out loud
 
@@ -471,7 +471,7 @@ x = 7. The first 27 answers are all `NO`, and each one halves the range from abo
 
 #### Java code
 
-```java title="Approach 1: halve the range (recommended)"
+```java title="Approach 4: halve the range (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -521,7 +521,7 @@ public class Main {
 
 > "This meets the limit and can't be improved in the worst case. There's another way to see the same 30 questions, which avoids the choice between mid and mid plus 1. A number below 2 to the 30 has 30 binary digits. Can each question tell me one digit?"
 
-### Approach 2: Build x − 1 bit by bit
+### Approach 5: Build x − 1 bit by bit
 
 #### What I say out loud
 
@@ -567,7 +567,7 @@ The program reports 6 + 1 = 7 after 30 questions.
 
 #### Java code
 
-```java title="Approach 2: build x − 1 bit by bit"
+```java title="Approach 5: build x − 1 bit by bit"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -616,23 +616,23 @@ M = 10^9 is the size of the range. The cost that counts is the number of questio
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alt. Ask 1, 2, 3, … | O(x) | O(M): 999,999,999 questions | O(1) |
-| Alt. Jump in blocks | O(√M) | O(√M): 63,244 questions | O(1) |
-| Alt. Double, then halve | O(log x) | O(log M): 59 questions measured | O(1) |
-| 1. Halve the range | O(log M) | O(log M): 30 questions | O(1) |
-| 2. Bit by bit | O(log M) | O(log M): 30 questions | O(1) |
+| 1. Ask 1, 2, 3, … | O(x) | O(M): 999,999,999 questions | O(1) |
+| 2. Jump in blocks | O(√M) | O(√M): 63,244 questions | O(1) |
+| 3. Double, then halve | O(log x) | O(log M): 59 questions measured | O(1) |
+| 4. Halve the range | O(log M) | O(log M): 30 questions | O(1) |
+| 5. Bit by bit | O(log M) | O(log M): 30 questions | O(1) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Alt. Ask 1, 2, 3, … | Never needs more than one `NO` | Breaks the limit for x > 30 | When a `NO` is very expensive and allowed once |
-| Alt. Jump in blocks | Never needs more than two `NO`s | Far too many questions | When only a few `NO`s are allowed |
-| Alt. Double, then halve | Needs no upper bound; cheap for small x | Breaks the limit for x > 32,768 | When the range has no known end |
-| 1. Halve the range | Meets the limit; one clear invariant | The two updates are not symmetric | The answer to give |
-| 2. Bit by bit | No midpoint, no `lo` and `hi` to confuse | Must skip y ≥ 10^9; finds x − 1 | When you prefer building a number from its digits |
+| 1. Ask 1, 2, 3, … | Never needs more than one `NO` | Breaks the limit for x > 30 | When a `NO` is very expensive and allowed once |
+| 2. Jump in blocks | Never needs more than two `NO`s | Far too many questions | When only a few `NO`s are allowed |
+| 3. Double, then halve | Needs no upper bound; cheap for small x | Breaks the limit for x > 32,768 | When the range has no known end |
+| 4. Halve the range | Meets the limit; one clear invariant | The two updates are not symmetric | The answer to give |
+| 5. Bit by bit | No midpoint, no `lo` and `hi` to confuse | Must skip y ≥ 10^9; finds x − 1 | When you prefer building a number from its digits |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** halving the range (Approach 1). It uses 29 or 30 questions, and its correctness is one invariant.
+**The solution to give:** halving the range (Approach 4). It uses 29 or 30 questions, and its correctness is one invariant.
 
 **Is it optimal?** In the worst case, yes. A program that asks at most q questions can see at most 2^q different sequences of answers, and it must report the same number whenever it sees the same sequence. It has to be able to report 10^9 different numbers, so 2^q ≥ 10^9. Since 2^29 = 536,870,912 is too small, q must be at least 30.
 
@@ -654,7 +654,7 @@ M = 10^9 is the size of the range. The cost that counts is the number of questio
 
 ### Testing out loud
 
-**Normal case, x = 7:** the table in Approach 1. The last questions are 8, 4, 6, 7, and the report is 7 after 30 questions.
+**Normal case, x = 7:** the table in Approach 4. The last questions are 8, 4, 6, 7, and the report is 7 after 30 questions.
 
 **x = 1:** every answer is `NO`. `hi` falls to 15, 8, 4, 2, and the last question is `? 1`, answered `NO`, so `hi = 1`. The program reports 1 after 30 questions and never asks about 0.
 
@@ -771,8 +771,8 @@ I ran each mistake against a judge that enforces the rules.
 > When `lo = hi = x`, the question about x is answered `NO`, nothing changes, and the program asks it again until question 31.
 
 - **`lo = mid` after `YES`.** With `lo = 6`, `hi = 7` the middle is 6, the answer is `YES`, and `lo` stays 6: an endless loop for x = 7.
-- **Forgetting `+ 1` in Approach 2.** The loop finds x − 1, so x = 7 is reported as 6.
-- **Not skipping large y in Approach 2.** For x = 10^9, the fourth question would be `? 1006632960`, which is above the allowed 10^9.
+- **Forgetting `+ 1` in Approach 5.** The loop finds x − 1, so x = 7 is reported as 6.
+- **Not skipping large y in Approach 5.** For x = 10^9, the fourth question would be `? 1006632960`, which is above the allowed 10^9.
 
 **Is `(lo + hi) / 2` a bug here?** No. Both are at most 10^9, so the sum is at most 2 · 10^9, which is below the largest `int`, 2,147,483,647. I still write `lo + (hi - lo) / 2`, because it stays correct if the range grows.
 

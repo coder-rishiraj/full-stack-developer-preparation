@@ -116,9 +116,70 @@ Open a hint only after two minutes without progress. After each hint, close it a
 
 ## 4. Think out loud: from first idea to best solution
 
-> "The literal reading is: do one step, k times. One step moves every element, so that's O(n) per step and O(n · k) in total. With n and k both up to 10^5, even after reducing k modulo n that can be around 10^10 moves. Too slow, but it tells me something: k steps of one is the same as one jump of k, so I should move every element straight to its final place."
+> "The literal reading is: do one step, k times. One step moves every element, so that's O(n) per step and O(n · k) in total. With n and k both up to 10^5, even after reducing k modulo n that can be around 10^10 moves. Too slow, but it tells me something: k steps of one is the same as one jump of k, so a better solution should move every element straight to its final place."
 
-### Approach 1: Copy into a new array, then copy back
+### Approach 1: Rotate by one step, k times (too slow)
+
+#### What I say out loud
+
+> "I do what the statement describes: one step to the right, k times. A full turn of n steps changes nothing, so I first reduce k to `k % n`."
+
+#### Intuition
+
+One step is easy: save the last element, move all the others one place right, and put the saved one in front. Repeating it needs no further idea.
+
+#### Algorithm
+
+1. `k = k % n`.
+2. Repeat k times: `last = nums[n − 1]`; for `i` from n − 1 down to 1, `nums[i] = nums[i − 1]`; `nums[0] = last`.
+
+#### Why it is correct
+
+Each round is exactly one right rotation: the loop runs from the back, so every element is copied before its slot is overwritten, and the last one was saved. k rounds give a rotation by k, and n rounds give back the original array, so dropping full turns is safe.
+
+#### Dry run
+
+`nums = [10, 20, 30, 40, 50]`, `k = 2`
+
+| Round | `last` | `nums` after |
+|---|---|---|
+| 1 | 50 | `[50, 10, 20, 30, 40]` |
+| 2 | 40 | `[40, 50, 10, 20, 30]` |
+
+#### Java code
+
+```java title="Approach 1: rotate by one step, k times (O(n · k))"
+class Solution {
+    public void rotate(int[] nums, int k) {
+        k %= nums.length;                          // a full turn changes nothing
+        for (int step = 0; step < k; step++) {
+            rotateByOne(nums);
+        }
+    }
+
+    private void rotateByOne(int[] nums) {
+        int last = nums[nums.length - 1];
+        for (int i = nums.length - 1; i > 0; i--) {
+            nums[i] = nums[i - 1];
+        }
+        nums[0] = last;
+    }
+}
+```
+
+#### Time complexity
+
+**O(n · (k mod n))**, which is O(n²) when k mod n is close to n: about 10^10 moves for n = 10^5 and k = 10^5 − 1. Too slow.
+
+#### Space complexity
+
+**O(1) auxiliary space.**
+
+#### The bridge to the next approach
+
+> "Every element is moved k times, one place each time. But k steps of one are the same as one jump of k, so I can move each element straight to its final place."
+
+### Approach 2: Copy into a new array, then copy back
 
 #### What I say out loud
 
@@ -154,7 +215,7 @@ Copying back gives `nums = [40, 50, 10, 20, 30]`.
 
 #### Java code
 
-```java title="Approach 1: copy into a new array, then copy back"
+```java title="Approach 2: copy into a new array, then copy back"
 class Solution {
     public void rotate(int[] nums, int k) {
         int n = nums.length;
@@ -182,7 +243,7 @@ class Solution {
 
 > "What in-place operation moves things from the back to the front? Reversal. Reversing A B gives B-reversed then A-reversed: both blocks land in the right place, just backwards. Reversing each block again puts its contents back in order. Three reversals, each done with two pointers and swaps, so no extra array."
 
-### Approach 2: Three reversals (recommended)
+### Approach 3: Three reversals (recommended)
 
 #### What I say out loud
 
@@ -236,7 +297,7 @@ Without the `k %= n` line, step 3 would reverse `[0, 4]` on a length-2 array and
 
 #### Java code
 
-```java title="Approach 2: three reversals (recommended)"
+```java title="Approach 3: three reversals (recommended)"
 class Solution {
     public void rotate(int[] nums, int k) {
         int n = nums.length;
@@ -307,35 +368,31 @@ Trace with `nums = [1, 2, 3, 4, 5, 6]`, `k = 2`, so g = gcd(6, 2) = 2 cycles of 
 
 O(n) time (exactly n writes), O(1) space. Against the reversals: fewer writes (n instead of about 2n for n swaps), but the cycle-count argument is harder to explain and the "one cycle is enough" bug (below) is easy to make. With `k % n == 0` each cycle has length 1 and every element is written onto itself, which is correct.
 
-### Alternative: rotate by one step, k times
-
-Save the last element, shift everything one place right, put the saved element at index 0, and repeat `k mod n` times. It is O(1) space and needs no insight, but it is O(n · (k mod n)) time: about 10^10 element moves for n = 10^5 and k = 10^5 − 1. Mention it only as the starting point; it is too slow for the stated limits, so it is not coded here.
-
 ## 5. Comparison table
 
 n = `nums.length`; k is reduced modulo n where it matters. Nothing here hashes or uses randomness, so expected and worst case coincide.
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alt. Rotate by one, k times | O(n · (k mod n)) | O(n²) when k mod n is close to n | O(1) |
-| 1. Copy into a new array | O(n) | O(n) | O(n) |
-| 2. Three reversals | O(n) | O(n) | O(1) |
+| 1. Rotate by one, k times | O(n · (k mod n)) | O(n²) when k mod n is close to n | O(1) |
+| 2. Copy into a new array | O(n) | O(n) | O(n) |
+| 3. Three reversals | O(n) | O(n) | O(1) |
 | Alt. Cyclic replacements | O(n) | O(n) | O(1) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Alt. Rotate by one | Trivial | Far too slow at the limits | Never as a final answer |
-| 1. Copy into a new array | Direct from the index formula; very hard to get wrong | O(n) extra memory; must remember to copy back | First answer, or when memory does not matter |
-| 2. Three reversals | O(1) space, short, easy to prove | Needs the block insight | The answer to give |
+| 1. Rotate by one | Trivial | Far too slow at the limits | Never as a final answer |
+| 2. Copy into a new array | Direct from the index formula; very hard to get wrong | O(n) extra memory; must remember to copy back | First answer, or when memory does not matter |
+| 3. Three reversals | O(1) space, short, easy to prove | Needs the block insight | The answer to give |
 | Alt. Cyclic replacements | O(1) space, exactly n writes | The gcd/cycle argument is subtle; easy to stop after one cycle | When asked for a third solution or for minimum writes |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** three reversals (Approach 2). It meets the follow-up (in place, O(1) extra space), it is six lines plus a helper, and its correctness argument fits in half a minute.
+**The solution to give:** three reversals (Approach 3). It meets the follow-up (in place, O(1) extra space), it is six lines plus a helper, and its correctness argument fits in half a minute.
 
-**Is it optimal?** In the worst case a correct algorithm must write essentially every position: when `k mod n ≠ 0` and the values are distinct, every index receives a different value than it had. So Ω(n) time is a worst-case lower bound in the model where the array is changed by writing elements, and O(1) extra space cannot be beaten. Approach 2 meets both.
+**Is it optimal?** In the worst case a correct algorithm must write essentially every position: when `k mod n ≠ 0` and the values are distinct, every index receives a different value than it had. So Ω(n) time is a worst-case lower bound in the model where the array is changed by writing elements, and O(1) extra space cannot be beaten. Approach 3 meets both.
 
-**When another approach is better in practice:** if memory is irrelevant, Approach 1 is the fastest to write correctly. If writes are expensive (each element is large or a write is costly), cyclic replacements write each element exactly once, versus about twice for the reversals.
+**When another approach is better in practice:** if memory is irrelevant, Approach 2 is the fastest to write correctly. If writes are expensive (each element is large or a write is costly), cyclic replacements write each element exactly once, versus about twice for the reversals.
 
 **When to stop:** once the reversals are coded, traced on one normal case and on `k > n`, and you have said why `k %= n` is needed. Mention cyclic replacements as the third solution if the interviewer asks for more.
 
@@ -409,7 +466,7 @@ n = `nums.length`; k is reduced modulo n where it matters. Nothing here hashes o
 
 **What I say:** "If k is bigger than n, the second reversal runs from 0 to k − 1, past the end of the array. `[7, 8]` with k = 5 throws `ArrayIndexOutOfBoundsException`. If k equals n it happens to work, because reversing the whole array twice restores it, but that's luck. The modulo also expresses the real fact: a full turn changes nothing."
 
-**Nuance:** in Approach 1 the modulo is applied to `i + k` anyway, so forgetting `k %= n` there is harmless; the reversal version is where it is essential.
+**Nuance:** in Approach 2 the modulo is applied to `i + k` anyway, so forgetting `k %= n` there is harmless; the reversal version is where it is essential.
 
 ### About the alternatives
 

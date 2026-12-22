@@ -14,7 +14,7 @@ import java.util.Set;
  * (run by `npm run problems:verify`).
  *
  * Expected outputs come from reference(), which recounts every window with a HashSet: written
- * here independently of the page. The page's recount alternative is O(n * k); it is recognised by
+ * here independently of the page. The page's recount approach is O(n * k); it is recognised by
  * its method `distinctByRecount`, and for it the n = 2 * 10^5 cases with a large window are
  * replaced by n = 5,000 (k = 2,500), so every block finishes in a few seconds.
  */

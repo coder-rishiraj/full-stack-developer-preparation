@@ -10,7 +10,7 @@ import java.util.Random;
 /**
  * Tests for every "public class Main" on the Missing Number page (run by `npm run problems:verify`).
  *
- * The page's O(n^2) alternative (scan the input once per candidate) is compiled and run against these
+ * The page's O(n^2) slow approach (scan the input once per candidate) is compiled and run against these
  * tests too. Its cost is about (sum of the positions of the values below the answer) + n, so at the
  * largest n the tests use small missing values, where it finishes quickly; the "missing value is n"
  * case is tested at n = 20,000 instead. Every other approach does the same amount of work whatever
@@ -55,7 +55,7 @@ class Tests {
             check(input(n, values), bySetDifference(n, values));
         }
 
-        // Overflow boundaries for the sum (section 4, Approach 4):
+        // Overflow boundaries for the sum (section 4, Approach 5):
         //   n(n+1) first exceeds 2^31 - 1 at n = 46,341; n(n+1)/2 first exceeds it at n = 65,536;
         //   an int version of n * (n + 1) / 2 is wrong for every n from 46,341 to 80,264.
         int[] boundaries = {46_340, 46_341, 65_535, 65_536, 80_264, 80_265};
@@ -64,7 +64,7 @@ class Tests {
             check(input(n, shuffled(without(n, 1), random)), 1);
         }
 
-        // Missing value n, at a size where the O(n^2) alternative still takes well under a second.
+        // Missing value n, at a size where the O(n^2) slow approach still takes well under a second.
         check(input(20_000, shuffled(without(20_000, 20_000), random)), 20_000);
         check(input(20_000, without(20_000, 19_999)), 19_999);
 

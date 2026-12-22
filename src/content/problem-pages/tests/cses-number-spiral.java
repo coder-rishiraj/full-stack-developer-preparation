@@ -16,6 +16,9 @@ import java.util.Random;
  */
 class Tests {
     static int cases = 0;
+    /** The walk along the spiral visits up to max(y, x)^2 cells, so it only gets coordinates up to 1000. */
+    static final boolean SLOW = java.util.Arrays.stream(Main.class.getDeclaredMethods())
+            .anyMatch(m -> m.getName().equals("valueByWalking"));
     static final long LIMIT = 1_000_000_000L;
 
     public static void main(String[] args) throws Exception {
@@ -64,6 +67,13 @@ class Tests {
             }
         }
         expect(in.toString(), want.toString());
+
+        if (SLOW) {
+            Random small = new Random(20261222L);
+            for (int i = 0; i < 300; i++) check(1 + small.nextInt(1000), 1 + small.nextInt(1000));
+            System.out.println("PASS " + cases + " cases (coordinates up to 1000)");
+            return;
+        }
 
         // Constraint extremes (values near 10^18), both layer parities
         check(LIMIT, 1);              // the largest answer: exactly 10^18

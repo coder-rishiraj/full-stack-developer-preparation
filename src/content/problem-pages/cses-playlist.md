@@ -117,9 +117,9 @@ These are in the original problem statement.
 
 Every rung below answers the same question, "which runs have no repeated id, and which is longest?", and they differ in how much work they redo. The ladder: check every run separately; grow one run from every start and stop at the first repeat; slide one window with a set; let the window's start jump using a map of last positions; replace the map by an array after renaming the ids to small numbers.
 
-### Alternative: check every run separately
+### Approach 1: Check every run separately (too slow)
 
-This rung is O(n³) in the worst case: 15 s measured at n = 2,000, so it is far from usable at n = 2 · 10^5 and is not a numbered approach.
+This rung is O(n³) in the worst case: 15 s measured at n = 2,000, so it is far from usable at n = 2 · 10^5 and I would not submit it.
 
 #### What I say out loud
 
@@ -159,7 +159,7 @@ Prints 5, after reading 99 ids for an 8-song input. Notice the waste in row 0: o
 
 #### Java code
 
-```java title="Alternative: check every run separately (O(n³), too slow at n = 2 · 10^5)"
+```java title="Approach 1: check every run separately (O(n³), too slow at n = 2 · 10^5)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -223,9 +223,9 @@ Let n be the number of songs. There are n(n + 1)/2 runs. A check of k[i..j] read
 
 > "The waste is that the checks for the same start overlap. Once k[i..j] contains a repeat, so does every longer run from i, so I can stop extending i at the first repeat. And the check for k[i..j+1] is the check for k[i..j] plus one more id, so one set per start, grown one id at a time, does all of them together."
 
-### Alternative: grow one run from every start, stop at the first repeat
+### Approach 2: Grow one run from every start, stop at the first repeat (too slow)
 
-This rung is O(n²) in the worst case: 5.0 s measured at n = 20,000 with all ids different, so it cannot finish n = 2 · 10^5 in time and is not a numbered approach.
+This rung is O(n²) in the worst case: 5.0 s measured at n = 20,000 with all ids different, so it cannot finish n = 2 · 10^5 in time and I would not submit it.
 
 #### What I say out loud
 
@@ -265,7 +265,7 @@ Prints 5, after reading 28 ids instead of 99.
 
 #### Java code
 
-```java title="Alternative: grow a run from every start (O(n²), too slow at n = 2 · 10^5)"
+```java title="Approach 2: grow a run from every start (O(n²), too slow at n = 2 · 10^5)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -322,7 +322,7 @@ If the ids came from a small set of m values, L ≤ m and this rung would be O(n
 
 > "Start i stops at a repeat at position j. Then start i + 1 re-reads k[i+1..j−1], which I've just checked is repeat-free. In the example, starts 2, 3 and 4 all re-read `2 7 4`. Instead of throwing the set away, I keep it: to move from start i to start i + 1 I remove k[i] from the set, and the end stays where it was. The end never moves backwards."
 
-### Approach 1: Sliding window with a set
+### Approach 3: Sliding window with a set
 
 #### What I say out loud
 
@@ -375,7 +375,7 @@ Prints 5. At right = 7, the left end walks three steps to get past the `2` at po
 
 #### Java code
 
-```java title="Approach 1: sliding window with a set"
+```java title="Approach 3: sliding window with a set"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -420,7 +420,7 @@ public class Main {
 
 **O(n) expected.** `right` takes n values. `left` only increases and never passes `right`, so the while loop runs at most n times in total over the whole program, not per step. That is at most n additions, n removals and 2n `contains` checks, each O(1) on average if the hash codes spread well. Measured about 0.13 s for the whole program at n = 2 · 10^5 (JDK 17, wall time including JVM start-up), with random ids and with all ids different.
 
-The worst case depends on the hash table: see Approach 2, where the same caveat applies.
+The worst case depends on the hash table: see Approach 4, where the same caveat applies.
 
 #### Space complexity
 
@@ -430,7 +430,7 @@ The worst case depends on the hash table: see Approach 2, where the same caveat 
 
 > "At right = 7 the left end walked over 1, 3 and 2 just to find the old 2. But I know where the old 2 is: I saw it at position 4. If I store the last position of every id, left can jump straight to 5. The catch: the stored position might be from before the window, as in `1 2 2 1`, where the old 1 at position 0 is already outside. So the jump is left = max(left, last + 1)."
 
-### Approach 2: Last-seen positions in a hash map, with a jump (recommended)
+### Approach 4: Last-seen positions in a hash map, with a jump (recommended)
 
 #### What I say out loud
 
@@ -483,7 +483,7 @@ Example 1: `1 2 1 3 2 7 4 2`.
 | 6 | 4 | — | 2 | `1 3 2 7 4` | 5 | 5 |
 | 7 | 2 | 4 | max(2, 5) = 5 | `7 4 2` | 3 | 5 |
 
-Prints 5. At right = 7, left jumps from 2 to 5 in one step, where Approach 1 walked three. Example 2, `1 2 2 1`, shows why the max is there:
+Prints 5. At right = 7, left jumps from 2 to 5 in one step, where Approach 3 walked three. Example 2, `1 2 2 1`, shows why the max is there:
 
 | right | k[right] | prev | left = max(left, prev + 1) | Window | Length | best |
 |---|---|---|---|---|---|---|
@@ -496,7 +496,7 @@ At right = 3, `prev + 1` alone would be 1 and the window `2 2 1` would be counte
 
 #### Java code
 
-```java title="Approach 2: last-seen map with a jump (recommended)"
+```java title="Approach 4: last-seen map with a jump (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -550,7 +550,7 @@ public class Main {
 
 > "The algorithm is linear; only the map has an 'expected' attached, and it boxes every id and position. An array of last positions would make each step a plain index, but the ids go up to 10^9. What I need is a small name for each id: if there are d distinct ids, rename them 0 to d − 1. Sorting a copy of the ids and taking each id's position among the distinct ones does that. The order of the names doesn't matter for this problem, only that equal ids get equal names and different ids different names."
 
-### Approach 3: Rename the ids to 0..d−1, then a last-seen array
+### Approach 5: Rename the ids to 0..d−1, then a last-seen array
 
 #### What I say out loud
 
@@ -558,7 +558,7 @@ public class Main {
 
 #### Intuition
 
-The window logic is exactly Approach 2's. The only change is the lookup structure. Renaming values to their rank among the distinct values while keeping equality (this is called **coordinate compression**; the [[a2-sorting-based|sorting-based techniques]] lesson shows it) turns a huge key range into 0..d−1 with d ≤ n, which fits an array.
+The window logic is exactly Approach 4's. The only change is the lookup structure. Renaming values to their rank among the distinct values while keeping equality (this is called **coordinate compression**; the [[a2-sorting-based|sorting-based techniques]] lesson shows it) turns a huge key range into 0..d−1 with d ≤ n, which fits an array.
 
 ```text
 ids:              1  2  1  3  2  7  4  2
@@ -578,8 +578,8 @@ id (rank):        0  1  0  2  1  4  3  1      equal ids, equal ranks
 #### Why it is correct
 
 - **The renaming keeps exactly what the window needs:** two positions get the same rank if and only if they have the same id, because each id has exactly one position in the deduplicated sorted list. So "k[right] occurred at position p" and "id[right] occurred at position p" are the same statement.
-- **The "+ 1" encoding:** `after[s]` is 0 before rank s is seen, and then the last position + 1, which is exactly the `prev + 1` of Approach 2. Since left ≥ 0, `max(left, 0)` leaves left unchanged for a new id, so no `null` check is needed.
-- The rest is Approach 2's invariant, word for word.
+- **The "+ 1" encoding:** `after[s]` is 0 before rank s is seen, and then the last position + 1, which is exactly the `prev + 1` of Approach 4. Since left ≥ 0, `max(left, 0)` leaves left unchanged for a new id, so no `null` check is needed.
+- The rest is Approach 4's invariant, word for word.
 
 #### Dry run
 
@@ -596,11 +596,11 @@ Example 1: distinct sorted ids `1 2 3 4 7`, ranks `0 1 0 2 1 4 3 1`.
 | 6 | 4 | 3 | 0 | 2 | 5 | 5 | [3, 5, 4, 7, 6] |
 | 7 | 2 | 1 | 5 | 5 | 3 | 5 | [3, 8, 4, 7, 6] |
 
-Prints 5: the same lefts and lengths as Approach 2.
+Prints 5: the same lefts and lengths as Approach 4.
 
 #### Java code
 
-```java title="Approach 3: coordinate compression and a last-seen array"
+```java title="Approach 5: coordinate compression and a last-seen array"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -669,27 +669,27 @@ n is the number of songs, L the answer (the longest repeat-free run), d the numb
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alt. Check every run | O(n² · min(n, L)) | O(n³) when all ids differ; 15 s at n = 2,000 | O(min(n, L)) |
-| Alt. Grow a run from every start | O(n · L) | O(n²) when all ids differ; 5.0 s at n = 20,000 | O(min(n, L)) |
-| 1. Window with a set | O(n) | O(n) while hash operations stay O(1); with crowded buckets, about O(n log n) under current Java's tree buckets (implementation behaviour) | O(min(n, d)), boxed |
-| 2. Last-seen map, jump | O(n) | as Approach 1 | O(min(n, d)), boxed |
-| 3. Compression + array | O(n log n) | O(n log n), no assumption on the input | O(n) `int` arrays |
+| 1. Check every run | O(n² · min(n, L)) | O(n³) when all ids differ; 15 s at n = 2,000 | O(min(n, L)) |
+| 2. Grow a run from every start | O(n · L) | O(n²) when all ids differ; 5.0 s at n = 20,000 | O(min(n, L)) |
+| 3. Window with a set | O(n) | O(n) while hash operations stay O(1); with crowded buckets, about O(n log n) under current Java's tree buckets (implementation behaviour) | O(min(n, d)), boxed |
+| 4. Last-seen map, jump | O(n) | as Approach 3 | O(min(n, d)), boxed |
+| 5. Compression + array | O(n log n) | O(n log n), no assumption on the input | O(n) `int` arrays |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Alt. Check every run | Nothing to get wrong | Cubic | Only as the baseline, and as a test oracle |
-| Alt. Grow a run from every start | Simple; fast if the ids come from a small set | Quadratic when runs are long | As the stepping stone to the window |
-| 1. Window with a set | Easy invariant, no stale-position trap | Left walks one song at a time; two set operations per song | If the max in Approach 2 feels risky under pressure |
-| 2. Last-seen map, jump | One map operation per song; short code | Expected bound only; the `max` trap | The interview answer |
-| 3. Compression + array | Guaranteed bound; no boxing; arrays are reusable for counting variants | More code; a sort; not faster at this n | When the bound must not depend on hashing, or the window state is an array of counts |
+| 1. Check every run | Nothing to get wrong | Cubic | Only as the baseline, and as a test oracle |
+| 2. Grow a run from every start | Simple; fast if the ids come from a small set | Quadratic when runs are long | As the stepping stone to the window |
+| 3. Window with a set | Easy invariant, no stale-position trap | Left walks one song at a time; two set operations per song | If the max in Approach 4 feels risky under pressure |
+| 4. Last-seen map, jump | One map operation per song; short code | Expected bound only; the `max` trap | The interview answer |
+| 5. Compression + array | Guaranteed bound; no boxing; arrays are reusable for counting variants | More code; a sort; not faster at this n | When the bound must not depend on hashing, or the window state is an array of counts |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution I recommend:** Approach 2. It is one pass, about fifteen lines, and it passes the CSES limits with a wide margin (about 0.12 s measured). Say "O(n) expected", and say what the expectation assumes.
+**The solution I recommend:** Approach 4. It is one pass, about fifteen lines, and it passes the CSES limits with a wide margin (about 0.12 s measured). Say "O(n) expected", and say what the expectation assumes.
 
-**When Approach 3 is better:** if the interviewer pushes on the hash-map worst case, or the judge is known for inputs built against hash tables, the compressed version gives an O(n log n) bound that holds for every input. It also matters when the window keeps per-id counts rather than one last position, because an `int[]` of counts is cheaper than a map of boxed counters. At n = 2 · 10^5 I measured no speed difference, so do not claim it is faster here.
+**When Approach 5 is better:** if the interviewer pushes on the hash-map worst case, or the judge is known for inputs built against hash tables, the compressed version gives an O(n log n) bound that holds for every input. It also matters when the window keeps per-id counts rather than one last position, because an `int[]` of counts is cheaper than a map of boxed counters. At n = 2 · 10^5 I measured no speed difference, so do not claim it is faster here.
 
-**Is it optimal?** In the worst case a correct algorithm must read essentially every id (an unread id could repeat one inside the best run or extend it), so there is an Ω(n) worst-case lower bound, which Approach 2 meets in expectation. Deciding whether the answer is n is the same as deciding whether all n ids are different (element distinctness), and for that a classical lower bound of Ω(n log n) comparisons is known for comparison-based algorithms, so Approach 3's O(n log n) is the best possible among algorithms that only compare ids. Hashing escapes that model, which is why its bound is expected rather than guaranteed.
+**Is it optimal?** In the worst case a correct algorithm must read essentially every id (an unread id could repeat one inside the best run or extend it), so there is an Ω(n) worst-case lower bound, which Approach 4 meets in expectation. Deciding whether the answer is n is the same as deciding whether all n ids are different (element distinctness), and for that a classical lower bound of Ω(n log n) comparisons is known for comparison-based algorithms, so Approach 5's O(n log n) is the best possible among algorithms that only compare ids. Hashing escapes that model, which is why its bound is expected rather than guaranteed.
 
 **Where to stop:** once you have the window, its invariant, the max, and a sentence about hashing. Faster input readers or a hand-written hash table are not worth interview time at this n.
 
@@ -733,7 +733,7 @@ n is the number of songs, L the answer (the longest repeat-free run), d the numb
 | Test | 3 min | Example 1, `1 2 2 1`, `1 2 3 1 4`, n = 1 |
 | Discuss | 2 min | Expected vs guaranteed; compression |
 
-The time should go into the invariant and the `1 2 2 1` test. If stuck on the jump, write Approach 1: it is linear and has no stale-position trap, and the jump is an easy follow-up once it works.
+The time should go into the invariant and the `1 2 2 1` test. If stuck on the jump, write Approach 3: it is linear and has no stale-position trap, and the jump is an easy follow-up once it works.
 
 ## 9. Interviewer challenges
 
@@ -747,7 +747,7 @@ The time should go into the invariant and the `1 2 2 1` test. If stuck on the ju
 
 **What I say:** "The previous occurrence can be before the window. In `1 2 2 1`, when the last 1 arrives, its previous position is 0 but left is already 2. Setting left to 1 brings back the window `2 2 1`, and the program prints 3 instead of 2. The max keeps left from moving backwards."
 
-**Nuance:** Approach 1 cannot have this bug, because it removes ids from the set as they leave the window, so its set is never stale.
+**Nuance:** Approach 3 cannot have this bug, because it removes ids from the set as they leave the window, so its set is never stale.
 
 #### Why is one forward-only left pointer enough?
 
@@ -803,7 +803,7 @@ For each right, every start from left to right works, so add right − left + 1 
 The jump no longer works, because one id leaving the window does not settle the condition. Keep a count per id (an array after compression), and shrink from the left while the condition fails. Still O(n) after the O(n log n) compression, or O(n) expected with a map. The "at most k distinct" version is [[cses-distinct-values-subarrays-ii|Distinct Values Subarrays II]] in its counting form.
 
 **"The songs arrive as a stream and you must report the current answer after each song."**
-Approach 2 already works online: after each song, `best` is the answer so far, at O(1) expected per song. Memory is O(d) for the map, d being the number of distinct ids seen; Approach 3 does not work online, because compression needs all ids up front.
+Approach 4 already works online: after each song, `best` is the answer so far, at O(1) expected per song. Memory is O(d) for the map, d being the number of distinct ids seen; Approach 5 does not work online, because compression needs all ids up front.
 
 **"Same question for a string of characters."**
 The same window: [[nc-longest-substring-without-repeating-characters|Longest Substring Without Repeating Characters]]. There the alphabet is small, so an array of 128 entries replaces the map without any compression.

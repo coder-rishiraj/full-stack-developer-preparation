@@ -127,9 +127,9 @@ These are in the original problem statement.
 
 > "Brute force: OR every window from scratch, O(n·k). The sum trick, one in and one out, fails because OR can't be undone. Fix one: count, per bit, how many window elements have it, so removal is a decrement; that's 30 operations per element. Fix two: never remove at all. Cut the array into blocks of k; any window is a suffix of one block plus a prefix of the next, and both are precomputable. Fix three: do that block precomputation on the fly, one block at a time, in a buffer of k slots: it's the two-stack queue, and it needs neither the whole array nor a loop over bits."
 
-### Alternative: recompute every window
+### Approach 1: Recompute every window (too slow)
 
-This rung is O(n·k), hours at the largest sizes, so it is not a numbered approach.
+This rung is O(n·k), hours at the largest sizes, so I would not submit it.
 
 #### What I say out loud
 
@@ -165,7 +165,7 @@ Prints `4`.
 
 #### Java code
 
-```java title="Alternative: recompute every window (O(n·k), too slow when k is near n/2)"
+```java title="Approach 1: recompute every window (O(n·k), too slow when k is near n/2)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -214,7 +214,7 @@ public class Main {
 
 > "Every window is rebuilt from nothing. For a sum I'd keep a running total and subtract the leaving element. Here's where that breaks: the running OR loses information. In the window [1, 1] the OR is 1, and in [1, 2] it's 3; when the 1 on the left leaves, the first should stay 1 and the second should drop to 2. Bit 0 is set in both, and I can't tell whether another element still holds it. What would tell me? The number of window elements that have bit 0. If I keep that count for every bit, removal becomes a decrement, and a bit is in the OR exactly when its count is positive."
 
-### Approach 1: Per-bit counts
+### Approach 2: Per-bit counts
 
 #### What I say out loud
 
@@ -265,7 +265,7 @@ At i = 5 the 3 leaves: bits 0 and 1 drop from 2 to 1, still positive, so the OR 
 
 #### Java code
 
-```java title="Approach 1: per-bit counts"
+```java title="Approach 2: per-bit counts"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -318,7 +318,7 @@ public class Main {
 
 > "The factor of 30 comes from treating each bit separately. It also wouldn't help for an operation that isn't bitwise, like gcd. Can I avoid removal entirely? An OR over a range that only grows is easy. Which ranges only grow? Cut the array into blocks of exactly k elements. A window of length k is either a whole block or the end of one block plus the beginning of the next; it never spans three blocks. 'From position i to the end of its block' and 'from the start of its block to position j' can both be precomputed with one pass each, and neither needs removal."
 
-### Approach 2: Block prefix and suffix ORs
+### Approach 3: Block prefix and suffix ORs
 
 #### What I say out loud
 
@@ -371,7 +371,7 @@ Prints `4`.
 
 #### Java code
 
-```java title="Approach 2: block prefix and suffix ORs"
+```java title="Approach 3: block prefix and suffix ORs"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -420,7 +420,7 @@ public class Main {
 
 > "This needs the whole array, because the suffix pass runs backwards from the end, and it generates every value twice. But look at what the window actually uses at step j: suffixes of the previous block, and the prefix of the current block. The previous block is finished when the current one starts. So I could compute the previous block's suffixes at that moment, in a buffer of k slots, and the current block's prefix as a running OR. That's one pass, k slots, and it is exactly a queue built from two stacks."
 
-### Approach 3: Two stacks in a ring buffer (recommended)
+### Approach 4: Two stacks in a ring buffer (recommended)
 
 #### What I say out loud
 
@@ -430,7 +430,7 @@ public class Main {
 
 A stack never has to "un-OR": popping the top reveals the value stored underneath, which was computed before the top was pushed. A queue removes from the other end, which is the problem. The two-stack queue ([[a5-stack|stacks]], [[a5-queue|queues]]) fixes this: elements enter a back stack; when the front is empty, the back is reversed into the front, and from then on removing the oldest element is a pop. Each stack carries its aggregate, so the queue's OR is front-aggregate | back-aggregate.
 
-In a sliding window of fixed size k, after every k steps the front stack has been emptied and the back stack holds exactly the last k elements, so the reversal always moves k elements. With a ring buffer of k slots, those k elements are already sitting in slots 0..k−1 in order; turning them into suffix ORs in place is the reversal. This is Approach 2's block suffix, computed at the moment the block is complete.
+In a sliding window of fixed size k, after every k steps the front stack has been emptied and the back stack holds exactly the last k elements, so the reversal always moves k elements. With a ring buffer of k slots, those k elements are already sitting in slots 0..k−1 in order; turning them into suffix ORs in place is the reversal. This is Approach 3's block suffix, computed at the moment the block is complete.
 
 ```text
 k = 5, after the rebuild at i = 5 and writing v[5] = 4 into slot 0:
@@ -487,7 +487,7 @@ At i = 7 the window is v[3..7] = 8, 2, 4, 7, 6: buf[3] = 10 is 8 | 2 from the pr
 
 #### Java code
 
-```java title="Approach 3: two stacks in a ring buffer (recommended)"
+```java title="Approach 4: two stacks in a ring buffer (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -539,27 +539,27 @@ n is the number of elements, k the window size, B = 30 the number of bit positio
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alt. Recompute every window | O(n·k) | O((n − k + 1)·k), about 2.5 · 10^13 at n = 10^7, k = n/2 | O(n) |
-| 1. Per-bit counts | O(n·B) | O(n·B), about 6 · 10^8 steps; 0.21–0.57 s measured | O(n + B), or O(B) with a second generator |
-| 2. Block prefix/suffix | O(n) | O(n); 0.13–0.15 s measured | O(n) |
-| 3. Two stacks in a ring buffer | O(n) | O(n) total (O(k) for a single rebuild step); 0.08–0.10 s measured | O(k) |
+| 1. Recompute every window | O(n·k) | O((n − k + 1)·k), about 2.5 · 10^13 at n = 10^7, k = n/2 | O(n) |
+| 2. Per-bit counts | O(n·B) | O(n·B), about 6 · 10^8 steps; 0.21–0.57 s measured | O(n + B), or O(B) with a second generator |
+| 3. Block prefix/suffix | O(n) | O(n); 0.13–0.15 s measured | O(n) |
+| 4. Two stacks in a ring buffer | O(n) | O(n) total (O(k) for a single rebuild step); 0.08–0.10 s measured | O(k) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Alt. Recompute | Correct by definition; fine when k is tiny | Hopeless for middle k | Test reference |
-| 1. Per-bit counts | The sum trick reused; supports AND as well (bit set when count = k); easy to explain | 30× work per element; only for bitwise operations | When you want the most obvious correct idea, or the window size changes |
-| 2. Block prefix/suffix | Straight-line loops, no amortization, any associative operation | Needs the whole array; offline | When the array is in memory anyway, or for range queries of fixed length |
-| 3. Two-stack ring buffer | One pass, O(k) memory, any associative operation, fastest measured | The invariant takes care to state | The answer to give: OR, AND, gcd, min, max over a fixed window |
+| 1. Recompute | Correct by definition; fine when k is tiny | Hopeless for middle k | Test reference |
+| 2. Per-bit counts | The sum trick reused; supports AND as well (bit set when count = k); easy to explain | 30× work per element; only for bitwise operations | When you want the most obvious correct idea, or the window size changes |
+| 3. Block prefix/suffix | Straight-line loops, no amortization, any associative operation | Needs the whole array; offline | When the array is in memory anyway, or for range queries of fixed length |
+| 4. Two-stack ring buffer | One pass, O(k) memory, any associative operation, fastest measured | The invariant takes care to state | The answer to give: OR, AND, gcd, min, max over a fixed window |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution I recommend:** Approach 3, the two-stack queue in a ring buffer. It is O(n) with no factor of 30, uses only k slots, makes one pass, and works for any associative operation (OR, AND, gcd, min, max, even matrix products), not only bitwise ones. Its code is about 15 lines. The cost is that the invariant needs to be stated carefully, so practise the 20-second version.
+**The solution I recommend:** Approach 4, the two-stack queue in a ring buffer. It is O(n) with no factor of 30, uses only k slots, makes one pass, and works for any associative operation (OR, AND, gcd, min, max, even matrix products), not only bitwise ones. Its code is about 15 lines. The cost is that the invariant needs to be stated carefully, so practise the 20-second version.
 
-**When another is better in practice:** if the interviewer cares most about seeing a correct idea quickly, the per-bit counts are the most natural first fix, and they passed every official test in at most 0.57 s in my measurements, though with less margin than the others. Approach 2 is the easiest to prove; it is what to reach for if you get stuck on the ring-buffer indices, since it is the same idea done offline.
+**When another is better in practice:** if the interviewer cares most about seeing a correct idea quickly, the per-bit counts are the most natural first fix, and they passed every official test in at most 0.57 s in my measurements, though with less margin than the others. Approach 3 is the easiest to prove; it is what to reach for if you get stuck on the ring-buffer indices, since it is the same idea done offline.
 
-**Is it optimal?** The input is six numbers, so "read every value" is not a lower bound here; but I know of no way to combine the ORs of a modular recurrence without generating it, so one O(n) pass is the natural target. Approach 3 is one pass with a small constant. I would not claim a proven lower bound.
+**Is it optimal?** The input is six numbers, so "read every value" is not a lower bound here; but I know of no way to combine the ORs of a modular recurrence without generating it, so one O(n) pass is the natural target. Approach 4 is one pass with a small constant. I would not claim a proven lower bound.
 
-**Where to stop:** at Approach 3. A sparse table ([[a12-sparse-tables|sparse tables]]) also answers each window in O(1), but needs O(n log n) memory, about 24 levels of 40 MB at n = 10^7, which is far more than the problem needs.
+**Where to stop:** at Approach 4. A sparse table ([[a12-sparse-tables|sparse tables]]) also answers each window in O(1), but needs O(n log n) memory, about 24 levels of 40 MB at n = 10^7, which is far more than the problem needs.
 
 ## 7. Interview script: code it and test it
 
@@ -587,7 +587,7 @@ n is the number of elements, k the window size, B = 30 the number of bit positio
 
 **c = 1:** `4 2` / `5 3 9 1` gives 5, 0, 0, 0; ORs 5, 0, 0; prints `5`.
 
-**Official tests:** all five programs on this page (four rungs and the revision card) print the expected output on all 10 official CSES tests stored with this site, on a real JVM. The recompute-every-window alternative also gets them right, but takes about 3 s on each of the three tests with k = 1000. The official tests include k = 1, 2, 3, 4, 1000 and k = n at n = 10^7, a first value of 10^9 with c below it, and a constant sequence.
+**Official tests:** all five programs on this page (four rungs and the revision card) print the expected output on all 10 official CSES tests stored with this site, on a real JVM. The recompute-every-window approach also gets them right, but takes about 3 s on each of the three tests with k = 1000. The official tests include k = 1, 2, 3, 4, 1000 and k = n at n = 10^7, a first value of 10^9 with c below it, and a constant sequence.
 
 ## 8. Time plan for the interview
 
@@ -624,7 +624,7 @@ When stuck on removal, stop trying to remove: ask which ranges can be computed w
 
 **What I say:** "Formally it's O(n·B) with B = 30, the number of bits, which depends on the value range; for 64-bit values it would be 64. At n = 10^7 that's about 6 · 10^8 steps instead of 10^7. It ran in 0.2–0.6 s here, so it passes, but it's several times slower than the two-stack version, and it only works for bitwise operations."
 
-**Nuance:** with 30 times the work, small details decide whether it passes. A version that looped only over the set bits of each value, fewer operations on paper, took 1.36 s on the k = 1 official test (one run), and the `if` version described under Approach 1's timing note took 1.06 s.
+**Nuance:** with 30 times the work, small details decide whether it passes. A version that looped only over the set bits of each value, fewer operations on paper, took 1.36 s on the k = 1 official test (one run), and the `if` version described under Approach 2's timing note took 1.06 s.
 
 ### About the recommended approach
 
@@ -636,7 +636,7 @@ When stuck on removal, stop trying to remove: ask which ranges can be computed w
 
 **What I say:** "The rebuild runs only when slot returns to 0, which is every k steps, and costs k − 1 ORs. Over n steps that's at most n / k rebuilds of k each, about n ORs in total. So the whole program is O(n); a single step can cost O(k), which is the amortization."
 
-**Nuance:** if a latency bound per step mattered (a real-time stream), you could spread each rebuild over the next k steps, or use Approach 1, whose per-step cost is always O(B).
+**Nuance:** if a latency bound per step mattered (a real-time stream), you could spread each rebuild over the next k steps, or use Approach 2, whose per-step cost is always O(B).
 
 #### Why is it safe to overwrite buf[slot] right after the rebuild?
 
@@ -656,15 +656,15 @@ When stuck on removal, stop trying to remove: ask which ranges can be computed w
 
 **What I say:** "A sparse table answers any range OR in O(1) after O(n log n) preprocessing, but at n = 10^7 that's about 24 levels of 40 MB each. A segment tree is O(n) memory but O(log k) per window. Both solve harder problems than this one; a fixed-length window in order only needs the block decomposition."
 
-**Nuance:** OR is idempotent (y | y = y), which is why a sparse table can answer with two overlapping blocks; Approach 2 uses the same freedom.
+**Nuance:** OR is idempotent (y | y = y), which is why a sparse table can answer with two overlapping blocks; Approach 3 uses the same freedom.
 
 ## 10. Follow-up questions the interviewer might ask
 
 **"AND instead of OR."**
-Approach 3 with `&` and the identity `-1` (all bits set) for the empty front: O(n). Per-bit counts work too: a bit is in the AND when its count equals k.
+Approach 4 with `&` and the identity `-1` (all bits set) for the empty front: O(n). Per-bit counts work too: a bit is in the AND when its count equals k.
 
 **"gcd, or minimum, instead of OR."**
-Any associative operation works in Approach 3 (gcd costs O(log V) per combine, V the value range). For min and max a monotonic deque is the classic answer: [[cses-sliding-window-minimum|Sliding Window Minimum]], [[nc-sliding-window-maximum|Sliding Window Maximum]].
+Any associative operation works in Approach 4 (gcd costs O(log V) per combine, V the value range). For min and max a monotonic deque is the classic answer: [[cses-sliding-window-minimum|Sliding Window Minimum]], [[nc-sliding-window-maximum|Sliding Window Maximum]].
 
 **"The window size changes: push and pop arbitrarily, and ask for the OR of what is inside."**
 The general two-stack queue with aggregates, O(1) amortized per operation; the fixed-size ring buffer no longer applies. Per-bit counts also handle it directly.
@@ -691,7 +691,7 @@ Same algorithm, printing each `front | backOr` with a buffered writer: O(n) time
 - **Not resetting `backOr` at a rebuild.** The old block's values stay in it: Example 2 prints `0` instead of `2` (verified).
 - **Rebuilding after the write instead of before.** The new value would be folded into the suffixes of the old block.
 - **Reading `buf[slot + 1]` when slot = k − 1.** Out of bounds; the front is empty there.
-- **An `if` inside the 30-step loop.** Correct, but it measured 1.06 s on the k = 1 official test; see Approach 1's timing note.
+- **An `if` inside the 30-step loop.** Correct, but it measured 1.06 s on the k = 1 official test; see Approach 2's timing note.
 - **Too few bits in the counts.** Values reach 10^9, which needs bits 0..29.
 - **`int` generator arithmetic.** a · x overflows long before 10^18.
 

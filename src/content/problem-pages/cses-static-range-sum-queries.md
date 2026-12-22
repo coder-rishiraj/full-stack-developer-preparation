@@ -147,9 +147,9 @@ All three rungs below answer the same question, "sum of x_a..x_b", and differ on
 
 **Measured cost:** each program was run as `java Main < input` on my machine (JDK 26), JVM start-up included (an empty program takes about 0.03 s), on n = q = 2 · 10^5 inputs. Three inputs: every question `1 n`, every question a random range, and every question `2 n−1` (the worst case for the block approach).
 
-### Alternative: add up each range on demand
+### Approach 1: Add up each range on demand (too slow)
 
-This rung is too slow for the largest tests (about 27 s measured), so it is not a numbered approach. It is still the baseline an interviewer expects you to state, with its cost.
+This rung is too slow for the largest tests (about 27 s measured), so I would not submit it. It is still the baseline an interviewer expects you to state, with its cost.
 
 #### What I say out loud
 
@@ -183,7 +183,7 @@ The example, `x = [3, 2, 4, 5, 1, 1, 5, 3]` (positions 1..8).
 
 #### Java code
 
-```java title="Alternative: add each range again (too slow at n = q = 2 · 10^5)"
+```java title="Approach 1: add each range again (too slow at n = q = 2 · 10^5)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -237,7 +237,7 @@ public class Main {
 
 > "The waste: question `1 8` adds 3 + 2 + 4 + … and question `2 4` adds 2 + 4 + 5 again, from scratch. The values never change, so I could add up chunks of the array once and reuse them. If I cut the array into blocks of about √n values and store each block's total, a long range is mostly whole blocks, one stored number each, plus at most two partial blocks at the ends."
 
-### Approach 1: Block totals (square-root decomposition)
+### Approach 2: Block totals (square-root decomposition)
 
 #### What I say out loud
 
@@ -279,7 +279,7 @@ In `1 8` the last block `[5, 3]` is shorter than `size`, so the middle loop does
 
 #### Java code
 
-```java title="Approach 1: block totals, about 3√n steps per question"
+```java title="Approach 2: block totals, about 3√n steps per question"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -343,7 +343,7 @@ public class Main {
 
 > "Blocks help because a stored total replaces many additions. But I still pay for the partial blocks at both ends. What if every stored total started at the same place, position 1? Then I'd have the total up to b and the total up to a − 1, and the range a..b is exactly the first minus the second. No partial blocks at all: two lookups and a subtraction, whatever the range."
 
-### Approach 2: Prefix sums (recommended)
+### Approach 3: Prefix sums (recommended)
 
 #### What I say out loud
 
@@ -388,7 +388,7 @@ The example: `x = [3, 2, 4, 5, 1, 1, 5, 3]`.
 
 #### Java code
 
-```java title="Approach 2: prefix sums (recommended)"
+```java title="Approach 3: prefix sums (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -442,19 +442,19 @@ n is the array length, q the number of questions. Times are my measurements at n
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alt. Add each range again | O(n · q) | O(n · q): about 27 s measured | O(n) values |
-| 1. Block totals | O(n + q√n) | O(n + q√n): about 0.3 to 0.5 s measured | O(n) values + O(√n) totals |
-| 2. Prefix sums | O(n + q) | O(n + q): 0.13 to 0.19 s measured | O(n): n + 1 `long` totals |
+| 1. Add each range again | O(n · q) | O(n · q): about 27 s measured | O(n) values |
+| 2. Block totals | O(n + q√n) | O(n + q√n): about 0.3 to 0.5 s measured | O(n) values + O(√n) totals |
+| 3. Prefix sums | O(n + q) | O(n + q): 0.13 to 0.19 s measured | O(n): n + 1 `long` totals |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Alt. Add each range again | Nothing to prepare; no formula to get wrong | Quadratic in the worst case; about 27 s at the limits | Only to state the baseline, or when there are very few questions |
-| 1. Block totals | Point updates are easy (change one value and one block total in O(1)); works for operations without an inverse, like minimum | About 3√n per question; three loops with boundary conditions | When values change between questions and a Fenwick tree feels like too much, or as a stepping stone in the interview |
-| 2. Prefix sums | O(1) per question; five lines of logic | Goes stale if a value changes (O(n) to rebuild); needs an invertible operation | The answer to give whenever the array is static |
+| 1. Add each range again | Nothing to prepare; no formula to get wrong | Quadratic in the worst case; about 27 s at the limits | Only to state the baseline, or when there are very few questions |
+| 2. Block totals | Point updates are easy (change one value and one block total in O(1)); works for operations without an inverse, like minimum | About 3√n per question; three loops with boundary conditions | When values change between questions and a Fenwick tree feels like too much, or as a stepping stone in the interview |
+| 3. Prefix sums | O(1) per question; five lines of logic | Goes stale if a value changes (O(n) to rebuild); needs an invertible operation | The answer to give whenever the array is static |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** Approach 2, prefix sums in a `long` array of length n + 1, with buffered input and one buffered output. It is O(n + q), which matches the cost of reading the input, and it is about as short as a program gets.
+**The solution to give:** Approach 3, prefix sums in a `long` array of length n + 1, with buffered input and one buffered output. It is O(n + q), which matches the cost of reading the input, and it is about as short as a program gets.
 
 **How to present the ladder:** say the direct loop and its 4 · 10^10 worst case in one breath, mention blocks only if you need a stepping stone or the interviewer asks about updates, and go to prefix sums.
 
@@ -486,7 +486,7 @@ n is the array length, q the number of questions. Times are my measurements at n
 
 **Overflow:** with three values of 10^9, `1 3` is 3 · 10^9. In `long` it prints 3000000000. With an `int` prefix array it prints −1294967296 (I ran it). At n = 2 · 10^5 values of 10^9, `1 n` is 2 · 10^14.
 
-**Official tests:** all three programs on this page (the slow alternative included) print the expected output on the official CSES test stored with this site (CSES has two tests for this problem; the site stores the small one, n = 8 with all 36 ranges), run on a real JVM. It is small, so the tests for this page add the largest n and q, values of 10^9, and the overflow boundaries 2^31 − 1 and 2^31.
+**Official tests:** all three programs on this page (the slow approach included) print the expected output on the official CSES test stored with this site (CSES has two tests for this problem; the site stores the small one, n = 8 with all 36 ranges), run on a real JVM. It is small, so the tests for this page add the largest n and q, values of 10^9, and the overflow boundaries 2^31 − 1 and 2^31.
 
 ## 8. Time plan for the interview
 

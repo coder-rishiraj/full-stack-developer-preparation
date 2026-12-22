@@ -113,13 +113,83 @@ Open a hint only after a couple of minutes without progress.
 
 ## 4. Think out loud: from first idea to best solution
 
-The derivation goes from "compute n!" (impossible), to "count the 5s in every number" (correct but slow), to Legendre's formula, which counts the 5s by multiples in a dozen steps. The two numbered approaches are the two ways to write that formula: with a growing power of 5, where the loop variable's type matters, and by dividing n, where nothing can overflow.
+The derivation goes from "compute n!" (impossible), to "count the 5s in every number" (correct but slow), to Legendre's formula, which counts the 5s by multiples in a dozen steps. Approaches 2 and 3 are the two ways to write that formula: with a growing power of 5, where the loop variable's type matters, and by dividing n, where nothing can overflow.
 
-### Alternative: count the factors of 5 in every number
+### Approach 1: Count the factors of 5 in every number (slow)
 
-Loop i from 1 to n, and for each i divide by 5 while it is divisible, adding one per division. It is correct (the exponent of 5 in a product is the sum of the exponents in the factors) and it needs no insight beyond the 2-versus-5 argument. But it is about n = 10^9 iterations. I measured it once: about 1.0 s at n = 10^9 on my machine (JDK 26), at the time limit. Stepping i by 5 (only multiples of 5 contribute) cut that to about 0.4 s, which would probably pass, but it is still O(n) and the next idea makes it O(log n). Computing n! itself is worse: a `long` holds n! only up to 20!; at n = 21 the wrapped value ends in no zero at all, so such a program prints 0 instead of 4 (run once).
+#### What I say out loud
 
-### Approach 1: Legendre's formula with a growing power of 5
+> "A trailing zero is a factor 10 = 2 · 5, and 2s are plentiful, so I count the 5s. The direct way: go through the numbers 1 to n and count how many times each one can be divided by 5. Only multiples of 5 have any, so I step by 5."
+
+#### Intuition
+
+n! is the product of 1, 2, …, n. The number of 5s in a product is the total of the 5s in its factors, so I can look at each number on its own and add up. Computing n! itself is not an option: a `long` holds n! only up to 20!.
+
+#### Algorithm
+
+1. zeros = 0.
+2. For i = 5, 10, 15, … up to n: while i can still be divided by 5, divide it and add 1 to zeros.
+3. Print zeros.
+
+#### Why it is correct
+
+- **Counting 5s is enough.** Each trailing zero needs one 2 and one 5, and there are at least as many 2s as 5s in n! (proved under the next approach).
+- **No 5 is missed.** Numbers that are not multiples of 5 contribute none, and the inner loop takes every 5 out of the ones that are.
+
+#### Dry run
+
+Input `25`
+
+| i | Divisions by 5 | zeros after |
+|---|---|---|
+| 5 | 5 → 1 | 1 |
+| 10 | 10 → 2 | 2 |
+| 15 | 15 → 3 | 3 |
+| 20 | 20 → 4 | 4 |
+| 25 | 25 → 5 → 1 | 6 |
+
+Output `6`. The number 25 gives two 5s, which is why the answer is not 5.
+
+#### Java code
+
+```java title="Approach 1: count the 5s in every number (O(n))"
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+
+public class Main {
+    public static void main(String[] args) throws IOException {
+        BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
+        int n = Integer.parseInt(in.readLine().trim());
+        System.out.println(countFivesOneByOne(n));
+    }
+
+    /** Adds up the factors 5 of 5, 10, 15, ..., n. */
+    static long countFivesOneByOne(int n) {
+        long zeros = 0;
+        for (int i = 5; i <= n; i += 5) {         // other numbers have no factor 5
+            for (int m = i; m % 5 == 0; m /= 5) {
+                zeros++;
+            }
+        }
+        return zeros;
+    }
+}
+```
+
+#### Time complexity
+
+**O(n)**: n / 5 numbers, and 1.25 divisions each on average. At n = 10^9 that is about 2 · 10^8 loop rounds. I measured about 0.4 s on my machine (JDK 26); visiting every number instead of every fifth took about 1.0 s, which is the time limit.
+
+#### Space complexity
+
+**O(1) auxiliary space.**
+
+#### The bridge to the next approach
+
+> "I visit 200 million numbers to ask each one how many 5s it has. But I know the pattern: every 5th number has one, every 25th has a second, every 125th a third. I can count each group with one division instead of a loop."
+
+### Approach 2: Legendre's formula with a growing power of 5
 
 #### What I say out loud
 
@@ -157,7 +227,7 @@ Output `32`: 26 multiples of 5, of which 5 (25, 50, 75, 100, 125) are multiples 
 
 #### Java code
 
-```java title="Approach 1: sum n / 5^i with a long power"
+```java title="Approach 2: sum n / 5^i with a long power"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -187,7 +257,7 @@ public class Main {
 
 > "The only thing I had to argue carefully was the type of p: it reaches 5^13, which fits an `int` with not much room. If the limit grew to 2^31 − 1, an `int` p would wrap. I can avoid the question entirely: ⌊n/25⌋ = ⌊⌊n/5⌋/5⌋, so instead of multiplying p up, I divide n down. Nothing ever gets bigger than n."
 
-### Approach 2: Divide n by 5 repeatedly
+### Approach 3: Divide n by 5 repeatedly
 
 #### What I say out loud
 
@@ -205,7 +275,7 @@ The terms ⌊n/5⌋, ⌊n/25⌋, ⌊n/125⌋, … are each the previous one divi
 
 #### Why it is correct
 
-The value of n after i divisions is ⌊⌊⌊n/5⌋/5⌋…/5⌋ (i times) = ⌊n/5^i⌋, because for positive integers ⌊⌊a/b⌋/c⌋ = ⌊a/(bc)⌋. So the loop adds exactly the terms of Legendre's formula, and stops when the next term would be 0 (n < 5 means ⌊n/5⌋ = 0). Correctness then follows from Approach 1's argument. The variable only decreases, so it never exceeds the input, and the sum is at most about n/4 < 2.5 × 10^8, so `int` is enough for both.
+The value of n after i divisions is ⌊⌊⌊n/5⌋/5⌋…/5⌋ (i times) = ⌊n/5^i⌋, because for positive integers ⌊⌊a/b⌋/c⌋ = ⌊a/(bc)⌋. So the loop adds exactly the terms of Legendre's formula, and stops when the next term would be 0 (n < 5 means ⌊n/5⌋ = 0). Correctness then follows from Approach 2's argument. The variable only decreases, so it never exceeds the input, and the sum is at most about n/4 < 2.5 × 10^8, so `int` is enough for both.
 
 **The 25-second version:** "Zeros come from pairs of 2 and 5, and 2s are always at least as many, since ⌊n/2^i⌋ ≥ ⌊n/5^i⌋ term by term. So I count 5s: every multiple of 5 gives one, multiples of 25 another, and so on. That's ⌊n/5⌋ + ⌊n/25⌋ + …, which I get by dividing n by 5 repeatedly and summing. At most 12 rounds for n ≤ 10^9, and nothing can overflow because the value only shrinks."
 
@@ -223,7 +293,7 @@ Output `24`, which matches the 24 trailing zeros of 100! (the tests count them o
 
 #### Java code
 
-```java title="Approach 2: divide n by 5 and accumulate (recommended)"
+```java title="Approach 3: divide n by 5 and accumulate (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -256,19 +326,19 @@ n = the input (at most 10^9).
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alternative: count 5s in each number | O(n) | O(n) | O(1) |
-| 1. Σ n / 5^i with a growing power | O(log n) | O(log n) | O(1) |
-| 2. Divide n by 5 repeatedly | O(log n) | O(log n) | O(1) |
+| 1. Count 5s in each number | O(n) | O(n) | O(1) |
+| 2. Σ n / 5^i with a growing power | O(log n) | O(log n) | O(1) |
+| 3. Divide n by 5 repeatedly | O(log n) | O(log n) | O(1) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Count per number | Needs only the 2-versus-5 argument; good brute force for tests | About 10^9 steps at the limit | Testing, or tiny n |
-| 1. Growing power | Reads exactly like the formula | The power must be 64-bit (or argued to fit) | When explaining the formula |
-| 2. Dividing n | No overflow possible; shortest code | One more step to see why it equals the formula | The code to submit |
+| 1. Count per number | Needs only the 2-versus-5 argument; good brute force for tests | About 2 · 10^8 numbers to visit at the limit | Testing, or tiny n |
+| 2. Growing power | Reads exactly like the formula | The power must be 64-bit (or argued to fit) | When explaining the formula |
+| 3. Dividing n | No overflow possible; shortest code | One more step to see why it equals the formula | The code to submit |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** explain with Approach 1's formula, then code Approach 2 and say in one sentence why it computes the same sum. Both are O(log n).
+**The solution to give:** explain with Approach 2's formula, then code Approach 3 and say in one sentence why it computes the same sum. Both are O(log n).
 
 **Is it optimal?** For a single n, O(log n) arithmetic is as good as it needs to be: the answer has about log₁₀ n digits, and the loop runs at most 12 times.
 
@@ -304,7 +374,7 @@ n = the input (at most 10^9).
 |---|---|---|
 | Clarify | 1 min | n! is impossible to compute; zeros = factors of 10 |
 | Derive | 3–4 min | 2s versus 5s, then the level-by-level count |
-| Code | 1–2 min | Approach 2 |
+| Code | 1–2 min | Approach 3 |
 | Test | 2 min | 20, 4, 25, 125, 10^9 |
 
 The time should go into the two arguments: why 5s alone decide the answer, and why multiples of 25 count twice. If you are stuck, write out the factors of 5 for 1 to 30 and count them by hand; the pattern of 25 is the moment it clicks.

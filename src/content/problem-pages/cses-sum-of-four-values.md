@@ -117,9 +117,9 @@ These are in the original problem statement.
 
 Each rung removes one nested loop: first by sorting and sweeping two pointers, then by splitting the four values into two pairs and meeting in the middle with a hash map.
 
-### Alternative: try every quadruple
+### Approach 1: Try every quadruple (too slow)
 
-This rung is too slow for the largest tests (10.2 s measured at n = 1000 with no answer), so it is not a numbered approach. It is the baseline to state first.
+This rung is too slow for the largest tests (10.2 s measured at n = 1000 with no answer), so I would not submit it. It is the baseline to state first.
 
 #### What I say out loud
 
@@ -146,7 +146,7 @@ A set of four distinct positions is exactly one increasing quadruple i < j < k <
 
 #### Java code
 
-```java title="Alternative: every quadruple (too slow at n = 1000)"
+```java title="Approach 1: every quadruple (too slow at n = 1000)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -195,7 +195,7 @@ public class Main {
 
 > "The two innermost loops are a Two Sum: with i and j fixed, I need two later values summing to x − a[i] − a[j]. On sorted data that's one two-pointer sweep instead of a double loop. So: sort positions by value, fix two, sweep. That's the three-value solution with one more fixed value."
 
-### Approach 1: sort positions by value, fix two, then two pointers
+### Approach 2: sort positions by value, fix two, then two pointers
 
 #### What I say out loud
 
@@ -241,7 +241,7 @@ Second dry run, `4 9` / `4 1 2 3`: sorted 1, 2, 3, 4. Only i = 0, j = 1: 1 + 2 +
 
 #### Java code
 
-```java title="Approach 1: sort positions, fix two, two pointers"
+```java title="Approach 2: sort positions, fix two, two pointers"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -296,7 +296,7 @@ public class Main {
 
 > "This passes, but it's cubic, and it treats the four values as 'two fixed, two searched'. What if I treat them as two pairs? There are only about 5 · 10^5 pairs. If I had every pair sum in a hash map, each pair (c, d) would just look up x − a[c] − a[d]. The catch is that the stored pair might share a position with (c, d). I need to control which pairs are in the map when I look up."
 
-### Approach 2: pair sums in a hash map, inserted only once they are safe (recommended)
+### Approach 3: pair sums in a hash map, inserted only once they are safe (recommended)
 
 #### What I say out loud
 
@@ -342,7 +342,7 @@ Second dry run, `4 9` / `4 1 2 3`: c = 0 looks up 4, 3, 2 (empty map); c = 1 loo
 
 #### Java code
 
-```java title="Approach 2: pair sums in a hash map, inserted after the lookups (recommended)"
+```java title="Approach 3: pair sums in a hash map, inserted after the lookups (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -382,11 +382,11 @@ public class Main {
 
 #### Time complexity
 
-**O(n²) expected,** assuming hash codes spread well: n(n − 1)/2 lookups and at most as many inserts, about 5 · 10^5 each at n = 1000. Under heavy collisions each operation is slower; current Java versions turn a crowded bucket into a balanced tree, which keeps an `Integer` lookup near O(log n), but that is implementation behaviour, not an API guarantee. Measured: 0.16 s for the whole program at n = 1000 with no answer and about 5 · 10^5 distinct pair sums, against 0.29 s for Approach 1.
+**O(n²) expected,** assuming hash codes spread well: n(n − 1)/2 lookups and at most as many inserts, about 5 · 10^5 each at n = 1000. Under heavy collisions each operation is slower; current Java versions turn a crowded bucket into a balanced tree, which keeps an `Integer` lookup near O(log n), but that is implementation behaviour, not an API guarantee. Measured: 0.16 s for the whole program at n = 1000 with no answer and about 5 · 10^5 distinct pair sums, against 0.29 s for Approach 2.
 
 #### Space complexity
 
-**O(n²):** up to n(n − 1)/2 = 499,500 entries, each a map node plus a boxed key and value. Measured peak memory of the whole JVM process: about 94 MB, against about 43 MB for Approach 1 on the same input. Well within 512 MB, but it is the price of the faster time.
+**O(n²):** up to n(n − 1)/2 = 499,500 entries, each a map node plus a boxed key and value. Measured peak memory of the whole JVM process: about 94 MB, against about 43 MB for Approach 2 on the same input. Well within 512 MB, but it is the price of the faster time.
 
 All three programs on this page pass the 12 official CSES tests stored with the site (checked for validity, since any answer is accepted) and the randomized tests in the test file.
 
@@ -396,21 +396,21 @@ n is the number of values. Expected and worst case differ only where hashing is 
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alt. Every quadruple | O(n⁴) | O(n⁴), 10.2 s at n = 1000 | O(1) |
-| 1. Sort + fix two + two pointers | O(n³) | O(n³) (plus the sort), 0.29 s at n = 1000 | O(n) |
-| 2. Pair sums in a hash map | O(n²), if hash codes spread well | Slower under heavy collisions; about O(n² log n) with current Java tree buckets for `Integer` keys (not an API guarantee); 0.16 s measured | O(n²), about 50 MB more than Approach 1 measured |
+| 1. Every quadruple | O(n⁴) | O(n⁴), 10.2 s at n = 1000 | O(1) |
+| 2. Sort + fix two + two pointers | O(n³) | O(n³) (plus the sort), 0.29 s at n = 1000 | O(n) |
+| 3. Pair sums in a hash map | O(n²), if hash codes spread well | Slower under heavy collisions; about O(n² log n) with current Java tree buckets for `Integer` keys (not an API guarantee); 0.16 s measured | O(n²), about 50 MB more than Approach 2 measured |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Alt. Every quadruple | Trivially correct | 4 · 10^10 sums at the limit | Only as the stated baseline or a test oracle |
-| 1. Fix two + two pointers | Worst-case guarantee; O(n) memory; same code shape as 3Sum and 4Sum | Cubic: fine at n = 1000, not at n = 5000 | When memory is tight, or hashing is not trusted |
-| 2. Pair-sum map | Asymptotically best; fastest measured; never forms a four-value sum | O(n²) memory; the insert order is a subtle correctness point; expected, not guaranteed | The answer to give, with the insert-order argument |
+| 1. Every quadruple | Trivially correct | 4 · 10^10 sums at the limit | Only as the stated baseline or a test oracle |
+| 2. Fix two + two pointers | Worst-case guarantee; O(n) memory; same code shape as 3Sum and 4Sum | Cubic: fine at n = 1000, not at n = 5000 | When memory is tight, or hashing is not trusted |
+| 3. Pair-sum map | Asymptotically best; fastest measured; never forms a four-value sum | O(n²) memory; the insert order is a subtle correctness point; expected, not guaranteed | The answer to give, with the insert-order argument |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** Approach 2. It is the only one that beats cubic time, and the existence-only question ("print any one answer") is exactly what makes it work: one pair per sum is enough. Present the insert-after-lookup rule together with the proof that it is both safe and complete, because that rule is what the interviewer will probe.
+**The solution to give:** Approach 3. It is the only one that beats cubic time, and the existence-only question ("print any one answer") is exactly what makes it work: one pair per sum is enough. Present the insert-after-lookup rule together with the proof that it is both safe and complete, because that rule is what the interviewer will probe.
 
-**When Approach 1 is the better answer:** if the interviewer cares about memory, wants a worst-case guarantee, or you are short on time. At n ≤ 1000 it passes comfortably (0.29 s measured), and it is the same code as the three-value problem with one more loop. Starting with it and then offering Approach 2 is a strong sequence.
+**When Approach 2 is the better answer:** if the interviewer cares about memory, wants a worst-case guarantee, or you are short on time. At n ≤ 1000 it passes comfortably (0.29 s measured), and it is the same code as the three-value problem with one more loop. Starting with it and then offering Approach 3 is a strong sequence.
 
 **Where to stop:** O(n²) is already the number of pairs, and a method that looks at every pair sum cannot do better. For this problem there is nothing worth gaining beyond it.
 
@@ -449,7 +449,7 @@ n is the number of values. Expected and worst case differ only where hashing is 
 | Code | 8 min | The two inner loops in the right order |
 | Test | 4 min | Example, n < 4, a value used twice, the 4 · 10^9 case |
 
-If the pair idea does not come, code Approach 1: it passes, and you can describe the pair idea in words afterwards.
+If the pair idea does not come, code Approach 2: it passes, and you can describe the pair idea in words afterwards.
 
 ## 9. Interviewer challenges
 
@@ -493,7 +493,7 @@ If the pair idea does not come, code Approach 1: it passes, and you can describe
 
 **How to reason:** count entries, estimate per-entry cost, compare with the alternative.
 
-**What I say:** "Up to 499,500 entries. Each is a hash map node plus a boxed key and value, tens of bytes each. I measured the JVM's peak at about 94 MB against 43 MB for the cubic version, and time 0.16 s against 0.29 s. Within 512 MB it's worth it; under a tight memory limit I'd use Approach 1."
+**What I say:** "Up to 499,500 entries. Each is a hash map node plus a boxed key and value, tens of bytes each. I measured the JVM's peak at about 94 MB against 43 MB for the cubic version, and time 0.16 s against 0.29 s. Within 512 MB it's worth it; under a tight memory limit I'd use Approach 2."
 
 **Nuance:** a primitive open-addressing table of `int` keys would cut the memory several times, but it is more code than this problem needs.
 
@@ -503,9 +503,9 @@ If the pair idea does not come, code Approach 1: it passes, and you can describe
 
 **How to reason:** compute the largest pair sum and the largest four-value sum separately.
 
-**What I say:** "Four values reach 4 · 10^9, beyond `int`, so Approach 1 sums in `long`. Approach 2 never forms a four-value sum: pair sums reach 2 · 10^9 ≤ 2,147,483,647, and `need` is at least 1 − 2 · 10^9, both `int`."
+**What I say:** "Four values reach 4 · 10^9, beyond `int`, so Approach 2 sums in `long`. Approach 3 never forms a four-value sum: pair sums reach 2 · 10^9 ≤ 2,147,483,647, and `need` is at least 1 − 2 · 10^9, both `int`."
 
-**Nuance:** with these limits even an `int` sum in Approach 1 happens to give correct answers: a wrapped sum is negative, so it never equals x, and an overflow while the answer is still inside the window would need a value above 10^9. I ran 1.5 million random inputs built to overflow without a failure. That is a property of the limits, not a reason to use `int`.
+**Nuance:** with these limits even an `int` sum in Approach 2 happens to give correct answers: a wrapped sum is negative, so it never equals x, and an overflow while the answer is still inside the window would need a value above 10^9. I ran 1.5 million random inputs built to overflow without a failure. That is a property of the limits, not a reason to use `int`.
 
 ## 10. Follow-up questions the interviewer might ask
 
@@ -537,8 +537,8 @@ Meet in the middle: sums of ⌈k/2⌉ positions in a map and the rest looked up,
 > [!MISTAKE] Inserting the pairs ending at c before the lookups
 > Moving the insert loop above the `d` loop prints `1 2 2 4` on the example (verified): 3 + 2 + 2 + 8 with position 2 used twice. On `4 7` / `3 1 2 1` it prints `1 2 2 3` (verified). Insert after the lookups.
 
-- **A four-value sum in `int`** in Approach 1. It happens to survive these limits (section 9), but write `long`.
-- **Printing sorted places instead of original positions** in Approach 1. Carry `order` through the sort.
+- **A four-value sum in `int`** in Approach 2. It happens to survive these limits (section 9), but write `long`.
+- **Printing sorted places instead of original positions** in Approach 2. Carry `order` through the sort.
 - **Decoding p · n + q with the wrong base,** for example dividing by 1000 when n is smaller. Encode and decode with the same n.
 
 ## 12. Pattern recognition

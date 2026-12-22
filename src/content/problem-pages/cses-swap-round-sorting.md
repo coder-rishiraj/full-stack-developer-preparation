@@ -113,7 +113,7 @@ These are in the original problem statement.
 
 Like other "minimum number of operations" problems, this one needs two halves: a **lower bound** (fewer rounds cannot work) and a **construction** that meets it. I start from the definition, use it to discover the answer on small cases, and then prove and build that answer directly.
 
-### Alternative: breadth-first search where one step is a whole round (exponential, n up to about 8)
+### Approach 1: Breadth-first search where one step is a whole round (exponential, n up to about 8)
 
 #### What I say out loud
 
@@ -140,7 +140,7 @@ Running the BFS on every permutation of up to 7 elements shows a striking patter
 
 #### Java code
 
-```java title="Alternative: BFS where one step is a round (exponential)"
+```java title="Approach 1: BFS where one step is a round (exponential)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -253,7 +253,7 @@ public class Main {
 
 > "The BFS says the answer is always 0, 1 or 2, decided by loop lengths. Before trusting that, here is the tempting greedy I'd have tried instead: each round, in every loop, swap the first two positions, the next two, and so on, putting one value home per pair. That's valid but it only halves each loop per round, so a loop of length k takes about log₂ k rounds: 3 rounds for a 5-cycle (the BFS says 2) and 18 for a 200,000-cycle. Placing values home quickly is the wrong goal. I need to prove why 2 is always enough, and the proof should give me the construction."
 
-### Approach 1: Mirror each loop in round 1, then read round 2 off the array (recommended)
+### Approach 2: Mirror each loop in round 1, then read round 2 off the array (recommended)
 
 #### What I say out loud
 
@@ -307,7 +307,7 @@ Now positions (1, 2), (3, 7), (4, 6) hold each other's values and 5 is home, so 
 
 #### Java code
 
-```java title="Approach 1: mirror each loop, then read round 2 off the array (recommended)"
+```java title="Approach 2: mirror each loop, then read round 2 off the array (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -384,7 +384,7 @@ public class Main {
 
 > "This mutates the array and relies on 'after round 1 everything is a 2-cycle' to read round 2. That is proved, but if the interviewer wants the second round written down directly, the same reflection picture gives it: round 2 is the mirror that sends a(i) to a(1−i), so it pairs a(0) with a(1), a(2) with a(k−1), a(3) with a(k−2), and so on. Then I can emit both rounds in the same pass over the loops without touching the array."
 
-### Approach 2: Both mirrors from index formulas, one pass over the loops
+### Approach 3: Both mirrors from index formulas, one pass over the loops
 
 #### What I say out loud
 
@@ -392,7 +392,7 @@ public class Main {
 
 #### Intuition
 
-The same two reflections as Approach 1, but the second one is written as a formula instead of being read off the array. Reflection 1 is j ↦ −j and reflection 2 is i ↦ 1 − i (indices mod k). Their composition is j ↦ 1 − (−j) = j + 1, the rotation that every loop needs.
+The same two reflections as Approach 2, but the second one is written as a formula instead of being read off the array. Reflection 1 is j ↦ −j and reflection 2 is i ↦ 1 − i (indices mod k). Their composition is j ↦ 1 − (−j) = j + 1, the rotation that every loop needs.
 
 #### Algorithm
 
@@ -400,13 +400,13 @@ The same two reflections as Approach 1, but the second one is written as a formu
 2. For each unseen position, collect its loop a(0..k−1). Skip k = 1.
 3. Round 1: for j = 1 while j < k − j, record (a(j), a(k−j)).
 4. Round 2: record (a(0), a(1)); for t = 1 while 1 + t < k − t, record (a(1+t), a(k−t)).
-5. Print as in Approach 1: 2 rounds if round 1 is non-empty, else 1 round if round 2 is non-empty, else 0.
+5. Print as in Approach 2: 2 rounds if round 1 is non-empty, else 1 round if round 2 is non-empty, else 0.
 
 #### Why it is correct
 
 - **Round 2 is a valid set of pairs.** Its pairs are {i, 1 − i mod k} for the indices i in 0..k−1 with i ≠ 1 − i: the loop lists (0, 1), then (2, k − 1), (3, k − 2), … and stops when the two ends meet or cross, so no index is used twice and none is paired with itself (for odd k, index (k + 1)/2 is its own mirror and is left out). Different loops use different positions.
 - **The two rounds sort every loop.** The value at a(j) belongs at a(j+1). Round 1 moves it to a(−j) (staying put when −j ≡ j). Round 2 moves the content of a(i) to a(1 − i), so it goes from a(−j) to a(1 + j). Every value reaches its home.
-- **Minimum.** The lower bound is the same as in Approach 1: if a loop has length ≥ 3, round 1 contains (a(1), a(k−1)), so it is non-empty and 2 rounds are printed. If all loops have length ≤ 2, round 1 is empty and round 2 swaps exactly the 2-cycles: 1 round. If there is no loop of length ≥ 2: sorted, 0.
+- **Minimum.** The lower bound is the same as in Approach 2: if a loop has length ≥ 3, round 1 contains (a(1), a(k−1)), so it is non-empty and 2 rounds are printed. If all loops have length ≤ 2, round 1 is empty and round 2 swaps exactly the 2-cycles: 1 round. If there is no loop of length ≥ 2: sorted, 0.
 
 #### Dry run
 
@@ -424,7 +424,7 @@ Output: `2`, `1`, `5 3`, `2`, `1 5`, `4 3`. Following one value: position a(1) =
 
 #### Java code
 
-```java title="Approach 2: both reflections from index formulas"
+```java title="Approach 3: both reflections from index formulas"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -499,23 +499,23 @@ n is the length of the permutation; M(n) is the number of non-empty sets of disj
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| BFS, one step = one round | O(n! · M(n) · n) | O(n! · M(n) · n) | O(n! · n) |
+| 1. BFS, one step = one round | O(n! · M(n) · n) | O(n! · M(n) · n) | O(n! · n) |
 | Halve every loop each round (prose only; not minimal) | O(n log n) | O(n log n) | O(n) |
-| 1. Mirror, then read round 2 off the array | O(n) | O(n) | O(n) |
-| 2. Both mirrors by formula | O(n) | O(n) | O(n) |
+| 2. Mirror, then read round 2 off the array | O(n) | O(n) | O(n) |
+| 3. Both mirrors by formula | O(n) | O(n) | O(n) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| BFS | Exact by definition; found the 0/1/2 pattern | Only n ≤ 8 or so | Discovering and checking the rule |
+| 1. BFS | Exact by definition; found the 0/1/2 pattern | Only n ≤ 8 or so | Discovering and checking the rule |
 | Halve every loop | Easy to invent | Wrong: ⌈log₂ k⌉ rounds for a k-loop, not 2 | Never; it is the trap |
-| 1. Mirror, then read | Only one index formula; round 2 needs no derivation of its own | Mutates the array; needs the "all 2-cycles after round 1" proof | The answer to give |
-| 2. Both mirrors by formula | No mutation; both rounds explicit | A second index formula with its own stopping condition | When asked to describe both rounds without simulation |
+| 2. Mirror, then read | Only one index formula; round 2 needs no derivation of its own | Mutates the array; needs the "all 2-cycles after round 1" proof | The answer to give |
+| 3. Both mirrors by formula | No mutation; both rounds explicit | A second index formula with its own stopping condition | When asked to describe both rounds without simulation |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** Approach 1, after the lower bound. It is O(n), which is optimal up to constants: in the worst case the output alone has about n swap lines, so Ω(n) time is needed just to print it.
+**The solution to give:** Approach 2, after the lower bound. It is O(n), which is optimal up to constants: in the worst case the output alone has about n swap lines, so Ω(n) time is needed just to print it.
 
-**Approach 2** is equally fast and fine to present if you prefer explicit formulas; the risk is the second loop bound. Approach 1 avoids it, and its round 2 is self-evidently valid once you know p[p[i]] = i.
+**Approach 3** is equally fast and fine to present if you prefer explicit formulas; the risk is the second loop bound. Approach 2 avoids it, and its round 2 is self-evidently valid once you know p[p[i]] = i.
 
 Stop once the two-sided argument (one round only fixes loops of length ≤ 2; two reflections rotate any loop) is clear and the edge cases (0 and 1 rounds) are handled. There is nothing further to optimise.
 
@@ -613,7 +613,7 @@ If the construction does not come, draw a loop of 5 positions on a circle and tr
 
 **What I say:** "For k = 4, j = 2 gives k − j = 2: a swap of a position with itself. On the example that prints `4 4` in round 1 with a round size of 2; I ran it. The strict `<` excludes the middle."
 
-**Nuance:** for odd k there is no middle in round 1, but round 2 has one, index (k + 1)/2, which Approach 2's `1 + t < k − t` excludes for the same reason.
+**Nuance:** for odd k there is no middle in round 1, but round 2 has one, index (k + 1)/2, which Approach 3's `1 + t < k − t` excludes for the same reason.
 
 ## 10. Follow-up questions the interviewer might ask
 

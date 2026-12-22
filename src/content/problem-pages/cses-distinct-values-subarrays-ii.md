@@ -121,9 +121,9 @@ These are in the original problem statement.
 
 Throughout: **n** is the array length, **k** the allowed number of different values, **m** the number of different values in the whole array (m ≤ n), and **D(i, j)** the number of different values in `a[i..j]`. The ladder: count every subarray from scratch; grow from each start and stop at the first value too many; turn that into a window whose left end only moves forward, with counts in a hash map; then replace the hash map with an array by compressing the values.
 
-### Alternative: every subarray, distinct values counted from scratch
+### Approach 1: Every subarray, distinct values counted from scratch (too slow)
 
-This rung is O(n³). It cannot finish at n = 2 · 10^5, so it is not a numbered approach.
+This rung is O(n³). It cannot finish at n = 2 · 10^5, so I would not submit it.
 
 #### What I say out loud
 
@@ -160,7 +160,7 @@ Prints 10.
 
 #### Java code
 
-```java title="Alternative: every subarray, a fresh set each time (O(n³), too slow at n = 2 · 10^5)"
+```java title="Approach 1: every subarray, a fresh set each time (O(n³), too slow at n = 2 · 10^5)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -219,9 +219,9 @@ public class Main {
 
 > "The set for `a[i..j+1]` is the set for `a[i..j]` plus one value, so rebuilding it is waste: I can grow one set per start. And once a start's set has more than k values, extending further only adds values, so every longer subarray from that start fails too. I can stop there."
 
-### Alternative: grow from each start, stop at the first value too many
+### Approach 2: Grow from each start, stop at the first value too many (too slow)
 
-This rung is O(n²) when k is large (with k = n it never stops early), about 2 · 10^10 steps at n = 2 · 10^5, so it is not a numbered approach.
+This rung is O(n²) when k is large (with k = n it never stops early), about 2 · 10^10 steps at n = 2 · 10^5, so I would not submit it.
 
 #### What I say out loud
 
@@ -259,7 +259,7 @@ Prints 10.
 
 #### Java code
 
-```java title="Alternative: grow from each start (O(n²), too slow at n = 2 · 10^5)"
+```java title="Approach 2: grow from each start (O(n²), too slow at n = 2 · 10^5)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -319,7 +319,7 @@ public class Main {
 
 > "Look at the stopping points in the dry run: 2, 3, 5, 5, 5. They never go backwards. That's not luck: if `a[i..j−1]` has at most k values, then the shorter `a[i+1..j−1]` does too, so the next start can begin where this one stopped. If the end only moves forward, I shouldn't restart it at every start. I keep one window, move its right end forward, and move its left end forward only when the window has too many values. To know when a value leaves the window entirely, I need how many times each value occurs inside it, not just whether it does: a map from value to count."
 
-### Approach 1: Sliding window with a hash map of counts
+### Approach 3: Sliding window with a hash map of counts
 
 #### What I say out loud
 
@@ -374,7 +374,7 @@ Prints 10. At right = 4 the 1 is already inside, so its count goes from 1 to 2 a
 
 #### Java code
 
-```java title="Approach 1: sliding window with a HashMap of counts"
+```java title="Approach 3: sliding window with a HashMap of counts"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -435,7 +435,7 @@ public class Main {
 
 > "The algorithm is done; what's left is the counting structure. A hash map boxes every value and has only an expected bound. Only equality matters here, so I can rename the values: sort a copy, drop duplicates, and replace each value by its position in that sorted list. Then the values are 0..m − 1 and a plain `int[]` of counts replaces the map. That costs one sort, O(n log n), but it's deterministic and every update is an array access."
 
-### Approach 2: Compress the values, then the window with an array of counts (recommended)
+### Approach 4: Compress the values, then the window with an array of counts (recommended)
 
 #### What I say out loud
 
@@ -455,13 +455,13 @@ ranks                2      0   0   1
 
 1. `sorted = copy of a`; sort it; keep one copy of each value: `sorted[0..m−1]`.
 2. For each i, `id[i] = binarySearch(sorted, 0, m, a[i])`.
-3. Run Approach 1 with `cnt = new int[m]` in place of the map: `if (cnt[id[right]]++ == 0) distinct++`; while `distinct > k`: `if (--cnt[id[left]] == 0) distinct--`, `left++`; `count += right − left + 1`.
+3. Run Approach 3 with `cnt = new int[m]` in place of the map: `if (cnt[id[right]]++ == 0) distinct++`; while `distinct > k`: `if (--cnt[id[left]] == 0) distinct--`, `left++`; `count += right − left + 1`.
 4. Print `count`.
 
 #### Why it is correct
 
 - **The renaming is faithful:** `sorted[0..m−1]` is strictly increasing, so each value occurs there once and the binary search finds its unique index. Two equal values get the same index; two different values get different ones. So D(l, r) computed on `id` equals D(l, r) on `a`, for every subarray.
-- **The window is unchanged:** it is Approach 1 with `cnt[v]` standing for `freq[v]` (a count of 0 means "not in the map"), so the same invariant and the same counting argument apply.
+- **The window is unchanged:** it is Approach 3 with `cnt[v]` standing for `freq[v]` (a count of 0 means "not in the map"), so the same invariant and the same counting argument apply.
 
 #### Dry run
 
@@ -475,11 +475,11 @@ Example 1: `1 2 3 1 1`, k = 2. Sorted unique values `[1, 2, 3]`, so `id = [0, 1,
 | 3 | 0 | id 1 (count 0: distinct 2) | 2 | 2 | [1, 0, 1] | 2 | 7 |
 | 4 | 0 | – | 2 | 2 | [2, 0, 1] | 3 | 10 |
 
-Prints 10, with the same window positions as Approach 1.
+Prints 10, with the same window positions as Approach 3.
 
 #### Java code
 
-```java title="Approach 2: coordinate compression + array of counts (recommended)"
+```java title="Approach 4: coordinate compression + array of counts (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -551,25 +551,25 @@ n is the array length, k the allowed number of distinct values, m the number of 
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alt. Every subarray, fresh set | O(n³), if hash codes spread well | O(n³) with current Java tree buckets, worse with plain chaining | O(n) |
-| Alt. Grow from each start | O(answer + n), which is O(n²) for large k | O(n²) expected when k = n | O(min(n, k + 1)) |
-| 1. Window + `HashMap` | O(n), if hash codes spread well | About O(n log n) with current Java tree buckets for `Integer` keys (not an API guarantee) | O(min(n, k + 1)), boxed entries |
-| 2. Compression + window + `int[]` | O(n log n) | O(n log n) per the JDK implementation note | O(n) primitive arrays |
+| 1. Every subarray, fresh set | O(n³), if hash codes spread well | O(n³) with current Java tree buckets, worse with plain chaining | O(n) |
+| 2. Grow from each start | O(answer + n), which is O(n²) for large k | O(n²) expected when k = n | O(min(n, k + 1)) |
+| 3. Window + `HashMap` | O(n), if hash codes spread well | About O(n log n) with current Java tree buckets for `Integer` keys (not an API guarantee) | O(min(n, k + 1)), boxed entries |
+| 4. Compression + window + `int[]` | O(n log n) | O(n log n) per the JDK implementation note | O(n) primitive arrays |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Alt. Fresh set | Nothing to get wrong | Cubic | Only as the baseline |
-| Alt. Grow from each start | Introduces the monotonicity that the window uses | Quadratic when k is large | As the step that reveals the window |
-| 1. `HashMap` window | O(n) expected, one pass, works on a stream of values | Boxing; expected bound only | Interviews, where it is the expected answer; streaming input |
-| 2. Compressed window | Deterministic bound, primitive arrays, no boxing | Needs all values up front; a sort and a few more lines | The CSES submission; any judge with possibly adversarial tests |
+| 1. Fresh set | Nothing to get wrong | Cubic | Only as the baseline |
+| 2. Grow from each start | Introduces the monotonicity that the window uses | Quadratic when k is large | As the step that reveals the window |
+| 3. `HashMap` window | O(n) expected, one pass, works on a stream of values | Boxing; expected bound only | Interviews, where it is the expected answer; streaming input |
+| 4. Compressed window | Deterministic bound, primitive arrays, no boxing | Needs all values up front; a sort and a few more lines | The CSES submission; any judge with possibly adversarial tests |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution I recommend:** Approach 2 for the CSES submission, explained as Approach 1 plus compression. In an interview, present Approach 1 first: the window is the idea being tested, and the map is the shortest way to count values. Then say that the counting structure can be an array after compressing the values, which removes boxing and the hashing assumption at the cost of one sort.
+**The solution I recommend:** Approach 4 for the CSES submission, explained as Approach 3 plus compression. In an interview, present Approach 3 first: the window is the idea being tested, and the map is the shortest way to count values. Then say that the counting structure can be an array after compressing the values, which removes boxing and the hashing assumption at the cost of one sort.
 
-**When another is better:** if the values arrive one at a time (a stream) or the array cannot be sorted first, Approach 1 is the one that works. If the values were already small (say at most 10^6), skip the compression and index `cnt` by the value directly: O(n) worst case.
+**When another is better:** if the values arrive one at a time (a stream) or the array cannot be sorted first, Approach 3 is the one that works. If the values were already small (say at most 10^6), skip the compression and index `cnt` by the value directly: O(n) worst case.
 
-**Is it optimal?** In the worst case a correct algorithm must read essentially every value, since any unread value could change how many different values some subarray has, so there is an Ω(n) worst-case lower bound. Approach 1 meets it in expectation, and Approach 2 is within a log factor with a deterministic bound. Both run far under the limit at n = 2 · 10^5; stop there.
+**Is it optimal?** In the worst case a correct algorithm must read essentially every value, since any unread value could change how many different values some subarray has, so there is an Ω(n) worst-case lower bound. Approach 3 meets it in expectation, and Approach 4 is within a log factor with a deterministic bound. Both run far under the limit at n = 2 · 10^5; stop there.
 
 ## 7. Interview script: code it and test it
 

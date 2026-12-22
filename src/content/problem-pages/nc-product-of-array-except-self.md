@@ -183,16 +183,6 @@ class Solution {
 
 > "The obvious shortcut is to multiply everything once and divide by `nums[i]`. That's forbidden, and it's also fragile: with a zero in the array it divides by zero. So let me look at what `answer[i]` is made of instead. It's everything to the left of i times everything to the right of i. And 'everything to the left of i' is just 'everything to the left of i − 1' times `nums[i - 1]`. So all the left products come out of one sweep, all the right products out of another sweep, and each answer is one multiplication."
 
-### Alternative: total product divided by `nums[i]` (not allowed)
-
-The statement forbids division, but an interviewer may ask why it would be hard even if it were allowed. Dividing the total by `nums[i]` fails as soon as the array has a zero, and the fix needs cases:
-
-- **No zeros:** `answer[i] = total / nums[i]`, exact because `nums[i]` divides the total.
-- **Exactly one zero, at position z:** `answer[z]` is the product of all the other (non-zero) elements, and every other answer is 0, because it includes the zero.
-- **Two or more zeros:** every answer is 0, because every "all but one" product still contains a zero.
-
-It is O(n) time and O(1) extra space. It is worth one sentence to show you see it, and why the statement rules it out; then move on.
-
 ### Approach 2: Prefix and suffix product arrays
 
 #### What I say out loud
@@ -338,6 +328,16 @@ class Solution {
 
 **O(1) auxiliary space**, beyond the returned array: one `int` variable and loop counters. Counting the output, O(n), which no solution can avoid.
 
+### Alternative: total product divided by `nums[i]` (not allowed)
+
+The statement forbids division, but an interviewer may ask why it would be hard even if it were allowed. Dividing the total by `nums[i]` fails as soon as the array has a zero, and the fix needs cases:
+
+- **No zeros:** `answer[i] = total / nums[i]`, exact because `nums[i]` divides the total.
+- **Exactly one zero, at position z:** `answer[z]` is the product of all the other (non-zero) elements, and every other answer is 0, because it includes the zero.
+- **Two or more zeros:** every answer is 0, because every "all but one" product still contains a zero.
+
+It is O(n) time and O(1) extra space. It is worth one sentence to show you see it, and why the statement rules it out; then move on.
+
 ## 5. Comparison table
 
 n = length of `nums`. Nothing hashes, so expected and worst case coincide. Space excludes the returned array.
@@ -345,16 +345,16 @@ n = length of `nums`. Nothing hashes, so expected and worst case coincide. Space
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
 | 1. Brute force | O(n²) | O(n²) | O(1) |
-| Alt. Divide the total | O(n) | O(n) | O(1) |
 | 2. Prefix and suffix arrays | O(n) | O(n) | O(n) |
 | 3. Output as prefix, running suffix | O(n) | O(n) | O(1) |
+| Alt. Divide the total | O(n) | O(n) | O(1) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
 | 1. Brute force | Literal definition | About 10^10 steps at the limits | Baseline only |
-| Alt. Divide the total | Short | Forbidden here; three zero cases; overflow-sensitive in general | When division is allowed and you handle zeros |
 | 2. Prefix and suffix arrays | Easiest to explain and trace | 2n extra `int`s | As the step before Approach 3, or if clarity matters more than memory |
 | 3. Output as prefix, running suffix | O(1) extra space, two short loops | The "use, then extend" order must be right | The answer to give |
+| Alt. Divide the total | Short | Forbidden here; three zero cases; overflow-sensitive in general | When division is allowed and you handle zeros |
 
 ## 6. Which solution to give, and when to stop optimizing
 

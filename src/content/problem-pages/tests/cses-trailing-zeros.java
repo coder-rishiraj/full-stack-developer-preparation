@@ -14,6 +14,9 @@ import java.util.Random;
  */
 class Tests {
     static int cases = 0;
+    /** The one-by-one count needs about 0.4 s at n = 10^9, so it gets fewer huge random inputs. */
+    static final boolean SLOW = java.util.Arrays.stream(Main.class.getDeclaredMethods())
+            .anyMatch(m -> m.getName().equals("countFivesOneByOne"));
 
     public static void main(String[] args) throws Exception {
         // Example from the statement and the dry runs (20, 100, 130)
@@ -63,7 +66,7 @@ class Tests {
 
         // Random n up to 10^9
         Random random = new Random(20261116L);
-        for (int i = 0; i < 2000; i++) {
+        for (int i = 0; i < (SLOW ? 20 : 2000); i++) {
             int n = 1 + random.nextInt(1_000_000_000);
             expect(n, digitSumForm(n));
         }

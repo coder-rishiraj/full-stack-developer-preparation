@@ -11,7 +11,7 @@ import java.util.Set;
 /**
  * Tests for every "public class Main" on the Collecting Numbers II page (run by `npm run problems:verify`).
  *
- * The page's recount-after-every-swap alternative is recognised by its method `recountFromScratch`.
+ * The page's recount-after-every-swap approach is recognised by its method `recountFromScratch`.
  * It costs n steps per swap, so for it the n = m = 2 * 10^5 inputs (4 * 10^10 steps) are replaced by
  * inputs with n * m = 2 * 10^8.
  */

@@ -130,9 +130,9 @@ That turns the problem into a graph: nodes 0..n, and for each constraint an edge
 
 **The textbook route that I set aside:** the problem *is* a system of m linear equations in n unknowns, so Gaussian elimination decides it. But in the x variables each row has up to n non-zero entries, elimination costs on the order of m · n² = 5 · 10^12 operations here, and it needs exact arithmetic. Nobody would code it for these limits; it is worth one sentence to show you recognise the problem, and then the prefix-sum rewrite is the step that makes everything cheap. In prefix-sum variables every row has two non-zeros, and elimination degenerates into following chains of differences, which is exactly what the approaches below do.
 
-### Alternative: propagate by sweeping over the constraints until nothing changes
+### Approach 1: Propagate by sweeping over the constraints until nothing changes (too slow)
 
-This rung is correct but too slow for the worst tests (1.6–1.9 s measured on inputs with n = 5000, m = 2 · 10^5), so it is not a numbered approach. It is the most direct way to "solve the equations": fill in whatever is forced, choose freely when nothing is.
+This rung is correct but too slow for the worst tests (1.6–1.9 s measured on inputs with n = 5000, m = 2 · 10^5), so I would not submit it. It is the most direct way to "solve the equations": fill in whatever is forced, choose freely when nothing is.
 
 #### What I say out loud
 
@@ -178,7 +178,7 @@ Example 2: (0, 1, 2), (1, 3, 4), (0, 3, 5). Sweep 1 seeds P_0 = 0; sweep 2 sets 
 
 #### Java code
 
-```java title="Alternative: sweep until nothing changes (too slow in the worst case)"
+```java title="Approach 1: sweep until nothing changes (too slow in the worst case)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -271,7 +271,7 @@ public class Main {
 
 > "The waste is that each sweep re-reads every constraint just to find the few that touch a newly known node. If I store, for each node, the constraints that touch it, then when a node becomes known I can go straight to its neighbours. That's a graph search: BFS from each seed. Each constraint is then looked at a constant number of times."
 
-### Approach 1: Prefix-sum graph, BFS potentials, then check every constraint (recommended)
+### Approach 2: Prefix-sum graph, BFS potentials, then check every constraint (recommended)
 
 #### What I say out loud
 
@@ -317,7 +317,7 @@ Example 2: edges 0 → 1 (2), 1 → 3 (4), 0 → 3 (5). BFS from 0 reaches 3 wit
 
 #### Java code
 
-```java title="Approach 1: BFS potentials on the prefix-sum graph (recommended)"
+```java title="Approach 2: BFS potentials on the prefix-sum graph (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -401,7 +401,7 @@ public class Main {
 
 #### Time complexity
 
-**O(n + m)**, n being the array length and m the number of constraints: building the adjacency arrays is O(m), the BFS visits each of the n + 1 nodes once and each of the 2m directed edges once, the check is O(m), and the output O(n). Measured: 0.10–0.19 s for the whole program at n = 5000, m = 2 · 10^5 (random constraints, the sweep alternative's worst cases, and a contradiction at the end), JVM start included. Most of that time is reading the input.
+**O(n + m)**, n being the array length and m the number of constraints: building the adjacency arrays is O(m), the BFS visits each of the n + 1 nodes once and each of the 2m directed edges once, the check is O(m), and the output O(n). Measured: 0.10–0.19 s for the whole program at n = 5000, m = 2 · 10^5 (random constraints, the sweep approach's worst cases, and a contradiction at the end), JVM start included. Most of that time is reading the input.
 
 #### Space complexity
 
@@ -411,7 +411,7 @@ public class Main {
 
 > "BFS needs the whole graph in memory before it starts, and it can only say NO at the end. If the constraints arrived one at a time and I had to say, after each one, whether everything so far is still consistent, I'd want a structure that merges components as edges arrive and remembers each node's offset from its component's representative. That's union-find with weights."
 
-### Approach 2: Weighted union-find, online
+### Approach 3: Weighted union-find, online
 
 #### What I say out loud
 
@@ -435,7 +435,7 @@ A component is stored as a tree, and every node knows its potential relative to 
 - **Invariant:** offset[v] = P_v − P_parent(v) for the potentials "every root at 0". A root's offset is 0 and stays 0 until it gets a parent.
 - **find keeps the invariant:** the new offset of a path node is the sum of the offsets along its old path to the root, which is P_v − P_root by telescoping.
 - **The root difference:** with P_u = P_ru + offset[u] and P_v = P_rv + offset[v] (both after find), the constraint P_v − P_u = s becomes P_rv − P_ru = s + offset[u] − offset[v] = rootDiff. If rv goes under ru, offset[rv] = P_rv − P_ru = rootDiff; if ru goes under rv, offset[ru] = P_ru − P_rv = −rootDiff. Getting this sign wrong produces invalid arrays: hanging ru under rv with +rootDiff prints `-2 5 1` on `3 3` / `2 2 5` / `3 3 1` / `1 1 2`, where x_1 must be 2 (verified).
-- **Same root:** the difference offset[v] − offset[u] is already forced by earlier constraints (the tree path between u and v), so the constraint is consistent exactly when it agrees, by the same cycle argument as in the sweep alternative. A conflict at any point means no array exists.
+- **Same root:** the difference offset[v] − offset[u] is already forced by earlier constraints (the tree path between u and v), so the constraint is consistent exactly when it agrees, by the same cycle argument as in the sweep approach. A conflict at any point means no array exists.
 - **Range:** each component's union edges form a spanning tree of it, so every potential relative to the root is a signed sum along at most n constraint edges: at most 5 · 10^12, and |x_i| ≤ 10^13.
 
 #### Dry run
@@ -454,7 +454,7 @@ Example 2, constraints (0, 1, 2), (1, 3, 4), (0, 3, 5): the first gives parent[1
 
 #### Java code
 
-```java title="Approach 2: weighted union-find"
+```java title="Approach 3: weighted union-find"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -558,7 +558,7 @@ public class Main {
 
 #### Space complexity
 
-**O(n)**: three arrays over the n + 1 nodes. The constraints are processed as they are read and never stored, unlike in Approach 1.
+**O(n)**: three arrays over the n + 1 nodes. The constraints are processed as they are read and never stored, unlike in Approach 2.
 
 ## 5. Comparison table
 
@@ -567,22 +567,22 @@ n is the array length (n + 1 prefix-sum nodes) and m the number of constraints.
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
 | Gaussian elimination in the x variables (prose only) | O(m · n²) | O(m · n²) | O(n²) |
-| Alt. Sweep until nothing changes | a few sweeps on random input | O(n · m), 1.6–1.9 s measured | O(n + m) |
-| 1. BFS potentials + check | O(n + m) | O(n + m) | O(n + m) |
-| 2. Weighted union-find | O((n + m) α(n)) | O((n + m) α(n)) amortized | O(n) |
+| 1. Sweep until nothing changes | a few sweeps on random input | O(n · m), 1.6–1.9 s measured | O(n + m) |
+| 2. BFS potentials + check | O(n + m) | O(n + m) | O(n + m) |
+| 3. Weighted union-find | O((n + m) α(n)) | O((n + m) α(n)) amortized | O(n) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
 | Gaussian elimination | General: any linear system | Far too slow; exact arithmetic | Never at these limits; mention it to show you recognise a linear system |
-| Alt. Sweeps | Mirrors solving by hand; no graph needed | Quadratic-like worst case | Explaining the idea; tiny inputs |
-| 1. BFS | Linear; easiest correctness argument; plain arrays | Stores the graph; NO only after all input | The recommended answer |
-| 2. Weighted union-find | Online (detects the first conflict as it reads); O(n) memory | Sign conventions are easy to get wrong | Streams of constraints; "is it still consistent after each one?" |
+| 1. Sweeps | Mirrors solving by hand; no graph needed | Quadratic-like worst case | Explaining the idea; tiny inputs |
+| 2. BFS | Linear; easiest correctness argument; plain arrays | Stores the graph; NO only after all input | The recommended answer |
+| 3. Weighted union-find | Online (detects the first conflict as it reads); O(n) memory | Sign conventions are easy to get wrong | Streams of constraints; "is it still consistent after each one?" |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution I recommend:** Approach 1. The prefix-sum rewrite is the whole insight; after it, "assign potentials by BFS, then verify every edge" is standard, linear, and its correctness argument (a failed edge closes a cycle with non-zero weight) is easy to say aloud. Approach 2 is equally fast and better when constraints arrive online, but its offset signs are a common source of bugs under time pressure.
+**The solution I recommend:** Approach 2. The prefix-sum rewrite is the whole insight; after it, "assign potentials by BFS, then verify every edge" is standard, linear, and its correctness argument (a failed edge closes a cycle with non-zero weight) is easy to say aloud. Approach 3 is equally fast and better when constraints arrive online, but its offset signs are a common source of bugs under time pressure.
 
-**Is it optimal?** In the worst case a correct algorithm must read essentially every constraint, since changing a single s can turn YES into NO, and it must print n numbers: Ω(n + m). Approach 1 is O(n + m). Stop here.
+**Is it optimal?** In the worst case a correct algorithm must read essentially every constraint, since changing a single s can turn YES into NO, and it must print n numbers: Ω(n + m). Approach 2 is O(n + m). Stop here.
 
 **What the generous output bound means:** elements may go up to 10^15, and the construction never exceeds 10^13. There is no need to minimise or balance the values; any root choice works.
 
@@ -612,7 +612,7 @@ n is the array length (n + 1 prefix-sum nodes) and m the number of constraints.
 
 **Largest values:** n = 5000 with constraints x_i = 10^9 for i < 5000: P_4999 = 4.999 · 10^12, P_5000 is free and set to 0 as its own start, so x_5000 = −4.999 · 10^12: large, but within ±10^15.
 
-**Official tests:** all three programs on this page produce a valid answer, with the expected YES or NO, on the 4 official CSES tests stored with this site (including n = 5000 with m = 0), run on a real JVM and checked by a validator, since any valid array is accepted. The page's tests add the largest inputs: m = 2 · 10^5 consistent constraints, the same with one contradiction at the end, and the sweep alternative's worst cases.
+**Official tests:** all three programs on this page produce a valid answer, with the expected YES or NO, on the 4 official CSES tests stored with this site (including n = 5000 with m = 0), run on a real JVM and checked by a validator, since any valid array is accepted. The page's tests add the largest inputs: m = 2 · 10^5 consistent constraints, the same with one contradiction at the end, and the sweep approach's worst cases.
 
 ## 8. Time plan for the interview
 
@@ -670,12 +670,12 @@ If stuck, write P_0..P_n under the array and rewrite one constraint as a differe
 
 **What I say:** "Nothing in my solution needs n to be small: it is O(n + m). With n up to 2 · 10^5 the values would reach 2 · 10^14, still within 10^15. My guess is that the limit leaves room for slower but reasonable methods, such as quadratic propagation; I wouldn't rely on it."
 
-**Nuance:** the sweep alternative is exactly such a method, and it still fails the 1 s limit on crafted inputs at m = 2 · 10^5.
+**Nuance:** the sweep approach is exactly such a method, and it still fails the 1 s limit on crafted inputs at m = 2 · 10^5.
 
 ## 10. Follow-up questions the interviewer might ask
 
 **"Report, after each constraint, whether the constraints so far are still consistent."**
-Weighted union-find (Approach 2), checking each constraint as it arrives: O((n + m) α(n)) total.
+Weighted union-find (Approach 3), checking each constraint as it arrives: O((n + m) α(n)) total.
 
 **"Constraints are inequalities: x_l + … + x_r ≤ s."**
 P_r − P_{l−1} ≤ s is a difference constraint; with also "≥" constraints, a solution exists if and only if the constraint graph has no negative cycle. Bellman-Ford finds one or computes potentials: O(n · m).

@@ -114,11 +114,11 @@ These are in the original problem statement.
 
 ## 4. Think out loud: from first idea to best solution
 
-**When is a palindrome possible?** In a palindrome of length n, position i and position n − 1 − i hold the same letter. For i < n − 1 − i these positions form pairs, and if n is odd the centre position (n − 1)/2 stands alone. Each pair contributes 2 to one letter's count and the centre contributes 1, so at most one letter (the centre one) has an odd count. Conversely, if at most one count is odd, the construction in Approach 2 builds a palindrome. So the exact rule is **at most one letter has an odd count**. (When n is even, the counts add up to an even number, so "at most one odd" means "none odd"; when n is odd, exactly one.)
+**When is a palindrome possible?** In a palindrome of length n, position i and position n − 1 − i hold the same letter. For i < n − 1 − i these positions form pairs, and if n is odd the centre position (n − 1)/2 stands alone. Each pair contributes 2 to one letter's count and the centre contributes 1, so at most one letter (the centre one) has an odd count. Conversely, if at most one count is odd, the construction in Approach 3 builds a palindrome. So the exact rule is **at most one letter has an odd count**. (When n is even, the counts add up to an even number, so "at most one odd" means "none odd"; when n is odd, exactly one.)
 
-### Alternative: try the arrangements in order
+### Approach 1: Try the arrangements in order (too slow)
 
-This rung is factorial: at n = 12 with all letters different it takes 1.2 s (measured) to try all 479,001,600 arrangements. It is not a numbered approach, but it is where everyone starts.
+This rung is factorial: at n = 12 with all letters different it takes 1.2 s (measured) to try all 479,001,600 arrangements. I would not submit it, but it is where everyone starts.
 
 #### What I say out loud
 
@@ -157,7 +157,7 @@ The 56th arrangement (counted with a script) is the first palindrome. Prints `AA
 
 #### Java code
 
-```java title="Alternative: try arrangements in alphabetical order (factorial time)"
+```java title="Approach 1: try arrangements in alphabetical order (factorial time)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -230,7 +230,7 @@ public class Main {
 
 > "Most arrangements are thrown away because a letter can't find its mirror partner. I already know the rule: letters must pair up, with at most one left over. So instead of searching, I can pair letters directly. If I sort the string, equal letters are adjacent, and pairing is a walk from left to right."
 
-### Approach 1: Sort, then pair neighbours
+### Approach 2: Sort, then pair neighbours
 
 #### What I say out loud
 
@@ -269,7 +269,7 @@ Output `AAAC` + `B` + `CAAA` = `AAACBCAAA`. For `ABZ`, A is unpaired at i = 0, B
 
 #### Java code
 
-```java title="Approach 1: sort, then pair neighbours"
+```java title="Approach 2: sort, then pair neighbours"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -321,7 +321,7 @@ public class Main {
 
 > "The sort is only grouping letters, and there are just 26 of them. Counting them in an `int[26]` gives the same information in one pass, with no sort to explain. And I can build the half straight from the counts."
 
-### Approach 2: Count letters, build half + middle + reversed half (recommended)
+### Approach 3: Count letters, build half + middle + reversed half (recommended)
 
 #### What I say out loud
 
@@ -361,7 +361,7 @@ half = `AAAC`, middle = `B`, output `AAACBCAAA`. For `ABZ`: A, B and Z are odd, 
 
 #### Java code
 
-```java title="Approach 2: count letters, half + middle + reversed half (recommended)"
+```java title="Approach 3: count letters, half + middle + reversed half (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -417,19 +417,19 @@ n is the string length; the alphabet has 26 letters.
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alt. Try arrangements in order | O(A · n), A = distinct arrangements visited | O(n! · n) with all letters different | O(n) |
-| 1. Sort, pair neighbours | O(n log n) | O(n log n) (counting sort in current JDKs for large `char[]`) | O(n) |
-| 2. Count, half + middle + mirror | O(n) | O(n) | O(26) counts plus the O(n) output |
+| 1. Try arrangements in order | O(A · n), A = distinct arrangements visited | O(n! · n) with all letters different | O(n) |
+| 2. Sort, pair neighbours | O(n log n) | O(n log n) (counting sort in current JDKs for large `char[]`) | O(n) |
+| 3. Count, half + middle + mirror | O(n) | O(n) | O(26) counts plus the O(n) output |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Alt. Arrangements | No insight needed; finds the smallest palindrome | Factorial; 1.2 s at 12 letters | Never beyond tiny inputs |
-| 1. Sort and pair | Uses only "equal neighbours"; works for any alphabet | A sort that is not needed for 26 letters | Large or unknown alphabets |
-| 2. Count | Linear, deterministic, simplest proof | Tied to a small known alphabet (use a map otherwise) | The answer to give |
+| 1. Arrangements | No insight needed; finds the smallest palindrome | Factorial; 1.2 s at 12 letters | Never beyond tiny inputs |
+| 2. Sort and pair | Uses only "equal neighbours"; works for any alphabet | A sort that is not needed for 26 letters | Large or unknown alphabets |
+| 3. Count | Linear, deterministic, simplest proof | Tied to a small known alphabet (use a map otherwise) | The answer to give |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** Approach 2. It is O(n), which is optimal since the whole output has n characters to write, its proof is the pairing argument, and it builds the alphabetically smallest palindrome without trying. State the existence rule before coding.
+**The solution to give:** Approach 3. It is O(n), which is optimal since the whole output has n characters to write, its proof is the pairing argument, and it builds the alphabetically smallest palindrome without trying. State the existence rule before coding.
 
 Stop there. The remaining risks are output speed (one `StringBuilder`), keeping all copies of an odd letter, and the exact `NO SOLUTION` text.
 
@@ -512,13 +512,13 @@ If the rule does not come, draw the mirror pairs of a palindrome and ask what ea
 ## 10. Follow-up questions the interviewer might ask
 
 **"Print the alphabetically smallest palindrome."**
-Approach 2 already does: the half in A-to-Z order, the forced middle, the mirror.
+Approach 3 already does: the half in A-to-Z order, the forced middle, the mirror.
 
 **"Count how many different palindromes can be made."**
 Only the half is free: (⌊n/2⌋)! / ∏ ⌊c/2⌋!, a multinomial coefficient, modulo a prime with factorials and inverse factorials. O(n).
 
 **"Characters can be any Unicode letter, not just A–Z."**
-Count in a `HashMap<Character, Integer>` (or sort and pair as in Approach 1); the rule and construction are unchanged. O(n) expected or O(n log n).
+Count in a `HashMap<Character, Integer>` (or sort and pair as in Approach 2); the rule and construction are unchanged. O(n) expected or O(n log n).
 
 **"Remove the fewest letters so that a palindrome can be made."**
 Every odd count but one must lose a letter: remove max(0, odd − 1) letters, where odd is the number of letters with odd counts.

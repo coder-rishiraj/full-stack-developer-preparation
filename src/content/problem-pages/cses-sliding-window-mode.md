@@ -124,9 +124,9 @@ These are in the original problem statement.
 
 Each move adds one element and removes one, so two counts change by one. Keeping the counts is the easy part, as in [[cses-sliding-window-distinct-values|Sliding Window Distinct Values]]. The question is how to get "the largest count, then the smallest value" after each change. The ladder: recount every window; keep the counts in a hash map and every (count, value) pair in an ordered set; group values by count in buckets and track the top count; rename values to ranks and use a segment tree that finds the leftmost maximum.
 
-### Alternative: recount every window
+### Approach 1: Recount every window (too slow)
 
-This rung is O(n · k): measured over 15 minutes without finishing at n = 2 · 10^5, k = 10^5, so it is not a numbered approach.
+This rung is O(n · k): measured over 15 minutes without finishing at n = 2 · 10^5, k = 10^5, so I would not submit it.
 
 #### What I say out loud
 
@@ -166,7 +166,7 @@ Prints `1 2 2 2 2 4`.
 
 #### Java code
 
-```java title="Alternative: recount every window (O(n · k), too slow for large k)"
+```java title="Approach 1: recount every window (O(n · k), too slow for large k)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -230,7 +230,7 @@ public class Main {
 
 > "Neighbouring windows share k − 1 elements, so I should slide the counts: one +1, one −1 per move. That part is easy. But then what? Scanning the map for the winner is still O(k) per window. Tracking only the current best doesn't work either: if the best's count drops, I don't know who is second. I need all the (count, value) pairs kept in the order of the tie rule, with cheap updates. A `TreeSet` of pairs sorted by count descending, then value ascending, has the answer as its `first()`. A count change is: remove the old pair, insert the new one. Both O(log k)."
 
-### Approach 1: Hash map of counts and an ordered set of (count, value)
+### Approach 2: Hash map of counts and an ordered set of (count, value)
 
 #### What I say out loud
 
@@ -274,7 +274,7 @@ At i = 4 the old mode 2 drops from count 2 to 1; the set re-sorts it into a thre
 
 #### Java code
 
-```java title="Approach 1: hash map of counts and an ordered set of packed (count, value) keys"
+```java title="Approach 2: hash map of counts and an ordered set of packed (count, value) keys"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -349,7 +349,7 @@ public class Main {
 
 > "The set keeps *all* k values sorted, but I only ever read the front. Counts change by one at a time, so the largest count changes by at most one per update: it rises by one when a value at the top count gains a copy, and falls by one when the last value at the top count loses one. So I can group values by count into buckets, keep a pointer to the top count, and need order only within the top bucket, to pick its smallest value. And to drop the hash map, I rename the values to ranks with one sort, so counts live in an `int[]`."
 
-### Approach 2: Count buckets with a pointer to the top count
+### Approach 3: Count buckets with a pointer to the top count
 
 #### What I say out loud
 
@@ -397,7 +397,7 @@ At i = 4, rank 1 leaves bucket 2, which becomes empty while it was the top: maxC
 
 #### Java code
 
-```java title="Approach 2: count buckets with a pointer to the top count"
+```java title="Approach 3: count buckets with a pointer to the top count"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -469,7 +469,7 @@ public class Main {
 
 #### Time complexity
 
-**O(n log n) in the worst case**: the renaming is a sort plus n binary searches, O(n log n); then each of the n iterations does a constant number of `TreeSet` operations, O(log k) each, and O(1) work on `maxCount`. Creating the k + 2 empty buckets is O(k). Measured: 0.14–0.23 s for the whole program at n = 2 · 10^5, the same inputs as Approach 1.
+**O(n log n) in the worst case**: the renaming is a sort plus n binary searches, O(n log n); then each of the n iterations does a constant number of `TreeSet` operations, O(log k) each, and O(1) work on `maxCount`. Creating the k + 2 empty buckets is O(k). Measured: 0.14–0.23 s for the whole program at n = 2 · 10^5, the same inputs as Approach 2.
 
 #### Space complexity
 
@@ -479,7 +479,7 @@ public class Main {
 
 > "The buckets made the top count O(1), but the tie still needs a `TreeSet`, with boxing and pointer-chasing. Look at it from the ranks' side: I have an array `count[0..m−1]` and I want the leftmost position holding its maximum, under point updates of ±1. That is a textbook segment tree: each node stores the maximum of its range; an update fixes one leaf and the log m nodes above it; and from the root I can walk down, going left whenever the left child holds the maximum, to the leftmost leaf with that maximum. All of it in one `int[]`."
 
-### Approach 3: Ranks and a segment tree that finds the leftmost maximum (recommended)
+### Approach 4: Ranks and a segment tree that finds the leftmost maximum (recommended)
 
 #### What I say out loud
 
@@ -495,7 +495,7 @@ The tree is stored in an array: node 1 is the root, the children of node v are 2
 
 #### Algorithm
 
-1. Rename the values to ranks as in Approach 2.
+1. Rename the values to ranks as in Approach 3.
 2. `size` = smallest power of two ≥ m; `tree = new int[2 · size]`, all zero.
 3. `change(r, delta)`: `tree[size + r] += delta`; then for each ancestor v (v = (size + r)/2, then v/2, …, down to 1): `tree[v] = max(tree[2v], tree[2v + 1])`.
 4. `leftmostMax()`: v = 1; while v < size: v = (tree[2v] == tree[v]) ? 2v : 2v + 1. Return v − size.
@@ -515,7 +515,7 @@ The tree is stored in an array: node 1 is the root, the children of node v are 2
 
 #### Dry run
 
-Example 1: `1 2 3 2 5 2 4 4`, k = 3. Ranks as in Approach 2 (`sorted` = [1, 2, 3, 4, 5], `id` = [0, 1, 2, 1, 4, 1, 3, 3]); m = 5, so size = 8 and the leaves are `tree[8..15]` for ranks 0..7 (ranks 5..7 unused). The table shows the root, the two children of the root, and the leaves, as printed by the code.
+Example 1: `1 2 3 2 5 2 4 4`, k = 3. Ranks as in Approach 3 (`sorted` = [1, 2, 3, 4, 5], `id` = [0, 1, 2, 1, 4, 1, 3, 3]); m = 5, so size = 8 and the leaves are `tree[8..15]` for ranks 0..7 (ranks 5..7 unused). The table shows the root, the two children of the root, and the leaves, as printed by the code.
 
 | i | Enters (rank) | Leaves (rank) | Leaves 8..12 (ranks 0..4) | tree[1] | tree[2], tree[3] | Descent | Printed |
 |---|---|---|---|---|---|---|---|
@@ -530,7 +530,7 @@ At i = 4 the root's maximum is 1 and both halves hold a 1; the descent prefers t
 
 #### Java code
 
-```java title="Approach 3: ranks and a segment tree for the leftmost maximum (recommended)"
+```java title="Approach 4: ranks and a segment tree for the leftmost maximum (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -612,25 +612,25 @@ n is the array length, k the window size, m ≤ n the number of different values
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alt. Recount every window | O((n − k + 1) · k) | O((n − k + 1) · k) for well-spread hashes; over 15 minutes without finishing at n = 2 · 10^5, k = 10^5 | O(k) |
-| 1. Hash map + ordered set of keys | O(n log k) | O(n log k) for the set; the map is expected O(1) per operation (current Java tree buckets keep it near O(log k), not an API guarantee) | O(k), boxed |
-| 2. Count buckets + top pointer | O(n log n) | O(n log n) | O(n + k), `TreeSet` buckets |
-| 3. Ranks + segment tree | O(n log n) | O(n log n) | O(n) `int` arrays |
+| 1. Recount every window | O((n − k + 1) · k) | O((n − k + 1) · k) for well-spread hashes; over 15 minutes without finishing at n = 2 · 10^5, k = 10^5 | O(k) |
+| 2. Hash map + ordered set of keys | O(n log k) | O(n log k) for the set; the map is expected O(1) per operation (current Java tree buckets keep it near O(log k), not an API guarantee) | O(k), boxed |
+| 3. Count buckets + top pointer | O(n log n) | O(n log n) | O(n + k), `TreeSet` buckets |
+| 4. Ranks + segment tree | O(n log n) | O(n log n) | O(n) `int` arrays |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Alt. Recount | Gets the tie rule right with no cleverness | Quadratic | As the baseline and the test reference |
-| 1. Ordered set of keys | Short, the tie rule is a sort order, works on a stream | Boxing; the packing needs bit-width checks | A good interview answer when values arrive one at a time |
-| 2. Count buckets | Shows why the top count moves by one; O(1) top count | More code, still a `TreeSet` per bucket for the tie | When only the top count is needed (no tie rule), buckets alone suffice and it becomes O(1) per move after renaming |
-| 3. Segment tree | Deterministic, primitive arrays, the tie rule falls out of "leftmost" | Needs all values up front; a segment tree to write | The CSES submission, and whenever the input is known in advance |
+| 1. Recount | Gets the tie rule right with no cleverness | Quadratic | As the baseline and the test reference |
+| 2. Ordered set of keys | Short, the tie rule is a sort order, works on a stream | Boxing; the packing needs bit-width checks | A good interview answer when values arrive one at a time |
+| 3. Count buckets | Shows why the top count moves by one; O(1) top count | More code, still a `TreeSet` per bucket for the tie | When only the top count is needed (no tie rule), buckets alone suffice and it becomes O(1) per move after renaming |
+| 4. Segment tree | Deterministic, primitive arrays, the tie rule falls out of "leftmost" | Needs all values up front; a segment tree to write | The CSES submission, and whenever the input is known in advance |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution I recommend:** Approach 3. It is deterministic, allocates no objects per element, and the tie rule is handled by the structure itself: renaming values in sorted order turns "smallest value" into "leftmost position", and the descent finds the leftmost maximum. The code is about fifteen lines beyond the renaming.
+**The solution I recommend:** Approach 4. It is deterministic, allocates no objects per element, and the tie rule is handled by the structure itself: renaming values in sorted order turns "smallest value" into "leftmost position", and the descent finds the leftmost maximum. The code is about fifteen lines beyond the renaming.
 
-**In an interview,** Approach 1 is a strong answer if a segment tree feels like too much: it is short and the tie rule is one comparison order. Say that its map is "expected" and its set is O(log k) worst case. Approach 2 is worth describing in words, because the observation that the top count moves by at most one is what an interviewer often probes. All three numbered approaches run in 0.10–0.23 s at n = 2 · 10^5 (measured, whole program), so on CSES the choice is about robustness rather than passing.
+**In an interview,** Approach 2 is a strong answer if a segment tree feels like too much: it is short and the tie rule is one comparison order. Say that its map is "expected" and its set is O(log k) worst case. Approach 3 is worth describing in words, because the observation that the top count moves by at most one is what an interviewer often probes. Approaches 2, 3 and 4 run in 0.10–0.23 s at n = 2 · 10^5 (measured, whole program), so on CSES the choice is about robustness rather than passing.
 
-**Is it optimal?** Every value must be read, so Ω(n) is a worst-case lower bound for any correct program. For programs that only compare values, take k = n: given the mode, one more O(n) pass counts its copies, and the count is 1 exactly when all n values are different. Deciding whether n values are all different has a well-known Ω(n log n) lower bound in the comparison (algebraic decision-tree) model, so a comparison-based mode program cannot beat O(n log n) either. Stop at Approach 3.
+**Is it optimal?** Every value must be read, so Ω(n) is a worst-case lower bound for any correct program. For programs that only compare values, take k = n: given the mode, one more O(n) pass counts its copies, and the count is 1 exactly when all n values are different. Deciding whether n values are all different has a well-known Ω(n log n) lower bound in the comparison (algebraic decision-tree) model, so a comparison-based mode program cannot beat O(n log n) either. Stop at Approach 4.
 
 ## 7. Interview script: code it and test it
 
@@ -698,7 +698,7 @@ If stuck, write the window's counts as a bar chart over the values in increasing
 
 **Nuance:** lazy deletion relies on being able to check staleness in O(1): here, by comparing the entry's count with `count[value]`.
 
-#### Why does `maxCount` change by at most one per update in Approach 2?
+#### Why does `maxCount` change by at most one per update in Approach 3?
 
 **What they are testing:** the invariant behind the buckets.
 
@@ -732,7 +732,7 @@ Keep `count[r]`, `freqOfCount[c]` (how many ranks have count c) and `maxCount`; 
 The windows no longer move by one, and answering arbitrary ranges online is much harder. Offline, Mo's algorithm sorts the q queries so that the two ends move about O((n + q)√n) steps in total, each step a ±1 count change handled by the same structure as here: O((n + q)√n log n) with the segment tree.
 
 **"The k most frequent values of each window."**
-Read the first k keys of the ordered set in Approach 1: O(log n + k) per window.
+Read the first k keys of the ordered set in Approach 2: O(log n + k) per window.
 
 **"How many distinct values are in each window?"**
 The same counts with a number that changes when a count crosses zero: [[cses-sliding-window-distinct-values|Sliding Window Distinct Values]].
@@ -771,7 +771,7 @@ The same counts with a number that changes when a count crosses zero: [[cses-sli
 - [[cses-sliding-window-mex|Sliding Window Mex]]: the same counts, and the answer is the smallest value with count 0, found with a similar "leftmost" search.
 - [[cses-sliding-window-median|Sliding Window Median]]: a window answer that also needs an order structure with removals.
 - [[nc-top-k-frequent-elements|Top K Frequent Elements]]: ranking values by count, without the window.
-- [[nc-maximum-frequency-stack|Maximum Frequency Stack]]: buckets by count with a pointer to the top count, the idea of Approach 2.
+- [[nc-maximum-frequency-stack|Maximum Frequency Stack]]: buckets by count with a pointer to the top count, the idea of Approach 3.
 
 **Takeaway:** when a window answer is "the best value under some order" and elements also leave, a single best variable is not enough. Keep every candidate in a structure ordered by the rule (an ordered set, or a segment tree over ranks), so the next best is always at hand.
 

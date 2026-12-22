@@ -138,7 +138,7 @@ Why it holds for every cell: a row turns into a column, and a value's distance f
 
 Read backwards, it says where a cell gets its new value from: position (r, c) receives the value at **(n − 1 − c, r)**. To check, put `(n − 1 − c, r)` into the rule: the new row is `r` and the new column is `n − 1 − (n − 1 − c) = c`.
 
-### Alternative: build a rotated copy, then copy it back
+### Approach 1: Build a rotated copy, then copy it back (breaks the no-second-matrix rule)
 
 This rung **breaks the statement's rule** against allocating another 2D matrix. It is worth saying aloud as a starting point, because it is the mapping turned into code, but it is not an acceptable final answer.
 
@@ -174,7 +174,7 @@ Copying back gives `matrix = [[7, 4, 1], [8, 5, 2], [9, 6, 3]]`.
 
 #### Java code
 
-```java title="Alternative: rotated copy (breaks the no-second-matrix rule)"
+```java title="Approach 1: rotated copy (breaks the no-second-matrix rule)"
 class Solution {
     public void rotate(int[][] matrix) {
         int n = matrix.length;
@@ -203,7 +203,7 @@ class Solution {
 
 > "The copy exists for one reason: writing a value to its target destroys what's there. If I run the same loop directly on the input, the second half of the reads sees values I've already overwritten. So how do I move values without a copy? Let me look at how they move. The value from a corner goes to another corner; an edge value goes to an edge. Every value stays at the same distance from the border. So the matrix is a set of square rings, and each ring turns on its own. Turning a ring by one position is a shift along a loop, and a shift needs one saved value."
 
-### Approach 1: Turn each ring one step at a time
+### Approach 2: Turn each ring one step at a time
 
 #### What I say out loud
 
@@ -266,7 +266,7 @@ The outer ring needs three steps, the inner one only one.
 
 #### Java code
 
-```java title="Approach 1: turn each ring one step at a time"
+```java title="Approach 2: turn each ring one step at a time"
 class Solution {
     public void rotate(int[][] matrix) {
         int n = matrix.length;
@@ -314,7 +314,7 @@ The square matrix lets `top` and `bottom` serve as both row and column limits.
 
 > "Split the mapping in two. First exchange the indices: (r, c) → (c, r). That's the transpose, and in a square matrix it's one swap per pair. Then change the column j to n − 1 − j. That's reversing a row, which is again only swaps. Two well-known steps, and together they are the rotation."
 
-### Approach 2: Transpose, then reverse each row (recommended)
+### Approach 3: Transpose, then reverse each row (recommended)
 
 #### What I say out loud
 
@@ -369,7 +369,7 @@ Follow the 2: it starts at (0, 1), the transpose takes it to (1, 0), and the rev
 
 #### Java code
 
-```java title="Approach 2: transpose, then reverse each row (recommended)"
+```java title="Approach 3: transpose, then reverse each row (recommended)"
 class Solution {
     public void rotate(int[][] matrix) {
         int n = matrix.length;
@@ -403,7 +403,7 @@ class Solution {
 
 > "The time is already proportional to the number of cells, so only the constant is left. Most values are written twice: once by the transpose and once by the reversal. Can I write each value once? Then it has to go straight to its target. Let me follow the chain: (r, c) pushes out the value at (c, n − 1 − r), that one goes to (n − 1 − r, n − 1 − c), then (n − 1 − c, r), and the fourth step returns to (r, c), because four quarter turns are a full circle. So the values move in closed groups of four, and one temporary is enough for each group."
 
-### Approach 3: Rotate four cells at a time
+### Approach 4: Rotate four cells at a time
 
 #### What I say out loud
 
@@ -452,11 +452,11 @@ The 4 × 4 example, `[[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 
 | 0 | 2 | (0,2), (2,3), (3,1), (1,0) | 3, 12, 14, 5 | `[[13, 9, 5, 1], [14, 6, 7, 2], [15, 10, 11, 3], [16, 12, 8, 4]]` |
 | 1 | 1 | (1,1), (1,2), (2,2), (2,1) | 6, 7, 11, 10 | `[[13, 9, 5, 1], [14, 10, 6, 2], [15, 11, 7, 3], [16, 12, 8, 4]]` |
 
-After the third row the outer ring is finished. It is the same state that Approach 1 reached after three steps. On the 3 × 3 example there are two cycles, `c = 0` and `c = 1`, and the states are `[[7, 2, 1], [4, 5, 6], [9, 8, 3]]` and then `[[7, 4, 1], [8, 5, 2], [9, 6, 3]]`.
+After the third row the outer ring is finished. It is the same state that Approach 2 reached after three steps. On the 3 × 3 example there are two cycles, `c = 0` and `c = 1`, and the states are `[[7, 2, 1], [4, 5, 6], [9, 8, 3]]` and then `[[7, 4, 1], [8, 5, 2], [9, 6, 3]]`.
 
 #### Java code
 
-```java title="Approach 3: rotate four cells at a time"
+```java title="Approach 4: rotate four cells at a time"
 class Solution {
     public void rotate(int[][] matrix) {
         int n = matrix.length;
@@ -487,25 +487,25 @@ n is the side of the matrix, so there are n² cells. Nothing hashes or uses rand
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alt. Rotated copy (breaks the rule) | O(n²) | O(n²) | O(n²) |
-| 1. Turn each ring step by step | O(n³) | O(n³) | O(1) |
-| 2. Transpose, then reverse rows | O(n²) | O(n²) | O(1) |
-| 3. Four cells at a time | O(n²) | O(n²) | O(1) |
+| 1. Rotated copy (breaks the rule) | O(n²) | O(n²) | O(n²) |
+| 2. Turn each ring step by step | O(n³) | O(n³) | O(1) |
+| 3. Transpose, then reverse rows | O(n²) | O(n²) | O(1) |
+| 4. Four cells at a time | O(n²) | O(n²) | O(1) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Alt. Rotated copy | One line of index logic | Allocates a second 2D matrix, which is forbidden | As a spoken first step, or when a copy is allowed |
-| 1. Turn each ring step by step | Follows the rules; needs no index formula | Most code; 5,320 writes at n = 20 | When you cannot find the mapping |
-| 2. Transpose, then reverse rows | Two familiar loops, easy to prove and to adapt | Writes most values twice | The answer to give |
-| 3. Four cells at a time | One write per cell | Four index pairs and a loop bound that are easy to get wrong | When writes are expensive, or when asked for a single pass |
+| 1. Rotated copy | One line of index logic | Allocates a second 2D matrix, which is forbidden | As a spoken first step, or when a copy is allowed |
+| 2. Turn each ring step by step | Follows the rules; needs no index formula | Most code; 5,320 writes at n = 20 | When you cannot find the mapping |
+| 3. Transpose, then reverse rows | Two familiar loops, easy to prove and to adapt | Writes most values twice | The answer to give |
+| 4. Four cells at a time | One write per cell | Four index pairs and a loop bound that are easy to get wrong | When writes are expensive, or when asked for a single pass |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**Give Approach 2.** It follows the in-place rule, runs in O(n²) time with O(1) extra space, and consists of two loops you may already know. If you forget which way it turns, you can rebuild it from the mapping in a few seconds, and you can test each half separately.
+**Give Approach 3.** It follows the in-place rule, runs in O(n²) time with O(1) extra space, and consists of two loops you may already know. If you forget which way it turns, you can rebuild it from the mapping in a few seconds, and you can test each half separately.
 
 **Is it optimal?** In the worst case, yes, up to a constant factor. If all values differ, every cell except the centre of an odd-sized matrix must receive a new value. That is Ω(n²) writes, and extra space cannot go below a constant.
 
-**When is Approach 3 better?** It makes 400 writes at n = 20 instead of 780. That is a real difference if each write is costly, but none for a 20 × 20 grid in memory. In an interview, the risk of one wrong index among the eight outweighs it.
+**When is Approach 4 better?** It makes 400 writes at n = 20 instead of 780. That is a real difference if each write is costly, but none for a 20 × 20 grid in memory. In an interview, the risk of one wrong index among the eight outweighs it.
 
 **When to stop:** once the code is traced on 3 × 3 and you have named the four-cell version as the single-pass option.
 
@@ -545,7 +545,7 @@ n is the side of the matrix, so there are n² cells. Nothing hashes or uses rand
 
 **Where the time should go:** the mapping. With it, the code follows. Without it, every index is a guess.
 
-**If you are stuck:** apply one known flip to the 3 × 3 example (transpose, reverse the rows, reverse the row order) and compare the result with the target. There are only a few flips, and after the right first one the target is one more flip away. If that fails, turning the rings step by step (Approach 1) needs no formula and follows the rules.
+**If you are stuck:** apply one known flip to the 3 × 3 example (transpose, reverse the rows, reverse the row order) and compare the result with the target. There are only a few flips, and after the right first one the target is one more flip away. If that fails, turning the rings step by step (Approach 2) needs no formula and follows the rules.
 
 ## 9. Interviewer challenges
 
@@ -561,7 +561,7 @@ n is the side of the matrix, so there are n² cells. Nothing hashes or uses rand
 
 **Nuance:** the order matters. Reversing each row first and transposing afterwards turns the image counter-clockwise: the 3 × 3 example becomes `[[3, 6, 9], [2, 5, 8], [1, 4, 7]]`. If you want the reversal first, reverse the order of the rows instead, then transpose. That gives the clockwise result.
 
-#### Does Approach 1 respect the constraints, and why not stop there?
+#### Does Approach 2 respect the constraints, and why not stop there?
 
 **What they are testing:** whether you can tell a rule violation from inefficiency.
 
@@ -569,9 +569,9 @@ n is the side of the matrix, so there are n² cells. Nothing hashes or uses rand
 
 **What I say:** "It respects them: it uses one saved value and no second matrix, and with n at most 20 it's instant. But it takes O(n³) steps, because outer values move one place at a time. Transposing and reversing is O(n²), and it's also less code."
 
-**Nuance:** the rotated copy is the opposite case. It is O(n²), faster than Approach 1 in growth, and still not acceptable, because it allocates a second matrix.
+**Nuance:** the rotated copy is the opposite case. It is O(n²), faster than Approach 2 in growth, and still not acceptable, because it allocates a second matrix.
 
-### About the alternative and the assumptions
+### About Approach 1 and the assumptions
 
 #### In the four-cell version, why does c stop before n − 1 − r?
 
@@ -616,7 +616,7 @@ Compare the target with the matrix after 0, 1, 2 and 3 turns, using the index fo
 
 - **Guessing the direction.** Without checking one corner, it is easy to deliver the counter-clockwise turn. The top-left value must end up at the top right.
 - **Rotating into a new matrix and copying back.** The result is correct, but the statement forbids the second matrix.
-- **Turning every ring by the same number of steps** in Approach 1. A ring needs `bottom − top` steps, not n − 1. With three steps for both rings, the 4 × 4 example ends as `[[13, 9, 5, 1], [14, 7, 11, 2], [15, 6, 10, 3], [16, 12, 8, 4]]`: the inner ring has gone too far.
+- **Turning every ring by the same number of steps** in Approach 2. A ring needs `bottom − top` steps, not n − 1. With three steps for both rings, the 4 × 4 example ends as `[[13, 9, 5, 1], [14, 7, 11, 2], [15, 6, 10, 3], [16, 12, 8, 4]]`: the inner ring has gone too far.
 
 ### Implementation mistakes
 
@@ -646,7 +646,7 @@ Compare the target with the matrix after 0, 1, 2 and 3 turns, using the index fo
 
 - [[nc-transpose-matrix|Transpose Matrix]]: the first half of the recommended solution, and what changes when the grid is not square.
 - [[nc-rotate-array|Rotate Array]]: the same choice in one dimension, reversals or cycles with one saved value.
-- [[nc-spiral-matrix|Spiral Matrix]]: walks the same rings as Approach 1.
+- [[nc-spiral-matrix|Spiral Matrix]]: walks the same rings as Approach 2.
 - [[nc-set-matrix-zeroes|Set Matrix Zeroes]]: another in-place grid problem where writing too early destroys information.
 
 **Takeaway:** write the mapping for one general cell before any loop. A movement that looks complicated is often two mirror flips.

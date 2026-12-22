@@ -17,9 +17,9 @@ import java.util.TreeSet;
  * (run by `npm run problems:verify`).
  *
  * Expected outputs come from reference(), which puts every window in a HashSet and counts up from
- * 0: written here independently of the page. The page's recount alternative is O(n * k); it is
+ * 0: written here independently of the page. The page's recount approach is O(n * k); it is
  * recognised by its method `mexByRecount`, and for it the n = 2 * 10^5 cases with a large window
- * are replaced by n = 5,000 (k = 2,500). The walking-pointer alternative (method `climb`) is
+ * are replaced by n = 5,000 (k = 2,500). The walking-pointer approach (method `climb`) is
  * O(n * k) only on inputs built against it (about n * k / 16 steps on the pattern in
  * adversarial()); for it that pattern runs with k = 1,000 at n = 2 * 10^5, and the
  * n = 2 * 10^5, k = 10^5 version is skipped (it is timed on the page instead).

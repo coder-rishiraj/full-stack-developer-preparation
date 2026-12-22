@@ -122,9 +122,9 @@ These are in the original problem statement.
 
 Each window is the previous one with one element removed on the left and one added on the right. The ladder: recount every window from scratch; keep a count per value in a hash map and update it with the one element in and the one element out; do the same with a sorted map, for a bound that does not depend on hashing; renumber the values once so the counts fit in a plain `int` array.
 
-### Alternative: recount every window with a set
+### Approach 1: Recount every window with a set (too slow)
 
-This rung is O(n · k): measured over 15 minutes without finishing at n = 2 · 10^5, k = 10^5, so it is not a numbered approach.
+This rung is O(n · k): measured over 15 minutes without finishing at n = 2 · 10^5, k = 10^5, so I would not submit it.
 
 #### What I say out loud
 
@@ -161,7 +161,7 @@ Prints `3 2 3 2 2 1`.
 
 #### Java code
 
-```java title="Alternative: recount every window (O(n · k), too slow for large k)"
+```java title="Approach 1: recount every window (O(n · k), too slow for large k)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -217,7 +217,7 @@ public class Main {
 
 > "Two neighbouring windows share k − 1 elements, and I rebuild all of them. Only two things change: a[s − 1] leaves and a[s + k − 1] enters. So I want a structure I can update for one element in and one element out. A set can't handle the 'out' part: if 2 leaves `2 3 2`, I can't remove 2 from the set, because another 2 is still inside. What I need is how *many* copies of each value the window holds. A map from value to count does that, and the number of distinct values is the number of keys whose count is above zero."
 
-### Approach 1: Slide a hash map of counts
+### Approach 2: Slide a hash map of counts
 
 #### What I say out loud
 
@@ -265,7 +265,7 @@ Prints `3 2 3 2 2 1`.
 
 #### Java code
 
-```java title="Approach 1: slide a hash map of counts"
+```java title="Approach 2: slide a hash map of counts"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -323,7 +323,7 @@ public class Main {
 
 > "That's the answer an interviewer usually wants, but its bound is only expected. If I don't want to rely on hashing, the same counting works with any map that supports insert, lookup, delete and size. A `TreeMap` does all four in O(log k) worst case, so the program stays the same and the bound becomes deterministic."
 
-### Approach 2: Slide a sorted map of counts
+### Approach 3: Slide a sorted map of counts
 
 #### What I say out loud
 
@@ -331,19 +331,19 @@ public class Main {
 
 #### Intuition
 
-The counting argument of Approach 1 never used hashing: it needs a map from value to count whose size tells how many keys it has. A balanced search tree gives that with a bound that no input can break.
+The counting argument of Approach 2 never used hashing: it needs a map from value to count whose size tells how many keys it has. A balanced search tree gives that with a bound that no input can break.
 
 #### Algorithm
 
-The same as Approach 1, with `count = new TreeMap<>()`.
+The same as Approach 2, with `count = new TreeMap<>()`.
 
 #### Why it is correct
 
-The invariant and the argument of Approach 1 hold word for word: they only rely on the map's get, put, remove and size, which `TreeMap` provides with the same meaning.
+The invariant and the argument of Approach 2 hold word for word: they only rely on the map's get, put, remove and size, which `TreeMap` provides with the same meaning.
 
 #### Dry run
 
-Example 1, same input. The code prints the same states as Approach 1; a `TreeMap` lists its keys in increasing order.
+Example 1, same input. The code prints the same states as Approach 2; a `TreeMap` lists its keys in increasing order.
 
 | i | Enters | Leaves | Map after | Size |
 |---|---|---|---|---|
@@ -358,7 +358,7 @@ Prints `3 2 3 2 2 1`.
 
 #### Java code
 
-```java title="Approach 2: slide a TreeMap of counts"
+```java title="Approach 3: slide a TreeMap of counts"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -416,7 +416,7 @@ public class Main {
 
 > "Both maps exist only because the values go up to 10^9. If the values were 0..m − 1 with m ≤ n, I'd use an `int[]` of counts: no hashing, no tree, no boxing. I can make them so: sort a copy of the array, drop duplicates, and replace each value by its position in that sorted list. That's called coordinate compression. It costs one sort, and the sliding part becomes plain array operations. I'll also keep the number of non-zero counts in a variable, since an array has no `size()`."
 
-### Approach 3: Coordinate compression and a count array (recommended)
+### Approach 4: Coordinate compression and a count array (recommended)
 
 #### What I say out loud
 
@@ -464,7 +464,7 @@ Prints `3 2 3 2 2 1`.
 
 #### Java code
 
-```java title="Approach 3: coordinate compression and a count array (recommended)"
+```java title="Approach 4: coordinate compression and a count array (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -526,25 +526,25 @@ n is the array length, k the window size, m ≤ n the number of different values
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alt. Recount every window | O((n − k + 1) · k) | O((n − k + 1) · k) for chained buckets; over 15 minutes without finishing at n = 2 · 10^5, k = 10^5 | O(k) |
-| 1. Hash map of counts | O(n) | O(n · k) for chained buckets; about O(n log k) with current Java tree buckets (not an API guarantee) | O(k), boxed |
-| 2. TreeMap of counts | O(n log k) | O(n log k) | O(k), boxed |
-| 3. Compression + count array | O(n log n) | O(n log n) (the sort) | O(n) `int` arrays |
+| 1. Recount every window | O((n − k + 1) · k) | O((n − k + 1) · k) for chained buckets; over 15 minutes without finishing at n = 2 · 10^5, k = 10^5 | O(k) |
+| 2. Hash map of counts | O(n) | O(n · k) for chained buckets; about O(n log k) with current Java tree buckets (not an API guarantee) | O(k), boxed |
+| 3. TreeMap of counts | O(n log k) | O(n log k) | O(k), boxed |
+| 4. Compression + count array | O(n log n) | O(n log n) (the sort) | O(n) `int` arrays |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Alt. Recount | Nothing to get wrong | Quadratic in the worst case | As the baseline and the test reference |
-| 1. Hash map | One pass, the shortest code, works on a stream | Expected bound only; boxing | The usual interview answer, and when values arrive one at a time |
-| 2. TreeMap | Deterministic, same code as the hash map | A log factor and boxing for an ordering the problem doesn't use | When you want a guarantee and the values can't be read in advance |
-| 3. Compression | Deterministic, primitive arrays, the fastest slide | Needs all values up front for the sort | The CSES submission, and whenever the input is known in advance |
+| 1. Recount | Nothing to get wrong | Quadratic in the worst case | As the baseline and the test reference |
+| 2. Hash map | One pass, the shortest code, works on a stream | Expected bound only; boxing | The usual interview answer, and when values arrive one at a time |
+| 3. TreeMap | Deterministic, same code as the hash map | A log factor and boxing for an ordering the problem doesn't use | When you want a guarantee and the values can't be read in advance |
+| 4. Compression | Deterministic, primitive arrays, the fastest slide | Needs all values up front for the sort | The CSES submission, and whenever the input is known in advance |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution I recommend:** Approach 3. Its bound does not depend on hashing, it uses only `int` arrays, and its slide is the clearest form of the idea: a count per value and a number that changes when a count crosses zero.
+**The solution I recommend:** Approach 4. Its bound does not depend on hashing, it uses only `int` arrays, and its slide is the clearest form of the idea: a count per value and a number that changes when a count crosses zero.
 
-**In an interview,** Approach 1 is often the answer the interviewer expects first and it is fine, provided you say "O(n) expected" and what it assumes. Then mention the renaming as the way to get a deterministic bound and drop the boxing. On this problem all three are fast at n = 2 · 10^5 (measured 0.08–0.18 s each, whole program), so the choice is about guarantees and habits rather than about passing.
+**In an interview,** Approach 2 is often the answer the interviewer expects first and it is fine, provided you say "O(n) expected" and what it assumes. Then mention the renaming as the way to get a deterministic bound and drop the boxing. On this problem all three are fast at n = 2 · 10^5 (measured 0.08–0.18 s each, whole program), so the choice is about guarantees and habits rather than about passing.
 
-**Is it optimal?** Any correct program must read every value, since any one of them can change an answer: an Ω(n) worst-case lower bound, which the hash map meets in expectation. For algorithms that only compare values, the case k = n asks whether n values are all different, and the well-known lower bound for that question in the comparison (algebraic decision-tree) model is Ω(n log n), so the sort in Approach 3 cannot be avoided by comparisons alone. Stop here: the remaining cost is reading 2 · 10^5 numbers.
+**Is it optimal?** Any correct program must read every value, since any one of them can change an answer: an Ω(n) worst-case lower bound, which the hash map meets in expectation. For algorithms that only compare values, the case k = n asks whether n values are all different, and the well-known lower bound for that question in the comparison (algebraic decision-tree) model is Ω(n log n), so the sort in Approach 4 cannot be avoided by comparisons alone. Stop here: the remaining cost is reading 2 · 10^5 numbers.
 
 ## 7. Interview script: code it and test it
 
@@ -643,7 +643,7 @@ The windows no longer move by one, so the slide doesn't apply. Offline: sort the
 A variable-size window: for each right end, move the left end until the window has at most k values, using the same counts and `distinct` variable; add the window length. O(n) after renaming: [[cses-distinct-values-subarrays-ii|Distinct Values Subarrays II]].
 
 **"The values arrive one at a time and you must print each answer as soon as its window is complete."**
-Approach 1 or 2: they need no look-ahead. The renaming needs all values first. Keep the last k values in a circular buffer to know which one leaves. O(1) expected per value with the hash map.
+Approach 2 or 3: they need no look-ahead. The renaming needs all values first. Keep the last k values in a circular buffer to know which one leaves. O(1) expected per value with the hash map.
 
 **"Values are between 1 and n."**
 No renaming needed: an `int[n + 1]` of counts indexed by value. O(n) deterministic.

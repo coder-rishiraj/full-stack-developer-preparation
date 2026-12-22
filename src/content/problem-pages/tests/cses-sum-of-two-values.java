@@ -14,7 +14,7 @@ import java.util.Random;
  * positions in 1..n whose values sum to x, or IMPOSSIBLE when an independent check (sorting a copy
  * of the values) finds no pair.
  *
- * The page's all-pairs alternative (O(n^2)) is recognised by its method `findPairByAllPairs`; for
+ * The page's all-pairs approach (O(n^2)) is recognised by its method `findPairByAllPairs`; for
  * it, the n = 2 * 10^5 inputs whose answer is found late or never are replaced by n = 5,000.
  */
 class Tests {

@@ -117,9 +117,9 @@ These are in the original problem statement.
 
 The ladder: simulate the rounds; then understand what one round does to a single element, which turns the question into "for each element, how many earlier elements are strictly larger?"; answer that by scanning, then with a Fenwick tree, then with one sort.
 
-### Alternative: simulate the rounds
+### Approach 1: Simulate the rounds (too slow)
 
-This rung is too slow for the largest tests (about 48 s measured on a reversed array at n = 2 · 10^5), so it is not a numbered approach. It is the honest first answer and the reference for checking everything else.
+This rung is too slow for the largest tests (about 48 s measured on a reversed array at n = 2 · 10^5), so I would not submit it. It is the honest first answer and the reference for checking everything else.
 
 #### What I say out loud
 
@@ -156,7 +156,7 @@ Prints `3`.
 
 #### Java code
 
-```java title="Alternative: simulate the rounds (too slow at n = 2 · 10^5)"
+```java title="Approach 1: simulate the rounds (too slow at n = 2 · 10^5)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -214,9 +214,9 @@ public class Main {
 
 > "The waste is that I move every element, round after round, just to learn one number. Let me watch a single element instead. In the hand run, the 1 moved left exactly one place per round, while the 4 jumped right. If I can say exactly when an element moves left and by how much, I can predict the rounds without running them."
 
-### Alternative: count larger elements before each element, by scanning
+### Approach 2: Count larger elements before each element, by scanning (too slow)
 
-This rung is still too slow (about 3.6 s measured at n = 2 · 10^5), so it is not numbered either. Its value is the characterisation, which every faster approach reuses.
+This rung is still too slow (about 3.6 s measured at n = 2 · 10^5), so I would not submit it either. Its value is the characterisation, which every faster approach reuses.
 
 #### What I say out loud
 
@@ -263,7 +263,7 @@ On `2 2 1 1`: c = 0, 0, 2, 2, so the answer is 2 (rounds give `2 1 1 2`, then `1
 
 #### Java code
 
-```java title="Alternative: count larger earlier values by scanning (too slow at n = 2 · 10^5)"
+```java title="Approach 2: count larger earlier values by scanning (too slow at n = 2 · 10^5)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -316,7 +316,7 @@ public class Main {
 
 > "Now the question is purely 'for each element, how many earlier values are strictly larger', which is a running count over values. If I sweep left to right and keep a structure that answers 'how many values seen so far are at most v' and accepts insertions, each element costs a query and an insert. A Fenwick tree does both in O(log n) once I compress the values to ranks."
 
-### Approach 1: Fenwick tree over compressed values
+### Approach 3: Fenwick tree over compressed values
 
 #### What I say out loud
 
@@ -359,7 +359,7 @@ Prints `3`.
 
 #### Java code
 
-```java title="Approach 1: Fenwick tree over compressed values"
+```java title="Approach 3: Fenwick tree over compressed values"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -419,7 +419,7 @@ public class Main {
 
 > "This works, but I don't need every c_i, only the largest. Is there a quantity a single sort gives me that has the same maximum? Bubble sort is stable, so I know where every element ends up: its position p_i in the stable sorted order. Each element moves left at most one place per round, so it needs at least i − p_i rounds. Maybe the maximum of i − p_i is exactly the answer."
 
-### Approach 2: Largest leftward distance after a stable sort (recommended)
+### Approach 4: Largest leftward distance after a stable sort (recommended)
 
 #### What I say out loud
 
@@ -469,7 +469,7 @@ Prints `3`. On `2 2 1 1` the order is (1, 2), (1, 3), (2, 0), (2, 1), distances 
 
 #### Java code
 
-```java title="Approach 2: largest leftward distance after a stable sort (recommended)"
+```java title="Approach 4: largest leftward distance after a stable sort (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -524,25 +524,25 @@ n is the array length, R the answer (at most n − 1), m the number of distinct 
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alternative: simulate the rounds | O(n · (R + 1)) | O(n²) | O(1) |
-| Alternative: count larger earlier values by scanning | O(n²) | O(n²) | O(1) |
-| 1. Fenwick tree over compressed values | O(n log n) | O(n log n) | O(n) |
-| 2. Largest leftward distance after a stable sort | O(n log n) | O(n log n) | O(n) |
+| 1. Simulate the rounds | O(n · (R + 1)) | O(n²) | O(1) |
+| 2. Count larger earlier values by scanning | O(n²) | O(n²) | O(1) |
+| 3. Fenwick tree over compressed values | O(n log n) | O(n log n) | O(n) |
+| 4. Largest leftward distance after a stable sort | O(n log n) | O(n log n) | O(n) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Simulate | Needs no insight; a perfect reference for testing | 48 s on a reversed array at the limit | First thing to say; small n; a brute force for random tests |
-| Scan for larger earlier values | States the key characterisation in the simplest code | Still quadratic | To check the characterisation by hand |
-| 1. Fenwick tree | Gives every c_i, which follow-ups need (Bubble Sort Rounds II) | Compression plus a data structure: more code, more room for off-by-one errors | When you need the individual counts, not only the maximum |
-| 2. Stable sort, max distance | Shortest code; one library sort | Needs one more argument (why the maximum distance equals max c) | The answer to give |
+| 1. Simulate | Needs no insight; a perfect reference for testing | 48 s on a reversed array at the limit | First thing to say; small n; a brute force for random tests |
+| 2. Scan for larger earlier values | States the key characterisation in the simplest code | Still quadratic | To check the characterisation by hand |
+| 3. Fenwick tree | Gives every c_i, which follow-ups need (Bubble Sort Rounds II) | Compression plus a data structure: more code, more room for off-by-one errors | When you need the individual counts, not only the maximum |
+| 4. Stable sort, max distance | Shortest code; one library sort | Needs one more argument (why the maximum distance equals max c) | The answer to give |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** Approach 2, after explaining the round argument (an element with something larger in front moves left exactly one place per round). Say the characterisation first, because both fast approaches rest on it. If the interviewer doubts the "max distance equals max c" step, fall back to Approach 1, which computes c directly; both are O(n log n).
+**The solution to give:** Approach 4, after explaining the round argument (an element with something larger in front moves left exactly one place per round). Say the characterisation first, because both Approach 3 and Approach 4 rest on it. If the interviewer doubts the "max distance equals max c" step, fall back to Approach 3, which computes c directly; both are O(n log n).
 
 **Is it optimal?** In the worst case a correct algorithm must look at essentially every value (changing one value can change the answer), so there is an Ω(n) lower bound; I do not claim a matching linear algorithm, and O(n log n) is the standard target. In practice reading the input dominates: 0.08 s at the limit leaves nothing worth optimizing.
 
-Every program on this page, the two slow alternatives included, prints the expected answer on all 3 official CSES tests stored with the site (run on a real JVM, compared token by token).
+Every program on this page, the two slow approaches included, prints the expected answer on all 3 official CSES tests stored with the site (run on a real JVM, compared token by token).
 
 Stop once the program is O(n log n) with fast input. The risks left are the strict comparison and stability, not speed.
 
@@ -615,7 +615,7 @@ Most of the time belongs to the characterisation; the code is short once it is c
 
 #### How do you know max(i − p_i) cannot be smaller than max c?
 
-**What they are testing:** whether you can justify the shortcut in Approach 2 instead of trusting it.
+**What they are testing:** whether you can justify the shortcut in Approach 4 instead of trusting it.
 
 **How to reason:** write i − p_i = c_i − s_i and look at the element maximising c.
 
@@ -647,7 +647,7 @@ Every swap fixes exactly one inversion (a pair i < j with x_i > x_j), so the tot
 For a right-to-left scan the roles flip: the minimum is carried left in one round and large values move right one place per round, so the answer is the maximum over elements of the number of later elements strictly smaller. O(n log n) by the same methods.
 
 **"Print the number of rounds for every prefix of the array."**
-c_i depends only on the elements before i, so the prefix of length t needs max(c_0, …, c_{t−1}) rounds. Approach 1 already computes c_i left to right: print the running maximum after each element. O(n log n); the stable-sort shortcut does not adapt as easily, because adding elements shifts the sorted positions.
+c_i depends only on the elements before i, so the prefix of length t needs max(c_0, …, c_{t−1}) rounds. Approach 3 already computes c_i left to right: print the running maximum after each element. O(n log n); the stable-sort shortcut does not adapt as easily, because adding elements shifts the sorted positions.
 
 ## 11. Common mistakes: reasoning and implementation
 
@@ -663,7 +663,7 @@ c_i depends only on the elements before i, so the prefix of length t needs max(c
 > [!MISTAKE] Counting "larger or equal" instead of "strictly larger"
 > With `>=`, the counts for `2 2 1 1` become 0, 1, 2, 3 and the program prints 3 instead of 2 (verified by making the change in the scanning version). Equal neighbours are not in the wrong order, so they never pass each other.
 
-- **An unstable tie-break in Approach 2.** Sorting the pairs with equal values in reverse index order gives `2 2 1 1` a distance of 3. Put the index in the key, or use a stable sort.
+- **An unstable tie-break in Approach 4.** Sorting the pairs with equal values in reverse index order gives `2 2 1 1` a distance of 3. Put the index in the key, or use a stable sort.
 - **A key that does not fit.** `x[i] << 18` in `int` overflows; cast to `long` first: `((long) x[i] << 18) | i`.
 - **Building a Fenwick tree indexed by value.** Values reach 10^9; compress to ranks first.
 - **Reading with `Scanner`** is slow at 2 · 10^5 tokens; use `BufferedReader` and `StringTokenizer`.

@@ -41,7 +41,7 @@ The thirteen `##` sections, in this order:
 | 1 | Problem restatement | Own words, 1–2 examples with the reason, the statement's guarantees. No hint of the technique |
 | 2 | Practice first | How to practise, three `> [!HINT]` blocks (nudge → tool → near-complete plan), a self-check list. No code, no links, no technique names outside the hints |
 | 3 | Interview script: understand the problem | **Me:** / **Interviewer:** dialogue, one example by hand, then `### Given constraints`, `### Clarifications confirmed by the interviewer`, `### My assumptions`, each saying how the fact shapes the solution, and the edge cases |
-| 4 | Think out loud | One `### Approach N: …` per approach, naive to best, with the `####` parts below. Other valid options as `### Alternative: …` with trade-offs |
+| 4 | Think out loud | One `### Approach N: …` per approach, naive to best, with the `####` parts below. Side options that are not a step of the ladder come after the last approach as `### Alternative: …` with trade-offs |
 | 5 | Comparison table | Table `Approach / Expected time / Worst-case time / Auxiliary space` and table `Approach / Pros / Cons / When to pick it` |
 | 6 | Which solution to give, and when to stop optimizing | The recommended answer, whether it is optimal, when another is better in practice, where to stop |
 | 7 | Interview script: code it and test it | What to say while coding; traces of a normal case and every edge case |
@@ -84,8 +84,9 @@ ladder of approaches an interviewer could expect for the problem: the brute forc
 each real improvement (sorting, a lookup table or hash map, a formula, a bit trick, an in-place
 technique, …) up to the most efficient. Each rung has its full parts and appears in section 5's
 tables. Do not skip the brute force or an intermediate rung that a candidate would naturally
-reach. A rung too slow for the largest tests is still written out (as `### Alternative: …`, see
-the pitfall about numbered approaches), at its place in the ladder. "Do not invent alternatives"
+reach. Every rung is a numbered `### Approach N: …`, starting with the naive one as Approach 1. A
+rung too slow for the largest tests keeps its number and says `(too slow)` in its heading.
+`### Alternative: …` is only for side options, after the last approach. "Do not invent alternatives"
 above means alternatives with no real use; it never means leaving out a step of the ladder.
 
 ## 4. Reasoning and voice

@@ -121,9 +121,9 @@ These are in the original problem statement.
 
 Every rung counts the same thing, the (start, end) pairs whose subarray has no repeated value, and they differ in how much work they redo. The ladder: test every subarray separately; grow from every start and stop at the first repeat; slide one window with a set and count by right end; let the window's start jump using a map of last positions; replace the map by an array after renaming the values.
 
-### Alternative: test every subarray separately
+### Approach 1: Test every subarray separately (too slow)
 
-This rung is O(n³) in the worst case: about 3 s measured at n = 1,000, so it is not a numbered approach.
+This rung is O(n³) in the worst case: about 3 s measured at n = 1,000, so I would not submit it.
 
 #### What I say out loud
 
@@ -159,7 +159,7 @@ Prints 8. Row 0 shows the waste: j = 3 fails for the same reason as j = 2 (the s
 
 #### Java code
 
-```java title="Alternative: test every subarray separately (O(n³), too slow at n = 2 · 10^5)"
+```java title="Approach 1: test every subarray separately (O(n³), too slow at n = 2 · 10^5)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -221,9 +221,9 @@ Let n be the array length. There are n(n + 1)/2 subarrays, and testing x[i..j] r
 
 > "Once x[i..j] has a repeat, every longer subarray from i has it too, so for each start the valid ends are a prefix. And the test for x[i..j+1] is the test for x[i..j] plus one value. One set per start, grown one value at a time, counts all the valid ends of i and stops at the first repeat."
 
-### Alternative: grow from every start, stop at the first repeat
+### Approach 2: Grow from every start, stop at the first repeat (too slow)
 
-This rung is O(n²) in the worst case: 0.27 s at n = 5,000 but about 9 to 11 s at n = 20,000 (all values different), so it cannot finish n = 2 · 10^5 and is not a numbered approach.
+This rung is O(n²) in the worst case: 0.27 s at n = 5,000 but about 9 to 11 s at n = 20,000 (all values different), so it cannot finish n = 2 · 10^5 and I would not submit it.
 
 #### What I say out loud
 
@@ -259,7 +259,7 @@ Prints 8.
 
 #### Java code
 
-```java title="Alternative: grow from every start (O(n²), too slow at n = 2 · 10^5)"
+```java title="Approach 2: grow from every start (O(n²), too slow at n = 2 · 10^5)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -314,7 +314,7 @@ Let L be the length of the longest repeat-free subarray. From each start the inn
 
 > "Two kinds of waste. Start i + 1 re-reads x[i+1..j−1], which start i already proved repeat-free. And I count valid subarrays one at a time, while the answer can be 2 · 10^10. Group them the other way, by end: for each end right, the valid starts are left, left + 1, …, right for some earliest start left, so right − left + 1 subarrays end there, added in one step. And left only moves forward as right grows, so one window that slides does all of it."
 
-### Approach 1: Sliding window with a set, counting by right end
+### Approach 3: Sliding window with a set, counting by right end
 
 #### What I say out loud
 
@@ -367,7 +367,7 @@ Prints 8. The additions 1, 2, 2, 3 are the four groups from the hand count in se
 
 #### Java code
 
-```java title="Approach 1: sliding window with a set"
+```java title="Approach 3: sliding window with a set"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -421,7 +421,7 @@ public class Main {
 
 > "When the 1 arrives at position 2, I walk left forward until the old 1 is gone. But I know where the old 1 is: position 0. If I store the last position of each value, left can jump to one past it directly. The stored position might be older than the window, as in `1 2 2 1`, where the old 1 at position 0 is already out by the time the last 1 arrives. So the jump is left = max(left, last + 1)."
 
-### Approach 2: Last-seen positions in a hash map, with a jump (recommended)
+### Approach 4: Last-seen positions in a hash map, with a jump (recommended)
 
 #### What I say out loud
 
@@ -429,7 +429,7 @@ public class Main {
 
 #### Intuition
 
-The window logic is Approach 1's, but left no longer walks: the only value that can create a repeat is x[right], and the map knows where its previous copy is. If that copy is inside the window, the window must start just after it. If it is before left, it is already excluded.
+The window logic is Approach 3's, but left no longer walks: the only value that can create a repeat is x[right], and the map knows where its previous copy is. If that copy is inside the window, the window must start just after it. If it is before left, it is already excluded.
 
 ```text
 x:   1  2  2  1          right = 3 brings a 1; last[1] = 0, but left is already 2
@@ -483,7 +483,7 @@ Prints 6. At right = 3, `prev + 1` alone would move left back to 1 and add 3 (co
 
 #### Java code
 
-```java title="Approach 2: last-seen map with a jump (recommended)"
+```java title="Approach 4: last-seen map with a jump (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -538,11 +538,11 @@ public class Main {
 
 > "The algorithm is linear; only the map carries an 'expected' and boxes every value. An array of last positions would make each step plain indexing, but values go up to 10^9. So I rename them: sort a copy, drop duplicates, and replace each value by its index among the distinct values. Equal values get equal names, different values different names, and every name is below n."
 
-### Approach 3: Rename the values to 0..d−1, then a last-seen array
+### Approach 5: Rename the values to 0..d−1, then a last-seen array
 
 #### What I say out loud
 
-> "I compress the values first: sort a copy, deduplicate, binary-search each value's rank. Then an `int` array indexed by rank stores 'last position + 1', 0 meaning never seen, and the window is Approach 2's with `left = max(left, after[rank])`. No hashing, so the O(n log n) bound holds for every input."
+> "I compress the values first: sort a copy, deduplicate, binary-search each value's rank. Then an `int` array indexed by rank stores 'last position + 1', 0 meaning never seen, and the window is Approach 4's with `left = max(left, after[rank])`. No hashing, so the O(n log n) bound holds for every input."
 
 #### Intuition
 
@@ -566,8 +566,8 @@ rank:             0  1  0  2
 #### Why it is correct
 
 - **The renaming keeps equality:** each distinct value has exactly one position in the deduplicated sorted list, so two positions get the same rank exactly when they hold the same value.
-- **The "+ 1" encoding:** `after[r]` is 0 until rank r is seen, then its last position + 1, which is Approach 2's `prev + 1`. As left ≥ 0, `max(left, 0)` leaves left alone for a new value.
-- Everything else is Approach 2's invariant and counting argument.
+- **The "+ 1" encoding:** `after[r]` is 0 until rank r is seen, then its last position + 1, which is Approach 4's `prev + 1`. As left ≥ 0, `max(left, 0)` leaves left alone for a new value.
+- Everything else is Approach 4's invariant and counting argument.
 
 #### Dry run
 
@@ -580,11 +580,11 @@ Example 1: distinct sorted values `1 2 3`, ranks `0 1 0 2`.
 | 2 | 1 | 0 | 1 | 1 | 2 | 5 | [3, 2, 0] |
 | 3 | 3 | 2 | 0 | 1 | 3 | 8 | [3, 2, 4] |
 
-Prints 8, with the same lefts as Approach 2.
+Prints 8, with the same lefts as Approach 4.
 
 #### Java code
 
-```java title="Approach 3: coordinate compression and a last-seen array"
+```java title="Approach 5: coordinate compression and a last-seen array"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -654,27 +654,27 @@ n is the array length, L the longest repeat-free subarray, d the number of disti
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alt. Test every subarray | O(n² · min(n, L)) | O(n³) when all values differ; about 3 s at n = 1,000 | O(min(n, L)) |
-| Alt. Grow from every start | O(n · L) | O(n²) when all values differ; about 10 s at n = 20,000 | O(min(n, L)) |
-| 1. Window with a set | O(n) | O(n) while hash operations stay O(1); about O(n log n) with crowded buckets under current Java's tree buckets (implementation behaviour) | O(min(n, d)), boxed |
-| 2. Last-seen map, jump | O(n) | as Approach 1 | O(min(n, d)), boxed |
-| 3. Compression + array | O(n log n) | O(n log n), no assumption on the input | O(n) `int` arrays |
+| 1. Test every subarray | O(n² · min(n, L)) | O(n³) when all values differ; about 3 s at n = 1,000 | O(min(n, L)) |
+| 2. Grow from every start | O(n · L) | O(n²) when all values differ; about 10 s at n = 20,000 | O(min(n, L)) |
+| 3. Window with a set | O(n) | O(n) while hash operations stay O(1); about O(n log n) with crowded buckets under current Java's tree buckets (implementation behaviour) | O(min(n, d)), boxed |
+| 4. Last-seen map, jump | O(n) | as Approach 3 | O(min(n, d)), boxed |
+| 5. Compression + array | O(n log n) | O(n log n), no assumption on the input | O(n) `int` arrays |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Alt. Test every subarray | The definition, as code | Cubic | Baseline and test oracle |
-| Alt. Grow from every start | Simple | Counts one subarray per step, so never faster than the answer | The stepping stone to counting by end |
-| 1. Window with a set | Easy invariant, no stale-position trap | Two set operations per element; left walks | If the max in Approach 2 feels risky |
-| 2. Last-seen map, jump | One map operation per element; short | Expected bound only; the `max` trap | The interview answer |
-| 3. Compression + array | Guaranteed bound; no boxing; arrays reusable for count-based variants | More code and a sort; not faster at this n | When the bound must not depend on hashing |
+| 1. Test every subarray | The definition, as code | Cubic | Baseline and test oracle |
+| 2. Grow from every start | Simple | Counts one subarray per step, so never faster than the answer | The stepping stone to counting by end |
+| 3. Window with a set | Easy invariant, no stale-position trap | Two set operations per element; left walks | If the max in Approach 4 feels risky |
+| 4. Last-seen map, jump | One map operation per element; short | Expected bound only; the `max` trap | The interview answer |
+| 5. Compression + array | Guaranteed bound; no boxing; arrays reusable for count-based variants | More code and a sort; not faster at this n | When the bound must not depend on hashing |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution I recommend:** Approach 2, with the count in a `long`. It is one pass and passes the CSES limits with a wide margin. Say "O(n) expected" and what the expectation assumes.
+**The solution I recommend:** Approach 4, with the count in a `long`. It is one pass and passes the CSES limits with a wide margin. Say "O(n) expected" and what the expectation assumes.
 
-**When Approach 3 is better:** when the interviewer asks for a bound that holds on every input, or the judge is known for anti-hash tests. It is also the natural base for [[cses-distinct-values-subarrays-ii|Distinct Values Subarrays II]], where the window keeps a count per value and an `int[]` of counts beats a map of boxed counters. At n = 2 · 10^5 I measured no speed advantage, so do not claim one.
+**When Approach 5 is better:** when the interviewer asks for a bound that holds on every input, or the judge is known for anti-hash tests. It is also the natural base for [[cses-distinct-values-subarrays-ii|Distinct Values Subarrays II]], where the window keeps a count per value and an `int[]` of counts beats a map of boxed counters. At n = 2 · 10^5 I measured no speed advantage, so do not claim one.
 
-**Is it optimal?** In the worst case a correct algorithm must read essentially every value (an unread value could repeat one inside many subarrays), so there is an Ω(n) worst-case lower bound, which Approach 2 meets in expectation. The answer is n(n + 1)/2 exactly when all values are different, so this problem contains element distinctness, for which a classical Ω(n log n) lower bound is known for comparison-based algorithms; Approach 3 is therefore optimal among algorithms that only compare values. Note that counting one subarray at a time (the second rung) can never be fast, because the answer itself reaches 2 · 10^10: the step that matters is counting a whole group with one addition.
+**Is it optimal?** In the worst case a correct algorithm must read essentially every value (an unread value could repeat one inside many subarrays), so there is an Ω(n) worst-case lower bound, which Approach 4 meets in expectation. The answer is n(n + 1)/2 exactly when all values are different, so this problem contains element distinctness, for which a classical Ω(n log n) lower bound is known for comparison-based algorithms; Approach 5 is therefore optimal among algorithms that only compare values. Note that counting one subarray at a time (the second rung) can never be fast, because the answer itself reaches 2 · 10^10: the step that matters is counting a whole group with one addition.
 
 **Where to stop:** the window, the count by right end, the `long`, and a sentence about hashing. Faster readers or a hand-written hash table are not worth interview time at this n.
 

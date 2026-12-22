@@ -21,7 +21,7 @@ import java.util.Random;
  * length at most 2, else 2), which is first checked against a breadth-first search over every
  * permutation of n <= 7 where one step is any set of disjoint swaps.
  *
- * The page's BFS alternative (method `roundsByBfs`) runs these tests too, but only on n <= 6 and
+ * The page's BFS approach (method `roundsByBfs`) runs these tests too, but only on n <= 6 and
  * a few n = 7 inputs, since it explores n! arrangements times every set of disjoint swaps.
  */
 class Tests {

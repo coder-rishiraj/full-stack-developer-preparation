@@ -113,9 +113,9 @@ These are in the original problem statement.
 
 ## 4. Think out loud: from first idea to best solution
 
-### Alternative: enumerate every set of positions
+### Approach 1: Enumerate every set of positions (too slow)
 
-This rung is exponential: 2^n − 1 position sets, about 10^6 at n = 20 and beyond counting at n = 2 · 10^5. It is not a numbered approach, but it is the definition turned into code, and the reference I check the formula against.
+This rung is exponential: 2^n − 1 position sets, about 10^6 at n = 20 and beyond counting at n = 2 · 10^5. I would not submit it, but it is the definition turned into code, and the reference I check the formula against.
 
 #### What I say out loud
 
@@ -151,7 +151,7 @@ Total 4 + 5 + 2 = 11.
 
 #### Java code
 
-```java title="Alternative: enumerate all position sets (exponential, n up to about 20)"
+```java title="Approach 1: enumerate all position sets (exponential, n up to about 20)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -227,7 +227,7 @@ Check on the example: counts 1 → 2, 2 → 1, 3 → 1, so (2 + 1)(1 + 1)(1 + 1)
 
 Two ways to get the counts follow: sorting and a hash map.
 
-### Approach 1: Sort, then multiply (block length + 1) (recommended)
+### Approach 2: Sort, then multiply (block length + 1) (recommended)
 
 #### What I say out loud
 
@@ -269,7 +269,7 @@ Prints 12 − 1 = `11`.
 
 #### Java code
 
-```java title="Approach 1: sort, multiply (block length + 1) (recommended)"
+```java title="Approach 2: sort, multiply (block length + 1) (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -325,7 +325,7 @@ public class Main {
 
 > "The sort is only there to group equal values. Counting is the textbook use of a hash map: value to count, one pass, O(n) expected. Then I multiply over the map's counts."
 
-### Approach 2: Hash map of counts
+### Approach 3: Hash map of counts
 
 #### What I say out loud
 
@@ -344,7 +344,7 @@ The formula needs the multiset of counts, nothing else. A frequency map produces
 #### Why it is correct
 
 - After the first loop, the map has one entry per distinct value, holding its number of occurrences c_v.
-- The second loop multiplies (c_v + 1) once per distinct value; the order of multiplication does not matter. Then the derivation above applies. The overflow argument is the same as in Approach 1.
+- The second loop multiplies (c_v + 1) once per distinct value; the order of multiplication does not matter. Then the derivation above applies. The overflow argument is the same as in Approach 2.
 
 #### Dry run
 
@@ -361,7 +361,7 @@ Product (2 + 1)(1 + 1)(1 + 1) = 12 (in whatever order the map iterates), prints 
 
 #### Java code
 
-```java title="Approach 2: hash map of counts"
+```java title="Approach 3: hash map of counts"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -404,7 +404,7 @@ public class Main {
 
 #### Time complexity
 
-**O(n) expected**, assuming the hash codes spread well: n `merge` calls and at most n multiplications. `Integer.hashCode()` is the value itself, so colliding inputs can be constructed; current Java `HashMap` implementations turn crowded buckets into balanced trees, which keeps an operation near O(log n) for `Integer` keys, but that is implementation behaviour, not an API guarantee. Measured on my machine: 0.08–0.16 s for the whole program at n = 2 · 10^5, slightly slower than Approach 1 on every input I tried, including keys built to share buckets (see [[cses-distinct-numbers|Distinct Numbers]], section 9, for how).
+**O(n) expected**, assuming the hash codes spread well: n `merge` calls and at most n multiplications. `Integer.hashCode()` is the value itself, so colliding inputs can be constructed; current Java `HashMap` implementations turn crowded buckets into balanced trees, which keeps an operation near O(log n) for `Integer` keys, but that is implementation behaviour, not an API guarantee. Measured on my machine: 0.08–0.16 s for the whole program at n = 2 · 10^5, slightly slower than Approach 2 on every input I tried, including keys built to share buckets (see [[cses-distinct-numbers|Distinct Numbers]], section 9, for how).
 
 #### Space complexity
 
@@ -416,19 +416,19 @@ n is the array length and d the number of distinct values.
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alt. Enumerate position sets | O(2^n · n) | O(2^n · n) (hash set per mask; O(2^n · n²) with pairwise checks) | O(n) |
-| 1. Sort, multiply block lengths + 1 | O(n log n) | O(n log n) per the JDK implementation note | O(n) array |
-| 2. Hash map of counts | O(n), if hash codes spread well | O(n²) for chained buckets; about O(n log n) with current Java tree buckets (not an API guarantee) | O(d) map entries |
+| 1. Enumerate position sets | O(2^n · n) | O(2^n · n) (hash set per mask; O(2^n · n²) with pairwise checks) | O(n) |
+| 2. Sort, multiply block lengths + 1 | O(n log n) | O(n log n) per the JDK implementation note | O(n) array |
+| 3. Hash map of counts | O(n), if hash codes spread well | O(n²) for chained buckets; about O(n log n) with current Java tree buckets (not an API guarantee) | O(d) map entries |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Alt. Enumerate | Needs no insight; the reference to test the formula against | Exponential | Small-n checking only |
-| 1. Sort | Deterministic bound; primitive array; fastest in my measurements | Reorders the input | The submission |
-| 2. Hash map | O(n) expected; the natural "frequency count" code | Expected bound only; boxing | When the interviewer asks for O(n) expected, or the values are not sortable cheaply |
+| 1. Enumerate | Needs no insight; the reference to test the formula against | Exponential | Small-n checking only |
+| 2. Sort | Deterministic bound; primitive array; fastest in my measurements | Reorders the input | The submission |
+| 3. Hash map | O(n) expected; the natural "frequency count" code | Expected bound only; boxing | When the interviewer asks for O(n) expected, or the values are not sortable cheaply |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** the formula ∏ (c_v + 1) − 1 with its proof, computed with Approach 1. The proof is the interview; the counting method is a detail. I recommend sorting because its bound does not depend on hash codes and it was the faster program in my runs; the hash map is just as acceptable in an interview if you say "expected".
+**The solution to give:** the formula ∏ (c_v + 1) − 1 with its proof, computed with Approach 2. The proof is the interview; the counting method is a detail. I recommend sorting because its bound does not depend on hash codes and it was the faster program in my runs; the hash map is just as acceptable in an interview if you say "expected".
 
 **Is it optimal?** Up to the cost of grouping equal values, yes: once the counts are known, the product is O(d). Grouping is the same problem as [[cses-distinct-numbers|Distinct Numbers]], with the same sort-or-hash choice. Stop there; the remaining risks are the `long`, the `− 1`, and fast input.
 

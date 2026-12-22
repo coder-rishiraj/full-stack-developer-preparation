@@ -123,11 +123,11 @@ These are in the original problem statement.
 
 The answer is one value of 1..n. Every approach below finds it by recording which values were seen, either explicitly (a scan, a sort, a set, an array of flags, marks in the input) or implicitly (a sum or an XOR that "remembers" everything except the missing value). They are ordered from the most direct to the most compact. n is the number from the first line; the input has n − 1 numbers.
 
-**Measured cost:** each program was run as `java Main < input` on my machine (JDK 26) with n = 2 · 10^5 and the missing value n. Approaches 1 to 6 each took 0.06 to 0.09 s, JVM start-up included (an empty program takes about 0.02 s). The first idea below took about 7 s.
+**Measured cost:** each program was run as `java Main < input` on my machine (JDK 26) with n = 2 · 10^5 and the missing value n. Approaches 2 to 7 each took 0.06 to 0.09 s, JVM start-up included (an empty program takes about 0.02 s). The first idea below took about 7 s.
 
-### Alternative: check each candidate in turn
+### Approach 1: Check each candidate in turn (too slow)
 
-This rung is too slow for the largest tests (about 7 s measured at n = 2 · 10^5), so it is not a numbered approach, but it is the baseline every interviewer expects you to state.
+This rung is too slow for the largest tests (about 7 s measured at n = 2 · 10^5), so I would not submit it, but it is the baseline every interviewer expects you to state.
 
 #### What I say out loud
 
@@ -162,7 +162,7 @@ Ten comparisons for n = 5.
 
 #### Java code
 
-```java title="Alternative: scan once per candidate (too slow at n = 2 · 10^5)"
+```java title="Approach 1: scan once per candidate (too slow at n = 2 · 10^5)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -215,7 +215,7 @@ public class Main {
 
 > "The waste is that each scan starts from nothing: finding 3 teaches me nothing about where 4 is. If the numbers were sorted, I wouldn't need to search at all. Walking up the sorted list, value i + 1 should sit at position i, and the first place where it doesn't is the gap. Sorting costs n log n, which is already a big improvement."
 
-### Approach 1: Sort, then find the first gap
+### Approach 2: Sort, then find the first gap
 
 #### What I say out loud
 
@@ -252,7 +252,7 @@ For `4` / `3 1 2` the sorted array is `[1, 2, 3]`, every index matches, and the 
 
 #### Java code
 
-```java title="Approach 1: sort, then the first gap"
+```java title="Approach 2: sort, then the first gap"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -301,7 +301,7 @@ public class Main {
 
 > "Sorting puts everything in order, but I never use the order except to ask 'is value v present?'. That's a membership question, and a hash set answers it in expected constant time without sorting anything. So: put every number in a set, then ask for 1, 2, … until one is absent."
 
-### Approach 2: Hash set of the values seen
+### Approach 3: Hash set of the values seen
 
 #### What I say out loud
 
@@ -326,7 +326,7 @@ Input `5` / `2 3 1 5`: the set ends as {1, 2, 3, 5}. Tests: 1 present, 2 present
 
 #### Java code
 
-```java title="Approach 2: hash set"
+```java title="Approach 3: hash set"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -369,7 +369,7 @@ public class Main {
 
 > "Why hash at all? The keys are 1..n, small and dense. A hash table exists to map a huge or unknown key range onto a small table; here the key range already is a small table. An array of n + 1 booleans indexed by the value gives the same membership test with no hashing, no boxing, a worst-case guarantee, and about fifty times less memory."
 
-### Approach 3: Boolean presence array
+### Approach 4: Boolean presence array
 
 #### What I say out loud
 
@@ -377,7 +377,7 @@ public class Main {
 
 #### Intuition
 
-A direct-address table: the value itself is the index. It is the hash set from Approach 2 with the identity function as the hash and no collisions possible.
+A direct-address table: the value itself is the index. It is the hash set from Approach 3 with the identity function as the hash and no collisions possible.
 
 #### Algorithm
 
@@ -404,7 +404,7 @@ Scan: v = 1, 2, 3 flagged; v = 4 not flagged: print `4`.
 
 #### Java code
 
-```java title="Approach 3: boolean presence array"
+```java title="Approach 4: boolean presence array"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -445,7 +445,7 @@ public class Main {
 
 > "The flags record which of the n values I saw, but I only need to know one thing at the end: which value I didn't see. Is there a single number I can keep that changes by a known amount for each value I read? Yes: a running total. I know the total of all of 1..n in closed form, n(n + 1)/2. Subtract everything I read, and what's left is exactly the value I never read. Constant memory."
 
-### Approach 4: Sum formula (recommended)
+### Approach 5: Sum formula (recommended)
 
 #### What I say out loud
 
@@ -493,7 +493,7 @@ Print `4`.
 
 #### Java code
 
-```java title="Approach 4: n(n + 1)/2 minus the input (recommended)"
+```java title="Approach 5: n(n + 1)/2 minus the input (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -529,7 +529,7 @@ public class Main {
 
 > "The sum works because adding a value and subtracting it again cancel. The only nuisance is that the running values get large. Is there an operation where a value cancels with itself and nothing ever gets large? XOR: x ^ x = 0, x ^ 0 = x, and it's associative and commutative. If I XOR together all of 1..n and all the input numbers, every present value appears twice and vanishes, and the missing one is left. And XOR never produces a number with more bits than its inputs."
 
-### Approach 5: XOR of 1..n and the input
+### Approach 6: XOR of 1..n and the input
 
 #### What I say out loud
 
@@ -567,7 +567,7 @@ Print `4`.
 
 #### Java code
 
-```java title="Approach 5: XOR of 1..n and the input"
+```java title="Approach 6: XOR of 1..n and the input"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -597,13 +597,13 @@ public class Main {
 
 #### Space complexity
 
-**O(1) auxiliary space,** with the same remark about the reader's line buffer as Approach 4. The numbers are not stored.
+**O(1) auxiliary space,** with the same remark about the reader's line buffer as Approach 5. The numbers are not stored.
 
 #### The bridge to the next approach
 
 > "Sum and XOR are the best answers here, but they only work because exactly one value is missing and nothing is repeated: with two missing values a single sum can't separate them. The presence-array idea doesn't have that weakness, it just costs n flags. Can I get the flags for free? If the numbers are stored in an array anyway, each slot can carry one extra bit: its sign. All values are positive, so making slot v − 1 negative can mean 'v was seen' without losing the value stored there."
 
-### Approach 6: Mark presence in the input array by sign
+### Approach 7: Mark presence in the input array by sign
 
 #### What I say out loud
 
@@ -611,7 +611,7 @@ public class Main {
 
 #### Intuition
 
-This is Approach 3's flag array, folded into the input. A slot's sign is a bit the input never uses, because every value is at least 1.
+This is Approach 4's flag array, folded into the input. A slot's sign is a bit the input never uses, because every value is at least 1.
 
 #### Algorithm
 
@@ -641,7 +641,7 @@ Slot 3 is the first positive one: print `4`.
 
 #### Java code
 
-```java title="Approach 6: sign marking in the stored input"
+```java title="Approach 7: sign marking in the stored input"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -690,7 +690,7 @@ Swapping each value into its home slot (cyclic placement, as in [[nc-first-missi
 
 #### Space complexity
 
-**O(1) beyond the array, but the array is O(n),** and on CSES it is an array this program allocated only for this purpose. That is the honest verdict on this setting: in-place marking saves memory when someone hands you an array that already exists and lets you modify it (the LeetCode version of this problem). When you read the input yourself, Approaches 4 and 5 do not need to store it at all, so marking is strictly more memory, more code and more risk. It belongs in the ladder because it is the technique that still works when sum and XOR stop working (several missing values, or duplicates), as in [[nc-first-missing-positive|First Missing Positive]].
+**O(1) beyond the array, but the array is O(n),** and on CSES it is an array this program allocated only for this purpose. That is the honest verdict on this setting: in-place marking saves memory when someone hands you an array that already exists and lets you modify it (the LeetCode version of this problem). When you read the input yourself, Approaches 5 and 6 do not need to store it at all, so marking is strictly more memory, more code and more risk. It belongs in the ladder because it is the technique that still works when sum and XOR stop working (several missing values, or duplicates), as in [[nc-first-missing-positive|First Missing Positive]].
 
 ## 5. Comparison table
 
@@ -698,29 +698,29 @@ n is the number on the first line; the input has n − 1 numbers. Only the hash 
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alt. Scan once per candidate | O(n²) | O(n²), about 7 s at n = 2 · 10^5 | O(n) array |
-| 1. Sort, first gap | O(n log n) | O(n log n) per the JDK implementation note | O(n) array |
-| 2. Hash set | O(n) | O(n²) in general; about O(n log n) with current Java tree buckets for `Integer` keys (not an API guarantee) | O(n), about 50 bytes per value |
-| 3. Boolean presence array | O(n) | O(n) | O(n), 1 byte per value |
-| 4. Sum formula (`long`) | O(n) | O(n) | O(1), input not stored |
-| 5. XOR | O(n) | O(n) | O(1), input not stored |
-| 6. Sign marking | O(n) | O(n) | O(n) array (O(1) beyond it) |
+| 1. Scan once per candidate | O(n²) | O(n²), about 7 s at n = 2 · 10^5 | O(n) array |
+| 2. Sort, first gap | O(n log n) | O(n log n) per the JDK implementation note | O(n) array |
+| 3. Hash set | O(n) | O(n²) in general; about O(n log n) with current Java tree buckets for `Integer` keys (not an API guarantee) | O(n), about 50 bytes per value |
+| 4. Boolean presence array | O(n) | O(n) | O(n), 1 byte per value |
+| 5. Sum formula (`long`) | O(n) | O(n) | O(1), input not stored |
+| 6. XOR | O(n) | O(n) | O(1), input not stored |
+| 7. Sign marking | O(n) | O(n) | O(n) array (O(1) beyond it) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Alt. Scan per candidate | Needs no idea at all | Quadratic; about 7 s at the limit | Only to state the baseline |
-| 1. Sort | Short; easy to argue | n log n; must remember the "missing n" fallback | A first improvement in an interview; when the data must be sorted anyway |
-| 2. Hash set | Familiar; works for any key range | Boxing and hashing for nothing; expected time only; heavy memory | When the values are not a small dense range |
-| 3. Boolean array | Deterministic O(n); simplest to prove; generalises to several missing values | n flags of memory | When you need the full set of missing values, or want zero arithmetic subtleties |
-| 4. Sum formula | One line of logic; O(1) memory; streams the input | Needs `long` and the exact overflow reasoning | The answer to give |
-| 5. XOR | O(1) memory; no overflow at any n | The cancellation argument is less familiar to some interviewers | When asked to avoid overflow, or for a bit-manipulation answer |
-| 6. Sign marking | The in-place technique that survives harder variants | Needs a stored array: on CSES, more memory than 4 and 5 | When the array already exists and may be modified |
+| 1. Scan per candidate | Needs no idea at all | Quadratic; about 7 s at the limit | Only to state the baseline |
+| 2. Sort | Short; easy to argue | n log n; must remember the "missing n" fallback | A first improvement in an interview; when the data must be sorted anyway |
+| 3. Hash set | Familiar; works for any key range | Boxing and hashing for nothing; expected time only; heavy memory | When the values are not a small dense range |
+| 4. Boolean array | Deterministic O(n); simplest to prove; generalises to several missing values | n flags of memory | When you need the full set of missing values, or want zero arithmetic subtleties |
+| 5. Sum formula | One line of logic; O(1) memory; streams the input | Needs `long` and the exact overflow reasoning | The answer to give |
+| 6. XOR | O(1) memory; no overflow at any n | The cancellation argument is less familiar to some interviewers | When asked to avoid overflow, or for a bit-manipulation answer |
+| 7. Sign marking | The in-place technique that survives harder variants | Needs a stored array: on CSES, more memory than 4 and 5 | When the array already exists and may be modified |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** Approach 4, the sum formula with a `long`. It is O(n) time, which is optimal since the input has to be read, and O(1) memory without even storing the input. Its correctness argument is one sentence, and the only trap (overflow) is one an interviewer wants to see you catch: say the bound out loud, 20,000,100,000 at n = 2 · 10^5, and write the cast.
+**The solution to give:** Approach 5, the sum formula with a `long`. It is O(n) time, which is optimal since the input has to be read, and O(1) memory without even storing the input. Its correctness argument is one sentence, and the only trap (overflow) is one an interviewer wants to see you catch: say the bound out loud, 20,000,100,000 at n = 2 · 10^5, and write the cast.
 
-**Equally good:** Approach 5 (XOR). Give it when the interviewer asks "can you avoid the overflow concern entirely?" Mention it in one sentence after the sum either way.
+**Equally good:** Approach 6 (XOR). Give it when the interviewer asks "can you avoid the overflow concern entirely?" Mention it in one sentence after the sum either way.
 
 **How to present the ladder:** state the quadratic scan and its cost in one breath, mention sorting and the presence array as the first improvements, then go to the sum. Do not code all seven.
 
@@ -742,7 +742,7 @@ n is the number on the first line; the input has n − 1 numbers. Only the hash 
 
 **`2` / `2`:** 3 − 2 = 1. **`2` / `1`:** 3 − 1 = 2. Both n = 2 cases work.
 
-**Missing n, `4` / `3 1 2`:** 10 − 6 = 4. The sum has no special case for this. (Approaches 1 and 6 reach it through their final fallback line.)
+**Missing n, `4` / `3 1 2`:** 10 − 6 = 4. The sum has no special case for this. (Approaches 2 and 7 reach it through their final fallback line.)
 
 **Missing 1, `3` / `3 2`:** 6 − 5 = 1.
 

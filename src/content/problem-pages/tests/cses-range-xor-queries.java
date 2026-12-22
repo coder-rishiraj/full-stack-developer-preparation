@@ -8,7 +8,7 @@ import java.util.Random;
 /**
  * Tests for every "public class Main" on the Range Xor Queries page (run by `npm run problems:verify`).
  *
- * The page's O(n * q) alternative (XOR each range again for every query) runs these tests too, so
+ * The page's O(n * q) slow approach (XOR each range again for every query) runs these tests too, so
  * the tests at the largest n and q keep the total length of all queried ranges near 10^7; the slow
  * worst case (q queries of the whole array) is measured on the page, not run here.
  * Expected answers come from an independent loop that XORs each range.

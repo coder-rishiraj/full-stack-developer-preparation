@@ -22,7 +22,7 @@ import java.util.TreeSet;
  * so far gives the first allowed start. Its values are kept to at most 30 different ones, so that
  * reference stays fast.
  *
- * The page's slow alternatives are recognised by their method names: `countFromScratch` (O(n^3))
+ * The page's slow approaches are recognised by their method names: `countFromScratch` (O(n^3))
  * gets the large inputs at n = 250, and `countPerStart` (O(n^2) when k is large) at n = 4,000,
  * instead of n = 2 * 10^5. The fast approaches run every large input at n = 2 * 10^5.
  */

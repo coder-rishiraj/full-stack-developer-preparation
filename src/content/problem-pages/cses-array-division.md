@@ -117,7 +117,7 @@ Open a hint only after a few minutes without progress.
 
 The first three rungs decide where the pieces go: all cuts, then a table, then a faster table. The last three ask the opposite question, "does this limit work?": first for every limit in turn, then by binary search, then with a faster check.
 
-### Alternative: try every set of cuts
+### Approach 1: Try every set of cuts (too slow)
 
 The number of divisions grows exponentially, so this rung only works for tiny inputs.
 
@@ -158,7 +158,7 @@ The smallest value in the last column is 8.
 
 #### Java code
 
-```java title="Alternative: try every set of cuts (exponential)"
+```java title="Approach 1: try every set of cuts (exponential)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -218,7 +218,7 @@ public class Main {
 
 > "Where is the repeated work? `best(3, 1)` is computed once for `[2] [4, 7]` and again for `[2, 4] [7]`. The value doesn't depend on how the elements before position 3 were cut. There are only n · k different questions (position, pieces), and I ask them exponentially often. So I store each answer once, in a table."
 
-### Alternative: a table over pieces and prefixes
+### Approach 2: A table over pieces and prefixes (too slow)
 
 This is dynamic programming in O(k · n²), too slow beyond a few thousand elements.
 
@@ -263,7 +263,7 @@ The last cell (3 pieces, 5 elements) comes from these three candidates:
 
 #### Java code
 
-```java title="Alternative: DP, all starts of the last piece (O(k · n²))"
+```java title="Approach 2: DP, all starts of the last piece (O(k · n²))"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -324,7 +324,7 @@ public class Main {
 
 > "For each cell I scan all starts p. Look at the two columns in the last table: as p moves right, the first part grows, 4, 7, 10, and the last piece shrinks, 15, 8, 5. The larger of the two is smallest where they cross. So I don't need to scan; I need the crossing. And when i grows by one, the last piece gets heavier, so the crossing can only move right."
 
-### Alternative: the same table with a moving start
+### Approach 3: The same table with a moving start (too slow)
 
 This brings the table down to O(k · n). That is a big gain when k is small, and still too slow when k is around n / 2.
 
@@ -376,7 +376,7 @@ The cells equal the table of the previous rung, and the last one is the answer, 
 
 #### Java code
 
-```java title="Alternative: DP with a moving start (O(k · n))"
+```java title="Approach 3: DP with a moving start (O(k · n))"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -442,7 +442,7 @@ public class Main {
 
 > "The factor k comes from solving the problem for 1 piece, 2 pieces, 3 pieces, … on the way to k. Nobody asked for those. What do I want? The smallest limit that k pieces can keep. So let me fix the limit instead of the pieces. Given a limit, how many pieces do I need? That's easy: fill each piece as far as it goes. One pass, and k plays no role in the cost."
 
-### Alternative: try the limits one after another
+### Approach 4: Try the limits one after another (too slow)
 
 This rung introduces the check that the rest of the page uses. Trying every limit is too slow, because there can be about 2 · 10^14 of them.
 
@@ -479,7 +479,7 @@ Example 1, k = 3, starting at the largest element 7.
 
 #### Java code
 
-```java title="Alternative: raise the limit one by one (too slow for large sums)"
+```java title="Approach 4: raise the limit one by one (too slow for large sums)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -544,7 +544,7 @@ public class Main {
 
 > "One check is cheap. Trying the limits one by one is the waste. But the checks are related: a division that keeps the limit 8 also keeps 9. So once a limit works, every larger one works. The answers read no, …, no, yes, …, yes, and I want the first yes. I test the middle of the range and throw away half."
 
-### Approach 1: Binary search on the limit (recommended)
+### Approach 5: Binary search on the limit (recommended)
 
 #### What I say out loud
 
@@ -598,7 +598,7 @@ Example 1: k = 3, `lo = 7`, `hi = 21`.
 
 #### Java code
 
-```java title="Approach 1: binary search on the limit (recommended)"
+```java title="Approach 5: binary search on the limit (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -671,7 +671,7 @@ public class Main {
 
 > "This is the solution I'd submit. One thing can still be improved. When k is small, a check makes only a few pieces, but it walks over every element to find where they end. The end of a piece is the furthest position where the prefix sum stays below a bound, and prefix sums are sorted. So I can search for each end instead of walking to it."
 
-### Approach 2: Binary search on the limit, jumping from piece to piece
+### Approach 6: Binary search on the limit, jumping from piece to piece
 
 #### What I say out loud
 
@@ -693,7 +693,7 @@ piece 3:  start 3, bound 13 + 8 = 21   furthest end 5  (21 ≤ 21)
 #### Algorithm
 
 1. Build `prefix`, and set `lo = max(x)`, `hi = prefix[n]`.
-2. Binary search the limit as in Approach 1, with this check:
+2. Binary search the limit as in Approach 5, with this check:
    1. `start = 0`.
    2. Up to k times, while `start < n`: move `start` to the furthest end with `prefix[end] ≤ prefix[start] + limit`, found by doubling and then binary search.
    3. The limit works if `start == n`.
@@ -703,7 +703,7 @@ piece 3:  start 3, bound 13 + 8 = 21   furthest end 5  (21 ≤ 21)
 - **Same pieces as the walk.** The walk ends a piece at the last element that still fits. Prefix sums increase strictly, so "fits" is true up to some end and false after it, and the search finds that last end.
 - **At least one element always fits,** because the limit is at least max(x). So the search may start from a step of 1, and `start` always moves.
 - **Stopping after k pieces** is safe: if elements are left, the walk would need more than k pieces, and the limit fails.
-- The outer search is the one from Approach 1, with the same invariant.
+- The outer search is the one from Approach 5, with the same invariant.
 
 #### Dry run
 
@@ -720,7 +720,7 @@ Print 8. In the last check the doubling stops at step 2 for the first piece (pos
 
 #### Java code
 
-```java title="Approach 2: prefix sums and jumps"
+```java title="Approach 6: prefix sums and jumps"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -801,7 +801,7 @@ public class Main {
 
 #### Time complexity
 
-**O(n + k · log(1 + n / k) · log S) in the worst case.** Building the prefix sums costs n. A check makes at most k pieces with lengths L₁, L₂, … that add up to at most n, and piece i costs O(1 + log L_i). For a fixed total, such a sum of logarithms is largest when all lengths are equal, which gives k · log(1 + n / k), plus k. This is never more than O(n) per check, so Approach 2 is never worse than Approach 1 by more than a constant factor.
+**O(n + k · log(1 + n / k) · log S) in the worst case.** Building the prefix sums costs n. A check makes at most k pieces with lengths L₁, L₂, … that add up to at most n, and piece i costs O(1 + log L_i). For a fixed total, such a sum of logarithms is largest when all lengths are equal, which gives k · log(1 + n / k), plus k. This is never more than O(n) per check, so Approach 6 is never worse than Approach 5 by more than a constant factor.
 
 For n = 2 · 10^5 random values, I counted 13,072 steps of the inner searches over the whole run for k = 10, against 47 · 2 · 10^5 ≈ 9.4 · 10^6 for the walk. For k = n it was 8.1 · 10^6, about the same as the walk. The total time of the program did not improve measurably, because reading the input dominates.
 
@@ -815,33 +815,33 @@ n = number of elements, k = number of pieces, S = their total, A = the answer, M
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alt. All sets of cuts | Exponential | At least C(n − 1, k − 1) | O(k) recursion |
-| Alt. DP, all starts | O(k · n²) | O(k · n²) | O(n) |
-| Alt. DP, moving start | O(k · n) | O(k · n), about 10^10 steps at k = n / 2 | O(n) |
-| Alt. Limits one by one | O(n · (A − M + 1)) | O(n · (A − M + 1)), up to about 2 · 10^14 walks | O(1) |
-| 1. Binary search, walk | O(n log S) | O(n log S), about 10^7 steps | O(1) |
-| 2. Binary search, jumps | O(n + k log(1 + n/k) log S) | The same | O(n) |
+| 1. All sets of cuts | Exponential | At least C(n − 1, k − 1) | O(k) recursion |
+| 2. DP, all starts | O(k · n²) | O(k · n²) | O(n) |
+| 3. DP, moving start | O(k · n) | O(k · n), about 10^10 steps at k = n / 2 | O(n) |
+| 4. Limits one by one | O(n · (A − M + 1)) | O(n · (A − M + 1)), up to about 2 · 10^14 walks | O(1) |
+| 5. Binary search, walk | O(n log S) | O(n log S), about 10^7 steps | O(1) |
+| 6. Binary search, jumps | O(n + k log(1 + n/k) log S) | The same | O(n) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Alt. All sets of cuts | Defines the problem precisely | Unusable beyond about 20 elements | As a checker for small tests |
-| Alt. DP, all starts | Needs no property of the values; works with negative numbers and other costs | Quadratic per piece | Small n with negative values or another cost function |
-| Alt. DP, moving start | Gives the answer for every number of pieces up to k | Slow for large k; needs non-negative values | Small k, or when all piece counts are wanted |
-| Alt. Limits one by one | Isolates the greedy check | Depends on the size of the values | When the answer is known to be close to the largest element |
-| 1. Binary search, walk | Short, O(1) memory, independent of k | The check needs two arguments | The default answer |
-| 2. Binary search, jumps | Very cheap checks for small k | More code, more places for off-by-one errors | Many queries on one array with small k |
+| 1. All sets of cuts | Defines the problem precisely | Unusable beyond about 20 elements | As a checker for small tests |
+| 2. DP, all starts | Needs no property of the values; works with negative numbers and other costs | Quadratic per piece | Small n with negative values or another cost function |
+| 3. DP, moving start | Gives the answer for every number of pieces up to k | Slow for large k; needs non-negative values | Small k, or when all piece counts are wanted |
+| 4. Limits one by one | Isolates the greedy check | Depends on the size of the values | When the answer is known to be close to the largest element |
+| 5. Binary search, walk | Short, O(1) memory, independent of k | The check needs two arguments | The default answer |
+| 6. Binary search, jumps | Very cheap checks for small k | More code, more places for off-by-one errors | Many queries on one array with small k |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** Approach 1. The code is two short loops. Spend the saved time on the two facts behind the check.
+**The solution to give:** Approach 5. The code is two short loops. Spend the saved time on the two facts behind the check.
 
 **Mention the table on the way.** "Cut into k pieces and optimise" often leads to dynamic programming first. Say the recurrence and its cost O(k · n²), then say why the limits rule it out: k · n alone is up to 4 · 10^10.
 
-**Is it optimal?** In the worst case a correct algorithm must look at essentially every element, since an unread one could be the largest. So there is an Ω(n) worst-case lower bound, and Approach 1 is within a factor of 48 of it for these limits. Approach 2 comes closer when k is small. I do not claim that either is the best known bound.
+**Is it optimal?** In the worst case a correct algorithm must look at essentially every element, since an unread one could be the largest. So there is an Ω(n) worst-case lower bound, and Approach 5 is within a factor of 48 of it for these limits. Approach 6 comes closer when k is small. I do not claim that either is the best known bound.
 
-**When another one is better:** Approach 2 when the same array is queried many times with small k. The first table when values can be negative.
+**When another one is better:** Approach 6 when the same array is queried many times with small k. The first table when values can be negative.
 
-**Where to stop:** after Approach 1. Mention the jump idea in one sentence if asked for an improvement.
+**Where to stop:** after Approach 5. Mention the jump idea in one sentence if asked for an improvement.
 
 ## 7. Interview script: code it and test it
 
@@ -871,7 +871,7 @@ n = number of elements, k = number of pieces, S = their total, A = the answer, M
 
 **Largest total:** 2 · 10^5 values of 10^9 with k = 1 print 200000000000000 (in the tests of this page).
 
-**Official tests:** both approaches and the skeleton in section 13 pass the 10 official CSES tests stored with this site (n up to 100). The slow rungs pass the ones they can finish.
+**Official tests:** Approaches 5 and 6 and the skeleton in section 13 pass the 10 official CSES tests stored with this site (n up to 100). The slow rungs pass the ones they can finish.
 
 ## 8. Time plan for the interview
 
@@ -947,7 +947,7 @@ Zero is fine: nothing in the argument needs strictly positive values except the 
 The mirror image. Close a piece as soon as it reaches the limit, count the pieces, and look for the largest limit with at least k pieces. Leftover elements join the last piece. O(n log S).
 
 **"Many queries (k changes), same array."**
-Prefix sums once, then Approach 2 for each query: O(k · log(1 + n/k) · log S) each.
+Prefix sums once, then Approach 6 for each query: O(k · log(1 + n/k) · log S) each.
 
 **"The elements may be rearranged."**
 Then the pieces are arbitrary groups, and this becomes scheduling jobs on k machines to finish as early as possible, which is NP-hard. The greedy walk no longer decides whether a limit works.

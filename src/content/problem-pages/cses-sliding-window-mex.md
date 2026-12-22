@@ -123,9 +123,9 @@ These are in the original problem statement.
 
 Each move adds one element and removes one. Presence is a count per value, as in [[cses-sliding-window-distinct-values|Sliding Window Distinct Values]]; the answer is the smallest value whose count is 0. The ladder: recompute each window; keep counts and walk a mex pointer up and down; keep the set of missing values in a `TreeSet`; notice that only values 0..k matter and drop the hash map; replace the `TreeSet` with a tree of 64-bit words.
 
-### Alternative: recompute every window
+### Approach 1: Recompute every window (too slow)
 
-This rung is O(n · k): measured 466 s at n = 2 · 10^5, k = 10^5, so it is not a numbered approach.
+This rung is O(n · k): measured 466 s at n = 2 · 10^5, k = 10^5, so I would not submit it.
 
 #### What I say out loud
 
@@ -162,7 +162,7 @@ Prints `0 3 2 2 0 2`.
 
 #### Java code
 
-```java title="Alternative: recompute every window (O(n · k), too slow for large k)"
+```java title="Approach 1: recompute every window (O(n · k), too slow for large k)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -218,9 +218,9 @@ public class Main {
 
 > "Neighbouring windows share k − 1 elements, so I'll slide counts instead: +1 for the element entering, −1 for the one leaving. A value is present when its count is positive. Now the mex: I keep it in a variable with the invariant 'every value below mex is present'. When a value below mex loses its last copy, the mex drops to that value. After each move, I climb: while mex is present, mex++. That looks cheap. Let me see if it really is."
 
-### Alternative: slide counts and walk a mex pointer
+### Approach 2: Slide counts and walk a mex pointer (too slow)
 
-This rung is fast on random inputs but O(n · k) on inputs built against it: measured 4.1 s at n = 2 · 10^5, k = 10^5 on such an input, so it is not a numbered approach.
+This rung is fast on random inputs but O(n · k) on inputs built against it: measured 4.1 s at n = 2 · 10^5, k = 10^5 on such an input, so I would not submit it.
 
 #### What I say out loud
 
@@ -266,7 +266,7 @@ Prints `0 3 2 2 0 2`.
 
 #### Java code
 
-```java title="Alternative: slide counts and walk a mex pointer (O(n · k) on bad inputs)"
+```java title="Approach 2: slide counts and walk a mex pointer (O(n · k) on bad inputs)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -333,7 +333,7 @@ public class Main {
 
 > "The pointer forgets where the other holes are. When the mex falls to 0 and 0 comes back, it has to re-discover that 1..t − 1 are present, one lookup at a time. I'd rather keep the *missing* values themselves in a structure that hands me the smallest one. Which values could be the mex? Only 0..k. So I put 0..k in a `TreeSet` of missing values: a value leaves the set when its count goes 0 → 1 and comes back when it goes 1 → 0. The answer is `first()`, O(log k)."
 
-### Approach 1: Hash map of counts and a TreeSet of missing values
+### Approach 3: Hash map of counts and a TreeSet of missing values
 
 #### What I say out loud
 
@@ -377,7 +377,7 @@ Prints `0 3 2 2 0 2`.
 
 #### Java code
 
-```java title="Approach 1: hash map of counts and a TreeSet of missing values"
+```java title="Approach 3: hash map of counts and a TreeSet of missing values"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -440,7 +440,7 @@ public class Main {
 
 > "The map still holds counts for values above k, which I never use. If I skip them entirely, the only counts I need are for 0..k, and an `int[k + 1]` holds them: no hashing, no boxing for the counts, and no expected-time caveat. The `TreeSet` stays."
 
-### Approach 2: Count array over 0..k and a TreeSet of missing values (recommended)
+### Approach 4: Count array over 0..k and a TreeSet of missing values (recommended)
 
 #### What I say out loud
 
@@ -488,7 +488,7 @@ Prints `0 3 2 2 0 2`.
 
 #### Java code
 
-```java title="Approach 2: count array over 0..k and a TreeSet of missing values (recommended)"
+```java title="Approach 4: count array over 0..k and a TreeSet of missing values (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -544,7 +544,7 @@ public class Main {
 
 > "The `TreeSet` is a general-purpose ordered set over a universe I know exactly: the integers 0..k. Over a small, known universe, a bit set is the natural set: bit v is 1 when v is missing. Finding the smallest 1 bit in one 64-bit word is one instruction, `Long.numberOfTrailingZeros`. To avoid scanning k/64 words, I add a summary level: one bit per word, set when that word is non-zero, and a summary of the summary, until one word remains. For k ≤ 2 · 10^5 that's three levels, so every operation touches at most three words."
 
-### Approach 3: A three-level bit set of missing values
+### Approach 5: A three-level bit set of missing values
 
 #### What I say out loud
 
@@ -562,7 +562,7 @@ The summary levels turn "find the first non-zero word" into the same question on
 2. `set(v)`: at each level, word w = v / 64; remember whether it was zero; set bit v % 64; if it was not zero, stop (the levels above already show it); else continue with v = w at the next level.
 3. `clear(v)`: at each level, word w = v / 64; clear bit v % 64; if the word is still non-zero, stop; else continue with v = w.
 4. `first()`: v = 0; from the top level down: v = 64 · v + numberOfTrailingZeros(level[j][v]).
-5. The slide is Approach 2's, with `clear(v)` for "remove from missing", `set(old)` for "add to missing" and `first()` for the answer.
+5. The slide is Approach 4's, with `clear(v)` for "remove from missing", `set(old)` for "add to missing" and `first()` for the answer.
 
 #### Why it is correct
 
@@ -591,7 +591,7 @@ Prints `0 3 2 2 0 2`. With k = 10^5 there would be three levels: 1,563 words, th
 
 #### Java code
 
-```java title="Approach 3: count array and a three-level bit set of missing values"
+```java title="Approach 5: count array and a three-level bit set of missing values"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -689,27 +689,27 @@ n is the array length and k the window size.
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alt. Recompute every window | O((n − k + 1) · k) | O((n − k + 1) · k) for well-spread hashes; 466 s at n = 2 · 10^5, k = 10^5 | O(k) |
-| Alt. Counts and a walking pointer | O(n) on random inputs (observed, not proved) | O(n · k): about n · k / 16 steps on the blocks input; 4.1 s at k = 10^5 | O(k) |
-| 1. Hash map + TreeSet of missing | O(n log k) | O(n log k) for the set; the map is expected O(1) per operation | O(k), boxed |
-| 2. Count array + TreeSet of missing | O(n log k) | O(n log k) | O(k) |
-| 3. Count array + three-level bit set | O(n) for k ≤ 2 · 10^5 (3 levels) | O(n log₆₄ k) | O(k) |
+| 1. Recompute every window | O((n − k + 1) · k) | O((n − k + 1) · k) for well-spread hashes; 466 s at n = 2 · 10^5, k = 10^5 | O(k) |
+| 2. Counts and a walking pointer | O(n) on random inputs (observed, not proved) | O(n · k): about n · k / 16 steps on the blocks input; 4.1 s at k = 10^5 | O(k) |
+| 3. Hash map + TreeSet of missing | O(n log k) | O(n log k) for the set; the map is expected O(1) per operation | O(k), boxed |
+| 4. Count array + TreeSet of missing | O(n log k) | O(n log k) | O(k) |
+| 5. Count array + three-level bit set | O(n) for k ≤ 2 · 10^5 (3 levels) | O(n log₆₄ k) | O(k) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Alt. Recompute | The definition; shows the mex ≤ k bound | Quadratic | Baseline and test reference |
-| Alt. Walking pointer | Short, fast on typical inputs | Quadratic on built inputs | Never on a judge; good to recognise as a trap |
-| 1. Hash map + TreeSet | Doesn't need the "values above k" insight for the counts | Expected bound; boxing | When you haven't noticed the bound yet |
-| 2. Count array + TreeSet | Deterministic, short, standard library only | Boxed set entries, log k per update | The interview answer and a comfortable CSES submission |
-| 3. Bit set | Fastest, a few words of memory, no objects | More code and bit manipulation to get right | When the set operations dominate, or with much larger n |
+| 1. Recompute | The definition; shows the mex ≤ k bound | Quadratic | Baseline and test reference |
+| 2. Walking pointer | Short, fast on typical inputs | Quadratic on built inputs | Never on a judge; good to recognise as a trap |
+| 3. Hash map + TreeSet | Doesn't need the "values above k" insight for the counts | Expected bound; boxing | When you haven't noticed the bound yet |
+| 4. Count array + TreeSet | Deterministic, short, standard library only | Boxed set entries, log k per update | The interview answer and a comfortable CSES submission |
+| 5. Bit set | Fastest, a few words of memory, no objects | More code and bit manipulation to get right | When the set operations dominate, or with much larger n |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution I recommend:** Approach 2. The insight that carries the problem is "the mex of k values is at most k", which makes values above k irrelevant and the counts an array. After that, a `TreeSet` of missing values is the shortest correct way to get the smallest one, with a worst-case bound, and it runs in 0.10–0.14 s at the largest size (measured, whole program).
+**The solution I recommend:** Approach 4. The insight that carries the problem is "the mex of k values is at most k", which makes values above k irrelevant and the counts an array. After that, a `TreeSet` of missing values is the shortest correct way to get the smallest one, with a worst-case bound, and it runs in 0.10–0.14 s at the largest size (measured, whole program).
 
-**When another is better:** the bit set (Approach 3) does the same with no objects and three word operations per update; it is worth knowing and wins when the set operations dominate, but at n = 2 · 10^5 its whole-program time (0.08–0.10 s) is close to Approach 2's because reading input dominates. The walking pointer is the trap to name: correct, quick on random data, quadratic on the blocks input.
+**When another is better:** the bit set (Approach 5) does the same with no objects and three word operations per update; it is worth knowing and wins when the set operations dominate, but at n = 2 · 10^5 its whole-program time (0.08–0.10 s) is close to Approach 4's because reading input dominates. The walking pointer is the trap to name: correct, quick on random data, quadratic on the blocks input.
 
-**Is it optimal?** Any correct program must read every value that could be at most k, which in the worst case is all of them: Ω(n). Approach 3 does O(1) word operations per element for this problem's limits, so it matches that bound up to the log₆₄ k ≤ 3 factor. Stop there.
+**Is it optimal?** Any correct program must read every value that could be at most k, which in the worst case is all of them: Ω(n). Approach 5 does O(1) word operations per element for this problem's limits, so it matches that bound up to the log₆₄ k ≤ 3 factor. Stop there.
 
 ## 7. Interview script: code it and test it
 

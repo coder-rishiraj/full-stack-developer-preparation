@@ -116,9 +116,9 @@ These are in the original problem statement.
 
 Each gondola holds one or two children, so the number of gondolas is n minus the number of shared gondolas. Minimizing gondolas means finding as many disjoint pairs that fit as possible. The ladder goes from trying every pairing, through a rule that fails, to the heaviest-child rule with a slow partner search, a faster search, and finally two pointers.
 
-### Alternative: try every pairing
+### Approach 1: Try every pairing (too slow)
 
-This rung is exponential: a baseline and a checker for tiny inputs (0.9 s measured at n = 16 when everybody fits with everybody, 17.3 s at n = 18), so it is not a numbered approach.
+This rung is exponential: a baseline and a checker for tiny inputs (0.9 s measured at n = 16 when everybody fits with everybody, 17.3 s at n = 18), so I would not submit it.
 
 #### What I say out loud
 
@@ -155,7 +155,7 @@ The minimum is 2.
 
 #### Java code
 
-```java title="Alternative: try every pairing (exponential)"
+```java title="Approach 1: try every pairing (exponential)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -223,9 +223,9 @@ Sorted `1 2 8 9` with x = 10: pairing neighbours from the light end gives `{1, 2
 
 > "The light children are the valuable ones: they are the only possible partners for the heavy children. Spending two light children on each other wastes that. The child with the fewest options is the heaviest, so decide about the heaviest first."
 
-### Alternative: heaviest first, scan for the heaviest partner who fits
+### Approach 2: Heaviest first, scan for the heaviest partner who fits (too slow)
 
-This rung is correct but O(n²) when few children fit together: 10.6 s measured at n = 2 · 10^5 with every weight above x / 2, so it is not a numbered approach.
+This rung is correct but O(n²) when few children fit together: 10.6 s measured at n = 2 · 10^5 with every weight above x / 2, so I would not submit it.
 
 #### What I say out loud
 
@@ -267,7 +267,7 @@ Prints `3`.
 
 #### Java code
 
-```java title="Alternative: heaviest first, scan for a partner (O(n²) in the worst case)"
+```java title="Approach 2: heaviest first, scan for a partner (O(n²) in the worst case)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -333,7 +333,7 @@ public class Main {
 
 > "The scan answers 'the heaviest waiting weight that is at most x − h'. That is a floor query on a multiset with deletions: a `TreeMap` from weight to count does it in O(log n)."
 
-### Approach 1: Best fit with a TreeMap
+### Approach 3: Best fit with a TreeMap
 
 #### What I say out loud
 
@@ -351,7 +351,7 @@ Same rule as the scan, with the search done by an ordered map.
 
 #### Why it is correct
 
-`floorKey(x − h)` is the largest waiting weight w with w ≤ x − h, that is with w + h ≤ x: exactly the heaviest waiting child who fits. So every step is the best-fit choice, proved optimal in the previous alternative. Removing h before the query keeps h from being paired with itself; the counts keep children of equal weight separate.
+`floorKey(x − h)` is the largest waiting weight w with w ≤ x − h, that is with w + h ≤ x: exactly the heaviest waiting child who fits. So every step is the best-fit choice, proved optimal in the previous approach. Removing h before the query keeps h from being paired with itself; the counts keep children of equal weight separate.
 
 #### Dry run
 
@@ -367,7 +367,7 @@ Prints `3`.
 
 #### Java code
 
-```java title="Approach 1: best fit with a TreeMap"
+```java title="Approach 3: best fit with a TreeMap"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -434,7 +434,7 @@ public class Main {
 
 > "Do I really need the *heaviest* partner who fits? In the exchange argument, the only delicate step was showing that the two old partners still fit together. If I pair h with the lightest waiting child instead, that step still works, now because h is the heaviest. And the lightest waiting child is just the left end of the sorted array, so a second index replaces the tree."
 
-### Approach 2: Sort, then heaviest with lightest, two pointers (recommended)
+### Approach 4: Sort, then heaviest with lightest, two pointers (recommended)
 
 #### What I say out loud
 
@@ -491,7 +491,7 @@ Now i = 1 > j = 0: prints `3`. Best fit paired 7 with 3; this pairs 7 with 2. Di
 
 #### Java code
 
-```java title="Approach 2: sort, heaviest with lightest (recommended)"
+```java title="Approach 4: sort, heaviest with lightest (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -546,23 +546,23 @@ n is the number of children. Nothing here hashes or uses randomness, so expected
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alt. Try every pairing | exponential | exponential; 17.3 s at n = 18 | O(n) |
+| 1. Try every pairing | exponential | exponential; 17.3 s at n = 18 | O(n) |
 | Pair the lightest together (wrong) | O(n log n) | O(n log n) | O(n) |
-| Alt. Heaviest first, scan for a partner | O(n²) | O(n²); 10.6 s at n = 2 · 10^5 | O(n) |
-| 1. Best fit with a TreeMap | O(n log n) | O(n log n) | O(n), boxed nodes |
-| 2. Heaviest with lightest, two pointers | O(n log n) | O(n log n) | O(n) primitive array |
+| 2. Heaviest first, scan for a partner | O(n²) | O(n²); 10.6 s at n = 2 · 10^5 | O(n) |
+| 3. Best fit with a TreeMap | O(n log n) | O(n log n) | O(n), boxed nodes |
+| 4. Heaviest with lightest, two pointers | O(n log n) | O(n log n) | O(n) primitive array |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Alt. Try every pairing | Correct by definition | Exponential | A checker for tiny inputs |
+| 1. Try every pairing | Correct by definition | Exponential | A checker for tiny inputs |
 | Pair the lightest together | Simple | Wrong (Example 2) | Never; it motivates deciding about the heaviest first |
-| Alt. Scan for a partner | The right idea, no data structure | Quadratic | To state the rule before optimizing it |
-| 1. TreeMap best fit | Same answer; generalizes to "heaviest partner who fits" queries | Boxing, larger constant | When children arrive over time or the structure is needed anyway |
-| 2. Two pointers | Simplest, fastest, deterministic | Needs all weights up front | The submission and the interview answer |
+| 2. Scan for a partner | The right idea, no data structure | Quadratic | To state the rule before optimizing it |
+| 3. TreeMap best fit | Same answer; generalizes to "heaviest partner who fits" queries | Boxing, larger constant | When children arrive over time or the structure is needed anyway |
+| 4. Two pointers | Simplest, fastest, deterministic | Needs all weights up front | The submission and the interview answer |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution I recommend:** Approach 2. It is a dozen lines, uses only a primitive array, and the exchange argument for it is short. Mention the TreeMap best fit only as a correct alternative or if the interviewer asks about other partner choices.
+**The solution I recommend:** Approach 4. It is a dozen lines, uses only a primitive array, and the exchange argument for it is short. Mention the TreeMap best fit only as a correct alternative or if the interviewer asks about other partner choices.
 
 **Is it optimal?** The sort dominates; the loop is linear. Weights go up to 10^9, so no counting sort. (When the weights are small, as in [[nc-boats-to-save-people|Boats to Save People]], a counting sort makes the whole thing O(n + x).) Stop here.
 

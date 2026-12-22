@@ -129,7 +129,7 @@ Open a hint only after two minutes without progress. After each hint, close it a
 
 > "I'll start with trying every assignment, because it also tells me what 'valid' means in code. Then I look for the reason why an assignment fails."
 
-### Alternative: try every assignment
+### Approach 1: Try every assignment (too slow)
 
 #### What I say out loud
 
@@ -160,7 +160,7 @@ It tries all assignments, and it checks each one by playing it. Leaving early ne
 
 #### Java code
 
-```java title="Alternative: try every assignment (only for small n)"
+```java title="Approach 1: try every assignment (only for small n)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -232,7 +232,7 @@ public class Main {
 
 > "When an assignment fails, it's always the same picture: a number should leave, but a larger one lies on it. So instead of trying complete assignments, I'll find out which pairs cause this picture. For each such pair I get one rule: not the same stack."
 
-### Alternative: conflict graph with all pairs
+### Approach 2: Conflict graph with all pairs (too slow)
 
 #### What I say out loud
 
@@ -282,7 +282,7 @@ The only conflict is between 2 and 3. BFS gives 2 → stack 1 and 3 → stack 2.
 
 #### Java code
 
-```java title="Alternative: conflict graph, all pairs (too slow for n = 200,000)"
+```java title="Approach 2: conflict graph, all pairs (too slow for n = 200,000)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -362,7 +362,7 @@ public class Main {
 
 > "The rule is right, but BFS wastes time on numbers that are already decided, and on pairs without a conflict. BFS only has to find *undecided* neighbours. Each number is decided once. So if I can ask directly for 'any undecided number in conflict with u', I need about 2n questions instead of n²."
 
-### Approach 1: BFS that finds neighbours with segment trees
+### Approach 3: BFS that finds neighbours with segment trees
 
 #### What I say out loud
 
@@ -405,7 +405,7 @@ The assignment in input order is `1 2 1 1 2 1`. The game works.
 
 #### Java code
 
-```java title="Approach 1: BFS with segment trees"
+```java title="Approach 3: BFS with segment trees"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -559,7 +559,7 @@ public class Main {
 
 > "That's fast enough, but it is a lot of code: two trees, a binary search, BFS and a simulation. It treats the conflicts like those of any graph. But they come from a very regular process. Let me look at the numbers that are waiting at some moment, and at what I already know about them."
 
-### Approach 2: Groups of waiting numbers (recommended)
+### Approach 4: Groups of waiting numbers (recommended)
 
 #### What I say out loud
 
@@ -631,7 +631,7 @@ For `2 3 4 1`: after 2 and 3 there is one group (2 | 3). The 4 is larger than bo
 
 #### Java code
 
-```java title="Approach 2: groups of waiting numbers (recommended)"
+```java title="Approach 4: groups of waiting numbers (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -738,21 +738,21 @@ n is the number of values. Nothing is randomised, so expected and worst case hav
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alt. Try every assignment | O(2^n · n) | O(2^n · n) | O(n) |
-| Alt. All pairs | O(n²) | O(n²) | O(n) |
-| 1. BFS with segment trees | O(n log n) | O(n log n) | O(n) |
-| 2. Groups | O(n) | O(n) | O(n) |
+| 1. Try every assignment | O(2^n · n) | O(2^n · n) | O(n) |
+| 2. All pairs | O(n²) | O(n²) | O(n) |
+| 3. BFS with segment trees | O(n log n) | O(n log n) | O(n) |
+| 4. Groups | O(n) | O(n) | O(n) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Alt. Try every assignment | Follows the statement directly | Ends at about 20 numbers | To test the others |
-| Alt. All pairs | Shows the key idea in few lines | Too slow for the limit | n up to a few thousand, or as a first full solution |
-| 1. BFS with segment trees | Standard tools; no new invariant | Long; needs a final check | When you see the graph but not the groups |
-| 2. Groups | Linear, one pass, notices `IMPOSSIBLE` at once | The invariants need care | The answer to give |
+| 1. Try every assignment | Follows the statement directly | Ends at about 20 numbers | To test the others |
+| 2. All pairs | Shows the key idea in few lines | Too slow for the limit | n up to a few thousand, or as a first full solution |
+| 3. BFS with segment trees | Standard tools; no new invariant | Long; needs a final check | When you see the graph but not the groups |
+| 4. Groups | Linear, one pass, notices `IMPOSSIBLE` at once | The invariants need care | The answer to give |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** the groups (Approach 2). Reach it through the conflict rule. An interviewer will value the rule and its proof more than the last step from n log n to n.
+**The solution to give:** the groups (Approach 4). Reach it through the conflict rule. An interviewer will value the rule and its proof more than the last step from n log n to n.
 
 **Is it optimal?** Yes, up to constants: in the worst case a correct program has to read essentially the whole list, so O(n) cannot be improved.
 
@@ -860,7 +860,7 @@ No choice is left. Push each number, output while possible, and check whether al
 The conflict rule stays the same, but now the graph needs k colours. For general graphs, colouring with three or more colours is hard (NP-complete). The conflict graph here has a special form, so I would not claim hardness for this problem without looking it up.
 
 **"How many valid assignments are there?"**
-Each connected part of the conflict graph can be swapped on its own. So 2^p, where p is the number of parts, if there is a solution. In Approach 2, p is the count of numbers without a parent.
+Each connected part of the conflict graph can be swapped on its own. So 2^p, where p is the number of parts, if there is a solution. In Approach 4, p is the count of numbers without a parent.
 
 **"Print the smallest assignment in dictionary order."**
 In each part, the first number of the input should get stack 1. Find the part's first number, and swap the whole part if it has stack 2. Still O(n).
@@ -881,7 +881,7 @@ Play the game once with the assignment and write down each move. There are 2n mo
 > [!MISTAKE] No test of the second pile
 > Without `if (g.top[1 - s] < v) return null;` the program prints `2 1 1 1` for `2 3 4 1`. The 3 and the 4 share a stack, and the game gets stuck after the 2.
 
-> [!MISTAKE] No final check in Approach 1
+> [!MISTAKE] No final check in Approach 3
 > BFS removes decided numbers, so it never sees a contradiction. Without the game at the end, impossible inputs get an answer.
 
 - **Joining the piles in the wrong order.** The pile of the upper group has the smaller numbers, so it lies on top of the pile of the lower group.

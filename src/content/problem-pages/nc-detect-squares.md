@@ -148,9 +148,9 @@ Throughout: **P** = number of points added so far (copies included), **d** = num
 
 One fact is used by every approach: **an axis-aligned square with the query as a corner is determined by the corner diagonally opposite.** If that corner is (x, y), the square is a real one exactly when |x − qx| = |y − qy| ≠ 0, and then the other two corners are (qx, y) and (x, qy).
 
-### Alternative: try every triple of stored points
+### Approach 1: Try every triple of stored points (too slow)
 
-This rung is too slow for the largest tests (with 2999 stored points a single count examines about 4.5 × 10^9 triples), so it is not a numbered approach. It is the baseline. The page's test file runs it, and the next rung, on every small and medium case, and skips the 3000-call cases for them after measuring that their `count` is at least quadratic.
+This rung is too slow for the largest tests (with 2999 stored points a single count examines about 4.5 × 10^9 triples), so I would not submit it. It is the baseline. The page's test file runs it, and the next rung, on every small and medium case, and skips the 3000-call cases for them after measuring that their `count` is at least quadratic.
 
 #### What I say out loud
 
@@ -188,7 +188,7 @@ Count = 2.
 
 #### Java code
 
-```java title="Alternative: every triple (too slow at 3000 calls)"
+```java title="Approach 1: every triple (too slow at 3000 calls)"
 import java.util.ArrayList;
 import java.util.List;
 
@@ -253,9 +253,9 @@ class DetectSquares {
 
 > "Most triples are hopeless from the first point. Use the fact about squares: if I pick the diagonal corner, the other two corners are fixed. So instead of three free choices, I make one: loop over the stored points as the diagonal, keep only those with |dx| = |dy| ≠ 0, and then count how many stored points sit at the two fixed corners. The simplest way to count them is to scan the list again."
 
-### Alternative: fix the diagonal corner, scan for the other two
+### Approach 2: Fix the diagonal corner, scan for the other two (too slow)
 
-This rung is also too slow at the limit (about P² steps per count when most points are diagonal candidates), so it is not numbered.
+This rung is also too slow at the limit (about P² steps per count when most points are diagonal candidates), so I would not submit it.
 
 #### What I say out loud
 
@@ -290,7 +290,7 @@ Count = 2.
 
 #### Java code
 
-```java title="Alternative: diagonal + scans (too slow at 3000 calls)"
+```java title="Approach 2: diagonal + scans (too slow at 3000 calls)"
 import java.util.ArrayList;
 import java.util.List;
 
@@ -343,7 +343,7 @@ class DetectSquares {
 
 > "The inner scans ask the same question over and over: how many copies of this exact point are stored? That's a lookup, not a search. If `add` also maintains a count per point in a hash map, each scan becomes one `get`. That needs a key for a point, which is worth a moment's thought."
 
-### Approach 1: List of points plus a count map
+### Approach 3: List of points plus a count map
 
 #### What I say out loud
 
@@ -371,7 +371,7 @@ Answer "how many copies of (x, y)?" in constant expected time by counting at ins
 | `String` `x + "," + y` | `"3,10"` | Readable, any coordinates | Builds a string for every lookup, hashing it reads every character; needs the separator (`"1" + "23"` and `"12" + "3"` are both `"123"`) |
 | A `record Point(int x, int y)` | `new Point(3, 10)` | Clearest; `equals` and `hashCode` generated | One allocation per lookup |
 
-The `int` encoding is the cheapest and is safe here because of the stated bounds; nested maps come back in Approach 3, where their structure is useful.
+The `int` encoding is the cheapest and is safe here because of the stated bounds; nested maps come back in Approach 5, where their structure is useful.
 
 #### Why it is correct
 
@@ -393,7 +393,7 @@ Returns 1. `count(14, 8)`: (3, 10) has dx = −11, dy = 2; (11, 2) has −3, −
 
 #### Java code
 
-```java title="Approach 1: list of points + count map"
+```java title="Approach 3: list of points + count map"
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -444,7 +444,7 @@ class DetectSquares {
 
 > "There's still redundancy: if (3, 2) was added 500 times, the loop visits it 500 times and adds the same product 500 times. Since the map already knows the multiplicity, I can loop over the map's distinct points instead and multiply by the diagonal's own count. Then I don't need the list at all."
 
-### Approach 2: Count map only, distinct points as diagonals
+### Approach 4: Count map only, distinct points as diagonals
 
 #### What I say out loud
 
@@ -452,7 +452,7 @@ class DetectSquares {
 
 #### Intuition
 
-A point with c copies contributes c times the same product in Approach 1. Group those contributions: one iteration per distinct point, multiplied by c.
+A point with c copies contributes c times the same product in Approach 3. Group those contributions: one iteration per distinct point, multiplied by c.
 
 #### Algorithm
 
@@ -461,7 +461,7 @@ A point with c copies contributes c times the same product in Approach 1. Group 
 
 #### Why it is correct
 
-The sum in Approach 1 has one term per stored copy; copies of the same point give identical terms. Grouping the c identical terms of each distinct point into c × (that term) changes the order of addition, not the sum. So Approach 2 returns the same value as Approach 1.
+The sum in Approach 3 has one term per stored copy; copies of the same point give identical terms. Grouping the c identical terms of each distinct point into c × (that term) changes the order of addition, not the sum. So Approach 4 returns the same value as Approach 3.
 
 #### Dry run
 
@@ -477,7 +477,7 @@ Returns 2. (A `HashMap` may iterate the entries in any order; the sum is the sam
 
 #### Java code
 
-```java title="Approach 2: count map, distinct diagonals"
+```java title="Approach 4: count map, distinct diagonals"
 import java.util.HashMap;
 import java.util.Map;
 
@@ -526,7 +526,7 @@ class DetectSquares {
 
 > "I'm still looking at every distinct point, but almost none of them can be a diagonal. Turn it around: a square with the query as a corner has a corner in the query's own column, directly above or below it. There are at most 1001 such points, and usually far fewer. If I could list the points in column qx, each one at height y fixes the side, and the square goes either left or right: two candidates. Nested maps, x to (y to count), give me exactly that list."
 
-### Approach 3: Column index with nested maps (recommended)
+### Approach 5: Column index with nested maps (recommended)
 
 #### What I say out loud
 
@@ -578,7 +578,7 @@ Returns 1; the stored copy of the query point was skipped.
 
 #### Java code
 
-```java title="Approach 3: column index with nested maps (recommended)"
+```java title="Approach 5: column index with nested maps (recommended)"
 import java.util.HashMap;
 import java.util.Map;
 
@@ -641,7 +641,7 @@ Because coordinates are bounded, direct addressing replaces hashing: `int[][] gr
 
 #### Intuition
 
-The same column enumeration as Approach 3, with array indexing instead of hashing; the price is visiting empty cells and a fixed 4 MB table.
+The same column enumeration as Approach 5, with array indexing instead of hashing; the price is visiting empty cells and a fixed 4 MB table.
 
 #### Algorithm
 
@@ -650,7 +650,7 @@ The same column enumeration as Approach 3, with array indexing instead of hashin
 
 #### Why it is correct
 
-It enumerates exactly the same column corners and candidate squares as Approach 3 (cells with count 0 contribute 0 and are skipped), so it returns the same sum. The bounds check only skips squares that would need a corner outside the grid, which cannot be stored.
+It enumerates exactly the same column corners and candidate squares as Approach 5 (cells with count 0 contribute 0 and are skipped), so it returns the same sum. The bounds check only skips squares that would need a corner outside the grid, which cannot be stored.
 
 #### Dry run
 
@@ -705,27 +705,27 @@ P = points added so far (copies included), d = distinct stored points, k = disti
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alt. Every triple | `add` O(1) amortized; `count` O(P³) | Same | O(P) |
-| Alt. Diagonal + scans | `add` O(1) amortized; `count` O(P²) | Same | O(P) |
-| 1. List + count map | `add` O(1); `count` O(P) | Hash-table worst case per lookup (O(d) in general) | O(P) |
-| 2. Count map, distinct diagonals | `add` O(1); `count` O(d) | Hash-table worst case per lookup | O(d) |
-| 3. Column index, nested maps | `add` O(1); `count` O(k) | Hash-table worst case per lookup | O(d) |
+| 1. Every triple | `add` O(1) amortized; `count` O(P³) | Same | O(P) |
+| 2. Diagonal + scans | `add` O(1) amortized; `count` O(P²) | Same | O(P) |
+| 3. List + count map | `add` O(1); `count` O(P) | Hash-table worst case per lookup (O(d) in general) | O(P) |
+| 4. Count map, distinct diagonals | `add` O(1); `count` O(d) | Hash-table worst case per lookup | O(d) |
+| 5. Column index, nested maps | `add` O(1); `count` O(k) | Hash-table worst case per lookup | O(d) |
 | Alt. Count grid | `add` O(1); `count` O(V) | Same (no hashing); O(V²) once to allocate | O(V²) ≈ 4 MB |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Alt. Every triple | Literally the definition; duplicates need no thought | Cubic per count | Only as the stated baseline |
-| Alt. Diagonal + scans | Introduces the key observation (the diagonal fixes the square) | Quadratic per count | As the step that shows the observation, before the map |
-| 1. List + count map | Linear per count; simple | Visits every copy; keeps a redundant list | If it is where your derivation lands; then mention grouping |
-| 2. Count map, distinct diagonals | One structure, short code; the common published answer | Still scans every distinct point | A perfectly good interview answer |
-| 3. Column index | Only looks where squares can be; best bound among the hashing designs | Nested maps; two levels of lookup | The default answer |
+| 1. Every triple | Literally the definition; duplicates need no thought | Cubic per count | Only as the stated baseline |
+| 2. Diagonal + scans | Introduces the key observation (the diagonal fixes the square) | Quadratic per count | As the step that shows the observation, before the map |
+| 3. List + count map | Linear per count; simple | Visits every copy; keeps a redundant list | If it is where your derivation lands; then mention grouping |
+| 4. Count map, distinct diagonals | One structure, short code; the common published answer | Still scans every distinct point | A perfectly good interview answer |
+| 5. Column index | Only looks where squares can be; best bound among the hashing designs | Nested maps; two levels of lookup | The default answer |
 | Alt. Count grid | No hashing, guaranteed bound, tiny code | 4 MB fixed; depends on small coordinates; always scans 1001 cells | Small bounded coordinates and memory to spare |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** Approach 3, the column index, with the "one corner in the query's column" argument. If you derived Approach 2 first, it is also a strong answer: same code size, O(d) per count. Mention the column refinement in one sentence.
+**The solution to give:** Approach 5, the column index, with the "one corner in the query's column" argument. If you derived Approach 4 first, it is also a strong answer: same code size, O(d) per count. Mention the column refinement in one sentence.
 
-**Is it optimal?** I would not claim a lower bound for `count`, and an interviewer does not expect one. What I can say: `add` is O(1) expected, which cannot be beaten, and `count` only looks where a square can have its column corner, at most 1001 heights. At 3000 calls, every design from Approach 1 on is far inside any time limit, so further asymptotic work buys nothing.
+**Is it optimal?** I would not claim a lower bound for `count`, and an interviewer does not expect one. What I can say: `add` is O(1) expected, which cannot be beaten, and `count` only looks where a square can have its column corner, at most 1001 heights. At 3000 calls, every design from Approach 3 on is far inside any time limit, so further asymptotic work buys nothing.
 
 **When another is better in practice:** with small bounded coordinates and plenty of memory, the grid avoids hashing entirely and has a guaranteed bound. If counts vastly outnumber adds, you could even precompute per-point answers, but the interviewer said there is no such pattern.
 
@@ -796,7 +796,7 @@ Spend the time on counting correctly, not on speed: the bugs that cost people th
 
 **What I say:** "I enumerate squares by their corner in the query's column. A square with q as a corner has exactly one other corner with x = qx, and it lies on exactly one side of that column, so it's visited once, as one (y, x2) pair. If I also enumerated by the query's row, I'd count every square twice."
 
-**Nuance:** in Approach 2 the unique feature is the diagonal corner; the same argument applies.
+**Nuance:** in Approach 4 the unique feature is the diagonal corner; the same argument applies.
 
 #### What happens if the query point itself has been added?
 
@@ -846,13 +846,13 @@ Spend the time on counting correctly, not on speed: the bugs that cost people th
 
 **"Support `remove(point)`."** Decrement the count, and remove the entry (and an empty column) at zero so iteration stays proportional to live points. O(1) expected; `count` unchanged.
 
-**"Count axis-aligned rectangles instead of squares."** A column corner no longer fixes the shape, but the diagonal corner still fixes the other two corners: for each distinct stored point (x, y) with x ≠ qx and y ≠ qy, add c(x, y) · c(qx, y) · c(x, qy). That is O(d) per count with Approach 2's structure. Alternatively pair every height in the query's column with every x in its row and look up the diagonal: O(k · r), with r distinct x values in the row; use whichever is smaller.
+**"Count axis-aligned rectangles instead of squares."** A column corner no longer fixes the shape, but the diagonal corner still fixes the other two corners: for each distinct stored point (x, y) with x ≠ qx and y ≠ qy, add c(x, y) · c(qx, y) · c(x, qy). That is O(d) per count with Approach 4's structure. Alternatively pair every height in the query's column with every x in its row and look up the diagonal: O(k · r), with r distinct x values in the row; use whichever is smaller.
 
-**"Coordinates up to 10^9."** The grid is out, and `x * 1001 + y` is too; use a `long` key or nested maps. Approach 3 is unchanged and still O(k) per count.
+**"Coordinates up to 10^9."** The grid is out, and `x * 1001 + y` is too; use a `long` key or nested maps. Approach 5 is unchanged and still O(k) per count.
 
 **"Many threads call `add` and `count`."** Simplest: synchronize both methods. For more throughput, a `ConcurrentHashMap` of `ConcurrentHashMap<Integer, LongAdder>`; `count` then reads a moving snapshot, which must be acceptable to the caller.
 
-**"Rotated squares too."** The diagonal corner still fixes the square: the other two corners are the centre plus and minus the half-diagonal rotated by 90 degrees, and a candidate whose corners are not integer points is skipped. So Approach 2's loop works with a different corner formula (any distinct point can be a diagonal, so no |dx| = |dy| filter); the column shortcut does not apply.
+**"Rotated squares too."** The diagonal corner still fixes the square: the other two corners are the centre plus and minus the half-diagonal rotated by 90 degrees, and a candidate whose corners are not integer points is skipped. So Approach 4's loop works with a different corner formula (any distinct point can be a diagonal, so no |dx| = |dy| filter); the column shortcut does not apply.
 
 ## 11. Common mistakes: reasoning and implementation
 

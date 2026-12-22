@@ -121,9 +121,9 @@ These are in the original problem statement.
 
 Every approach answers the same question: is there a triple of positions with sum x? They differ in how much work it takes to settle the third value once the others are chosen.
 
-### Alternative: try every triple
+### Approach 1: Try every triple (too slow)
 
-This rung is too slow for the largest tests (4.0 s measured at n = 5000 with no answer), so it is not a numbered approach. It is the baseline to state first.
+This rung is too slow for the largest tests (4.0 s measured at n = 5000 with no answer), so I would not submit it. It is the baseline to state first.
 
 #### What I say out loud
 
@@ -158,7 +158,7 @@ Prints `1 3 4`.
 
 #### Java code
 
-```java title="Alternative: every triple (too slow at n = 5000)"
+```java title="Approach 1: every triple (too slow at n = 5000)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -205,7 +205,7 @@ public class Main {
 
 > "The innermost loop is wasteful. Once i and j are fixed, I know exactly which value I need: x − a[i] − a[j]. I shouldn't scan for it; I should look it up. That's Two Sum inside a loop: fix i, and run Two Sum with a hash map on the rest."
 
-### Approach 1: fix one value, then Two Sum with a hash map
+### Approach 2: fix one value, then Two Sum with a hash map
 
 #### What I say out loud
 
@@ -245,7 +245,7 @@ Prints `1 3 4` (positions i + 1, k + 1, j + 1).
 
 #### Java code
 
-```java title="Approach 1: fix one value, Two Sum with a hash map"
+```java title="Approach 2: fix one value, Two Sum with a hash map"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -291,7 +291,7 @@ public class Main {
 
 > "The idea is right, but I'm paying for hashing, boxing, and a fresh map per i. Is there a way to do the Two Sum part with plain array reads? Yes, if the array is sorted: then two pointers from both ends solve Two Sum in one linear sweep, and the sort costs only O(n log n) once. The catch is the positions: I must sort positions by value, not the values themselves."
 
-### Approach 2: sort positions by value, then two pointers (recommended)
+### Approach 3: sort positions by value, then two pointers (recommended)
 
 #### What I say out loud
 
@@ -337,7 +337,7 @@ Second dry run, `3 5` / `1 3 2`: sorted v = [1, 2, 3]. i = 0: 1 + 2 + 3 = 6 > 5,
 
 #### Java code
 
-```java title="Approach 2: sort positions by value, two pointers (recommended)"
+```java title="Approach 3: sort positions by value, two pointers (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -393,19 +393,19 @@ n is the number of values. Expected and worst case differ only where a hash map 
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alt. Every triple | O(n³) | O(n³), 4.0 s at n = 5000 | O(1) |
-| 1. Fix one + hash map | O(n²), if hash codes spread well | Slower under heavy collisions; about O(n² log n) with current Java tree buckets for `Integer` keys (not an API guarantee) | O(n) |
-| 2. Sort positions + two pointers | O(n²) | O(n²) (plus the O(n log n) sort) | O(n) |
+| 1. Every triple | O(n³) | O(n³), 4.0 s at n = 5000 | O(1) |
+| 2. Fix one + hash map | O(n²), if hash codes spread well | Slower under heavy collisions; about O(n² log n) with current Java tree buckets for `Integer` keys (not an API guarantee) | O(n) |
+| 3. Sort positions + two pointers | O(n²) | O(n²) (plus the O(n log n) sort) | O(n) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Alt. Every triple | Trivially correct | 2 · 10^10 sums at the limit | Only to state the baseline, or as a checker in tests |
-| 1. Hash map | No sorting; keeps positions for free; the same idea as Two Sum | Boxing and a map per i: 0.6 s measured, close to the limit; expected, not guaranteed | When the array must not be reordered, or values are not comparable |
-| 2. Two pointers | Plain array reads, 0.07 s measured; no hashing assumptions | Must carry original positions through the sort | The answer to give |
+| 1. Every triple | Trivially correct | 2 · 10^10 sums at the limit | Only to state the baseline, or as a checker in tests |
+| 2. Hash map | No sorting; keeps positions for free; the same idea as Two Sum | Boxing and a map per i: 0.6 s measured, close to the limit; expected, not guaranteed | When the array must not be reordered, or values are not comparable |
+| 3. Two pointers | Plain array reads, 0.07 s measured; no hashing assumptions | Must carry original positions through the sort | The answer to give |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** Approach 2. It is O(n²) in the worst case, needs only arrays, and runs an order of magnitude faster than the hash map version on the largest input. Mention Approach 1 as the natural first improvement, since it is how most people get from the brute force to O(n²).
+**The solution to give:** Approach 3. It is O(n²) in the worst case, needs only arrays, and runs an order of magnitude faster than the hash map version on the largest input. Mention Approach 2 as the natural first improvement, since it is how most people get from the brute force to O(n²).
 
 **Is O(n²) optimal?** This is the 3SUM problem. No algorithm running in O(n^(2 − ε)) time for a fixed ε > 0 is known, and the 3SUM conjecture says none exists; the best known algorithms beat n² only by logarithmic factors and are not interview material. For n ≤ 5000, O(n²) is about 10^7 steps, so stop here.
 
@@ -484,7 +484,7 @@ If you get stuck on the pointer argument, write the sorted example and ask: "if 
 
 **What I say:** "Three values reach 3 · 10^9 and `int` stops at 2,147,483,647, so the sum does not fit. I use `long` and the question goes away."
 
-**Nuance:** curiously, with these exact limits the `int` version of Approach 2 still gives correct answers. A wrapped sum is negative (the true sum is at most 3 · 10^9 < 2^32), so it never equals x ≥ 1 and never produces a false answer. It does send `lo` the wrong way, but only harmlessly: an overflow while the answer's places L, H are still inside the window would need v[hi] > 2^31 − 1 − v[i] − v[lo] ≥ 2^31 − 1 − x ≥ 1.147 · 10^9, and no value exceeds 10^9. I ran 1.5 million random inputs built to overflow, and the `int` version never failed. That is luck of the limits, not a design: allow larger x or negative values and it breaks. Use `long`.
+**Nuance:** curiously, with these exact limits the `int` version of Approach 3 still gives correct answers. A wrapped sum is negative (the true sum is at most 3 · 10^9 < 2^32), so it never equals x ≥ 1 and never produces a false answer. It does send `lo` the wrong way, but only harmlessly: an overflow while the answer's places L, H are still inside the window would need v[hi] > 2^31 − 1 − v[i] − v[lo] ≥ 2^31 − 1 − x ≥ 1.147 · 10^9, and no value exceeds 10^9. I ran 1.5 million random inputs built to overflow, and the `int` version never failed. That is luck of the limits, not a design: allow larger x or negative values and it breaks. Use `long`.
 
 #### Why not sort `a` directly?
 

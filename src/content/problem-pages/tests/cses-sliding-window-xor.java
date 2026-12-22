@@ -12,7 +12,7 @@ import java.util.Random;
  * Expected answers come from the statement's examples, the official CSES tests, and an independent
  * reference: small inputs xor each window from scratch, large inputs use prefix xors held in this file.
  *
- * The page's recompute-every-window alternative (O(n*k)) is recognised by its method `xorOf`. It runs
+ * The page's recompute-every-window approach (O(n*k)) is recognised by its method `xorOf`. It runs
  * every case except the n = 10^7 inputs whose k is near n/2 (about 2.5 * 10^13 xors); for those it
  * gets n = 4,000, k = 2,000 instead. At k = 1 and k = n it does about n xors, so it runs the
  * n = 10^7 inputs like every other program.

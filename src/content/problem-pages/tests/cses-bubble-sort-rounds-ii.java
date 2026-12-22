@@ -14,7 +14,7 @@ import java.util.Random;
  *
  * The reference is a direct simulation of min(k, n) rounds, kept to inputs where it is fast: small
  * arrays with every k, large arrays with small k, and large k on inputs whose answer is known (sorted
- * output). The page's simulation alternative (method `simulateRounds`, about 50 s measured on a reversed
+ * output). The page's simulation approach (method `simulateRounds`, about 50 s measured on a reversed
  * array at n = 2 * 10^5 with k = 10^9) runs these tests too; for it the inputs that need many rounds at
  * n = 2 * 10^5 are replaced by the same shapes at n = 20,000.
  */

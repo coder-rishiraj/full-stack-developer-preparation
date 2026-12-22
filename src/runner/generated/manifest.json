@@ -1,22 +1,59 @@
 {
   "chunks": {
-    "additional-1": "41e4f8820c703cb5",
-    "additional-2": "51c050807be7f51a",
+    "additional-1": "e1c04798a2f7060a",
+    "additional-2": "5ba62735be3f3e6a",
     "arrays-hashing": "aca8d95abdf692f0",
     "binary-search": "66395616ccddb5fe",
     "bit-manipulation": "8ca37aabab270341",
     "graphs": "c598890b81ece350",
     "interactive": "b405f36dc73c9027",
-    "introductory": "5334ecfdefa14d96",
+    "introductory": "68bc6cc0ac107b46",
     "linked-list": "5f7ea2df28f69ae8",
     "math-geometry": "708ba3957a6fa7e9",
     "range-queries": "f1359f006c69da67",
-    "sliding-window": "37332c1e6567553a",
-    "sorting-searching": "eb42db8cd9c93771",
+    "sliding-window": "24bc0ed4879f082c",
+    "sorting-searching": "6e827966667b0da9",
     "stack": "05f64d081954c9c5",
-    "two-pointers": "dd7b702f4f8cc77c"
+    "two-pointers": "d036265fa2f992de"
   },
   "pages": {
+    "cses-advertisement": {
+      "chunk": "additional-1",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-advertisement#1",
+          "title": "Approach 1: every run of boards (too slow for large inputs)",
+          "hash": "ceec880b"
+        },
+        {
+          "key": "cses-advertisement#2",
+          "title": "Approach 2: stretch every board (too slow on equal boards)",
+          "hash": "608b5639"
+        },
+        {
+          "key": "cses-advertisement#3",
+          "title": "Approach 3: tallest first, joining runs",
+          "hash": "c887c805"
+        },
+        {
+          "key": "cses-advertisement#4",
+          "title": "Approach 4: nearest lower boards with two stack passes",
+          "hash": "a4cd750c"
+        },
+        {
+          "key": "cses-advertisement#5",
+          "title": "Approach 5: one pass with a stack (recommended)",
+          "hash": "2385e54e"
+        },
+        {
+          "key": "cses-advertisement#6",
+          "title": "Advertisement, one pass with a stack",
+          "hash": "918301bc"
+        }
+      ]
+    },
     "cses-apartments": {
       "chunk": "sorting-searching",
       "format": "stdin",
@@ -24,22 +61,22 @@
       "programs": [
         {
           "key": "cses-apartments#1",
-          "title": "Alternative: try every assignment (exponential)",
+          "title": "Approach 1: try every assignment (exponential)",
           "hash": "f44b8a2c"
         },
         {
           "key": "cses-apartments#2",
-          "title": "Alternative: sorted applicants, scan all apartments (O(n·m), too slow at the limits)",
+          "title": "Approach 2: sorted applicants, scan all apartments (O(n·m), too slow at the limits)",
           "hash": "3b956be1"
         },
         {
           "key": "cses-apartments#3",
-          "title": "Approach 1: TreeMap of free sizes",
+          "title": "Approach 3: TreeMap of free sizes",
           "hash": "e56f7f2a"
         },
         {
           "key": "cses-apartments#4",
-          "title": "Approach 2: sort both, two pointers (recommended)",
+          "title": "Approach 4: sort both, two pointers (recommended)",
           "hash": "bb425af4"
         },
         {
@@ -56,32 +93,32 @@
       "programs": [
         {
           "key": "cses-array-division#1",
-          "title": "Alternative: try every set of cuts (exponential)",
+          "title": "Approach 1: try every set of cuts (exponential)",
           "hash": "58cc3541"
         },
         {
           "key": "cses-array-division#2",
-          "title": "Alternative: DP, all starts of the last piece (O(k · n²))",
+          "title": "Approach 2: DP, all starts of the last piece (O(k · n²))",
           "hash": "46ee3fb4"
         },
         {
           "key": "cses-array-division#3",
-          "title": "Alternative: DP with a moving start (O(k · n))",
+          "title": "Approach 3: DP with a moving start (O(k · n))",
           "hash": "bebba3ad"
         },
         {
           "key": "cses-array-division#4",
-          "title": "Alternative: raise the limit one by one (too slow for large sums)",
+          "title": "Approach 4: raise the limit one by one (too slow for large sums)",
           "hash": "39cf6aa2"
         },
         {
           "key": "cses-array-division#5",
-          "title": "Approach 1: binary search on the limit (recommended)",
+          "title": "Approach 5: binary search on the limit (recommended)",
           "hash": "5f9aa7cd"
         },
         {
           "key": "cses-array-division#6",
-          "title": "Approach 2: prefix sums and jumps",
+          "title": "Approach 6: prefix sums and jumps",
           "hash": "50e93cc6"
         },
         {
@@ -120,22 +157,22 @@
       "programs": [
         {
           "key": "cses-bubble-sort-rounds-i#1",
-          "title": "Alternative: simulate the rounds (too slow at n = 2 · 10^5)",
+          "title": "Approach 1: simulate the rounds (too slow at n = 2 · 10^5)",
           "hash": "a47a4e76"
         },
         {
           "key": "cses-bubble-sort-rounds-i#2",
-          "title": "Alternative: count larger earlier values by scanning (too slow at n = 2 · 10^5)",
+          "title": "Approach 2: count larger earlier values by scanning (too slow at n = 2 · 10^5)",
           "hash": "557b2b78"
         },
         {
           "key": "cses-bubble-sort-rounds-i#3",
-          "title": "Approach 1: Fenwick tree over compressed values",
+          "title": "Approach 3: Fenwick tree over compressed values",
           "hash": "50064706"
         },
         {
           "key": "cses-bubble-sort-rounds-i#4",
-          "title": "Approach 2: largest leftward distance after a stable sort (recommended)",
+          "title": "Approach 4: largest leftward distance after a stable sort (recommended)",
           "hash": "38cf9f99"
         },
         {
@@ -152,17 +189,17 @@
       "programs": [
         {
           "key": "cses-bubble-sort-rounds-ii#1",
-          "title": "Alternative: simulate min(k, n) rounds (too slow at n = 2 · 10^5)",
+          "title": "Approach 1: simulate min(k, n) rounds (too slow at n = 2 · 10^5)",
           "hash": "7f3ca24d"
         },
         {
           "key": "cses-bubble-sort-rounds-ii#2",
-          "title": "Approach 1: place the slow elements, sort the rest into the gaps",
+          "title": "Approach 2: place the slow elements, sort the rest into the gaps",
           "hash": "446d7c6c"
         },
         {
           "key": "cses-bubble-sort-rounds-ii#3",
-          "title": "Approach 2: a min-heap of size k (recommended)",
+          "title": "Approach 3: a min-heap of size k (recommended)",
           "hash": "c6ae0ce9"
         },
         {
@@ -201,17 +238,17 @@
       "programs": [
         {
           "key": "cses-collecting-numbers#1",
-          "title": "Alternative: simulate the rounds (too slow at n = 2 · 10^5)",
+          "title": "Approach 1: simulate the rounds (too slow at n = 2 · 10^5)",
           "hash": "45fb8e47"
         },
         {
           "key": "cses-collecting-numbers#2",
-          "title": "Approach 1: sort (value, index) pairs",
+          "title": "Approach 2: sort (value, index) pairs",
           "hash": "b66b425e"
         },
         {
           "key": "cses-collecting-numbers#3",
-          "title": "Approach 2: positions array (recommended)",
+          "title": "Approach 3: positions array (recommended)",
           "hash": "5ac518f9"
         },
         {
@@ -228,17 +265,17 @@
       "programs": [
         {
           "key": "cses-collecting-numbers-ii#1",
-          "title": "Alternative: recount after every swap (too slow at n = m = 2 · 10^5)",
+          "title": "Approach 1: recount after every swap (too slow at n = m = 2 · 10^5)",
           "hash": "c28c8205"
         },
         {
           "key": "cses-collecting-numbers-ii#2",
-          "title": "Approach 1: subtract, swap, add over the touched pairs",
+          "title": "Approach 2: subtract, swap, add over the touched pairs",
           "hash": "352fba9e"
         },
         {
           "key": "cses-collecting-numbers-ii#3",
-          "title": "Approach 2: refresh the flags of the touched pairs (recommended)",
+          "title": "Approach 3: refresh the flags of the touched pairs (recommended)",
           "hash": "872cc6bd"
         },
         {
@@ -277,17 +314,17 @@
       "programs": [
         {
           "key": "cses-distinct-numbers#1",
-          "title": "Alternative: compare with every earlier value (too slow at n = 2 · 10^5)",
+          "title": "Approach 1: compare with every earlier value (too slow at n = 2 · 10^5)",
           "hash": "b1c71b0f"
         },
         {
           "key": "cses-distinct-numbers#2",
-          "title": "Approach 1: sort, then count changes (recommended)",
+          "title": "Approach 2: sort, then count changes (recommended)",
           "hash": "96dfcc66"
         },
         {
           "key": "cses-distinct-numbers#3",
-          "title": "Approach 2: hash set",
+          "title": "Approach 3: hash set",
           "hash": "0f6c1e92"
         },
         {
@@ -304,27 +341,27 @@
       "programs": [
         {
           "key": "cses-distinct-values-subarrays#1",
-          "title": "Alternative: test every subarray separately (O(n³), too slow at n = 2 · 10^5)",
+          "title": "Approach 1: test every subarray separately (O(n³), too slow at n = 2 · 10^5)",
           "hash": "2b3cf830"
         },
         {
           "key": "cses-distinct-values-subarrays#2",
-          "title": "Alternative: grow from every start (O(n²), too slow at n = 2 · 10^5)",
+          "title": "Approach 2: grow from every start (O(n²), too slow at n = 2 · 10^5)",
           "hash": "c0dae4c2"
         },
         {
           "key": "cses-distinct-values-subarrays#3",
-          "title": "Approach 1: sliding window with a set",
+          "title": "Approach 3: sliding window with a set",
           "hash": "3ed8a396"
         },
         {
           "key": "cses-distinct-values-subarrays#4",
-          "title": "Approach 2: last-seen map with a jump (recommended)",
+          "title": "Approach 4: last-seen map with a jump (recommended)",
           "hash": "bc121233"
         },
         {
           "key": "cses-distinct-values-subarrays#5",
-          "title": "Approach 3: coordinate compression and a last-seen array",
+          "title": "Approach 5: coordinate compression and a last-seen array",
           "hash": "75a9a081"
         },
         {
@@ -341,22 +378,22 @@
       "programs": [
         {
           "key": "cses-distinct-values-subarrays-ii#1",
-          "title": "Alternative: every subarray, a fresh set each time (O(n³), too slow at n = 2 · 10^5)",
+          "title": "Approach 1: every subarray, a fresh set each time (O(n³), too slow at n = 2 · 10^5)",
           "hash": "bf210227"
         },
         {
           "key": "cses-distinct-values-subarrays-ii#2",
-          "title": "Alternative: grow from each start (O(n²), too slow at n = 2 · 10^5)",
+          "title": "Approach 2: grow from each start (O(n²), too slow at n = 2 · 10^5)",
           "hash": "1f3c6d96"
         },
         {
           "key": "cses-distinct-values-subarrays-ii#3",
-          "title": "Approach 1: sliding window with a HashMap of counts",
+          "title": "Approach 3: sliding window with a HashMap of counts",
           "hash": "e29f4320"
         },
         {
           "key": "cses-distinct-values-subarrays-ii#4",
-          "title": "Approach 2: coordinate compression + array of counts (recommended)",
+          "title": "Approach 4: coordinate compression + array of counts (recommended)",
           "hash": "441b7037"
         },
         {
@@ -373,17 +410,17 @@
       "programs": [
         {
           "key": "cses-distinct-values-subsequences#1",
-          "title": "Alternative: enumerate all position sets (exponential, n up to about 20)",
+          "title": "Approach 1: enumerate all position sets (exponential, n up to about 20)",
           "hash": "cee989a9"
         },
         {
           "key": "cses-distinct-values-subsequences#2",
-          "title": "Approach 1: sort, multiply (block length + 1) (recommended)",
+          "title": "Approach 2: sort, multiply (block length + 1) (recommended)",
           "hash": "e4f48aeb"
         },
         {
           "key": "cses-distinct-values-subsequences#3",
-          "title": "Approach 2: hash map of counts",
+          "title": "Approach 3: hash map of counts",
           "hash": "617dee37"
         },
         {
@@ -400,22 +437,22 @@
       "programs": [
         {
           "key": "cses-factory-machines#1",
-          "title": "Alternative: test every second (too slow for large answers)",
+          "title": "Approach 1: test every second (too slow for large answers)",
           "hash": "f0dbcc9b"
         },
         {
           "key": "cses-factory-machines#2",
-          "title": "Alternative: simulate completions with a heap (too slow for large t)",
+          "title": "Approach 2: simulate completions with a heap (too slow for large t)",
           "hash": "429cfb8c"
         },
         {
           "key": "cses-factory-machines#3",
-          "title": "Approach 1: binary search on the time (recommended)",
+          "title": "Approach 3: binary search on the time (recommended)",
           "hash": "4e69746b"
         },
         {
           "key": "cses-factory-machines#4",
-          "title": "Approach 2: start at the average-rate time, finish with a heap",
+          "title": "Approach 4: start at the average-rate time, finish with a heap",
           "hash": "21e2e457"
         },
         {
@@ -432,22 +469,22 @@
       "programs": [
         {
           "key": "cses-ferris-wheel#1",
-          "title": "Alternative: try every pairing (exponential)",
+          "title": "Approach 1: try every pairing (exponential)",
           "hash": "a06e3d25"
         },
         {
           "key": "cses-ferris-wheel#2",
-          "title": "Alternative: heaviest first, scan for a partner (O(n²) in the worst case)",
+          "title": "Approach 2: heaviest first, scan for a partner (O(n²) in the worst case)",
           "hash": "cf9698dd"
         },
         {
           "key": "cses-ferris-wheel#3",
-          "title": "Approach 1: best fit with a TreeMap",
+          "title": "Approach 3: best fit with a TreeMap",
           "hash": "b45ded40"
         },
         {
           "key": "cses-ferris-wheel#4",
-          "title": "Approach 2: sort, heaviest with lightest (recommended)",
+          "title": "Approach 4: sort, heaviest with lightest (recommended)",
           "hash": "133febfc"
         },
         {
@@ -464,17 +501,17 @@
       "programs": [
         {
           "key": "cses-forest-queries#1",
-          "title": "Alternative: count square by square (too slow at n = 1000, q = 2 · 10^5)",
+          "title": "Approach 1: count square by square (too slow at n = 1000, q = 2 · 10^5)",
           "hash": "5eeb2465"
         },
         {
           "key": "cses-forest-queries#2",
-          "title": "Approach 1: prefix counts per row, O(n) per question",
+          "title": "Approach 2: prefix counts per row, O(n) per question",
           "hash": "6647328a"
         },
         {
           "key": "cses-forest-queries#3",
-          "title": "Approach 2: 2D prefix sums (recommended)",
+          "title": "Approach 3: 2D prefix sums (recommended)",
           "hash": "c391d023"
         },
         {
@@ -491,27 +528,27 @@
       "programs": [
         {
           "key": "cses-hidden-integer#1",
-          "title": "Alternative: ask 1, 2, 3, … (breaks the 30-question limit)",
+          "title": "Approach 1: ask 1, 2, 3, … (breaks the 30-question limit)",
           "hash": "042eeabb"
         },
         {
           "key": "cses-hidden-integer#2",
-          "title": "Alternative: jump in blocks, then scan one block (breaks the limit)",
+          "title": "Approach 2: jump in blocks, then scan one block (breaks the limit)",
           "hash": "81474a21"
         },
         {
           "key": "cses-hidden-integer#3",
-          "title": "Alternative: double, then halve (breaks the limit when x > 32,768)",
+          "title": "Approach 3: double, then halve (breaks the limit when x > 32,768)",
           "hash": "90df4d65"
         },
         {
           "key": "cses-hidden-integer#4",
-          "title": "Approach 1: halve the range (recommended)",
+          "title": "Approach 4: halve the range (recommended)",
           "hash": "1b244e46"
         },
         {
           "key": "cses-hidden-integer#5",
-          "title": "Approach 2: build x − 1 bit by bit",
+          "title": "Approach 5: build x − 1 bit by bit",
           "hash": "968d211c"
         },
         {
@@ -543,6 +580,70 @@
         }
       ]
     },
+    "cses-maximum-building-i": {
+      "chunk": "additional-1",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-maximum-building-i#1",
+          "title": "Approach 1: every rectangle with prefix sums (too slow for large maps)",
+          "hash": "6b950b40"
+        },
+        {
+          "key": "cses-maximum-building-i#2",
+          "title": "Approach 2: every pair of rows (close to the time limit)",
+          "hash": "4babb3ef"
+        },
+        {
+          "key": "cses-maximum-building-i#3",
+          "title": "Approach 3: bar chart per row with a stack (recommended)",
+          "hash": "27f70399"
+        },
+        {
+          "key": "cses-maximum-building-i#4",
+          "title": "Approach 4: carry the limits from row to row",
+          "hash": "2a54b03a"
+        },
+        {
+          "key": "cses-maximum-building-i#5",
+          "title": "Maximum Building I, bar chart per row",
+          "hash": "9f13d57a"
+        }
+      ]
+    },
+    "cses-maximum-building-ii": {
+      "chunk": "additional-2",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-maximum-building-ii#1",
+          "title": "Approach 1: every size at every place (too slow for large maps)",
+          "hash": "80f336fa"
+        },
+        {
+          "key": "cses-maximum-building-ii#2",
+          "title": "Approach 2: widest building per corner and height (close to the time limit)",
+          "hash": "7995d670"
+        },
+        {
+          "key": "cses-maximum-building-ii#3",
+          "title": "Approach 3: count runs with two stack passes per row",
+          "hash": "b37dd2e5"
+        },
+        {
+          "key": "cses-maximum-building-ii#4",
+          "title": "Approach 4: count runs in one stack pass (recommended)",
+          "hash": "81d343b1"
+        },
+        {
+          "key": "cses-maximum-building-ii#5",
+          "title": "Maximum Building II, one stack pass per row",
+          "hash": "79554edc"
+        }
+      ]
+    },
     "cses-missing-number": {
       "chunk": "introductory",
       "format": "stdin",
@@ -550,37 +651,37 @@
       "programs": [
         {
           "key": "cses-missing-number#1",
-          "title": "Alternative: scan once per candidate (too slow at n = 2 · 10^5)",
+          "title": "Approach 1: scan once per candidate (too slow at n = 2 · 10^5)",
           "hash": "f70271ff"
         },
         {
           "key": "cses-missing-number#2",
-          "title": "Approach 1: sort, then the first gap",
+          "title": "Approach 2: sort, then the first gap",
           "hash": "d2c85677"
         },
         {
           "key": "cses-missing-number#3",
-          "title": "Approach 2: hash set",
+          "title": "Approach 3: hash set",
           "hash": "b8553722"
         },
         {
           "key": "cses-missing-number#4",
-          "title": "Approach 3: boolean presence array",
+          "title": "Approach 4: boolean presence array",
           "hash": "67ca4197"
         },
         {
           "key": "cses-missing-number#5",
-          "title": "Approach 4: n(n + 1)/2 minus the input (recommended)",
+          "title": "Approach 5: n(n + 1)/2 minus the input (recommended)",
           "hash": "6659639c"
         },
         {
           "key": "cses-missing-number#6",
-          "title": "Approach 5: XOR of 1..n and the input",
+          "title": "Approach 6: XOR of 1..n and the input",
           "hash": "7c6313f7"
         },
         {
           "key": "cses-missing-number#7",
-          "title": "Approach 6: sign marking in the stored input",
+          "title": "Approach 7: sign marking in the stored input",
           "hash": "0bb516f6"
         },
         {
@@ -597,22 +698,22 @@
       "programs": [
         {
           "key": "cses-multiplication-table#1",
-          "title": "Alternative: sort the whole table (needs n² memory)",
+          "title": "Approach 1: sort the whole table (needs n² memory)",
           "hash": "b3555c1b"
         },
         {
           "key": "cses-multiplication-table#2",
-          "title": "Alternative: merge the rows with a heap (too slow for large n)",
+          "title": "Approach 2: merge the rows with a heap (too slow for large n)",
           "hash": "62019e62"
         },
         {
           "key": "cses-multiplication-table#3",
-          "title": "Approach 1: binary search on the value (recommended)",
+          "title": "Approach 3: binary search on the value (recommended)",
           "hash": "90068b20"
         },
         {
           "key": "cses-multiplication-table#4",
-          "title": "Approach 2: count with symmetry",
+          "title": "Approach 4: count with symmetry",
           "hash": "a7227901"
         },
         {
@@ -627,6 +728,38 @@
         }
       ]
     },
+    "cses-nearest-smaller-values": {
+      "chunk": "sorting-searching",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-nearest-smaller-values#1",
+          "title": "Approach 1: walk left from every position (too slow for large inputs)",
+          "hash": "3c4fc463"
+        },
+        {
+          "key": "cses-nearest-smaller-values#2",
+          "title": "Approach 2: values from small to large with a TreeSet",
+          "hash": "1993088a"
+        },
+        {
+          "key": "cses-nearest-smaller-values#3",
+          "title": "Approach 3: monotonic stack (recommended)",
+          "hash": "89762ed4"
+        },
+        {
+          "key": "cses-nearest-smaller-values#4",
+          "title": "Approach 4: follow the answers as links",
+          "hash": "beacba41"
+        },
+        {
+          "key": "cses-nearest-smaller-values#5",
+          "title": "Nearest Smaller Values, monotonic stack",
+          "hash": "68299921"
+        }
+      ]
+    },
     "cses-number-spiral": {
       "chunk": "introductory",
       "format": "stdin",
@@ -634,16 +767,21 @@
       "programs": [
         {
           "key": "cses-number-spiral#1",
-          "title": "Approach 1: shell start plus position along the shell",
-          "hash": "7c69b650"
+          "title": "Approach 1: walk along the spiral (only for small coordinates)",
+          "hash": "df2c09c7"
         },
         {
           "key": "cses-number-spiral#2",
-          "title": "Approach 2: diagonal value plus or minus (y - x) (recommended)",
-          "hash": "61589c7d"
+          "title": "Approach 2: shell start plus position along the shell",
+          "hash": "7c69b650"
         },
         {
           "key": "cses-number-spiral#3",
+          "title": "Approach 3: diagonal value plus or minus (y - x) (recommended)",
+          "hash": "61589c7d"
+        },
+        {
+          "key": "cses-number-spiral#4",
           "title": "Number Spiral in a few lines",
           "hash": "4db11b80"
         }
@@ -656,17 +794,17 @@
       "programs": [
         {
           "key": "cses-palindrome-reorder#1",
-          "title": "Alternative: try arrangements in alphabetical order (factorial time)",
+          "title": "Approach 1: try arrangements in alphabetical order (factorial time)",
           "hash": "90efbd30"
         },
         {
           "key": "cses-palindrome-reorder#2",
-          "title": "Approach 1: sort, then pair neighbours",
+          "title": "Approach 2: sort, then pair neighbours",
           "hash": "0306b23d"
         },
         {
           "key": "cses-palindrome-reorder#3",
-          "title": "Approach 2: count letters, half + middle + reversed half (recommended)",
+          "title": "Approach 3: count letters, half + middle + reversed half (recommended)",
           "hash": "d90babe3"
         },
         {
@@ -705,27 +843,27 @@
       "programs": [
         {
           "key": "cses-playlist#1",
-          "title": "Alternative: check every run separately (O(n³), too slow at n = 2 · 10^5)",
+          "title": "Approach 1: check every run separately (O(n³), too slow at n = 2 · 10^5)",
           "hash": "08bf6fc7"
         },
         {
           "key": "cses-playlist#2",
-          "title": "Alternative: grow a run from every start (O(n²), too slow at n = 2 · 10^5)",
+          "title": "Approach 2: grow a run from every start (O(n²), too slow at n = 2 · 10^5)",
           "hash": "350a3b18"
         },
         {
           "key": "cses-playlist#3",
-          "title": "Approach 1: sliding window with a set",
+          "title": "Approach 3: sliding window with a set",
           "hash": "0f67dca5"
         },
         {
           "key": "cses-playlist#4",
-          "title": "Approach 2: last-seen map with a jump (recommended)",
+          "title": "Approach 4: last-seen map with a jump (recommended)",
           "hash": "060c6ffa"
         },
         {
           "key": "cses-playlist#5",
-          "title": "Approach 3: coordinate compression and a last-seen array",
+          "title": "Approach 5: coordinate compression and a last-seen array",
           "hash": "11f500db"
         },
         {
@@ -742,17 +880,17 @@
       "programs": [
         {
           "key": "cses-range-xor-queries#1",
-          "title": "Alternative: XOR each range again (too slow at n = q = 2 · 10^5)",
+          "title": "Approach 1: XOR each range again (too slow at n = q = 2 · 10^5)",
           "hash": "a3e89fae"
         },
         {
           "key": "cses-range-xor-queries#2",
-          "title": "Approach 1: block XORs, about 3√n steps per question",
+          "title": "Approach 2: block XORs, about 3√n steps per question",
           "hash": "e7cae23b"
         },
         {
           "key": "cses-range-xor-queries#3",
-          "title": "Approach 2: prefix XOR (recommended)",
+          "title": "Approach 3: prefix XOR (recommended)",
           "hash": "dbf59eba"
         },
         {
@@ -784,6 +922,33 @@
         }
       ]
     },
+    "cses-sliding-window-advertisement": {
+      "chunk": "sliding-window",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-sliding-window-advertisement#1",
+          "title": "Approach 1: every run in every window (far too slow)",
+          "hash": "afc00b4f"
+        },
+        {
+          "key": "cses-sliding-window-advertisement#2",
+          "title": "Approach 2: the stack once per window (too slow for middle-sized windows)",
+          "hash": "73075376"
+        },
+        {
+          "key": "cses-sliding-window-advertisement#3",
+          "title": "Approach 3: line pieces in one Li Chao tree (recommended)",
+          "hash": "a2d0266e"
+        },
+        {
+          "key": "cses-sliding-window-advertisement#4",
+          "title": "Approach 4: three sweeps with whole lines",
+          "hash": "dbe57a5f"
+        }
+      ]
+    },
     "cses-sliding-window-distinct-values": {
       "chunk": "sliding-window",
       "format": "stdin",
@@ -791,22 +956,22 @@
       "programs": [
         {
           "key": "cses-sliding-window-distinct-values#1",
-          "title": "Alternative: recount every window (O(n · k), too slow for large k)",
+          "title": "Approach 1: recount every window (O(n · k), too slow for large k)",
           "hash": "f750a282"
         },
         {
           "key": "cses-sliding-window-distinct-values#2",
-          "title": "Approach 1: slide a hash map of counts",
+          "title": "Approach 2: slide a hash map of counts",
           "hash": "a1af3f68"
         },
         {
           "key": "cses-sliding-window-distinct-values#3",
-          "title": "Approach 2: slide a TreeMap of counts",
+          "title": "Approach 3: slide a TreeMap of counts",
           "hash": "9ba959dd"
         },
         {
           "key": "cses-sliding-window-distinct-values#4",
-          "title": "Approach 3: coordinate compression and a count array (recommended)",
+          "title": "Approach 4: coordinate compression and a count array (recommended)",
           "hash": "a707d33d"
         }
       ]
@@ -818,27 +983,27 @@
       "programs": [
         {
           "key": "cses-sliding-window-mex#1",
-          "title": "Alternative: recompute every window (O(n · k), too slow for large k)",
+          "title": "Approach 1: recompute every window (O(n · k), too slow for large k)",
           "hash": "57a50d23"
         },
         {
           "key": "cses-sliding-window-mex#2",
-          "title": "Alternative: slide counts and walk a mex pointer (O(n · k) on bad inputs)",
+          "title": "Approach 2: slide counts and walk a mex pointer (O(n · k) on bad inputs)",
           "hash": "ef4c004a"
         },
         {
           "key": "cses-sliding-window-mex#3",
-          "title": "Approach 1: hash map of counts and a TreeSet of missing values",
+          "title": "Approach 3: hash map of counts and a TreeSet of missing values",
           "hash": "2b901a4b"
         },
         {
           "key": "cses-sliding-window-mex#4",
-          "title": "Approach 2: count array over 0..k and a TreeSet of missing values (recommended)",
+          "title": "Approach 4: count array over 0..k and a TreeSet of missing values (recommended)",
           "hash": "36798d08"
         },
         {
           "key": "cses-sliding-window-mex#5",
-          "title": "Approach 3: count array and a three-level bit set of missing values",
+          "title": "Approach 5: count array and a three-level bit set of missing values",
           "hash": "914d6317"
         }
       ]
@@ -850,22 +1015,22 @@
       "programs": [
         {
           "key": "cses-sliding-window-mode#1",
-          "title": "Alternative: recount every window (O(n · k), too slow for large k)",
+          "title": "Approach 1: recount every window (O(n · k), too slow for large k)",
           "hash": "88025094"
         },
         {
           "key": "cses-sliding-window-mode#2",
-          "title": "Approach 1: hash map of counts and an ordered set of packed (count, value) keys",
+          "title": "Approach 2: hash map of counts and an ordered set of packed (count, value) keys",
           "hash": "8f0c55d5"
         },
         {
           "key": "cses-sliding-window-mode#3",
-          "title": "Approach 2: count buckets with a pointer to the top count",
+          "title": "Approach 3: count buckets with a pointer to the top count",
           "hash": "7cb97ef9"
         },
         {
           "key": "cses-sliding-window-mode#4",
-          "title": "Approach 3: ranks and a segment tree for the leftmost maximum (recommended)",
+          "title": "Approach 4: ranks and a segment tree for the leftmost maximum (recommended)",
           "hash": "6fd5880a"
         }
       ]
@@ -877,22 +1042,22 @@
       "programs": [
         {
           "key": "cses-sliding-window-or#1",
-          "title": "Alternative: recompute every window (O(n·k), too slow when k is near n/2)",
+          "title": "Approach 1: recompute every window (O(n·k), too slow when k is near n/2)",
           "hash": "0d7a7ce2"
         },
         {
           "key": "cses-sliding-window-or#2",
-          "title": "Approach 1: per-bit counts",
+          "title": "Approach 2: per-bit counts",
           "hash": "b865fab4"
         },
         {
           "key": "cses-sliding-window-or#3",
-          "title": "Approach 2: block prefix and suffix ORs",
+          "title": "Approach 3: block prefix and suffix ORs",
           "hash": "e9fe7909"
         },
         {
           "key": "cses-sliding-window-or#4",
-          "title": "Approach 3: two stacks in a ring buffer (recommended)",
+          "title": "Approach 4: two stacks in a ring buffer (recommended)",
           "hash": "232c6220"
         },
         {
@@ -909,22 +1074,22 @@
       "programs": [
         {
           "key": "cses-sliding-window-sum#1",
-          "title": "Alternative: recompute every window (O(n·k), too slow when k is near n/2)",
+          "title": "Approach 1: recompute every window (O(n·k), too slow when k is near n/2)",
           "hash": "7f265518"
         },
         {
           "key": "cses-sliding-window-sum#2",
-          "title": "Approach 1: prefix sums",
+          "title": "Approach 2: prefix sums",
           "hash": "fb24ca92"
         },
         {
           "key": "cses-sliding-window-sum#3",
-          "title": "Approach 2: running window sum (recommended)",
+          "title": "Approach 3: running window sum (recommended)",
           "hash": "6f218bca"
         },
         {
           "key": "cses-sliding-window-sum#4",
-          "title": "Approach 3: two generators, no array",
+          "title": "Approach 4: two generators, no array",
           "hash": "e04c36b5"
         },
         {
@@ -941,22 +1106,22 @@
       "programs": [
         {
           "key": "cses-sliding-window-xor#1",
-          "title": "Alternative: recompute every window (O(n·k), too slow when k is near n/2)",
+          "title": "Approach 1: recompute every window (O(n·k), too slow when k is near n/2)",
           "hash": "3d11dc74"
         },
         {
           "key": "cses-sliding-window-xor#2",
-          "title": "Approach 1: prefix xors",
+          "title": "Approach 2: prefix xors",
           "hash": "d426cfaf"
         },
         {
           "key": "cses-sliding-window-xor#3",
-          "title": "Approach 2: running window xor (recommended)",
+          "title": "Approach 3: running window xor (recommended)",
           "hash": "1af15ab9"
         },
         {
           "key": "cses-sliding-window-xor#4",
-          "title": "Approach 3: count the windows covering each element",
+          "title": "Approach 4: count the windows covering each element",
           "hash": "55e37504"
         },
         {
@@ -973,22 +1138,22 @@
       "programs": [
         {
           "key": "cses-sorting-methods#1",
-          "title": "Alternative: breadth-first search over arrangements (exponential)",
+          "title": "Approach 1: breadth-first search over arrangements (exponential)",
           "hash": "a3a967da"
         },
         {
           "key": "cses-sorting-methods#2",
-          "title": "Alternative: the four formulas with O(n²) counting (too slow at n = 2 · 10^5)",
+          "title": "Approach 2: the four formulas with O(n²) counting (too slow at n = 2 · 10^5)",
           "hash": "96846f68"
         },
         {
           "key": "cses-sorting-methods#3",
-          "title": "Approach 1: merge sort inversions + smallest-tails LIS",
+          "title": "Approach 3: merge sort inversions + smallest-tails LIS",
           "hash": "f9e3b26b"
         },
         {
           "key": "cses-sorting-methods#4",
-          "title": "Approach 2: Fenwick tree inversions + smallest-tails LIS (recommended)",
+          "title": "Approach 4: Fenwick tree inversions + smallest-tails LIS (recommended)",
           "hash": "a7b079e7"
         },
         {
@@ -1005,22 +1170,22 @@
       "programs": [
         {
           "key": "cses-stack-weights#1",
-          "title": "Alternative: recompute all suffix sums (too slow for n = 200,000)",
+          "title": "Approach 1: recompute all suffix sums (too slow for n = 200,000)",
           "hash": "8aefdce5"
         },
         {
           "key": "cses-stack-weights#2",
-          "title": "Approach 1: blocks of about √n",
+          "title": "Approach 2: blocks of about √n",
           "hash": "abd97ab9"
         },
         {
           "key": "cses-stack-weights#3",
-          "title": "Approach 2: segment tree with range add",
+          "title": "Approach 3: segment tree with range add",
           "hash": "c8a4db7d"
         },
         {
           "key": "cses-stack-weights#4",
-          "title": "Approach 3: segment tree over the coins (recommended)",
+          "title": "Approach 4: segment tree over the coins (recommended)",
           "hash": "e2a1cfee"
         },
         {
@@ -1037,17 +1202,17 @@
       "programs": [
         {
           "key": "cses-static-range-sum-queries#1",
-          "title": "Alternative: add each range again (too slow at n = q = 2 · 10^5)",
+          "title": "Approach 1: add each range again (too slow at n = q = 2 · 10^5)",
           "hash": "053475a2"
         },
         {
           "key": "cses-static-range-sum-queries#2",
-          "title": "Approach 1: block totals, about 3√n steps per question",
+          "title": "Approach 2: block totals, about 3√n steps per question",
           "hash": "62791edf"
         },
         {
           "key": "cses-static-range-sum-queries#3",
-          "title": "Approach 2: prefix sums (recommended)",
+          "title": "Approach 3: prefix sums (recommended)",
           "hash": "be6dd979"
         },
         {
@@ -1064,17 +1229,17 @@
       "programs": [
         {
           "key": "cses-subarray-divisibility#1",
-          "title": "Alternative: every start with a running sum (too slow at n = 2 · 10^5)",
+          "title": "Approach 1: every start with a running sum (too slow at n = 2 · 10^5)",
           "hash": "9c944bc8"
         },
         {
           "key": "cses-subarray-divisibility#2",
-          "title": "Approach 1: prefix remainders with a hash map",
+          "title": "Approach 2: prefix remainders with a hash map",
           "hash": "a57c8391"
         },
         {
           "key": "cses-subarray-divisibility#3",
-          "title": "Approach 2: remainder counts in an array (recommended)",
+          "title": "Approach 3: remainder counts in an array (recommended)",
           "hash": "abc5e7a9"
         },
         {
@@ -1091,17 +1256,17 @@
       "programs": [
         {
           "key": "cses-subarray-sum-constraints#1",
-          "title": "Alternative: sweep until nothing changes (too slow in the worst case)",
+          "title": "Approach 1: sweep until nothing changes (too slow in the worst case)",
           "hash": "bd849746"
         },
         {
           "key": "cses-subarray-sum-constraints#2",
-          "title": "Approach 1: BFS potentials on the prefix-sum graph (recommended)",
+          "title": "Approach 2: BFS potentials on the prefix-sum graph (recommended)",
           "hash": "f3111f9c"
         },
         {
           "key": "cses-subarray-sum-constraints#3",
-          "title": "Approach 2: weighted union-find",
+          "title": "Approach 3: weighted union-find",
           "hash": "8d3dc9ab"
         },
         {
@@ -1118,27 +1283,27 @@
       "programs": [
         {
           "key": "cses-subarray-sums-i#1",
-          "title": "Alternative: every subarray from scratch (O(n³), too slow at n = 2 · 10^5)",
+          "title": "Approach 1: every subarray from scratch (O(n³), too slow at n = 2 · 10^5)",
           "hash": "1043b94a"
         },
         {
           "key": "cses-subarray-sums-i#2",
-          "title": "Alternative: prefix sums over every pair (O(n²), too slow at n = 2 · 10^5)",
+          "title": "Approach 2: prefix sums over every pair (O(n²), too slow at n = 2 · 10^5)",
           "hash": "6ea02658"
         },
         {
           "key": "cses-subarray-sums-i#3",
-          "title": "Approach 1: prefix sum + hash map of counts",
+          "title": "Approach 3: prefix sum + hash map of counts",
           "hash": "0a55c639"
         },
         {
           "key": "cses-subarray-sums-i#4",
-          "title": "Approach 2: sorted prefix sums + binary search",
+          "title": "Approach 4: sorted prefix sums + binary search",
           "hash": "d028cca9"
         },
         {
           "key": "cses-subarray-sums-i#5",
-          "title": "Approach 3: two-pointer window (recommended)",
+          "title": "Approach 5: two-pointer window (recommended)",
           "hash": "d2721be8"
         },
         {
@@ -1155,22 +1320,22 @@
       "programs": [
         {
           "key": "cses-subarray-sums-ii#1",
-          "title": "Alternative: every subarray from scratch (too slow at n = 2 · 10^5)",
+          "title": "Approach 1: every subarray from scratch (too slow at n = 2 · 10^5)",
           "hash": "412f4651"
         },
         {
           "key": "cses-subarray-sums-ii#2",
-          "title": "Alternative: every start with a running sum (too slow at n = 2 · 10^5)",
+          "title": "Approach 2: every start with a running sum (too slow at n = 2 · 10^5)",
           "hash": "de1f5994"
         },
         {
           "key": "cses-subarray-sums-ii#3",
-          "title": "Approach 1: sorted prefix sums with binary search",
+          "title": "Approach 3: sorted prefix sums with binary search",
           "hash": "3ff1541c"
         },
         {
           "key": "cses-subarray-sums-ii#4",
-          "title": "Approach 2: running prefix sum with a hash map (recommended)",
+          "title": "Approach 4: running prefix sum with a hash map (recommended)",
           "hash": "dd115338"
         },
         {
@@ -1187,17 +1352,17 @@
       "programs": [
         {
           "key": "cses-sum-of-four-values#1",
-          "title": "Alternative: every quadruple (too slow at n = 1000)",
+          "title": "Approach 1: every quadruple (too slow at n = 1000)",
           "hash": "a62c6ce8"
         },
         {
           "key": "cses-sum-of-four-values#2",
-          "title": "Approach 1: sort positions, fix two, two pointers",
+          "title": "Approach 2: sort positions, fix two, two pointers",
           "hash": "e795da48"
         },
         {
           "key": "cses-sum-of-four-values#3",
-          "title": "Approach 2: pair sums in a hash map, inserted after the lookups (recommended)",
+          "title": "Approach 3: pair sums in a hash map, inserted after the lookups (recommended)",
           "hash": "55c3fe70"
         },
         {
@@ -1214,17 +1379,17 @@
       "programs": [
         {
           "key": "cses-sum-of-three-values#1",
-          "title": "Alternative: every triple (too slow at n = 5000)",
+          "title": "Approach 1: every triple (too slow at n = 5000)",
           "hash": "0a5380db"
         },
         {
           "key": "cses-sum-of-three-values#2",
-          "title": "Approach 1: fix one value, Two Sum with a hash map",
+          "title": "Approach 2: fix one value, Two Sum with a hash map",
           "hash": "7d498fe0"
         },
         {
           "key": "cses-sum-of-three-values#3",
-          "title": "Approach 2: sort positions by value, two pointers (recommended)",
+          "title": "Approach 3: sort positions by value, two pointers (recommended)",
           "hash": "684a41b1"
         },
         {
@@ -1241,22 +1406,22 @@
       "programs": [
         {
           "key": "cses-sum-of-two-values#1",
-          "title": "Alternative: check all pairs (O(n²), too slow at n = 2 · 10^5)",
+          "title": "Approach 1: check all pairs (O(n²), too slow at n = 2 · 10^5)",
           "hash": "8d961875"
         },
         {
           "key": "cses-sum-of-two-values#2",
-          "title": "Approach 1: hash map of values seen",
+          "title": "Approach 2: hash map of values seen",
           "hash": "7ad7fe11"
         },
         {
           "key": "cses-sum-of-two-values#3",
-          "title": "Approach 2: sort with positions, binary search",
+          "title": "Approach 3: sort with positions, binary search",
           "hash": "b043b7f6"
         },
         {
           "key": "cses-sum-of-two-values#4",
-          "title": "Approach 3: sort with positions, two pointers (recommended)",
+          "title": "Approach 4: sort with positions, two pointers (recommended)",
           "hash": "753404fc"
         },
         {
@@ -1273,17 +1438,17 @@
       "programs": [
         {
           "key": "cses-swap-round-sorting#1",
-          "title": "Alternative: BFS where one step is a round (exponential)",
+          "title": "Approach 1: BFS where one step is a round (exponential)",
           "hash": "d5db688c"
         },
         {
           "key": "cses-swap-round-sorting#2",
-          "title": "Approach 1: mirror each loop, then read round 2 off the array (recommended)",
+          "title": "Approach 2: mirror each loop, then read round 2 off the array (recommended)",
           "hash": "45bd6fb5"
         },
         {
           "key": "cses-swap-round-sorting#3",
-          "title": "Approach 2: both reflections from index formulas",
+          "title": "Approach 3: both reflections from index formulas",
           "hash": "77cb8d0e"
         },
         {
@@ -1300,16 +1465,21 @@
       "programs": [
         {
           "key": "cses-trailing-zeros#1",
-          "title": "Approach 1: sum n / 5^i with a long power",
-          "hash": "5499c7a0"
+          "title": "Approach 1: count the 5s in every number (O(n))",
+          "hash": "9b253c65"
         },
         {
           "key": "cses-trailing-zeros#2",
-          "title": "Approach 2: divide n by 5 and accumulate (recommended)",
-          "hash": "bc4687ae"
+          "title": "Approach 2: sum n / 5^i with a long power",
+          "hash": "5499c7a0"
         },
         {
           "key": "cses-trailing-zeros#3",
+          "title": "Approach 3: divide n by 5 and accumulate (recommended)",
+          "hash": "bc4687ae"
+        },
+        {
+          "key": "cses-trailing-zeros#4",
           "title": "Trailing Zeros in a few lines",
           "hash": "dcaecfae"
         }
@@ -1366,22 +1536,22 @@
       "programs": [
         {
           "key": "cses-two-stacks-sorting#1",
-          "title": "Alternative: try every assignment (only for small n)",
+          "title": "Approach 1: try every assignment (only for small n)",
           "hash": "04ea1843"
         },
         {
           "key": "cses-two-stacks-sorting#2",
-          "title": "Alternative: conflict graph, all pairs (too slow for n = 200,000)",
+          "title": "Approach 2: conflict graph, all pairs (too slow for n = 200,000)",
           "hash": "33def59c"
         },
         {
           "key": "cses-two-stacks-sorting#3",
-          "title": "Approach 1: BFS with segment trees",
+          "title": "Approach 3: BFS with segment trees",
           "hash": "ed370fd5"
         },
         {
           "key": "cses-two-stacks-sorting#4",
-          "title": "Approach 2: groups of waiting numbers (recommended)",
+          "title": "Approach 4: groups of waiting numbers (recommended)",
           "hash": "c91de71c"
         },
         {
@@ -1853,27 +2023,27 @@
       "programs": [
         {
           "key": "nc-detect-squares#1",
-          "title": "Alternative: every triple (too slow at 3000 calls)",
+          "title": "Approach 1: every triple (too slow at 3000 calls)",
           "hash": "388fd1d3"
         },
         {
           "key": "nc-detect-squares#2",
-          "title": "Alternative: diagonal + scans (too slow at 3000 calls)",
+          "title": "Approach 2: diagonal + scans (too slow at 3000 calls)",
           "hash": "f0a56fac"
         },
         {
           "key": "nc-detect-squares#3",
-          "title": "Approach 1: list of points + count map",
+          "title": "Approach 3: list of points + count map",
           "hash": "ed4c0650"
         },
         {
           "key": "nc-detect-squares#4",
-          "title": "Approach 2: count map, distinct diagonals",
+          "title": "Approach 4: count map, distinct diagonals",
           "hash": "dbeccdbd"
         },
         {
           "key": "nc-detect-squares#5",
-          "title": "Approach 3: column index with nested maps (recommended)",
+          "title": "Approach 5: column index with nested maps (recommended)",
           "hash": "9c3f38b8"
         },
         {
@@ -2740,16 +2910,21 @@
       "programs": [
         {
           "key": "nc-remove-duplicates-from-sorted-array#1",
-          "title": "Approach 1: buffer, then copy back",
-          "hash": "3a65dcdf"
+          "title": "Approach 1: delete each duplicate by shifting (O(n²))",
+          "hash": "ee16748b"
         },
         {
           "key": "nc-remove-duplicates-from-sorted-array#2",
-          "title": "Approach 2: read and write pointers (recommended)",
-          "hash": "a749142a"
+          "title": "Approach 2: buffer, then copy back",
+          "hash": "3a65dcdf"
         },
         {
           "key": "nc-remove-duplicates-from-sorted-array#3",
+          "title": "Approach 3: read and write pointers (recommended)",
+          "hash": "a749142a"
+        },
+        {
+          "key": "nc-remove-duplicates-from-sorted-array#4",
           "title": "Remove Duplicates in six lines",
           "hash": "8d884b8e"
         }
@@ -2850,21 +3025,26 @@
       "programs": [
         {
           "key": "nc-rotate-array#1",
-          "title": "Approach 1: copy into a new array, then copy back",
-          "hash": "639b4a5d"
+          "title": "Approach 1: rotate by one step, k times (O(n · k))",
+          "hash": "2902cdc3"
         },
         {
           "key": "nc-rotate-array#2",
-          "title": "Approach 2: three reversals (recommended)",
-          "hash": "c52dda63"
+          "title": "Approach 2: copy into a new array, then copy back",
+          "hash": "639b4a5d"
         },
         {
           "key": "nc-rotate-array#3",
+          "title": "Approach 3: three reversals (recommended)",
+          "hash": "c52dda63"
+        },
+        {
+          "key": "nc-rotate-array#4",
           "title": "Alternative: cyclic replacements",
           "hash": "24d6c301"
         },
         {
-          "key": "nc-rotate-array#4",
+          "key": "nc-rotate-array#5",
           "title": "Three reversals",
           "hash": "5f3ca319"
         }
@@ -2877,22 +3057,22 @@
       "programs": [
         {
           "key": "nc-rotate-image#1",
-          "title": "Alternative: rotated copy (breaks the no-second-matrix rule)",
+          "title": "Approach 1: rotated copy (breaks the no-second-matrix rule)",
           "hash": "de79589a"
         },
         {
           "key": "nc-rotate-image#2",
-          "title": "Approach 1: turn each ring one step at a time",
+          "title": "Approach 2: turn each ring one step at a time",
           "hash": "50e7c378"
         },
         {
           "key": "nc-rotate-image#3",
-          "title": "Approach 2: transpose, then reverse each row (recommended)",
+          "title": "Approach 3: transpose, then reverse each row (recommended)",
           "hash": "03466212"
         },
         {
           "key": "nc-rotate-image#4",
-          "title": "Approach 3: rotate four cells at a time",
+          "title": "Approach 4: rotate four cells at a time",
           "hash": "dc797da0"
         }
       ]

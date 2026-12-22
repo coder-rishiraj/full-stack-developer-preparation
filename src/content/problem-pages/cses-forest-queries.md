@@ -146,9 +146,9 @@ The three rungs differ in how many squares a question has to look at: all of the
 
 **Measured cost:** each program was run as `java Main < input` on my machine (JDK 26), JVM start-up included (an empty program takes about 0.03 s), on n = 1000 with a random forest and q = 2 · 10^5: every question the whole grid `1 1 1000 1000`, or random rectangles.
 
-### Alternative: count every square of the rectangle
+### Approach 1: Count every square of the rectangle (too slow)
 
-Too slow for the largest tests (about 220 s extrapolated), so it is not a numbered approach.
+Too slow for the largest tests (about 220 s extrapolated), so I would not submit it.
 
 #### What I say out loud
 
@@ -187,7 +187,7 @@ y = 4:  * * * *
 
 #### Java code
 
-```java title="Alternative: count square by square (too slow at n = 1000, q = 2 · 10^5)"
+```java title="Approach 1: count square by square (too slow at n = 1000, q = 2 · 10^5)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -251,7 +251,7 @@ public class Main {
 
 > "When I did the example by hand I counted each row of the rectangle separately. A row segment is a 1D range, and 1D ranges have a known fix: for each row, store how many trees are in columns 1..x. Then a row segment x1..x2 is one subtraction, and a rectangle is one subtraction per row: O(n) per question instead of O(n²)."
 
-### Approach 1: Prefix counts per row
+### Approach 2: Prefix counts per row
 
 #### What I say out loud
 
@@ -291,7 +291,7 @@ Row prefix counts of the example (column 0 first):
 
 #### Java code
 
-```java title="Approach 1: prefix counts per row, O(n) per question"
+```java title="Approach 2: prefix counts per row, O(n) per question"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -355,7 +355,7 @@ public class Main {
 
 > "I'm still adding up n row answers per question. Can I precompute the sum down the rows too? If I store, for each square, the count of the whole rectangle from (1, 1) to it, then any rectangle anchored at the top-left is one lookup. A general rectangle is the big anchored rectangle at its bottom-right corner, minus the part above it, minus the part to its left, and the top-left corner piece was then removed twice, so add it back once. Four lookups."
 
-### Approach 2: 2D prefix sums with inclusion–exclusion (recommended)
+### Approach 3: 2D prefix sums with inclusion–exclusion (recommended)
 
 #### What I say out loud
 
@@ -427,7 +427,7 @@ The last row is not in the CSES example. It is the first one here where the corn
 
 #### Java code
 
-```java title="Approach 2: 2D prefix sums (recommended)"
+```java title="Approach 3: 2D prefix sums (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -493,19 +493,19 @@ n is the grid side, q the number of questions. Times are my measurements at n = 
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alt. Count every square | O(n² · q) | O(n² · q): about 220 s (extrapolated from 1.1 ms per whole-grid question) | O(n²) grid |
-| 1. Prefix counts per row | O(n² + q · n) | O(n² + q · n): 0.24 to 0.34 s measured | O(n²) table, about 4 MB |
-| 2. 2D prefix sums | O(n² + q) | O(n² + q): 0.13 to 0.18 s measured | O(n²) table, about 4 MB |
+| 1. Count every square | O(n² · q) | O(n² · q): about 220 s (extrapolated from 1.1 ms per whole-grid question) | O(n²) grid |
+| 2. Prefix counts per row | O(n² + q · n) | O(n² + q · n): 0.24 to 0.34 s measured | O(n²) table, about 4 MB |
+| 3. 2D prefix sums | O(n² + q) | O(n² + q): 0.13 to 0.18 s measured | O(n²) table, about 4 MB |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Alt. Count every square | No preparation; a direct translation of the question | 2 · 10^11 steps at the limits | Only to state the baseline |
-| 1. Row prefix counts | Only the 1D idea; a cell change rebuilds one row in O(n) | O(n) per question; 2 · 10^8 reads at the limits | When cells change occasionally, or as the stepping stone in the interview |
-| 2. 2D prefix sums | O(1) per question; short | A four-term formula that is easy to get wrong; a cell change costs O(n²) | The answer for a static grid |
+| 1. Count every square | No preparation; a direct translation of the question | 2 · 10^11 steps at the limits | Only to state the baseline |
+| 2. Row prefix counts | Only the 1D idea; a cell change rebuilds one row in O(n) | O(n) per question; 2 · 10^8 reads at the limits | When cells change occasionally, or as the stepping stone in the interview |
+| 3. 2D prefix sums | O(1) per question; short | A four-term formula that is easy to get wrong; a cell change costs O(n²) | The answer for a static grid |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** Approach 2, the 2D prefix table with a zero row and column, and buffered I/O. It is optimal (the grid has to be read), the code is about twenty lines, and the only risk is the formula, which you should derive aloud from the four-region picture rather than recite.
+**The solution to give:** Approach 3, the 2D prefix table with a zero row and column, and buffered I/O. It is optimal (the grid has to be read), the code is about twenty lines, and the only risk is the formula, which you should derive aloud from the four-region picture rather than recite.
 
 **How to present the ladder:** state the square-by-square count and its 2 · 10^11, mention the per-row prefix counts as the natural middle step (and that 2 · 10^8 is uncomfortably close to the limit), then go to 2D prefix sums.
 
@@ -535,7 +535,7 @@ n is the grid side, q the number of questions. Times are my measurements at n = 
 
 **The largest case:** n = 1000, all trees, whole grid: p[1000][1000] = 10^6, within `int`.
 
-**Official tests:** all three programs on this page (the slow alternative included) print the expected output on the official CSES test stored with this site (CSES has three tests for this problem; the site stores the small one, a 10 × 10 grid with 100 questions), run on a real JVM. It is small, so the tests for this page add every rectangle of random grids up to 7 × 7, n = 1000 with q = 2 · 10^5, and all-tree and empty grids.
+**Official tests:** all three programs on this page (the slow approach included) print the expected output on the official CSES test stored with this site (CSES has three tests for this problem; the site stores the small one, a 10 × 10 grid with 100 questions), run on a real JVM. It is small, so the tests for this page add every rectangle of random grids up to 7 × 7, n = 1000 with q = 2 · 10^5, and all-tree and empty grids.
 
 ## 8. Time plan for the interview
 

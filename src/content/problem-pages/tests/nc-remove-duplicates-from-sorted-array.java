@@ -10,6 +10,9 @@ import java.util.Random;
  */
 class Tests {
     static int cases = 0;
+    /** Deleting by shifting is O(n^2), so its random arrays stay below 1000 elements. */
+    static final boolean SLOW = Arrays.stream(Solution.class.getDeclaredMethods())
+            .anyMatch(m -> m.getName().equals("deleteAt"));
 
     public static void main(String[] args) {
         // Examples and dry runs on the page
@@ -43,7 +46,7 @@ class Tests {
         // Random sorted inputs against an independent reference
         Random random = new Random(20261113L);
         for (int t = 0; t < 3000; t++) {
-            int n = 1 + random.nextInt(t < 2000 ? 12 : 30000);
+            int n = 1 + random.nextInt(t < 2000 ? 12 : SLOW ? 1000 : 30000);
             int lo = -100 + random.nextInt(201);
             int hi = lo + random.nextInt(101 - lo);     // value range [lo, hi] inside [-100, 100]
             int[] nums = new int[n];

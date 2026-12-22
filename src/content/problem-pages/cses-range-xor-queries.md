@@ -141,9 +141,9 @@ The ladder is the same as for range sums: compute every range from scratch, then
 
 **Measured cost:** each program was run as `java Main < input` on my machine (JDK 26), JVM start-up included (an empty program takes about 0.03 s), at n = q = 2 · 10^5 with values up to 10^9: every question `1 n`, random ranges, and every question `2 n−1` (the worst case for blocks).
 
-### Alternative: XOR each range on demand
+### Approach 1: XOR each range on demand (too slow)
 
-Too slow for the largest tests (about 26 s measured), so it is not a numbered approach.
+Too slow for the largest tests (about 26 s measured), so I would not submit it.
 
 #### What I say out loud
 
@@ -171,11 +171,11 @@ The loop visits each position from a to b exactly once and folds its value into 
 | `1 8` | 3, 1, 5, 0, 1, 0, 5, 6 | 6 |
 | `3 3` | 0 ⊕ 4 = 4 | 4 |
 
-The `1 8` row lists the running XOR after each of the 8 values. Keep it in mind: it reappears in Approach 2.
+The `1 8` row lists the running XOR after each of the 8 values. Keep it in mind: it reappears in Approach 3.
 
 #### Java code
 
-```java title="Alternative: XOR each range again (too slow at n = q = 2 · 10^5)"
+```java title="Approach 1: XOR each range again (too slow at n = q = 2 · 10^5)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -229,7 +229,7 @@ public class Main {
 
 > "Every question re-XORs values that other questions already combined. The array is fixed, so I can combine chunks of it once. Blocks of about √n values, each with its stored XOR: a question becomes at most two partial blocks and the whole blocks between them."
 
-### Approach 1: Block XORs (square-root decomposition)
+### Approach 2: Block XORs (square-root decomposition)
 
 #### What I say out loud
 
@@ -265,7 +265,7 @@ n = 8, so size = 3; blocks `[3, 2, 4]`, `[5, 1, 1]`, `[5, 3]` with XORs 3 ⊕ 2 
 
 #### Java code
 
-```java title="Approach 1: block XORs, about 3√n steps per question"
+```java title="Approach 2: block XORs, about 3√n steps per question"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -329,7 +329,7 @@ public class Main {
 
 > "Partial blocks are the leftover cost. For sums I'd store 'everything up to i' and subtract. XOR has no minus sign, but it doesn't need one: XOR is its own inverse. If p[i] is the XOR of the first i values, then p[b] ⊕ p[a − 1] XORs the first a − 1 values in twice, and anything XORed in twice disappears."
 
-### Approach 2: Prefix XOR (recommended)
+### Approach 3: Prefix XOR (recommended)
 
 #### What I say out loud
 
@@ -378,7 +378,7 @@ using commutativity and associativity to bring the two L's together, then self-i
 | x_i | | 3 | 2 | 4 | 5 | 1 | 1 | 5 | 3 |
 | prefix[i] | 0 | 3 | 1 | 5 | 0 | 1 | 0 | 5 | 6 |
 
-(The same running values as the `1 8` row of the alternative's dry run.)
+(The same running values as the `1 8` row of Approach 1's dry run.)
 
 | Question | prefix[b] | prefix[a − 1] | Answer |
 |---|---|---|---|
@@ -391,7 +391,7 @@ The first row shows the cancellation at work: prefix[4] = 0 because 3 ⊕ 2 ⊕ 
 
 #### Java code
 
-```java title="Approach 2: prefix XOR (recommended)"
+```java title="Approach 3: prefix XOR (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -445,19 +445,19 @@ n is the array length, q the number of questions. Times are my measurements at n
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alt. XOR each range again | O(n · q) | O(n · q): about 26 s measured | O(n) values |
-| 1. Block XORs | O(n + q√n) | O(n + q√n): about 0.25 to 0.45 s measured | O(n) values + O(√n) block XORs |
-| 2. Prefix XOR | O(n + q) | O(n + q): about 0.13 s measured | O(n): n + 1 `int` values |
+| 1. XOR each range again | O(n · q) | O(n · q): about 26 s measured | O(n) values |
+| 2. Block XORs | O(n + q√n) | O(n + q√n): about 0.25 to 0.45 s measured | O(n) values + O(√n) block XORs |
+| 3. Prefix XOR | O(n + q) | O(n + q): about 0.13 s measured | O(n): n + 1 `int` values |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Alt. XOR each range again | No preparation, nothing to prove | Quadratic; about 26 s at the limits | To state the baseline |
-| 1. Block XORs | O(1) point updates (fix one value and one block XOR); no inverse needed | About 3√n per question; fiddly boundaries | When values can change and you want something simpler than a Fenwick tree |
-| 2. Prefix XOR | O(1) per question; tiny code | O(n) to rebuild after a change | The answer for a static array |
+| 1. XOR each range again | No preparation, nothing to prove | Quadratic; about 26 s at the limits | To state the baseline |
+| 2. Block XORs | O(1) point updates (fix one value and one block XOR); no inverse needed | About 3√n per question; fiddly boundaries | When values can change and you want something simpler than a Fenwick tree |
+| 3. Prefix XOR | O(1) per question; tiny code | O(n) to rebuild after a change | The answer for a static array |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** Approach 2, prefix XOR in an `int` array of length n + 1. It is O(n + q), the cost of reading the input, and its proof is three lines.
+**The solution to give:** Approach 3, prefix XOR in an `int` array of length n + 1. It is O(n + q), the cost of reading the input, and its proof is three lines.
 
 **What matters most in the interview:** the proof. Say the four properties, then (L ⊕ R) ⊕ L = R. An interviewer who asks this problem is checking that you know *why* the prefix trick extends from sums to XOR (an inverse exists) and does not extend to minimum (no inverse).
 
@@ -485,7 +485,7 @@ n is the array length, q the number of questions. Times are my measurements at n
 
 **Large values:** 10^9 ⊕ 999,999,999 ⊕ 536,870,912 = 536,871,935, still below 2^30.
 
-**Official tests:** all three programs on this page (the slow alternative included) print the expected output on the official CSES test stored with this site (CSES has two tests for this problem; the site stores the small one, n = 8 with all 36 ranges), run on a real JVM. It is small, so the tests for this page add n = q = 2 · 10^5, values near 10^9, and every range of every array up to length 40.
+**Official tests:** all three programs on this page (the slow approach included) print the expected output on the official CSES test stored with this site (CSES has two tests for this problem; the site stores the small one, n = 8 with all 36 ranges), run on a real JVM. It is small, so the tests for this page add n = q = 2 · 10^5, values near 10^9, and every range of every array up to length 40.
 
 ## 8. Time plan for the interview
 

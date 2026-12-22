@@ -11,7 +11,7 @@ import java.util.Random;
  * The problem is interactive, so System.in and System.out are replaced by a judge that answers
  * each flushed "? y" line, rejects y outside 1..10^9, counts the questions, and accepts one "! x".
  *
- * Every program must stay within 30 questions, except the page's three alternatives, which are
+ * Every program must stay within 30 questions, except the page's three slow approaches, which are
  * recognised by their method names (scanUp, jumpThenScan, doubleThenHalve). Those exceed the limit
  * by design, so they get a higher one, and the tests check the exact question counts the page
  * states. The one-by-one scan is only run up to x = 3,000: its worst case is 10^9 - 1 questions.

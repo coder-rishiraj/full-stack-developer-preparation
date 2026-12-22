@@ -13,7 +13,7 @@ import java.util.Random;
  * reference: small inputs OR each window from scratch; large inputs use, for each bit, the last position
  * where it appeared (a method the page does not use), so the reference is independent of the page's code.
  *
- * The page's recompute-every-window alternative (O(n*k)) is recognised by its method `orOf`. It runs
+ * The page's recompute-every-window approach (O(n*k)) is recognised by its method `orOf`. It runs
  * every case except the n = 10^7 inputs with a middle-sized k: the three official tests with k = 1000
  * (10^10 ORs, about 3 s each) and the k near n/2 case (about 2.5 * 10^13 ORs). For the latter it gets
  * n = 4,000, k = 2,000 instead. At k <= 4 and k = n it does about n ORs, so it runs those n = 10^7

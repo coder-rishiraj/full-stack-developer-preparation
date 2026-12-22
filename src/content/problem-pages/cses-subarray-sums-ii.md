@@ -119,9 +119,9 @@ These are in the original problem statement.
 
 Throughout: **n** is the length of the array, and **P(j)** is the sum of the first j elements, the *prefix sum*, with P(0) = 0. The subarray from position i + 1 to position j (1-based) has sum P(j) − P(i), for 0 ≤ i < j ≤ n. Every approach below counts the same pairs (i, j); they differ in how much work each pair costs.
 
-### Alternative: every subarray, summed from scratch
+### Approach 1: Every subarray, summed from scratch (too slow)
 
-This rung is far too slow for the largest tests (it already takes 1.0 s at n = 2,000), so it is not a numbered approach. It is the definition turned into code, and the place to start.
+This rung is far too slow for the largest tests (it already takes 1.0 s at n = 2,000), so I would not submit it. It is the definition turned into code, and the place to start.
 
 #### What I say out loud
 
@@ -158,7 +158,7 @@ Prints `2`.
 
 #### Java code
 
-```java title="Alternative: every subarray from scratch (too slow at n = 2 · 10^5)"
+```java title="Approach 1: every subarray from scratch (too slow at n = 2 · 10^5)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -217,9 +217,9 @@ public class Main {
 
 > "For a fixed start, the sum of a[l..r + 1] is the sum of a[l..r] plus one element. I'm throwing that away and re-adding from l every time. Keep a running sum per start and the inner loop disappears."
 
-### Alternative: every start, with a running sum
+### Approach 2: Every start, with a running sum (too slow)
 
-Still too slow for the largest tests (16.4 s measured at n = 2 · 10^5), so not a numbered approach, but it is the natural second step and the one many candidates stop at.
+Still too slow for the largest tests (16.4 s measured at n = 2 · 10^5), so I would not submit it, but it is the natural second step and the one many candidates stop at.
 
 #### What I say out loud
 
@@ -246,7 +246,7 @@ The same input. The table of the triple loop applies row for row: the running su
 
 #### Java code
 
-```java title="Alternative: every start with a running sum (too slow at n = 2 · 10^5)"
+```java title="Approach 2: every start with a running sum (too slow at n = 2 · 10^5)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -301,20 +301,11 @@ public class Main {
 
 #### The bridge to the next approach
 
-> "To beat n² I can't look at every (start, end) pair one by one, because there can be n²/2 answers... but I only need to *count* them. The standard trick for counting subarrays with a sum is a window: grow the right end, shrink the left while the sum is too big. Let me check whether it applies here before I commit to it."
+> "To beat n² I can't look at every (start, end) pair one by one, because there can be n²/2 answers... but I only need to *count* them. The standard trick for counting subarrays with a sum is a window: grow the right end, shrink the left while the sum is too big. But it needs all values to be positive: a negative value can bring a sum that was too big back down to x, so the window drops elements it still needs (shown in the alternative at the end of this section)."
 
-### Alternative: grow-and-shrink window (does not work here)
+> "So the window is out. For a fixed end r, I'm asking 'for how many starts is the sum of a[l..r] equal to x?'. Written with prefix sums, the sum is P(r + 1) − P(l), so I'm asking how many earlier prefix sums equal P(r + 1) − x. That is a counting question about values I have already seen. If I sort the prefix sums I can find a value by binary search."
 
-A two-pointer window counts subarrays with sum x in O(n) when every value is **positive**: for each right end r, move the left end l forward while the window sum exceeds x, then count the window if its sum equals x. It relies on one fact: dropping an element from the left makes the sum smaller, and adding one on the right makes it larger. Negative values break that fact.
-
-- On the example `2 -1 3 5 -2`, x = 7, the window reaches `2 -1 3 5` (sum 9 > 7) at r = 3 and drops the 2, finding `-1 3 5`. But the whole array, which starts with that 2, also sums to 7: after the −2 arrives the sum *falls* back to 7, and the 2 is already gone. The window prints `1` instead of `2` (I ran it).
-- Zeros break it too: for `0 0 0` with x = 0 there are 6 subarrays, but a window that counts at most one window per right end prints `3` (I ran it).
-
-The window is the right tool for the positive-only version, [[cses-subarray-sums-i|Subarray Sums I]], and saying so when rejecting it is worth a sentence in an interview. Here I need a tool that does not rely on the sum being monotone.
-
-> "So the window is out. Back to the quadratic version: for a fixed end r, I'm asking 'for how many starts is the sum of a[l..r] equal to x?'. Written with prefix sums, the sum is P(r + 1) − P(l), so I'm asking how many earlier prefix sums equal P(r + 1) − x. That is a counting question about values I have already seen. If I sort the prefix sums I can find a value by binary search."
-
-### Approach 1: Sorted prefix sums, binary search and a counter array
+### Approach 3: Sorted prefix sums, binary search and a counter array
 
 #### What I say out loud
 
@@ -359,7 +350,7 @@ At j = 4 the match is i = 1: a[1..3] = `-1 3 5`. At j = 5 it is i = 0: the whole
 
 #### Java code
 
-```java title="Approach 1: sorted prefix sums with binary search"
+```java title="Approach 3: sorted prefix sums with binary search"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -427,7 +418,7 @@ public class Main {
 
 > "The sort only exists to give each prefix value a name I can index an array with. A hash map does that naming on the fly: no sort, no binary search, one pass, O(n) expected. And it doesn't even need the prefix array: I can keep the running total and the map as I read."
 
-### Approach 2: Running prefix sum with a hash map of counts (recommended)
+### Approach 4: Running prefix sum with a hash map of counts (recommended)
 
 #### What I say out loud
 
@@ -435,7 +426,7 @@ public class Main {
 
 #### Intuition
 
-The same pair-counting as Approach 1, but the "how many earlier prefixes had value v?" question is answered by a hash map built during the sweep, so it needs neither the full prefix array nor a sort.
+The same pair-counting as Approach 3, but the "how many earlier prefixes had value v?" question is answered by a hash map built during the sweep, so it needs neither the full prefix array nor a sort.
 
 #### Algorithm
 
@@ -473,7 +464,7 @@ Prints `2`. With five zeros and x = 0, the lookups find 1, 2, 3, 4, 5 earlier ze
 
 #### Java code
 
-```java title="Approach 2: running prefix sum with a hash map (recommended)"
+```java title="Approach 4: running prefix sum with a hash map (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -523,33 +514,42 @@ public class Main {
 
 **O(n) expected**: up to n + 1 map entries, each a boxed `Long` key, a boxed `Integer` count and a map node (tens of bytes per entry), plus the input array.
 
+### Alternative: grow-and-shrink window (does not work here)
+
+A two-pointer window counts subarrays with sum x in O(n) when every value is **positive**: for each right end r, move the left end l forward while the window sum exceeds x, then count the window if its sum equals x. It relies on one fact: dropping an element from the left makes the sum smaller, and adding one on the right makes it larger. Negative values break that fact.
+
+- On the example `2 -1 3 5 -2`, x = 7, the window reaches `2 -1 3 5` (sum 9 > 7) at r = 3 and drops the 2, finding `-1 3 5`. But the whole array, which starts with that 2, also sums to 7: after the −2 arrives the sum *falls* back to 7, and the 2 is already gone. The window prints `1` instead of `2` (I ran it).
+- Zeros break it too: for `0 0 0` with x = 0 there are 6 subarrays, but a window that counts at most one window per right end prints `3` (I ran it).
+
+The window is the right tool for the positive-only version, [[cses-subarray-sums-i|Subarray Sums I]], and saying so when rejecting it is worth a sentence in an interview.
+
 ## 5. Comparison table
 
 n is the length of the array.
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alt. Every subarray from scratch | O(n³) | O(n³), 1.0 s already at n = 2,000 | O(1) |
-| Alt. Running sum per start | O(n²) | O(n²), 16.4 s at n = 2 · 10^5 | O(1) |
+| 1. Every subarray from scratch | O(n³) | O(n³), 1.0 s already at n = 2,000 | O(1) |
+| 2. Running sum per start | O(n²) | O(n²), 16.4 s at n = 2 · 10^5 | O(1) |
+| 3. Sorted prefix sums + binary search | O(n log n) | O(n log n) per the JDK implementation note | O(n) |
+| 4. Hash map of prefix counts | O(n), if hash codes spread well | O(n²) for chained buckets; about O(n log n) with current Java tree buckets for `Long` keys (not an API guarantee) | O(n), tens of bytes per entry |
 | Alt. Grow-and-shrink window | (wrong with negative values or zeros) | | |
-| 1. Sorted prefix sums + binary search | O(n log n) | O(n log n) per the JDK implementation note | O(n) |
-| 2. Hash map of prefix counts | O(n), if hash codes spread well | O(n²) for chained buckets; about O(n log n) with current Java tree buckets for `Long` keys (not an API guarantee) | O(n), tens of bytes per entry |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Alt. From scratch | The definition; nothing to get wrong | Cubic | Only to state the baseline |
-| Alt. Running sum | Short; shows the "for each end, count starts" question | Quadratic | n up to a few thousand; as a test oracle |
+| 1. From scratch | The definition; nothing to get wrong | Cubic | Only to state the baseline |
+| 2. Running sum | Short; shows the "for each end, count starts" question | Quadratic | n up to a few thousand; as a test oracle |
+| 3. Sorted prefix sums | Deterministic bound, primitive arrays, no hashing | Two passes, more code, log factor | Adversarial input; when you want no hash assumptions |
+| 4. Hash map | One pass, shortest code, works online | Expected bound only; boxing | The standard interview answer, and the CSES submission |
 | Alt. Window | O(n), O(1) space | Needs positive values | Only the positive-only version (Subarray Sums I) |
-| 1. Sorted prefix sums | Deterministic bound, primitive arrays, no hashing | Two passes, more code, log factor | Adversarial input; when you want no hash assumptions |
-| 2. Hash map | One pass, shortest code, works online | Expected bound only; boxing | The standard interview answer, and the CSES submission |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution I recommend:** Approach 2, the running prefix sum with a hash map of counts. It is the answer interviewers expect, it is one short loop, and on CSES it runs in about 0.1 s at the limit. Say "O(n) expected" and what that assumes.
+**The solution I recommend:** Approach 4, the running prefix sum with a hash map of counts. It is the answer interviewers expect, it is one short loop, and on CSES it runs in about 0.1 s at the limit. Say "O(n) expected" and what that assumes.
 
-**When the other one is better:** if the input may be adversarial (a judge with anti-hash tests, or an online service), Approach 1 gives O(n log n) with no assumption about the input, and on this problem it measured just as fast. It is also the version to reach for when a language's hash table is slow or unavailable.
+**When the other one is better:** if the input may be adversarial (a judge with anti-hash tests, or an online service), Approach 3 gives O(n log n) with no assumption about the input, and on this problem it measured just as fast. It is also the version to reach for when a language's hash table is slow or unavailable.
 
-**Is it optimal?** In the worst case a correct algorithm must look at essentially every element, since changing any one value can change the answer, so Ω(n) is a lower bound and Approach 2 matches it in expectation. Stop here. The remaining risks are types (`long` sums and answer) and the empty prefix, not the algorithm.
+**Is it optimal?** In the worst case a correct algorithm must look at essentially every element, since changing any one value can change the answer, so Ω(n) is a lower bound and Approach 4 matches it in expectation. Stop here. The remaining risks are types (`long` sums and answer) and the empty prefix, not the algorithm.
 
 ## 7. Interview script: code it and test it
 
@@ -621,7 +621,7 @@ If stuck, write the prefix sums of the example under the array and point at two 
 
 **How to reason:** who chooses the keys? The keys are prefix sums, which the input controls completely.
 
-**What I say:** "It's O(n) expected, assuming the prefix sums hash evenly. For a `Long` below 2^31 the hash code is the value itself, and `HashMap` picks the bucket from its low bits after mixing in the high 16, so I can choose prefix sums that land in a few buckets: I built 2 · 10^5 distinct prefix sums, all positive steps of at most 10^9, that fall into 105 of the 2^19 buckets. Current Java turns crowded buckets into trees, so this costs about log n per operation, and the run still took about 0.1 s. That's implementation behaviour, not a promise. If I need a guarantee I use Approach 1: sort the prefix sums and count by rank, O(n log n) with no hashing."
+**What I say:** "It's O(n) expected, assuming the prefix sums hash evenly. For a `Long` below 2^31 the hash code is the value itself, and `HashMap` picks the bucket from its low bits after mixing in the high 16, so I can choose prefix sums that land in a few buckets: I built 2 · 10^5 distinct prefix sums, all positive steps of at most 10^9, that fall into 105 of the 2^19 buckets. Current Java turns crowded buckets into trees, so this costs about log n per operation, and the run still took about 0.1 s. That's implementation behaviour, not a promise. If I need a guarantee I use Approach 3: sort the prefix sums and count by rank, O(n log n) with no hashing."
 
 **Nuance:** CSES's tests are fixed, but judges with hacking phases (Codeforces) see anti-hash tests written against unseeded tables, C++ `unordered_map` in particular. The standard defences are sorting, or hashing with a random seed and a strong mixing function.
 

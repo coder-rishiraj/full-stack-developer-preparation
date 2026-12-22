@@ -118,9 +118,9 @@ These are in the original problem statement.
 
 The ladder: simulate the rounds (with the early stop); then use what [[cses-bubble-sort-rounds-i|Bubble Sort Rounds I]] proved about single elements to place every element directly; then look at a round as a stream transformation, which collapses k rounds into one heap of size k.
 
-### Alternative: simulate min(k, n) rounds
+### Approach 1: Simulate min(k, n) rounds
 
-This rung is too slow for the largest tests (about 50 s measured on a reversed array at n = 2 · 10^5 with k = 10^9), so it is not a numbered approach.
+This rung is too slow for the largest tests (about 50 s measured on a reversed array at n = 2 · 10^5 with k = 10^9), so I would not submit it.
 
 #### What I say out loud
 
@@ -155,7 +155,7 @@ k = 2 rounds done: prints `2 1 3 4 4`.
 
 #### Java code
 
-```java title="Alternative: simulate min(k, n) rounds (too slow at n = 2 · 10^5)"
+```java title="Approach 1: simulate min(k, n) rounds (too slow at n = 2 · 10^5)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -216,7 +216,7 @@ public class Main {
 
 > "In Bubble Sort Rounds I we proved exactly what a round does to each element. Let c_i be the number of earlier values strictly larger than x_i. Each round, an element with c_i > 0 moves left exactly one place and its c drops by one. So I know where those elements are after k rounds without running anything. The question is what happens to the others."
 
-### Approach 1: Place the slow elements, sort the rest into the gaps
+### Approach 2: Place the slow elements, sort the rest into the gaps
 
 #### What I say out loud
 
@@ -260,7 +260,7 @@ Sorted rest: 2, 3, 4, 4, into the free positions 0, 2, 3, 4. Prints `2 1 3 4 4`.
 
 #### Java code
 
-```java title="Approach 1: place the slow elements, sort the rest into the gaps"
+```java title="Approach 2: place the slow elements, sort the rest into the gaps"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -337,7 +337,7 @@ public class Main {
 
 > "That works and reuses Rounds I, but it is a Fenwick tree, a compression and a gap-filling pass. Let me look at a round differently: as a stream. The scan reads values left to right, holds the largest so far, and writes out the smaller one at each step. That is a buffer of size one. Round 2 reads round 1's output as its stream. If I can show that k such buffers in a row act like one buffer of size k, the whole thing becomes a heap."
 
-### Approach 2: A min-heap of size k (recommended)
+### Approach 3: A min-heap of size k (recommended)
 
 #### What I say out loud
 
@@ -383,7 +383,7 @@ Prints `2 1 3 4 4`. With k = 1 the same table with capacity 1 emits 2, 3, 1, 4 a
 
 #### Java code
 
-```java title="Approach 2: a min-heap of size k (recommended)"
+```java title="Approach 3: a min-heap of size k (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -441,21 +441,21 @@ n is the array length, k the number of rounds, R ≤ n − 1 the rounds the arra
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alternative: simulate min(k, n) rounds | O(n · min(k, R + 1)) | O(n²) | O(1) |
-| 1. Place slow elements, sort the rest | O(n log n) | O(n log n) | O(n) |
-| 2. Min-heap of size k | O(n log c) | O(n log n) | O(c) |
+| 1. Simulate min(k, n) rounds | O(n · min(k, R + 1)) | O(n²) | O(1) |
+| 2. Place slow elements, sort the rest | O(n log n) | O(n log n) | O(n) |
+| 3. Min-heap of size k | O(n log c) | O(n log n) | O(c) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Simulate | No insight needed; the testing reference | 50 s at the limit; needs the early stop for large k | First thing to say; small inputs |
-| 1. Place slow elements | Explains where every element is; reuses Rounds I | Fenwick tree, compression and a merge pass: most code | When you already have the c values, or need positions of specific elements |
-| 2. Min-heap | A dozen lines; library heap; fastest for small k | The equivalence needs the induction argument | The answer to give |
+| 1. Simulate | No insight needed; the testing reference | 50 s at the limit; needs the early stop for large k | First thing to say; small inputs |
+| 2. Place slow elements | Explains where every element is; reuses Rounds I | Fenwick tree, compression and a merge pass: most code | When you already have the c values, or need positions of specific elements |
+| 3. Min-heap | A dozen lines; library heap; fastest for small k | The equivalence needs the induction argument | The answer to give |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** Approach 2. State the stream view of a round (keep the larger, drop the smaller), then the claim that k rounds hold the k largest values, then code the heap. If the interviewer has just seen Bubble Sort Rounds I, Approach 1 is a natural answer too; both are O(n log n) and both pass comfortably.
+**The solution to give:** Approach 3. State the stream view of a round (keep the larger, drop the smaller), then the claim that k rounds hold the k largest values, then code the heap. If the interviewer has just seen Bubble Sort Rounds I, Approach 2 is a natural answer too; both are O(n log n) and both pass comfortably.
 
-**Is it optimal?** For k ≥ n the output is the sorted array, so the problem includes comparison sorting, which needs Ω(n log n) comparisons in the worst case. Approach 2 meets that bound for comparison-based methods. For small k it is O(n log k), which is better.
+**Is it optimal?** For k ≥ n the output is the sorted array, so the problem includes comparison sorting, which needs Ω(n log n) comparisons in the worst case. Approach 3 meets that bound for comparison-based methods. For small k it is O(n log k), which is better.
 
 Every program on this page, the simulation included, prints the expected output on both official CSES tests stored with the site (run on a real JVM, compared token by token).
 
@@ -500,7 +500,7 @@ Stop there. The remaining risks are the end of the stream (emptying the heap in 
 | Code | 6 min | Heap, flush in order |
 | Test | 5 min | k = 0, k = 1, k ≥ n, repeated values |
 
-If the heap view does not come, use Rounds I: elements with at least k larger values in front move exactly k places left. That alone is enough to finish with Approach 1.
+If the heap view does not come, use Rounds I: elements with at least k larger values in front move exactly k places left. That alone is enough to finish with Approach 2.
 
 ## 9. Interviewer challenges
 
@@ -516,7 +516,7 @@ If the heap view does not come, use Rounds I: elements with at least k larger va
 
 **Nuance:** with repeated values "the k largest" is a multiset, and ties can be resolved either way; since only values are printed, nothing observable depends on it.
 
-#### Your Approach 1 says settled elements end up sorted. Why can't a settled element have a larger slow element in front of it?
+#### Your Approach 2 says settled elements end up sorted. Why can't a settled element have a larger slow element in front of it?
 
 **What they are testing:** whether the "c = 0" fact is understood as including all elements, not only settled ones.
 
@@ -544,7 +544,7 @@ If the heap view does not come, use Rounds I: elements with at least k larger va
 That is [[cses-bubble-sort-rounds-i|Bubble Sort Rounds I]]: the maximum over elements of the number of earlier, strictly larger values, O(n log n).
 
 **"Only print the value at position p after k rounds."**
-With Approach 1, position p is either some slow element (the element at index p + k, if its c is at least k) or the j-th smallest settled value, where j counts the free positions before p. That is still O(n log n) to compute the c values, but needs no full output.
+With Approach 2, position p is either some slow element (the element at index p + k, if its c is at least k) or the j-th smallest settled value, where j counts the free positions before p. That is still O(n log n) to compute the c values, but needs no full output.
 
 **"k rounds of the right-to-left scan instead."**
 Mirror everything: the scan carries the minimum to the left, so a max-heap of size k processes the array from the right, emitting the largest whenever it is over capacity and flushing largest first at the end; the emitted sequence, reversed, is the answer. O(n log k) (checked against a simulation on small arrays).
@@ -568,7 +568,7 @@ Each element with c_i > 0 is swapped leftwards once per round while its c is pos
 - **A max-heap instead of a min-heap.** The example with k = 2 then prints `4 3 4 2 1` (verified).
 - **Simulating without the early stop.** With k = 10^9 on a sorted array of 2 · 10^5 values, that is about 2 · 10^14 comparisons.
 - **Printing value by value** with `System.out.print`: slow for 2 · 10^5 values; use one `StringBuilder`.
-- **In Approach 1, using `i - k` without the guard.** It is only valid when c_i ≥ k, which also guarantees i − k ≥ 0.
+- **In Approach 2, using `i - k` without the guard.** It is only valid when c_i ≥ k, which also guarantees i − k ≥ 0.
 
 ## 12. Pattern recognition
 
@@ -583,7 +583,7 @@ Each element with c_i > 0 is swapped leftwards once per round while its c is pos
 **Related problems in this list:**
 
 - [[cses-bubble-sort-rounds-i|Bubble Sort Rounds I]]: the number of rounds the same process needs, and the proof that every round moves each slow element exactly one place.
-- [[nc-kth-largest-element-in-stream|Kth Largest Element in a Stream]]: a min-heap of size k holding the k largest values of a stream, the same structure as Approach 2.
+- [[nc-kth-largest-element-in-stream|Kth Largest Element in a Stream]]: a min-heap of size k holding the k largest values of a stream, the same structure as Approach 3.
 - [[cses-sorting-methods|Sorting Methods]]: the costs of several sorting processes, including bubble sort's swap count.
 - [[cses-swap-round-sorting|Swap Round Sorting]]: rounds of swaps again, with arbitrary disjoint swaps per round.
 - [[nc-kth-largest-element-in-array|Kth Largest Element in an Array]]: a size-k heap as a filter over all values.

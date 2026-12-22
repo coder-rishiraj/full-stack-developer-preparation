@@ -16,7 +16,7 @@ import java.util.Random;
  * in 1..n whose values sum to x, or IMPOSSIBLE exactly when no such positions exist) instead of comparing
  * it with one expected string.
  *
- * The page's O(n^4) alternative runs these tests too. It is recognised by its method
+ * The page's O(n^4) slow approach runs these tests too. It is recognised by its method
  * `searchAllQuadruples`; for it, the inputs at n = 1000 that make it scan everything (about 4 * 10^10
  * sums) are replaced by the same shapes at n = 80.
  */

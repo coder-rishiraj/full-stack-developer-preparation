@@ -150,7 +150,7 @@ All S(c) = 0 cannot happen after a move: for the heaviest placed coin c, S(c) is
 
 So the answer needs only two numbers: the **smallest** and the **largest** suffix sum. Every approach below maintains them, and differs only in how.
 
-### Alternative: recompute all suffix sums
+### Approach 1: Recompute all suffix sums (too slow)
 
 #### What I say out loud
 
@@ -182,7 +182,7 @@ Example 1:
 
 #### Java code
 
-```java title="Alternative: recompute all suffix sums (too slow for n = 200,000)"
+```java title="Approach 1: recompute all suffix sums (too slow for n = 200,000)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -238,7 +238,7 @@ public class Main {
 
 > "What does one move change? Coin c is contained in S(1) up to S(c), so exactly these change, all by the same +1 or −1. The others stay. I recompute everything although a whole stretch only moves up or down by one. If I group the suffix sums into blocks and note 'add 1 to this whole block' once, most of the work disappears."
 
-### Approach 1: Blocks of about √n suffix sums
+### Approach 2: Blocks of about √n suffix sums
 
 #### What I say out loud
 
@@ -275,7 +275,7 @@ n = 8 with the moves `6 1`, `8 2`, `3 1`, `7 1`. The program uses blocks of 512.
 
 #### Java code
 
-```java title="Approach 1: blocks of about √n"
+```java title="Approach 2: blocks of about √n"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -346,7 +346,7 @@ public class Main {
 
 > "Two levels: single values and blocks. Every move still visits all blocks, some hundred of them. If blocks were grouped into larger blocks, and those into even larger ones, I'd have a tree with about 18 levels, and I'd touch only a few nodes per level. That's a segment tree with a range update."
 
-### Approach 2: Segment tree with range add
+### Approach 3: Segment tree with range add
 
 #### What I say out loud
 
@@ -383,7 +383,7 @@ In the second move the whole tree is covered, so only the root changes.
 
 #### Java code
 
-```java title="Approach 2: segment tree with range add"
+```java title="Approach 3: segment tree with range add"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -449,7 +449,7 @@ public class Main {
 
 > "This is fast enough. But the update is a range update, with an add in every node that has to be treated correctly. The move itself changes only one coin. If a node stores facts about its own coins only, instead of final suffix sums, then one coin changes one leaf and its ancestors. No pending adds, no recursion."
 
-### Approach 3: Segment tree over the coins (recommended)
+### Approach 4: Segment tree over the coins (recommended)
 
 #### What I say out loud
 
@@ -506,7 +506,7 @@ In the third move, the root's minimum is `min(0, 0 + (−1)) = −1`: coin 1 alo
 
 #### Java code
 
-```java title="Approach 3: segment tree over the coins (recommended)"
+```java title="Approach 4: segment tree over the coins (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -566,21 +566,21 @@ n is the number of coins and moves, B = 512 the block size. Nothing is randomise
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alt. Recompute everything | O(n²) | O(n²) | O(n) |
-| 1. Blocks | O(n√n) with B ≈ √n | O(n√n) | O(n) |
-| 2. Tree with range add | O(n log n) | O(n log n) | O(n) |
-| 3. Tree over the coins | O(n log n) | O(n log n) | O(n) |
+| 1. Recompute everything | O(n²) | O(n²) | O(n) |
+| 2. Blocks | O(n√n) with B ≈ √n | O(n√n) | O(n) |
+| 3. Tree with range add | O(n log n) | O(n log n) | O(n) |
+| 4. Tree over the coins | O(n log n) | O(n log n) | O(n) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Alt. Recompute everything | A few lines; follows the rule directly | Far too slow for the limit | n up to a few thousand, or to test the others |
-| 1. Blocks | No tree; easy to explain | The slowest that passes; a partial and a full case | When you do not remember segment trees |
-| 2. Tree with range add | Works for any "add to a range, ask for min and max" | Pending adds, recursion | When whole ranges really change |
-| 3. Tree over the coins | A point update and a short loop | The combine step must respect the order | The answer to give |
+| 1. Recompute everything | A few lines; follows the rule directly | Far too slow for the limit | n up to a few thousand, or to test the others |
+| 2. Blocks | No tree; easy to explain | The slowest that passes; a partial and a full case | When you do not remember segment trees |
+| 3. Tree with range add | Works for any "add to a range, ask for min and max" | Pending adds, recursion | When whole ranges really change |
+| 4. Tree over the coins | A point update and a short loop | The combine step must respect the order | The answer to give |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** the segment tree over the coins (Approach 3). It has no pending adds and no recursion, and the combine step is three lines.
+**The solution to give:** the segment tree over the coins (Approach 4). It has no pending adds and no recursion, and the combine step is three lines.
 
 **Is it optimal?** Reading n moves and printing n answers takes O(n), so that is a lower bound. I don't have a linear method to offer. At n = 200,000 the factor log n is about 18, and most of the running time goes into reading and printing.
 
@@ -709,7 +709,7 @@ Compare the pairs: stack A is certainly heavier than B if the suffix sums of A m
 > The logic is right, but 200,000 separate writes can take longer than the whole tree work. Collect the answers in a `StringBuilder`.
 
 - **Updating S(c) to S(n) instead of S(1) to S(c).** Coin c counts for every start at or below c.
-- **Forgetting the node's own add in Approach 2.** After the children are combined, `add[node]` has to be added again. Otherwise earlier changes of the whole range disappear.
+- **Forgetting the node's own add in Approach 3.** After the children are combined, `add[node]` has to be added again. Otherwise earlier changes of the whole range disappear.
 - **Exchanging the two symbols.** `>` means the left stack is heavier. Stack 1 is left.
 
 ## 12. Pattern recognition

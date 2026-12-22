@@ -10,7 +10,7 @@ import java.util.TreeSet;
 /**
  * Tests for every "public class Main" on the Distinct Numbers page (run by `npm run problems:verify`).
  *
- * The page's O(n^2) alternative (compare each value with every earlier one) runs these tests too. It
+ * The page's O(n^2) slow approach (compare each value with every earlier one) runs these tests too. It
  * is recognised by its method `countByScanningEarlier`; for it, the all-distinct inputs at
  * n = 2 * 10^5 (about 2 * 10^10 comparisons, 3.5 s measured) are replaced by all-distinct inputs at
  * n = 20,000. Inputs at n = 2 * 10^5 with few distinct values run for every program, because there

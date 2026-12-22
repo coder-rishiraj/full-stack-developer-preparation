@@ -11,7 +11,7 @@ import java.util.Random;
  * Tests for every "public class Main" on the Subarray Divisibility page (run by
  * `npm run problems:verify`).
  *
- * The page's O(n^2) alternative runs these tests too. It is recognised by its method
+ * The page's O(n^2) slow approach runs these tests too. It is recognised by its method
  * `countByRunningSum` (18 s measured at n = 2 * 10^5) and gets inputs up to n = 3,000; every other
  * program also gets the inputs at n = 2 * 10^5.
  */

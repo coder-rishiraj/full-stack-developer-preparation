@@ -115,9 +115,9 @@ Throughout: **n** is the length of the array and also the divisor; **P(j)** is t
 
 The most literal program sums every subarray from scratch in three nested loops, O(n³); it is written out on [[cses-subarray-sums-ii|Subarray Sums II]]. Here I start one step later, with the running sum.
 
-### Alternative: every start, with a running sum
+### Approach 1: Every start, with a running sum (too slow)
 
-Too slow for the largest tests (18.1 s measured at n = 2 · 10^5), so not a numbered approach. It is the baseline to state and a test oracle.
+Too slow for the largest tests (18.1 s measured at n = 2 · 10^5), so I would not submit it. It is the baseline to state and a test oracle.
 
 #### What I say out loud
 
@@ -155,7 +155,7 @@ Prints `1`.
 
 #### Java code
 
-```java title="Alternative: every start with a running sum (too slow at n = 2 · 10^5)"
+```java title="Approach 1: every start with a running sum (too slow at n = 2 · 10^5)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -211,7 +211,7 @@ public class Main {
 
 > "The subarray from i to j − 1 has sum P(j) − P(i). That's divisible by n exactly when P(j) and P(i) leave the same remainder. So I don't care about the prefix sums themselves, only their remainders: for each end, I need the number of earlier prefixes with the same remainder. That's the Subarray Sums II trick, with 'equal remainder' instead of 'differ by x'. A hash map from remainder to count does it in one pass."
 
-### Approach 1: Prefix remainders with a hash map of counts
+### Approach 2: Prefix remainders with a hash map of counts
 
 #### What I say out loud
 
@@ -251,7 +251,7 @@ The match at value 7 pairs P(4) = 13 with P(1) = 3: the subarray `1 2 7`. Prints
 
 #### Java code
 
-```java title="Approach 1: prefix remainders with a hash map"
+```java title="Approach 2: prefix remainders with a hash map"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -304,7 +304,7 @@ public class Main {
 
 > "The keys of my map are exactly the integers 0 to n − 1. A hash map over a dense range of small integers is an array with extra steps: boxing, hashing, nodes. I'll use an `int[n]`. And once I have the counts per remainder, I don't even need to add as I go: a class with c prefixes contributes c(c − 1)/2 pairs."
 
-### Approach 2: Remainder counts in an array (recommended)
+### Approach 3: Remainder counts in an array (recommended)
 
 #### What I say out loud
 
@@ -325,7 +325,7 @@ The n + 1 prefixes fall into n remainder classes. Divisible subarrays are exactl
 
 - **Remainders compose:** the remainder of P(j + 1) = P(j) + v depends only on r(j) and v mod n, so I never need the full sum. `v % n` is in −(n − 1)..n − 1, `r + v % n` is in −(n − 1)..2n − 2, and the outer `(… % n + n) % n` brings it into 0..n − 1. Every intermediate value is below 3n ≤ 6 · 10^5, so `int` is safe.
 - **After the sweep, `prefixes[c]`** is the number of indices i in 0..n with r(i) = c (the empty prefix counted in class 0).
-- **Pairs inside a class are the answer:** by the equivalence in Approach 1, a pair i < j is a divisible subarray exactly when r(i) = r(j). A class of size c contains c(c − 1)/2 such pairs, and different classes share none.
+- **Pairs inside a class are the answer:** by the equivalence in Approach 2, a pair i < j is a divisible subarray exactly when r(i) = r(j). A class of size c contains c(c − 1)/2 such pairs, and different classes share none.
 - **Why `long`:** c can be n + 1 = 200,001 (all zeros), and c(c − 1) = 4 · 10^10 overflows `int`.
 
 The 20-second version: "Subarray sum divisible by n means two prefix sums with equal remainder mod n. I count prefixes per remainder in an `int[n]`, starting with the empty prefix in class 0, normalising Java's negative remainders, and add c(c − 1)/2 per class in `long`. O(n), no hashing."
@@ -348,7 +348,7 @@ On Example 1 (`3 1 2 7 4`, n = 5) the remainders are 3, 4, 1, 3, 2 after the emp
 
 #### Java code
 
-```java title="Approach 2: remainder counts in an array (recommended)"
+```java title="Approach 3: remainder counts in an array (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -403,21 +403,21 @@ n is the length of the array and the divisor.
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alt. Running sum per start | O(n²) | O(n²), 18.1 s at n = 2 · 10^5 | O(1) |
-| 1. Hash map of remainders | O(n), if keys spread well | O(n²) for chained buckets in theory; the keys are only 0..n − 1 | O(n), boxed entries |
-| 2. Array of remainder counts | O(n) | O(n) | O(n) `int`s |
+| 1. Running sum per start | O(n²) | O(n²), 18.1 s at n = 2 · 10^5 | O(1) |
+| 2. Hash map of remainders | O(n), if keys spread well | O(n²) for chained buckets in theory; the keys are only 0..n − 1 | O(n), boxed entries |
+| 3. Array of remainder counts | O(n) | O(n) | O(n) `int`s |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Alt. Running sum | Short, needs no insight | Quadratic | Stating the baseline; a test oracle |
-| 1. Hash map | Same code shape as Subarray Sums II; works for any modulus | Boxing, hashing for no gain here | When the modulus is huge (say 10^18) and an array of that size is impossible |
-| 2. Array | Deterministic O(n), smallest constant | Needs the modulus to be small enough for an array | This problem: the modulus is n |
+| 1. Running sum | Short, needs no insight | Quadratic | Stating the baseline; a test oracle |
+| 2. Hash map | Same code shape as Subarray Sums II; works for any modulus | Boxing, hashing for no gain here | When the modulus is huge (say 10^18) and an array of that size is impossible |
+| 3. Array | Deterministic O(n), smallest constant | Needs the modulus to be small enough for an array | This problem: the modulus is n |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution I recommend:** Approach 2. The remainders are 0..n − 1, so an `int[n]` replaces the map, the bound becomes deterministic, and the code is shorter. In an interview, get there by saying Approach 1 first (it is the natural transfer from "subarray sum equals x") and then noticing the keys are a dense small range.
+**The solution I recommend:** Approach 3. The remainders are 0..n − 1, so an `int[n]` replaces the map, the bound becomes deterministic, and the code is shorter. In an interview, get there by saying Approach 2 first (it is the natural transfer from "subarray sum equals x") and then noticing the keys are a dense small range.
 
-**Is it optimal?** In the worst case a correct algorithm must look at essentially every value, since changing one can change the answer: Ω(n). Approach 2 is O(n). Stop here; the remaining risks are the negative remainder and the `long` answer.
+**Is it optimal?** In the worst case a correct algorithm must look at essentially every value, since changing one can change the answer: Ω(n). Approach 3 is O(n). Stop here; the remaining risks are the negative remainder and the `long` answer.
 
 ## 7. Interview script: code it and test it
 
@@ -493,7 +493,7 @@ If stuck, write the prefix sums of the example and their remainders mod 5 under 
 ## 10. Follow-up questions the interviewer might ask
 
 **"Divisible by k instead of n, with k given."**
-The same code with k counters: O(n + k) time and O(k) space. If k is huge (up to 10^18), use a hash map of remainders instead (Approach 1). That is LeetCode's "Subarray Sums Divisible by K".
+The same code with k counters: O(n + k) time and O(k) space. If k is huge (up to 10^18), use a hash map of remainders instead (Approach 2). That is LeetCode's "Subarray Sums Divisible by K".
 
 **"Count subarrays with sum exactly x."**
 Pair prefixes with a fixed difference instead of equal remainders; the values are arbitrary, so a hash map (or sorted prefix sums). That is [[cses-subarray-sums-ii|Subarray Sums II]].

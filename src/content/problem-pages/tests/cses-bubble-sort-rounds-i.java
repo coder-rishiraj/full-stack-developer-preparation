@@ -12,7 +12,7 @@ import java.util.Random;
  * Tests for every "public class Main" on the Bubble Sort Rounds I page (run by `npm run problems:verify`).
  *
  * References: a direct simulation of the rounds (small inputs) and an independent merge-sort count of
- * "strictly larger values earlier" (large inputs). The page's two slow alternatives run these tests
+ * "strictly larger values earlier" (large inputs). The page's two slow approaches run these tests
  * too. They are recognised by their methods: `simulateRounds` (O(n * rounds), about 48 s measured on a
  * reversed array at n = 2 * 10^5) and `maxLargerBeforeByScanning` (O(n^2), about 3.6 s measured at
  * n = 2 * 10^5). For them the expensive inputs at n = 2 * 10^5 are replaced by the same shapes at
@@ -58,7 +58,7 @@ class Tests {
             check(input(x), bySimulation(x.clone()));
         }
 
-        // Largest n = 2 * 10^5 (n = 20,000 for the slow alternatives).
+        // Largest n = 2 * 10^5 (n = 20,000 for the slow approaches).
         int big = SLOW ? 20_000 : 200_000;
         check(input(descending(big, 1_000_000_000)), big - 1);
         check(input(ascending(big)), 0);

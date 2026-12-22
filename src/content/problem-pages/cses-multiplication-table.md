@@ -111,7 +111,7 @@ Open a hint only after a few minutes without progress.
 
 The ladder: sort everything; take the products in order without storing them; stop producing products and count them instead, inside a binary search; count faster by symmetry; and, beyond interview level, count without visiting every row.
 
-### Alternative: write out the table and sort it
+### Approach 1: Write out the table and sort it (too slow)
 
 It needs n² memory, so it fails long before the largest n.
 
@@ -147,7 +147,7 @@ Print 8.
 
 #### Java code
 
-```java title="Alternative: sort the whole table (needs n² memory)"
+```java title="Approach 1: sort the whole table (needs n² memory)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -188,7 +188,7 @@ public class Main {
 
 > "Memory breaks first. But the table isn't a random pile of numbers. Every row is already sorted: 4, 8, 12, 16, … So I have n sorted lists, and I want their numbers in order, one at a time. That's a merge, and I only need to remember the front of each list."
 
-### Alternative: merge the rows with a heap
+### Approach 2: Merge the rows with a heap (too slow)
 
 This fixes the memory. It still produces half of all n² products one by one, so it is too slow for the largest n.
 
@@ -228,7 +228,7 @@ The fifth value is 3. (The "after" columns show the state once the row has moved
 
 #### Java code
 
-```java title="Alternative: merge the rows with a heap (too slow for large n)"
+```java title="Approach 2: merge the rows with a heap (too slow for large n)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -277,7 +277,7 @@ public class Main {
 
 > "Now the middle number is the smallest X with enough entries at or below it. The count never decreases as X grows, so I can binary search X between 1 and n²."
 
-### Approach 1: Binary search on the value, one division per row (recommended)
+### Approach 3: Binary search on the value, one division per row (recommended)
 
 #### What I say out loud
 
@@ -336,7 +336,7 @@ The search tested 13 and 7, which are not in the table. It cannot end on such a 
 
 #### Java code
 
-```java title="Approach 1: binary search on the value (recommended)"
+```java title="Approach 3: binary search on the value (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -386,7 +386,7 @@ public class Main {
 
 > "This fits, and I'd submit it. Is any work repeated? The table is symmetric: i · j equals j · i. So entries to the right of the diagonal are counted once more to the left of it. And the first rows are entirely below X, so dividing there only tells me 'n' again and again. Both can be skipped."
 
-### Approach 2: Count with symmetry
+### Approach 4: Count with symmetry
 
 #### What I say out loud
 
@@ -438,11 +438,11 @@ n = 5, the same five values of `mid` as before.
 | 9 | 3 | 1 | 5 + 4 + 3 = 12 | 24 − 9 = 15 |
 | 8 | 2 | 1 | 5 + 4 = 9 | 18 − 4 = 14 |
 
-The counts equal those of Approach 1, so the search makes the same decisions and prints 8.
+The counts equal those of Approach 3, so the search makes the same decisions and prints 8.
 
 #### Java code
 
-```java title="Approach 2: count with symmetry"
+```java title="Approach 4: count with symmetry"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -540,7 +540,7 @@ To find the steepest valid step, start with two directions: (1, 0), which stays 
 
 #### Why it is correct
 
-- **The split.** The s × s square is counted completely, and the rest is two mirror images: the columns right of s and the rows below s. That is the argument of Approach 2, arranged differently.
+- **The split.** The s × s square is counted completely, and the rest is two mirror images: the columns right of s and the rows below s. That is the argument of Approach 4, arranged differently.
 - **No point is missed under a step.** Suppose a grid point lay below the step but above the curve. The direction from the current point to it would be steeper and still valid. But we took the steepest valid direction. So all points below the step are on or under the curve.
 - **No point is counted wrongly.** The region above the curve is convex: a straight line between two of its points stays inside. Both ends of the step are above the curve, so the whole step is, and so is every point above it. Such points are not counted.
 - **Throwing away failing directions is safe.** Let m be the tested sum, and suppose it ends under the curve. Every whole-number step w that is at least as steep and lies between the two directions reaches at least as far right as m (a property of the Stern–Brocot tree: m is the simplest direction in between). If w stayed above the curve, the straight line to w would too, and m's end point is on or above that line. So m would be above the curve as well, a contradiction.
@@ -637,7 +637,7 @@ public class Main {
 
 **One count uses O(n^(2/3)) different step directions.** The curve flattens to the right, so each direction is used during one stretch only. Directions with dx ≤ n^(1/3) number at most about n^(1/3) · n^(1/3), up to a constant, because the slope starts near 1 and falls. Steps with a larger dx number at most n / n^(1/3), because together they cover at most n columns.
 
-I did not prove a bound for the search between directions or for repeated short steps; I counted them. For n = 999,999, all 40 counts together used 131,601 directions, 520,971 steps and 2,677,698 search tests. That is about 67,000 tests per count, compared with 10^6 divisions per count in Approach 1. In running time it was no faster than Approach 2 at this size: both took about 0.03 s including the JVM start.
+I did not prove a bound for the search between directions or for repeated short steps; I counted them. For n = 999,999, all 40 counts together used 131,601 directions, 520,971 steps and 2,677,698 search tests. That is about 67,000 tests per count, compared with 10^6 divisions per count in Approach 3. In running time it was no faster than Approach 4 at this size: both took about 0.03 s including the JVM start.
 
 #### Space complexity
 
@@ -649,29 +649,29 @@ n = size of the table. Nothing is hashed or randomized, so expected and worst ca
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alt. Sort the whole table | O(n² log n) | O(n² log n) | O(n²), 8 TB at the limit |
-| Alt. Merge the rows with a heap | O(n² log n) | O(n² log n), 5 · 10^11 takes at the limit | O(n) |
-| 1. Binary search, one division per row | O(n log n) | O(n log n), 4 · 10^7 divisions | O(1) |
-| 2. Binary search, count with symmetry | O(n log n) | O(n log n), about 10^7 divisions | O(1) |
+| 1. Sort the whole table | O(n² log n) | O(n² log n) | O(n²), 8 TB at the limit |
+| 2. Merge the rows with a heap | O(n² log n) | O(n² log n), 5 · 10^11 takes at the limit | O(n) |
+| 3. Binary search, one division per row | O(n log n) | O(n log n), 4 · 10^7 divisions | O(1) |
+| 4. Binary search, count with symmetry | O(n log n) | O(n log n), about 10^7 divisions | O(1) |
 | Alt. Walk along the border | O(n^(2/3)) directions per count, about 2 log₂ n counts | The same; the search tests were counted, not bounded | O(1) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Alt. Sort the whole table | The definition as code | Memory grows with n² | As a checker, n up to a few thousand |
-| Alt. Merge the rows with a heap | Little memory; works for any sorted rows | One step per product | Finding one of the first few products |
-| 1. Binary search, one division per row | Very short, easy to prove | About 40 passes over the rows | The default answer |
-| 2. Binary search, count with symmetry | Four times fewer divisions | A square root to correct, an overlap to subtract | When Approach 1 is close to the time limit |
+| 1. Sort the whole table | The definition as code | Memory grows with n² | As a checker, n up to a few thousand |
+| 2. Merge the rows with a heap | Little memory; works for any sorted rows | One step per product | Finding one of the first few products |
+| 3. Binary search, one division per row | Very short, easy to prove | About 40 passes over the rows | The default answer |
+| 4. Binary search, count with symmetry | Four times fewer divisions | A square root to correct, an overlap to subtract | When Approach 3 is close to the time limit |
 | Alt. Walk along the border | Far fewer steps per count | Long derivation, easy to get wrong | n far beyond 10^6, with wider arithmetic |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** Approach 1. The counting method is one line, and the argument takes half a minute.
+**The solution to give:** Approach 3. The counting method is one line, and the argument takes half a minute.
 
 **Is it optimal?** No, and that is fine. The input is a single number, so there is no "must read everything" lower bound, and the border walk shows that far fewer steps per count are enough. I do not know a tight lower bound and would say so.
 
-**When another one is better:** Approach 2 if the judge is slow or the limit is tight. The border walk if n were around 10^8 or 10^9, where even one pass over the rows per count is expensive. The products `v * dx` would then need more than 64 bits.
+**When another one is better:** Approach 4 if the judge is slow or the limit is tight. The border walk if n were around 10^8 or 10^9, where even one pass over the rows per count is expensive. The products `v * dx` would then need more than 64 bits.
 
-**Where to stop:** after Approach 1. Offer the symmetry as a possible improvement by a constant factor, and code it only if asked.
+**Where to stop:** after Approach 3. Offer the symmetry as a possible improvement by a constant factor, and code it only if asked.
 
 ## 7. Interview script: code it and test it
 
@@ -699,7 +699,7 @@ n = size of the table. Nothing is hashed or randomized, so expected and worst ca
 
 **Largest input, n = 999,999:** prints 186682420008, the official answer.
 
-**Official tests:** both approaches, the border walk and the skeleton pass all 8 official CSES tests stored with this site. The two slow rungs pass those with small n.
+**Official tests:** Approaches 3 and 4, the border walk and the skeleton pass all 8 official CSES tests stored with this site. The two slow rungs pass those with small n.
 
 ## 8. Time plan for the interview
 

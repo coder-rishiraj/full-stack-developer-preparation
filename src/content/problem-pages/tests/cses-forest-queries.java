@@ -8,7 +8,7 @@ import java.util.Random;
 /**
  * Tests for every "public class Main" on the Forest Queries page (run by `npm run problems:verify`).
  *
- * The page's O(q * n^2) alternative (count every square of each rectangle) runs these tests too, so
+ * The page's O(q * n^2) slow approach (count every square of each rectangle) runs these tests too, so
  * at n = 1000, q = 2 * 10^5 the rectangles are small, plus a handful of whole-grid queries; the slow
  * worst case (q whole-grid queries) is measured on the page, not run here.
  * Expected answers come from an independent count over each rectangle.

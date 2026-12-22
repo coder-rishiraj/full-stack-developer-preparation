@@ -179,6 +179,9 @@
  "nc-remove-duplicates-from-sorted-array#3": {
   "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int k = new Solution().removeDuplicates(nums);\n        System.out.println(\"k = \" + k);\n        System.out.println(\"nums = \" + runner.Show.of(java.util.Arrays.copyOf(nums, Math.max(0, Math.min(k, nums.length)))));\n    }\n}"
  },
+ "nc-remove-duplicates-from-sorted-array#4": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int k = new Solution().removeDuplicates(nums);\n        System.out.println(\"k = \" + k);\n        System.out.println(\"nums = \" + runner.Show.of(java.util.Arrays.copyOf(nums, Math.max(0, Math.min(k, nums.length)))));\n    }\n}"
+ },
  "nc-reverse-string#1": {
   "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        char[] s = runner.In.toCharArray(runner.In.arg(in, 0, \"s\"));\n        new Solution().reverseString(s);\n        System.out.println(\"s = \" + runner.Show.of(s));\n    }\n}"
  },
@@ -198,6 +201,9 @@
   "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int k = runner.In.toInt(runner.In.arg(in, 1, \"k\"));\n        new Solution().rotate(nums, k);\n        System.out.println(\"nums = \" + runner.Show.of(nums));\n    }\n}"
  },
  "nc-rotate-array#4": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int k = runner.In.toInt(runner.In.arg(in, 1, \"k\"));\n        new Solution().rotate(nums, k);\n        System.out.println(\"nums = \" + runner.Show.of(nums));\n    }\n}"
+ },
+ "nc-rotate-array#5": {
   "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int k = runner.In.toInt(runner.In.arg(in, 1, \"k\"));\n        new Solution().rotate(nums, k);\n        System.out.println(\"nums = \" + runner.Show.of(nums));\n    }\n}"
  },
  "nc-trapping-rain-water#1": {

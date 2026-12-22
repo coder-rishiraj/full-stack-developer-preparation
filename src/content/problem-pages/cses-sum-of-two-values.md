@@ -116,9 +116,9 @@ These are in the original problem statement.
 
 The partner of a value v is forced: it must be x − v. Every approach below answers "is x − v at another position?", and they differ in how. The ladder: check all pairs; remember what you've seen in a hash map; sort and binary search for the partner; sort and walk two pointers inwards.
 
-### Alternative: check all pairs
+### Approach 1: Check all pairs (too slow)
 
-This rung is O(n²): 3.8 s measured at n = 2 · 10^5 when there is no pair, so it is not a numbered approach.
+This rung is O(n²): 3.8 s measured at n = 2 · 10^5 when there is no pair, so I would not submit it.
 
 #### What I say out loud
 
@@ -154,7 +154,7 @@ Prints `2 4`.
 
 #### Java code
 
-```java title="Alternative: check all pairs (O(n²), too slow at n = 2 · 10^5)"
+```java title="Approach 1: check all pairs (O(n²), too slow at n = 2 · 10^5)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -207,7 +207,7 @@ public class Main {
 
 > "For each i, the inner loop searches for one specific value, x − a[i], among the other positions. If I remember the values I've already passed in a hash map from value to position, that search becomes one lookup."
 
-### Approach 1: Hash map of the values seen so far
+### Approach 2: Hash map of the values seen so far
 
 #### What I say out loud
 
@@ -242,7 +242,7 @@ Example 1: `2 7 5 1`, x = 8.
 
 #### Java code
 
-```java title="Approach 1: hash map of values seen"
+```java title="Approach 2: hash map of values seen"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -294,7 +294,7 @@ public class Main {
 
 > "That's fast, but its bound is only expected, and judges are known to include inputs designed against hash tables. A deterministic route: sort, then the partner search becomes a binary search. The catch is that sorting loses the positions, so I'll carry each position along with its value."
 
-### Approach 2: Sort with positions, then binary search for the partner
+### Approach 3: Sort with positions, then binary search for the partner
 
 #### What I say out loud
 
@@ -329,7 +329,7 @@ Prints `2 4` (positions 1-based, smaller first).
 
 #### Java code
 
-```java title="Approach 2: sort with positions, binary search"
+```java title="Approach 3: sort with positions, binary search"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -400,7 +400,7 @@ public class Main {
 
 > "Each binary search starts from scratch. But as the left value grows, its partner x − v shrinks, so the partner's position only moves left. One index from each end, moving inwards, does all the searches together in one pass."
 
-### Approach 3: Sort with positions, then two pointers (recommended)
+### Approach 4: Sort with positions, then two pointers (recommended)
 
 #### What I say out loud
 
@@ -412,7 +412,7 @@ In sorted order, the sum of the two ends tells you which end is useless. Discard
 
 #### Algorithm
 
-1. Build and sort the packed array `s` as in Approach 2.
+1. Build and sort the packed array `s` as in Approach 3.
 2. `lo = 0`, `hi = n − 1`.
 3. While `lo < hi`: `sum = value(lo) + value(hi)`. If `sum == x`, print the two positions (smaller first, 1-based) and stop. If `sum < x`, `lo++`; else `hi--`.
 4. Print `IMPOSSIBLE`.
@@ -447,7 +447,7 @@ Prints `1 5`: the 6 at position 1 and the 4 at position 5.
 
 #### Java code
 
-```java title="Approach 3: sort with positions, two pointers (recommended)"
+```java title="Approach 4: sort with positions, two pointers (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -510,21 +510,21 @@ n is the array length.
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alt. All pairs | O(n²) when no pair exists | O(n²); 3.8 s at n = 2 · 10^5 | O(1) beyond the input |
-| 1. Hash map | O(n), if hash codes spread well | O(n²) for chained buckets; about O(n log n) with current Java tree buckets for `Integer` keys (not an API guarantee) | O(n), boxed entries |
-| 2. Sort + binary search | O(n log n) | O(n log n) per the JDK implementation note | O(n) `long[]` |
-| 3. Sort + two pointers | O(n log n) | O(n log n) per the JDK implementation note | O(n) `long[]` |
+| 1. All pairs | O(n²) when no pair exists | O(n²); 3.8 s at n = 2 · 10^5 | O(1) beyond the input |
+| 2. Hash map | O(n), if hash codes spread well | O(n²) for chained buckets; about O(n log n) with current Java tree buckets for `Integer` keys (not an API guarantee) | O(n), boxed entries |
+| 3. Sort + binary search | O(n log n) | O(n log n) per the JDK implementation note | O(n) `long[]` |
+| 4. Sort + two pointers | O(n log n) | O(n log n) per the JDK implementation note | O(n) `long[]` |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Alt. All pairs | Nothing to get wrong | Quadratic | Only as the baseline |
-| 1. Hash map | O(n) expected, one pass, works on a stream | Expected bound only; boxing; crafted inputs can slow it | Interviews where "O(n) expected" is the target, as in Two Sum |
-| 2. Binary search | Deterministic, easy to reason about | An extra log factor in the search phase, more code than two pointers | When only some values need partners, or the sorted array is reused |
-| 3. Two pointers | Deterministic, primitive arrays, shortest correct code after the sort | n log n because of the sort; needs all values up front | The CSES submission, and the basis of 3- and 4-value sums |
+| 1. All pairs | Nothing to get wrong | Quadratic | Only as the baseline |
+| 2. Hash map | O(n) expected, one pass, works on a stream | Expected bound only; boxing; crafted inputs can slow it | Interviews where "O(n) expected" is the target, as in Two Sum |
+| 3. Binary search | Deterministic, easy to reason about | An extra log factor in the search phase, more code than two pointers | When only some values need partners, or the sorted array is reused |
+| 4. Two pointers | Deterministic, primitive arrays, shortest correct code after the sort | n log n because of the sort; needs all values up front | The CSES submission, and the basis of 3- and 4-value sums |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution I recommend for CSES:** Approach 3. Its bound holds whatever the input, it uses a primitive `long[]`, and it is the building block for [[cses-sum-of-three-values|Sum of Three Values]] and [[cses-sum-of-four-values|Sum of Four Values]]. It is about as fast as the hash map at this size.
+**The solution I recommend for CSES:** Approach 4. Its bound holds whatever the input, it uses a primitive `long[]`, and it is the building block for [[cses-sum-of-three-values|Sum of Three Values]] and [[cses-sum-of-four-values|Sum of Four Values]]. It is about as fast as the hash map at this size.
 
 **In an interview,** the hash map is often the answer the interviewer expects first (it is the classic [[nc-two-sum|Two Sum]]), and it is fine as long as you say "expected" and what it assumes. Then offer the sort-based version as the deterministic alternative, and say that on a judge with adversarial tests you would submit it.
 

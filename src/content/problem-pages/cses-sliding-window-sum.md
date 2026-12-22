@@ -129,9 +129,9 @@ These are in the original problem statement.
 
 > "The direct method sums every window from scratch. Two windows next to each other share k − 1 elements, so almost all of that work repeats. The ladder: recompute each window; remember prefix totals so a window is one subtraction; keep one running total and adjust it by one element in, one out; then, to save memory, regenerate the element that leaves instead of storing it."
 
-### Alternative: recompute every window
+### Approach 1: Recompute every window (too slow)
 
-This rung is O(n·k), hours at the largest sizes, so it is not a numbered approach.
+This rung is O(n·k), hours at the largest sizes, so I would not submit it.
 
 #### What I say out loud
 
@@ -167,7 +167,7 @@ Prints `12`.
 
 #### Java code
 
-```java title="Alternative: recompute every window (O(n·k), too slow when k is near n/2)"
+```java title="Approach 1: recompute every window (O(n·k), too slow when k is near n/2)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -216,7 +216,7 @@ public class Main {
 
 > "The bottleneck is that each window is added up from nothing, though it shares k − 1 elements with the previous one. What would let me get any window's sum in one step? If I knew, for every position p, the total of everything before p, then a window is 'total before its end' minus 'total before its start'. That's a prefix sum."
 
-### Approach 1: Prefix sums
+### Approach 2: Prefix sums
 
 #### What I say out loud
 
@@ -259,7 +259,7 @@ Prints `12`.
 
 #### Java code
 
-```java title="Approach 1: prefix sums"
+```java title="Approach 2: prefix sums"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -299,7 +299,7 @@ public class Main {
 
 > "That's linear, but I store ten million 64-bit totals, and I only ever look at two of them per window, which move right in lockstep. I don't need random access to any range; the windows come in order. So instead of keeping every total, keep one: the current window's sum. When the frame moves, one element enters and one leaves."
 
-### Approach 2: Running window sum (recommended)
+### Approach 3: Running window sum (recommended)
 
 #### What I say out loud
 
@@ -352,7 +352,7 @@ Prints `12`.
 
 #### Java code
 
-```java title="Approach 2: running window sum (recommended)"
+```java title="Approach 3: running window sum (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -386,13 +386,13 @@ public class Main {
 
 #### Space complexity
 
-**O(n)**: one `int` per value, 40 MB at n = 10^7, half of Approach 1.
+**O(n)**: one `int` per value, 40 MB at n = 10^7, half of Approach 2.
 
 #### The bridge to the next approach
 
 > "The only reason I store the array is to read v[i − k] when it leaves. But I don't need to remember it: the generator is deterministic. A second copy of the generator, started at x and advanced only once the window is full, produces exactly the element that is leaving, in order. That removes the array."
 
-### Approach 3: Two generators, no array
+### Approach 4: Two generators, no array
 
 #### What I say out loud
 
@@ -423,7 +423,7 @@ trail:                 3  0  1      (leaves at i = 5, 6, 7: the lead sequence de
 - `lead` starts at v[0] and advances once per iteration, so it is v[i] at iteration i.
 - `trail` starts at v[0] and advances only in iterations k, k + 1, …; at iteration i ≥ k it has advanced i − k times, so it is v[i − k].
 
-With this, the loop does the same additions and subtractions as Approach 2, so the same invariant for `sum` holds.
+With this, the loop does the same additions and subtractions as Approach 3, so the same invariant for `sum` holds.
 
 #### Dry run
 
@@ -444,7 +444,7 @@ Prints `12`.
 
 #### Java code
 
-```java title="Approach 3: two generators, no array"
+```java title="Approach 4: two generators, no array"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -476,7 +476,7 @@ public class Main {
 
 #### Time complexity
 
-**O(n)**: n iterations, each with one or two generator steps (two once i ≥ k), so at most 2n multiplications and remainders. Measured 0.14–0.15 s for the whole program at n = 10^7 (same three inputs and method as above). Doing up to twice the generator work did not make it slower here than Approach 2, which writes and reads a 40 MB array; that is a measurement on one machine, not a rule.
+**O(n)**: n iterations, each with one or two generator steps (two once i ≥ k), so at most 2n multiplications and remainders. Measured 0.14–0.15 s for the whole program at n = 10^7 (same three inputs and method as above). Doing up to twice the generator work did not make it slower here than Approach 3, which writes and reads a 40 MB array; that is a measurement on one machine, not a rule.
 
 #### Space complexity
 
@@ -488,25 +488,25 @@ n is the number of elements, k the window size.
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alt. Recompute every window | O(n·k) | O((n − k + 1)·k), about 2.5 · 10^13 at n = 10^7, k = n/2 | O(n) `int` (40 MB) |
-| 1. Prefix sums | O(n) | O(n) | O(n) `long` (80 MB) |
-| 2. Running window sum | O(n) | O(n) | O(n) `int` (40 MB) |
-| 3. Two generators | O(n) | O(n) | O(1) |
+| 1. Recompute every window | O(n·k) | O((n − k + 1)·k), about 2.5 · 10^13 at n = 10^7, k = n/2 | O(n) `int` (40 MB) |
+| 2. Prefix sums | O(n) | O(n) | O(n) `long` (80 MB) |
+| 3. Running window sum | O(n) | O(n) | O(n) `int` (40 MB) |
+| 4. Two generators | O(n) | O(n) | O(1) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Alt. Recompute | Correct by definition | Hopeless when k is near n/2 | As a test reference only |
-| 1. Prefix sums | Answers any range sum, not only windows of size k | Twice the memory of Approach 2 | When the queries are arbitrary ranges, not a sliding frame |
-| 2. Running sum | The standard fixed-window pattern; short; works on any input array | Stores the array | The default answer, and what to write first in an interview |
-| 3. Two generators | No memory at all | Only works because the input can be regenerated | When the input is a generator and memory is tight |
+| 1. Recompute | Correct by definition | Hopeless when k is near n/2 | As a test reference only |
+| 2. Prefix sums | Answers any range sum, not only windows of size k | Twice the memory of Approach 3 | When the queries are arbitrary ranges, not a sliding frame |
+| 3. Running sum | The standard fixed-window pattern; short; works on any input array | Stores the array | The default answer, and what to write first in an interview |
+| 4. Two generators | No memory at all | Only works because the input can be regenerated | When the input is a generator and memory is tight |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution I recommend:** Approach 2, the running window sum. It is the pattern every fixed-window problem uses, it is O(n), and its correctness fits in one sentence. Mention Approach 3 as the memory refinement: it is equally short and needs no array, but it depends on this problem's generator, and an interviewer will mostly want to see that you know the general pattern.
+**The solution I recommend:** Approach 3, the running window sum. It is the pattern every fixed-window problem uses, it is O(n), and its correctness fits in one sentence. Mention Approach 4 as the memory refinement: it is equally short and needs no array, but it depends on this problem's generator, and an interviewer will mostly want to see that you know the general pattern.
 
-**Is it optimal?** The usual argument ("a correct algorithm must read every input value") does not apply directly, because the input is only six numbers. The values are defined one after another by the recurrence, and I know of no shortcut that produces the window sums of a general modular recurrence without generating the values, so O(n), one pass over the sequence, is the natural target. I would not claim a proven lower bound. Approaches 1 to 3 reach O(n) with a small constant, and the generator itself is most of their cost.
+**Is it optimal?** The usual argument ("a correct algorithm must read every input value") does not apply directly, because the input is only six numbers. The values are defined one after another by the recurrence, and I know of no shortcut that produces the window sums of a general modular recurrence without generating the values, so O(n), one pass over the sequence, is the natural target. I would not claim a proven lower bound. Approaches 2 to 4 reach O(n) with a small constant, and the generator itself is most of their cost.
 
-**Where to stop:** after Approach 2 or 3. All three linear programs run in well under the time limit, dominated by the generator itself. There is nothing to gain from more cleverness.
+**Where to stop:** after Approach 3 or 4. All three linear programs run in well under the time limit, dominated by the generator itself. There is nothing to gain from more cleverness.
 
 ## 7. Interview script: code it and test it
 
@@ -534,7 +534,7 @@ n is the number of elements, k the window size.
 
 **Overflow (Example 2):** `3 3` / `999999999 1 0 1000000000`: the sum 2,999,999,997 is above 2^31 − 1 ≈ 2.147 · 10^9; with a `long` the program prints `2999999997`.
 
-**Official tests:** all four programs on this page print the expected output on the 3 official CSES tests stored with this site, run on a real JVM; the recompute-every-window alternative was run only on the two small ones (its run on the n = 10^7, k = 5 · 10^6 test would take hours). The tests for this page add k = 1 and k = n at n = 10^7 with the largest values.
+**Official tests:** all four programs on this page print the expected output on the 3 official CSES tests stored with this site, run on a real JVM; the recompute-every-window approach was run only on the two small ones (its run on the n = 10^7, k = 5 · 10^6 test would take hours). The tests for this page add k = 1 and k = n at n = 10^7 with the largest values.
 
 ## 8. Time plan for the interview
 
@@ -579,7 +579,7 @@ If stuck, write two neighbouring windows under each other and circle what change
 
 **How to reason:** what do I need from the past? Only v[i − k], and those come in generator order.
 
-**What I say:** "Yes: a second generator k steps behind produces each leaving value at the right moment. That's Approach 3, O(1) memory. It costs a second multiply and remainder per step, which measured no slower here."
+**What I say:** "Yes: a second generator k steps behind produces each leaving value at the right moment. That's Approach 4, O(1) memory. It costs a second multiply and remainder per step, which measured no slower here."
 
 **Nuance:** this works because the input is a formula. For a real input stream, keeping the last k values in a circular buffer of size k is the general O(k) solution.
 
@@ -589,7 +589,7 @@ If stuck, write two neighbouring windows under each other and circle what change
 Keep a circular buffer of the last k values and the running sum: O(1) time per value, O(k) memory.
 
 **"Answer q arbitrary range sums, not only windows of size k."**
-Prefix sums (Approach 1): O(n) to build, O(1) per query. That is [[cses-static-range-sum-queries|Static Range Sum Queries]].
+Prefix sums (Approach 2): O(n) to build, O(1) per query. That is [[cses-static-range-sum-queries|Static Range Sum Queries]].
 
 **"Instead of the sum, the minimum of each window."**
 The minimum cannot be undone like a sum, since removing an element does not tell you the new minimum. A monotonic deque gives O(n) in total: [[cses-sliding-window-minimum|Sliding Window Minimum]] and [[nc-sliding-window-maximum|Sliding Window Maximum]].

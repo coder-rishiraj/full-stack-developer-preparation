@@ -193,15 +193,6 @@ class Solution {
 
 > "Different angle. Every subarray sum is a difference of two prefix sums: sum of `nums[i..j-1]` is S(j) − S(i). So a subarray ending just before j has sum k exactly when S(i) = S(j) − k. For a fixed j, I'm asking: how many earlier prefix sums equal one specific value? That's the Two Sum question again, a lookup of a known value among things I've already seen, except now I need a count rather than a position. A hash map from prefix-sum value to how many times it has occurred answers it in constant expected time."
 
-### Alternative: sliding window (does not work here)
-
-A variable-size window is the usual tool for "subarray with sum k" when every value is positive: grow the right end, and while the sum exceeds k, shrink from the left. It relies on the sum only growing as the window grows. With negatives that fails:
-
-- `[5, -3, 1]`, k = 3: the window sees 5 > 3 and drops the 5. But `[5, -3, 1]` itself sums to 3 and is the only answer. The window version returns 0; the correct answer is 1.
-- Zeros break it too: `[0, 0, 0]` with k = 0 has 6 qualifying subarrays, but a window that counts at most one window per right end returns 3.
-
-The window is the right answer to the positive-only variant (see section 12), which is worth saying when you reject it.
-
 ### Approach 2: Prefix sums with a hash map of counts (recommended)
 
 #### What I say out loud
@@ -286,6 +277,15 @@ class Solution {
 
 **O(n) auxiliary space**: the map holds at most n + 1 distinct prefix sums, each a boxed key, a boxed count and a node.
 
+### Alternative: sliding window (does not work here)
+
+A variable-size window is the usual tool for "subarray with sum k" when every value is positive: grow the right end, and while the sum exceeds k, shrink from the left. It relies on the sum only growing as the window grows. With negatives that fails:
+
+- `[5, -3, 1]`, k = 3: the window sees 5 > 3 and drops the 5. But `[5, -3, 1]` itself sums to 3 and is the only answer. The window version returns 0; the correct answer is 1.
+- Zeros break it too: `[0, 0, 0]` with k = 0 has 6 qualifying subarrays, but a window that counts at most one window per right end returns 3.
+
+The window is the right answer to the positive-only variant (see section 12), which is worth saying when you reject it.
+
 ## 5. Comparison table
 
 n = length of `nums`. "Expected" averages over hashing behaviour.
@@ -294,14 +294,14 @@ n = length of `nums`. "Expected" averages over hashing behaviour.
 |---|---|---|---|
 | Every start and end, re-summing (not coded) | O(n³) | O(n³) | O(1) |
 | 1. Every start, running sum | O(n²) | O(n²) | O(1) |
-| Alt. Sliding window | O(n) | O(n) | O(1), but wrong with negative values or zeros |
 | 2. Prefix sums + hash map | O(n) | O(n²) in general; about O(n log n) with current Java tree buckets (not an API guarantee) | O(n) |
+| Alt. Sliding window | O(n) | O(n) | O(1), but wrong with negative values or zeros |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
 | 1. Every start, running sum | Simple, no memory, guaranteed bound | 2 × 10^8 steps at the limits | Baseline; tiny inputs |
-| Alt. Sliding window | O(1) space | Incorrect unless all values are positive | The positive-only variant |
 | 2. Prefix sums + hash map | Linear expected time, handles negatives and k = 0 | O(n) memory; expected rather than guaranteed time | The answer to give |
+| Alt. Sliding window | O(1) space | Incorrect unless all values are positive | The positive-only variant |
 
 ## 6. Which solution to give, and when to stop optimizing
 

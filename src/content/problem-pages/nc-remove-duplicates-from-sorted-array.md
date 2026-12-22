@@ -109,11 +109,84 @@ If you have not solved this problem yourself yet, stop here. The idea is quick t
 
 ## 4. Think out loud: from first idea to best solution
 
-### Approach 1: Collect distinct values into a buffer, then copy back
+### Approach 1: Delete each duplicate by shifting (too slow for large n)
 
 #### What I say out loud
 
-> "The simplest thing I'm sure of: walk the array, and whenever an element differs from the one before it, it's a new value, so I add it to a separate buffer. Then I copy the buffer into the front of `nums` and return its size."
+> "The literal reading of 'remove': walk the array, and when an element equals the one before it, delete it by moving everything after it one place to the left. That's what `ArrayList.remove` does."
+
+#### Intuition
+
+The array is sorted, so copies of a value sit next to each other. Comparing with the left neighbour is enough to spot a duplicate. Closing the gap keeps the kept part tidy at all times.
+
+#### Algorithm
+
+1. `size = n`, `i = 1`.
+2. While `i < size`: if `nums[i] == nums[i − 1]`, shift `nums[i + 1 .. size − 1]` one place left and reduce `size` by 1; `i` stays, because a new element has moved into slot `i`. Otherwise `i++`.
+3. Return `size`.
+
+#### Why it is correct
+
+**Invariant:** `nums[0 .. i − 1]` holds distinct values in sorted order, and `nums[i .. size − 1]` holds the elements not yet checked, still in order. A deletion removes only a value that is already in the kept part. When `i` reaches `size`, nothing is left to check.
+
+#### Dry run
+
+`nums = [-2, -2, 0, 3, 3, 3]`
+
+| i | size | Compare | Action | First `size` slots after |
+|---|---|---|---|---|
+| 1 | 6 | −2 = −2 | delete | `[-2, 0, 3, 3, 3]` |
+| 1 | 5 | 0 ≠ −2 | keep | `[-2, 0, 3, 3, 3]` |
+| 2 | 5 | 3 ≠ 0 | keep | `[-2, 0, 3, 3, 3]` |
+| 3 | 5 | 3 = 3 | delete | `[-2, 0, 3, 3]` |
+| 3 | 4 | 3 = 3 | delete | `[-2, 0, 3]` |
+
+Now `i = size = 3`. Returns 3.
+
+#### Java code
+
+```java title="Approach 1: delete each duplicate by shifting (O(n²))"
+class Solution {
+    public int removeDuplicates(int[] nums) {
+        int size = nums.length;
+        int i = 1;
+        while (i < size) {
+            if (nums[i] == nums[i - 1]) {
+                deleteAt(nums, i, size);
+                size--;                            // i stays: slot i holds a new element now
+            } else {
+                i++;
+            }
+        }
+        return size;
+    }
+
+    /** Closes the gap at index by moving every later element one place left. */
+    private void deleteAt(int[] nums, int index, int size) {
+        for (int j = index + 1; j < size; j++) {
+            nums[j - 1] = nums[j];
+        }
+    }
+}
+```
+
+#### Time complexity
+
+**O(n²) in the worst case.** Every deletion can shift almost the whole array. For 30,000 copies of one value that is about n²/2 ≈ 4.5 × 10⁸ moves.
+
+#### Space complexity
+
+**O(1) auxiliary space.**
+
+#### The bridge to the next approach
+
+> "Each surviving element gets moved many times, once per duplicate before it. I'd rather move it once. If I collect the survivors in a separate buffer, each is written once and nothing is shifted."
+
+### Approach 2: Collect distinct values into a buffer, then copy back
+
+#### What I say out loud
+
+> "No shifting this time: walk the array, and whenever an element differs from the one before it, it's a new value, so I add it to a separate buffer. Then I copy the buffer into the front of `nums` and return its size."
 
 > "That uses O(n) extra memory, which breaks the in-place requirement, but it gets the logic right. Then I'll ask whether the buffer is needed."
 
@@ -148,7 +221,7 @@ Copy back: `nums = [-2, 0, 3, 3, 3, 3]`. Returns 3.
 
 #### Java code
 
-```java title="Approach 1: buffer, then copy back"
+```java title="Approach 2: buffer, then copy back"
 class Solution {
     public int removeDuplicates(int[] nums) {
         int[] buffer = new int[nums.length];
@@ -177,11 +250,7 @@ class Solution {
 
 > "Do I really need the buffer? The buffer grows by one only when the scan index moves past a new value, so its size is always at most the number of elements I've read. That means I could write the buffer into the front of `nums` itself: the slot I'd write to has always been read already. The only thing to check is that my comparison still sees the right value after writes start happening."
 
-### Alternative: delete each duplicate by shifting
-
-The literal reading of "remove" deletes each duplicate and shifts the rest of the array left by one, like `ArrayList.remove`. It is correct and O(1) in space, but every deletion can shift almost the whole array. On an array of 30,000 copies of one value that is about n²/2 ≈ 4.5 × 10⁸ element moves, so it is a baseline to name and reject, not code to offer.
-
-### Approach 2: Read and write pointers in place (recommended)
+### Approach 3: Read and write pointers in place (recommended)
 
 #### What I say out loud
 
@@ -191,7 +260,7 @@ The literal reading of "remove" deletes each duplicate and shifts the rest of th
 
 #### Intuition
 
-This is Approach 1 with the buffer laid over the front of `nums`. The front of the array is the answer, growing left to right; the read index scans the rest. It is the same read/write compaction as [[nc-remove-element|Remove Element]], with a different keep condition: "differs from the last kept value" instead of "not equal to `val`".
+This is Approach 2 with the buffer laid over the front of `nums`. The front of the array is the answer, growing left to right; the read index scans the rest. It is the same read/write compaction as [[nc-remove-element|Remove Element]], with a different keep condition: "differs from the last kept value" instead of "not equal to `val`".
 
 #### Algorithm
 
@@ -231,7 +300,7 @@ Returns 3, with `[1, 2, 3]` in front.
 
 #### Java code
 
-```java title="Approach 2: read and write pointers (recommended)"
+```java title="Approach 3: read and write pointers (recommended)"
 class Solution {
     public int removeDuplicates(int[] nums) {
         int write = 1;                                  // nums[0] is always kept (n >= 1)
@@ -260,19 +329,19 @@ n = `nums.length`, k = number of distinct values. Nothing is hashed or randomize
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Shift on delete (not coded) | O(n²) | O(n²) | O(1) |
-| 1. Buffer, copy back | O(n) | O(n) | O(n) |
-| 2. Read and write pointers | O(n) | O(n) | O(1) |
+| 1. Shift on delete | O(n²) | O(n²) | O(1) |
+| 2. Buffer, copy back | O(n) | O(n) | O(n) |
+| 3. Read and write pointers | O(n) | O(n) | O(1) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Shift on delete | Literal reading of "remove" | Quadratic; about 4.5 × 10⁸ moves at the limit | Only as the baseline you reject |
-| 1. Buffer, copy back | Comparisons never see modified data | Not in place | When the input must not be modified (return the buffer instead) |
-| 2. Read and write pointers | Linear, in place, short | Needs the `write ≤ read` argument | The default answer |
+| 1. Shift on delete | Literal reading of "remove" | Quadratic; about 4.5 × 10⁸ moves at the limit | Only as the baseline you reject |
+| 2. Buffer, copy back | Comparisons never see modified data | Not in place | When the input must not be modified (return the buffer instead) |
+| 3. Read and write pointers | Linear, in place, short | Needs the `write ≤ read` argument | The default answer |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-Give Approach 2. It is linear, constant space, and the same template as Remove Element, which interviewers like to see recognized. It is optimal for general sorted input: in the worst case, when most values are distinct and spread out, every element must be inspected (an uninspected element whose neighbours are, say, 10 and 20 could be a copy of one of them or a new value such as 15, and those two cases give different k), so there is an Ω(n) worst-case lower bound for an algorithm that learns values only by reading them. Stop once you have the code, the invariant and a trace; mention the binary-search idea in section 9 only if the interviewer asks whether you can beat O(n).
+Give Approach 3. It is linear, constant space, and the same template as Remove Element, which interviewers like to see recognized. It is optimal for general sorted input: in the worst case, when most values are distinct and spread out, every element must be inspected (an uninspected element whose neighbours are, say, 10 and 20 could be a copy of one of them or a new value such as 15, and those two cases give different k), so there is an Ω(n) worst-case lower bound for an algorithm that learns values only by reading them. Stop once you have the code, the invariant and a trace; mention the binary-search idea in section 9 only if the interviewer asks whether you can beat O(n).
 
 ## 7. Interview script: code it and test it
 
@@ -303,7 +372,7 @@ Give Approach 2. It is linear, constant space, and the same template as Remove E
 | Clarify | 1–2 min | In place, order kept, n ≥ 1, sorted means duplicates are adjacent |
 | Baseline | about 1 min | Buffer and copy back, or shift-on-delete as the quadratic option |
 | Derive | 1–2 min | Lay the buffer over the front; the `write ≤ read` argument |
-| Code | 2 min | Approach 2 |
+| Code | 2 min | Approach 3 |
 | Trace | 2 min | Normal, single element, all equal, already distinct |
 
 Spend the time on the trace and on saying what `write` means; that is what prevents the off-by-one that most wrong answers to this problem have.

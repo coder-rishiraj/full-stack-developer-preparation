@@ -49,9 +49,13 @@ Section 4 climbs the whole ladder an interviewer could expect, with no rung skip
 - End at the most efficient known solution. If a more advanced solution exists that is not worth
   giving in an interview (too long to code, too error-prone), still include it as
   `### Alternative: …`, and say when it wins.
-- Numbering: `### Approach N: …` only for programs that pass the largest tests in time. A rung
-  too slow for the largest tests is still written out in full, at its place in the ladder, as
-  `### Alternative: …`. Say the recommended one in its heading: `(recommended)`.
+- Numbering: every rung of the ladder is `### Approach N: …`, numbered 1, 2, 3, … from the naive
+  one to the most efficient one. A rung that is too slow, or that breaks a rule of the statement,
+  keeps its number and says so in its heading: `(too slow)`, `(too many questions)`. The
+  recommended one says `(recommended)`.
+- `### Alternative: …` is only for a side option that is not a step of the ladder: another way at
+  the same cost, an advanced variant, or a tempting idea that does not work. Alternatives come
+  after the last approach, never before or between approaches.
 - Every rung, alternatives included, has all of its parts in this order: **What I say out loud**,
   **Intuition**, **Algorithm**, **Why it is correct**, **Dry run**, **Java code**,
   **Time complexity**, **Space complexity**, and **The bridge to the next approach** (all but the

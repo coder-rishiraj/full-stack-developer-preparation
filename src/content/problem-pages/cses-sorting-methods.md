@@ -123,7 +123,7 @@ All four answers have the same structure, and saying so up front organises the w
 
 The ladder below starts from the definition itself (search over arrangements), then finds the four formulas and computes them the plain way, and then speeds up the two slow counts (out-of-order pairs and the longest increasing subsequence).
 
-### Alternative: breadth-first search over arrangements (exponential, n up to about 9)
+### Approach 1: Breadth-first search over arrangements (exponential, n up to about 9)
 
 #### What I say out loud
 
@@ -159,7 +159,7 @@ The answer is 2. The program prints `2 2 1 2` for this input, all four found the
 
 #### Java code
 
-```java title="Alternative: breadth-first search over arrangements (exponential)"
+```java title="Approach 1: breadth-first search over arrangements (exponential)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -270,7 +270,7 @@ public class Main {
 
 > "BFS is the truth, but it explores everything. What I want instead is, for each method, a number computed straight from the permutation. Running the BFS on small cases suggests the numbers: method 1 matches the count of out-of-order pairs; method 2 matches n minus the number of loops in the 'value here belongs over there' arrows. For each I'll prove a lower bound and a matching construction."
 
-### Alternative: the four formulas, counted the plain way (O(n²))
+### Approach 2: The four formulas, counted the plain way (O(n²))
 
 #### What I say out loud
 
@@ -360,7 +360,7 @@ Output `20 6 5 6`, the expected answer.
 
 #### Java code
 
-```java title="Alternative: the four formulas with O(n²) counting (too slow at n = 2 · 10^5)"
+```java title="Approach 2: the four formulas with O(n²) counting (too slow at n = 2 · 10^5)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -454,7 +454,7 @@ public class Main {
 
 > "Two of the four counts are already linear: the cycle walk and the top chain. The bottlenecks are the pair count and the LIS table, both quadratic because each element looks back at everything before it. For the pairs, merge sort is the classic fix: when I merge two sorted halves, one comparison tells me how many left-half elements a right-half element jumps over, all at once. For the LIS, instead of remembering the best length ending at each index, I'll keep, for each length, the smallest value a subsequence of that length can end with; that list is sorted, so I can binary-search it."
 
-### Approach 1: Merge sort for the inversions, smallest tails for the LIS
+### Approach 3: Merge sort for the inversions, smallest tails for the LIS
 
 #### What I say out loud
 
@@ -513,7 +513,7 @@ LIS = 3. With 2 cycles and m = 2 as before, the output is `20 6 5 6`. Here the f
 
 #### Java code
 
-```java title="Approach 1: merge sort inversions + smallest-tails LIS"
+```java title="Approach 3: merge sort inversions + smallest-tails LIS"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -618,7 +618,7 @@ public class Main {
 
 > "This is fast enough. But the merge sort has a recursion, a buffer, and an off-by-one-prone `mid − i`, and it destroys its input, so I need a copy. Because the values are exactly 1..n, I can count 'earlier elements larger than me' directly: scan left to right and keep a count of the values seen so far in a Fenwick tree indexed by value. The number of earlier values at most p[i] is one prefix sum; the rest of the i earlier values are larger."
 
-### Approach 2: Fenwick tree for the inversions, smallest tails for the LIS (recommended)
+### Approach 4: Fenwick tree for the inversions, smallest tails for the LIS (recommended)
 
 #### What I say out loud
 
@@ -635,7 +635,7 @@ An inversion is a pair (earlier larger, later smaller). Counting it from the lat
    - `smallerSeen` = prefix sum of `tree` over 1..v (walk `v -= v & -v`);
    - `inversions += i − smallerSeen`;
    - add 1 at v (walk `v += v & -v` while v ≤ n).
-3. Cycles, LIS with smallest tails, and the top chain as in Approach 1.
+3. Cycles, LIS with smallest tails, and the top chain as in Approach 3.
 4. Print the four answers.
 
 #### Why it is correct
@@ -665,7 +665,7 @@ For instance, at i = 3, query(6) walks nodes 6 (block 5..6, count 0) and 4 (bloc
 
 #### Java code
 
-```java title="Approach 2: Fenwick tree inversions + smallest-tails LIS (recommended)"
+```java title="Approach 4: Fenwick tree inversions + smallest-tails LIS (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -767,21 +767,21 @@ n is the length of the permutation. Nothing is randomized, so expected and worst
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| BFS over arrangements | O(n! · n³) | O(n! · n³) | O(n! · n) |
-| Formulas, O(n²) counting | O(n²) | O(n²) | O(n) |
-| 1. Merge sort + smallest tails | O(n log n) | O(n log n) | O(n) |
-| 2. Fenwick tree + smallest tails | O(n log n) | O(n log n) | O(n) |
+| 1. BFS over arrangements | O(n! · n³) | O(n! · n³) | O(n! · n) |
+| 2. Formulas, O(n²) counting | O(n²) | O(n²) | O(n) |
+| 3. Merge sort + smallest tails | O(n log n) | O(n log n) | O(n) |
+| 4. Fenwick tree + smallest tails | O(n log n) | O(n log n) | O(n) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| BFS over arrangements | The definition itself; no proof needed | Only n ≤ 9 or so | Checking the formulas on small cases |
-| Formulas, O(n²) counting | Simplest correct code for each formula | About 70 s at n = 2 · 10^5 | A first version, or n up to a few thousand |
-| 1. Merge sort + smallest tails | No extra data structure beyond merge sort | Recursion, a buffer, a copy of the input, `mid − i` off-by-ones | When values are not 1..n and you do not want to compress them |
-| 2. Fenwick tree + smallest tails | Short loops, values index the tree directly | Needs Fenwick tree fluency | The answer to give here |
+| 1. BFS over arrangements | The definition itself; no proof needed | Only n ≤ 9 or so | Checking the formulas on small cases |
+| 2. Formulas, O(n²) counting | Simplest correct code for each formula | About 70 s at n = 2 · 10^5 | A first version, or n up to a few thousand |
+| 3. Merge sort + smallest tails | No extra data structure beyond merge sort | Recursion, a buffer, a copy of the input, `mid − i` off-by-ones | When values are not 1..n and you do not want to compress them |
+| 4. Fenwick tree + smallest tails | Short loops, values index the tree directly | Needs Fenwick tree fluency | The answer to give here |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** Approach 2, but lead with the four proofs, which are what the problem is really testing. The counts are routine once the formulas are proved.
+**The solution to give:** Approach 4, but lead with the four proofs, which are what the problem is really testing. The counts are routine once the formulas are proved.
 
 **Is it optimal?** Methods 2 and 4 are O(n), and reading the input is Ω(n) in the worst case. For inversions and the LIS, O(n log n) is the standard bound. Word-RAM algorithms that beat n log n for counting inversions of a permutation exist in the research literature, but nobody expects them in an interview, and at n = 2 · 10^5 the program already runs in well under the limit.
 
@@ -939,7 +939,7 @@ The cycle structure again: 0 rounds if sorted, 1 if every cycle has length at mo
 - [[nc-longest-increasing-subsequence|Longest Increasing Subsequence]]: the same LIS, with the O(n²) DP as the usual first step.
 - [[cses-collecting-numbers|Collecting Numbers]]: another count read straight from `pos`, comparing positions of consecutive values.
 - [[cses-bubble-sort-rounds-i|Bubble Sort Rounds I]]: adjacent swaps again, counted in rounds.
-- [[nc-sort-an-array|Sort an Array]]: merge sort itself, the base of Approach 1.
+- [[nc-sort-an-array|Sort an Array]]: merge sort itself, the base of Approach 3.
 - [[nc-sort-colors|Sort Colors]]: sorting with swaps, where the values come from three classes instead of a permutation.
 - [[nc-first-missing-positive|First Missing Positive]]: placing each value at its home index by swaps, the construction behind method 2.
 

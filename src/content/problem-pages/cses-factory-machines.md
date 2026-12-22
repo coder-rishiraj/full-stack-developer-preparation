@@ -123,7 +123,7 @@ Open a hint only after a few minutes without progress.
 
 The ladder: test every second in turn; jump from one finished product to the next with a heap; binary search the time; and finally jump straight to a time close to the answer and finish with the heap.
 
-### Alternative: test every second in turn
+### Approach 1: Test every second in turn (too slow)
 
 This rung costs one pass over the machines per second of the answer, and the answer can be 10^18. It is too slow for the largest tests, so it has no approach number.
 
@@ -173,7 +173,7 @@ The sum never goes down from one row to the next. Remember that; the third rung 
 
 #### Java code
 
-```java title="Alternative: test every second (too slow for large answers)"
+```java title="Approach 1: test every second (too slow for large answers)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -232,7 +232,7 @@ public class Main {
 
 > "Where does the time go? I test every second, but in most seconds nothing happens. In the example, nothing is finished at second 7. When k is a billion, nearly every second is empty. The interesting moments are the completions, and I need the t-th of them. So: can I jump from one completion to the next? I need the earliest upcoming completion among n machines, again and again, while the set changes. That is what a min-heap is for."
 
-### Alternative: jump from completion to completion with a heap
+### Approach 2: Jump from completion to completion with a heap (too slow)
 
 This rung costs one heap operation per product, up to 10^9 of them. It is also too slow for the largest tests.
 
@@ -275,7 +275,7 @@ The seventh product is ready at second 8.
 
 #### Java code
 
-```java title="Alternative: simulate completions with a heap (too slow for large t)"
+```java title="Approach 2: simulate completions with a heap (too slow for large t)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -336,7 +336,7 @@ public class Main {
 
 > "And the counts never go down as time grows. So if some time is enough, every later time is enough, and if it isn't, no earlier time is. One test in the middle of the range tells me about a whole half. That is binary search, not over an array but over the possible answers."
 
-### Approach 1: Binary search on the time (recommended)
+### Approach 3: Binary search on the time (recommended)
 
 #### What I say out loud
 
@@ -393,7 +393,7 @@ Four tests instead of eight. For an answer near 10^18 it would be about 60 inste
 
 #### Java code
 
-```java title="Approach 1: binary search on the time (recommended)"
+```java title="Approach 3: binary search on the time (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -462,7 +462,7 @@ public class Main {
 
 > "Sixty passes are plenty fast. But the first tests are far from the answer, and I can estimate the answer directly. Together the machines make 1/k_1 + 1/k_2 + … products per second, so t products take about t divided by that rate. Rounding down costs each machine less than one product, so at that time I'm short by at most about n products. And I already have a tool that adds a few products exactly: the heap."
 
-### Approach 2: Jump to the average-rate time, then finish with the heap
+### Approach 4: Jump to the average-rate time, then finish with the heap
 
 #### What I say out loud
 
@@ -505,7 +505,7 @@ Note that ⌈6.774⌉ = 7 is not the answer. The average rate gives a lower boun
 
 #### Java code
 
-```java title="Approach 2: start at the average-rate time, finish with a heap"
+```java title="Approach 4: start at the average-rate time, finish with a heap"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -563,7 +563,7 @@ public class Main {
 
 #### Time complexity
 
-**O(n log n) in the worst case**: one pass for the rate, n heap inserts, and at most about 2n + 2 rounds of two heap operations, each O(log n). Neither t nor the k values appear. On the largest input with all k = 10^9 the loop ran 200,000 times (counted). In running time it is no faster than Approach 1 here: both programs took under 0.1 s, most of it input and JVM start.
+**O(n log n) in the worst case**: one pass for the rate, n heap inserts, and at most about 2n + 2 rounds of two heap operations, each O(log n). Neither t nor the k values appear. On the largest input with all k = 10^9 the loop ran 200,000 times (counted). In running time it is no faster than Approach 3 here: both programs took under 0.1 s, most of it input and JVM start.
 
 #### Space complexity
 
@@ -575,27 +575,27 @@ n = number of machines, t = number of products, A = the answer in seconds, m = m
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alt. Test every second | O(n · A) | O(n · A), with A up to 10^18 | O(1) |
-| Alt. Heap of completions | O((n + t) log n) | O((n + t) log n), 10^9 rounds at the limit | O(n) |
-| 1. Binary search on the time | O(n log(m · t)) | O(n log(m · t)), about 1.2 · 10^7 divisions | O(1) |
-| 2. Average-rate start + heap | O(n log n) | O(n log n) | O(n) |
+| 1. Test every second | O(n · A) | O(n · A), with A up to 10^18 | O(1) |
+| 2. Heap of completions | O((n + t) log n) | O((n + t) log n), 10^9 rounds at the limit | O(n) |
+| 3. Binary search on the time | O(n log(m · t)) | O(n log(m · t)), about 1.2 · 10^7 divisions | O(1) |
+| 4. Average-rate start + heap | O(n log n) | O(n log n) | O(n) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Alt. Test every second | Shows the counting formula; nothing to get wrong | Hopeless when the answer is large | As the stated baseline |
-| Alt. Heap of completions | Independent of the k values; also tells who makes which product | One step per product | Small t, or when the schedule itself is wanted |
-| 1. Binary search | Short, integers only, O(1) memory | Needs the monotonic argument and care with overflow | The default answer |
-| 2. Average rate + heap | Bound does not depend on t or k | Floating point needs a safety margin; more code | Much larger t and k, where 60 rounds would become hundreds |
+| 1. Test every second | Shows the counting formula; nothing to get wrong | Hopeless when the answer is large | As the stated baseline |
+| 2. Heap of completions | Independent of the k values; also tells who makes which product | One step per product | Small t, or when the schedule itself is wanted |
+| 3. Binary search | Short, integers only, O(1) memory | Needs the monotonic argument and care with overflow | The default answer |
+| 4. Average rate + heap | Bound does not depend on t or k | Floating point needs a safety margin; more code | Much larger t and k, where 60 rounds would become hundreds |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** the binary search on the time (Approach 1). It is about ten lines, uses only integers, and its argument fits in three sentences.
+**The solution to give:** the binary search on the time (Approach 3). It is about ten lines, uses only integers, and its argument fits in three sentences.
 
 **Is it optimal?** In the worst case a correct algorithm must look at essentially every machine, because an unread machine might be the fastest. So there is an Ω(n) worst-case lower bound. The binary search is above that by a factor of at most 60 for these limits. I do not claim it is the best possible bound.
 
-**When Approach 2 is better:** when t and k are so large that the number of rounds matters more than log n. For the given limits it is not faster in practice, and it brings in floating point.
+**When Approach 4 is better:** when t and k are so large that the number of rounds matters more than log n. For the given limits it is not faster in practice, and it brings in floating point.
 
-**Where to stop:** after Approach 1. Tightening the search range (with the average rate, for example) saves rounds but changes nothing the interviewer cares about. One sentence about it is enough.
+**Where to stop:** after Approach 3. Tightening the search range (with the average rate, for example) saves rounds but changes nothing the interviewer cares about. One sentence about it is enough.
 
 ## 7. Interview script: code it and test it
 
@@ -625,7 +625,7 @@ n = number of machines, t = number of products, A = the answer in seconds, m = m
 
 **Largest answer, `1 1000000000` / `1000000000`:** `hi = 10^18` and nothing below it is enough. Prints 1000000000000000000.
 
-**Official tests:** both approaches and the skeleton in section 13 pass the 12 official CSES tests stored with this site. The two slow rungs pass the ones they can finish.
+**Official tests:** Approaches 3 and 4 and the skeleton in section 13 pass the 12 official CSES tests stored with this site. The two slow rungs pass the ones they can finish.
 
 ## 8. Time plan for the interview
 
@@ -687,7 +687,7 @@ n = number of machines, t = number of products, A = the answer in seconds, m = m
 
 **What I say:** "That treats products as divisible. For 3, 2, 5 and t = 7 it gives 6.77, so 7, and the real answer is 8, because at second 7 three machines each hold an unfinished product. It is a valid lower bound, so it can start a faster search, but it isn't the answer."
 
-**Nuance:** Approach 2 uses exactly this lower bound and repairs the difference with the heap.
+**Nuance:** Approach 4 uses exactly this lower bound and repairs the difference with the heap.
 
 ## 10. Follow-up questions the interviewer might ask
 

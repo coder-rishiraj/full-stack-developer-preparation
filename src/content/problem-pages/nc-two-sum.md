@@ -314,12 +314,6 @@ class Solution {
 
 > "The gap I noticed earlier was that a set doesn't tell me where the value is. But that's easy to close: instead of a set, I use a map from value to index. It stores exactly the one extra fact I need. Memory is O(n), the same as the sorting version, and the log factor disappears. I think this is better on every count for this problem. Let me check it against the awkward case, a number that is half the target, before I commit to it."
 
-### Alternative: sort, then binary search for each complement
-
-A variant of Approach 2: sort the positions by value as before, then for each element [[a3-binary-search|binary search]] the part to its right for `target - value`. That is n searches of O(log n) each: O(n log n) time and O(n) auxiliary space, the same as two pointers.
-
-It has no advantage here (same complexity, more code, more chances for an off-by-one in the search bounds). I mention it in one sentence to show I see it, and I do not code it. It is the right tool only when the data is already sorted and you look up a few values rather than all of them.
-
 ### Approach 3: Hash map, two passes
 
 #### What I say out loud
@@ -485,6 +479,12 @@ So the precise statement is: O(n) expected time, assuming hash codes spread well
 
 This is a deliberate trade: O(n) memory buys the drop from O(n²) to O(n) expected time.
 
+### Alternative: sort, then binary search for each complement
+
+A variant of Approach 2: sort the positions by value as before, then for each element [[a3-binary-search|binary search]] the part to its right for `target - value`. That is n searches of O(log n) each: O(n log n) time and O(n) auxiliary space, the same as two pointers.
+
+It has no advantage here (same complexity, more code, more chances for an off-by-one in the search bounds). I mention it in one sentence to show I see it, and I do not code it. It is the right tool only when the data is already sorted and you look up a few values rather than all of them.
+
 ## 5. Comparison table
 
 n = length of `nums`. "Expected" means averaged over the behaviour of the hash function; for the approaches that do not hash, expected and worst case are the same.
@@ -493,17 +493,17 @@ n = length of `nums`. "Expected" means averaged over the behaviour of the hash f
 |---|---|---|---|
 | 1. Brute force | O(n²) | O(n²) | O(1) |
 | 2. Sort indices + two pointers | O(n log n) | O(n log n) | O(n) here; O(log n) if sorting in place is allowed; O(1) if already sorted |
-| Alt. Sort + binary search | O(n log n) | O(n log n) | Same as approach 2 |
 | 3. Hash map, two passes | O(n) | O(n²) in general; about O(n log n) with current Java tree buckets and `Integer` keys (not an API guarantee) | O(n) |
 | 4. Hash map, one pass | O(n) | O(n²) in general; about O(n log n) with current Java tree buckets and `Integer` keys (not an API guarantee) | O(n) |
+| Alt. Sort + binary search | O(n log n) | O(n log n) | Same as approach 2 |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
 | 1. Brute force | Correct by inspection, since it checks every pair; no extra memory; two minutes to write | Quadratic | As the stated baseline, or when n is tiny and memory is the hard limit |
 | 2. Sort indices + two pointers | Guaranteed bound, no hashing; extends naturally to 3Sum | Slower than hashing; index bookkeeping is easy to get wrong | Input already sorted, values rather than indices wanted, or a worst-case guarantee is required |
-| Alt. Sort + binary search | Works on sorted data with random access | Same cost as two pointers, more code | Rarely: a few lookups in data that is already sorted |
 | 3. Hash map, two passes | Linear; easy to explain as "index everything, then query" | Two passes; needs the `j != i` guard | If this is the version you derived, it is a fine answer; mention the one-pass refinement |
 | 4. Hash map, one pass | Linear, shortest code, no guard needed, works on a stream | O(n) memory; expected rather than guaranteed time | The default answer for unsorted input |
+| Alt. Sort + binary search | Works on sorted data with random access | Same cost as two pointers, more code | Rarely: a few lookups in data that is already sorted |
 
 ## 6. Which solution to give, and when to stop optimizing
 

@@ -13,7 +13,7 @@ import java.util.TreeMap;
 /**
  * Tests for every "public class Main" on the Subarray Sums II page (run by `npm run problems:verify`).
  *
- * The page's two slow alternatives run these tests too. They are recognised by their method names:
+ * The page's two slow approaches run these tests too. They are recognised by their method names:
  * `countByTripleLoop` (O(n^3)) gets inputs up to n = 300, `countByRunningSum` (O(n^2), 16 s measured
  * at n = 2 * 10^5) inputs up to n = 3,000. Every other program also gets the inputs at n = 2 * 10^5.
  */

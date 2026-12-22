@@ -16,7 +16,7 @@ import java.util.Random;
  * in 1..n whose values sum to x, or IMPOSSIBLE exactly when no such positions exist) instead of comparing
  * it with one expected string.
  *
- * The page's O(n^3) alternative runs these tests too. It is recognised by its method `searchAllTriples`;
+ * The page's O(n^3) slow approach runs these tests too. It is recognised by its method `searchAllTriples`;
  * for it, the inputs at n = 5000 that make it scan everything (about 2 * 10^10 sums, 4 s measured) are
  * replaced by the same shapes at n = 600.
  */

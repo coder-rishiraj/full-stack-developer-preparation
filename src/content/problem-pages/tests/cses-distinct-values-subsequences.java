@@ -13,7 +13,7 @@ import java.util.TreeMap;
  * Tests for every "public class Main" on the Distinct Values Subsequences page (run by
  * `npm run problems:verify`).
  *
- * The page's exponential alternative (try every set of positions) runs these tests too. It is
+ * The page's exponential slow approach (try every set of positions) runs these tests too. It is
  * recognised by its method `countByEnumeratingSubsets` and only gets the inputs with n <= 20.
  * Answers are checked against two independent references: a direct enumeration in this file for
  * small n, and the product formula evaluated with BigInteger (no modular shortcuts) for large n.

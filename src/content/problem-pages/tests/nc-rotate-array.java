@@ -9,6 +9,9 @@ import java.util.Random;
  */
 class Tests {
     static int cases = 0;
+    /** Rotating step by step is O(n * k), so it skips the cases that need more than 10^8 moves. */
+    static final boolean SLOW = Arrays.stream(Solution.class.getDeclaredMethods())
+            .anyMatch(m -> m.getName().equals("rotateByOne"));
 
     public static void main(String[] args) {
         // Examples and dry-run inputs used on the page
@@ -101,6 +104,7 @@ class Tests {
         if (k < 0 || k > 100000) {
             throw new IllegalStateException(label + ": bad test case, k out of range");
         }
+        if (SLOW && nums.length * (long) (k % nums.length) > 100_000_000L) return;
         int[] expected = pullReference(nums, k);
         if (nums.length * (long) k <= 2_000_000L && !Arrays.equals(expected, stepReference(nums, k))) {
             throw new IllegalStateException(label + ": the two references disagree");

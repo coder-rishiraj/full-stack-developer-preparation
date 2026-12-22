@@ -21,7 +21,7 @@ import java.util.Random;
  *   - for larger n, the four formulas computed in the plainest way (pair count, cycle walk,
  *     quadratic LIS, the top chain), and for n = 2 * 10^5 a separate O(n log n) reference.
  *
- * The page's two slow alternatives run these tests too:
+ * The page's two slow approaches run these tests too:
  *   - the BFS program (method `minStepsByBfs`) only gets inputs with n <= 7, since it explores n!
  *     arrangements; the official CSES tests (all n = 10) are skipped for it;
  *   - the O(n^2) program (method `countInversionsByPairs`) gets n up to 20,000 instead of 2 * 10^5.

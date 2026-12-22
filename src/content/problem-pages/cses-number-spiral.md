@@ -122,13 +122,99 @@ The statement is short, but the picture carries most of the information, so I sp
 
 ## 4. Think out loud: from first idea to best solution
 
-The straightforward ideas, building the grid or walking along the spiral, cannot work at 10^9, so I mention them only to say why. Both numbered approaches are O(1) per query; they differ in how the formula is anchored. Approach 1 counts from the start of the shell and is the easier one to derive in an interview; Approach 2 anchors at the diagonal and folds the four cases into one line.
+Walking along the spiral is the direct idea, but it cannot work at 10^9. Approaches 2 and 3 are both O(1) per query; they differ in how the formula is anchored. Approach 2 counts from the start of the shell and is the easier one to derive in an interview; Approach 3 anchors at the diagonal and folds the four cases into one line.
 
-### Alternative: build the grid, or walk the spiral
+### Approach 1: Walk along the spiral (too slow)
 
-Filling an n × n array by walking the spiral is a fine way to check a formula for small n (the tests do exactly that for n = 120). For this problem it is hopeless: the grid would need max(y, x)² cells, up to 10^18. Walking along the spiral without storing it still visits up to 10^18 cells per query. The only useful thing from this idea is the brute force for testing.
+#### What I say out loud
 
-### Approach 1: Count the earlier shells, then the position inside the shell
+> "The most direct way is to do what the picture does: start at the top-left cell with the number 1 and follow the spiral, adding 1 at every step, until I stand on the cell I was asked about."
+
+#### Intuition
+
+The spiral is made of L-shaped shells. Shell k holds the cells whose larger coordinate is k. An even shell goes down column k and then left along row k. An odd shell goes right along row k and then up column k. I follow those paths and count.
+
+#### Algorithm
+
+For each query (y, x):
+
+1. value = 0.
+2. For k = 1, 2, 3, …: visit the cells of shell k in order, adding 1 to value at each one.
+3. When the visited cell is (y, x), the answer is value.
+
+#### Why it is correct
+
+The walk visits the cells in the same order as the spiral, so the counter always equals the number written in the current cell. Shell max(y, x) contains the wanted cell, so the walk always reaches it.
+
+#### Dry run
+
+Query (2, 3):
+
+| Shell | Cells visited, with their numbers | Found? |
+|---|---|---|
+| 1 | (1, 1) = 1 | no |
+| 2 | (1, 2) = 2, (2, 2) = 3, (2, 1) = 4 | no |
+| 3 | (3, 1) = 5, (3, 2) = 6, (3, 3) = 7, (2, 3) = 8 | yes |
+
+Answer 8.
+
+#### Java code
+
+```java title="Approach 1: walk along the spiral (only for small coordinates)"
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.StringTokenizer;
+
+public class Main {
+    public static void main(String[] args) throws IOException {
+        BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
+        int t = Integer.parseInt(in.readLine().trim());
+        StringBuilder out = new StringBuilder();
+        for (int q = 0; q < t; q++) {
+            StringTokenizer st = new StringTokenizer(in.readLine());
+            int y = Integer.parseInt(st.nextToken());
+            int x = Integer.parseInt(st.nextToken());
+            out.append(valueByWalking(y, x)).append('\n');
+        }
+        System.out.print(out);
+    }
+
+    /** Follows the spiral from (1, 1), counting cells, until it stands on (y, x). */
+    static long valueByWalking(int y, int x) {
+        long value = 0;
+        for (int k = 1; ; k++) {
+            boolean even = k % 2 == 0;
+            for (int i = 1; i <= k; i++) {           // even: down column k; odd: right along row k
+                value++;
+                if (even ? (y == i && x == k) : (y == k && x == i)) {
+                    return value;
+                }
+            }
+            for (int i = k - 1; i >= 1; i--) {       // even: left along row k; odd: up column k
+                value++;
+                if (even ? (y == k && x == i) : (y == i && x == k)) {
+                    return value;
+                }
+            }
+        }
+    }
+}
+```
+
+#### Time complexity
+
+**O(max(y, x)²) per query**, because the walk visits up to max(y, x)² cells. At y = 10^9 that is up to 10^18 steps, so it can never finish.
+
+#### Space complexity
+
+**O(1)** per query beyond the output buffer. Storing the grid instead would need max(y, x)² cells.
+
+#### The bridge to the next approach
+
+> "I walk through every earlier shell only to count its cells. But the shells before shell k form a full (k − 1) × (k − 1) square, so I know that count without walking: (k − 1)². And inside shell k the path is two straight lines, so the position there is a subtraction."
+
+### Approach 2: Count the earlier shells, then the position inside the shell
 
 #### What I say out loud
 
@@ -172,7 +258,7 @@ All four match the picture. Output: `8`, `15`, `19`, `10`.
 
 #### Java code
 
-```java title="Approach 1: shell start plus position along the shell"
+```java title="Approach 2: shell start plus position along the shell"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -216,7 +302,7 @@ public class Main {
 
 > "This works and I can defend every case. But it has four branches, and an interviewer will ask me to double-check each one. Look at the diagonal: (k, k) is always (k − 1)² + k = k² − k + 1, the middle of the shell. Moving away from the diagonal along either arm changes the value by exactly one per step, and which direction is up depends only on the parity. That should collapse the four cases into one expression."
 
-### Approach 2: Anchor at the diagonal
+### Approach 3: Anchor at the diagonal
 
 #### What I say out loud
 
@@ -236,13 +322,13 @@ For each query (y, x):
 
 #### Why it is correct
 
-It is the same as Approach 1, rewritten. For even k: on the column arm (x = k), diagonal + (y − k) = k² − k + 1 + y − k = (k − 1)² + y, which is Approach 1's before + y. On the row arm (y = k), diagonal + (k − x) = k² − x + 1, Approach 1's other case. For odd k the same two lines with the sign flipped give (k − 1)² + x on the row arm and k² − y + 1 on the column arm. The corner has y − x = 0 and gets the diagonal value under either parity. Since Approach 1 is correct for every cell, so is this.
+It is the same as Approach 2, rewritten. For even k: on the column arm (x = k), diagonal + (y − k) = k² − k + 1 + y − k = (k − 1)² + y, which is Approach 2's before + y. On the row arm (y = k), diagonal + (k − x) = k² − x + 1, Approach 2's other case. For odd k the same two lines with the sign flipped give (k − 1)² + x on the row arm and k² − y + 1 on the column arm. The corner has y − x = 0 and gets the diagonal value under either parity. Since Approach 2 is correct for every cell, so is this.
 
 **The 25-second version:** "Shell k = max(y, x) holds (k − 1)² + 1 to k² and turns at (k, k), whose value is k² − k + 1. Moving one step away from the corner along either arm changes the value by one; y − x is the signed distance, and the parity of k says which arm is the low one. So the answer is k² − k + 1 ± (y − x). All in `long`: the largest answer is 10^18."
 
 #### Dry run
 
-Same input as Approach 1.
+Same input as Approach 2.
 
 | Query (y, x) | k | diagonal = k² − k + 1 | y − x | Parity → sign | Answer |
 |---|---|---|---|---|---|
@@ -251,11 +337,11 @@ Same input as Approach 1.
 | (5, 3) | 5 | 21 | 2 | odd → 21 − 2 | 19 |
 | (1, 4) | 4 | 13 | −3 | even → 13 + (−3) | 10 |
 
-The same four answers as Approach 1, and as the picture.
+The same four answers as Approach 2, and as the picture.
 
 #### Java code
 
-```java title="Approach 2: diagonal value plus or minus (y - x) (recommended)"
+```java title="Approach 3: diagonal value plus or minus (y - x) (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -294,19 +380,19 @@ t = number of queries (at most 10^5).
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alternative: build or walk the grid | O(max(y, x)²) per query | O(10^18) per query | O(max(y, x)²) to build it |
-| 1. Shell start + position | O(t) | O(t) | O(t) output buffer |
-| 2. Diagonal ± (y − x) | O(t) | O(t) | O(t) output buffer |
+| 1. Walk along the spiral | O(max(y, x)²) per query | up to 10^18 steps per query | O(t) output buffer |
+| 2. Shell start + position | O(t) | O(t) | O(t) output buffer |
+| 3. Diagonal ± (y − x) | O(t) | O(t) | O(t) output buffer |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Build or walk the grid | Needs no insight; perfect brute force for tests | Impossible at 10^9 | Only to check a formula on small grids |
-| 1. Shell start + position | Each case read straight off the picture; easy to derive under pressure | Four cases to get right | When you are deriving it live and want each step visible |
-| 2. Diagonal ± (y − x) | One line, one branch on parity | The sign convention needs a careful argument | When you have derived Approach 1 and can show they agree |
+| 1. Walk along the spiral | Needs no insight; perfect brute force for tests | Impossible at 10^9 | Only to check a formula on small grids |
+| 2. Shell start + position | Each case read straight off the picture; easy to derive under pressure | Four cases to get right | When you are deriving it live and want each step visible |
+| 3. Diagonal ± (y − x) | One line, one branch on parity | The sign convention needs a careful argument | When you have derived Approach 2 and can show they agree |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** derive Approach 1 out loud, because each case comes from the picture, and then present Approach 2 as the simplification, showing on the corner and one cell of each arm that the two agree. If time is short, Approach 1 alone is a complete answer.
+**The solution to give:** derive Approach 2 out loud, because each case comes from the picture, and then present Approach 3 as the simplification, showing on the corner and one cell of each arm that the two agree. If time is short, Approach 2 alone is a complete answer.
 
 **Is it optimal?** Yes. Each query needs O(1) work, and reading the input is Ω(t), so O(t) overall cannot be beaten.
 
@@ -341,8 +427,8 @@ t = number of queries (at most 10^5).
 | Phase | Time | What to get done |
 |---|---|---|
 | Clarify and read the picture | 2–3 min | Row-first convention, limits, the shell observation |
-| Derive the formula | 5 min | Shell sizes, direction by parity, Approach 1's four cases |
-| Simplify and code | 4 min | Approach 2, `long` everywhere, buffered I/O |
+| Derive the formula | 5 min | Shell sizes, direction by parity, Approach 2's four cases |
+| Simplify and code | 4 min | Approach 3, `long` everywhere, buffered I/O |
 | Test | 3 min | The example, one cell of each arm, the shell ends, the 10^18 maximum |
 
 The time should go into the derivation and into checking it on the picture, because a sign or parity slip produces numbers that look plausible. If you are stuck on the direction of a shell, write out shells 2, 3 and 4 explicitly; the pattern shows within three shells.

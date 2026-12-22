@@ -15,7 +15,7 @@ import java.util.Random;
  *
  * Expected outputs come from reference(), which recounts every window with a HashMap and applies
  * the tie rule (the smallest of the most frequent values): written here independently of the page.
- * The page's recount alternative is O(n * k); it is recognised by its method `modeByRecount`, and
+ * The page's recount approach is O(n * k); it is recognised by its method `modeByRecount`, and
  * for it the n = 2 * 10^5 cases with a large window are replaced by n = 5,000 (k = 2,500).
  */
 class Tests {

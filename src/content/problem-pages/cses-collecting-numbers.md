@@ -118,9 +118,9 @@ These are in the original problem statement.
 
 The statement hands me an algorithm: play the rounds. The ladder below starts there, finds that the only fact a round depends on is "which of k and k + 1 is further left", and then answers that question first by sorting, then by a direct lookup table.
 
-### Alternative: simulate the rounds literally
+### Approach 1: Simulate the rounds literally (too slow)
 
-This rung is too slow for the largest tests (26 s measured on a reversed array of 2 · 10^5 numbers, 12.5 s on a random one), so it is not a numbered approach. It is the baseline to state first, and it is what the tests compare the faster programs against on small inputs.
+This rung is too slow for the largest tests (26 s measured on a reversed array of 2 · 10^5 numbers, 12.5 s on a random one), so I would not submit it. It is the baseline to state first, and it is what the tests compare the faster programs against on small inputs.
 
 #### What I say out loud
 
@@ -156,7 +156,7 @@ Input `5` / `4 2 1 5 3`
 
 #### Java code
 
-```java title="Alternative: simulate the rounds (too slow at n = 2 · 10^5)"
+```java title="Approach 1: simulate the rounds (too slow at n = 2 · 10^5)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -212,7 +212,7 @@ public class Main {
 
 > "Look at what a round actually does after taking k: it continues to the right and takes k + 1 if and only if k + 1 is further right than k. If k + 1 is to the left, it has already been passed, and it waits for the next round, where it is taken for sure, since the round starts from the left with k + 1 as the needed number. So I don't need to replay passes. The round of k + 1 is the round of k, plus 1 exactly when k + 1 stands to the left of k. The answer is 1 plus the number of such k. To check that, I need the numbers in value order together with their positions. Sorting (value, index) pairs gives me exactly that list."
 
-### Approach 1: Sort (value, index) pairs and count where the index goes back
+### Approach 2: Sort (value, index) pairs and count where the index goes back
 
 #### What I say out loud
 
@@ -260,7 +260,7 @@ Prints `3`, and the rounds match the simulation: {1}, {2, 3}, {4, 5}.
 
 #### Java code
 
-```java title="Approach 1: sort (value, index) pairs"
+```java title="Approach 2: sort (value, index) pairs"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -317,7 +317,7 @@ public class Main {
 
 > "The sort works for any distinct values, but here I know more: the values are exactly 1..n. So I don't need to sort to find where each value sits. I can write `pos[x[i]] = i` while reading, and `pos` is the sorted list's index column, built in O(n) with no comparisons. It's a counting sort with one item per bucket."
 
-### Approach 2: Positions array, count the k with pos[k + 1] < pos[k] (recommended)
+### Approach 3: Positions array, count the k with pos[k + 1] < pos[k] (recommended)
 
 #### What I say out loud
 
@@ -336,7 +336,7 @@ The rounds are the maximal runs 1..a, a + 1..b, … of consecutive numbers whose
 #### Why it is correct
 
 - `pos` is well defined: the input is a permutation, so every v in 1..n is written exactly once, and no index is out of bounds.
-- By the claim proved in Approach 1, the number of rounds is 1 plus the number of k with k + 1 to the left of k, that is, with `pos[k + 1] < pos[k]`. The loop counts exactly those k.
+- By the claim proved in Approach 2, the number of rounds is 1 plus the number of k with k + 1 to the left of k, that is, with `pos[k + 1] < pos[k]`. The loop counts exactly those k.
 
 **The 20-second version:** "A round that has just taken k goes on to take k + 1 if and only if k + 1 is to its right; otherwise k + 1 waits exactly one round. So the round number goes up by one at each k where `pos[k + 1] < pos[k]`, and the answer is 1 plus the count of those."
 
@@ -358,7 +358,7 @@ Second input, the official test `5` / `5 4 2 3 1`: `pos` = [_, 4, 2, 3, 1, 0]. k
 
 #### Java code
 
-```java title="Approach 2: positions array (recommended)"
+```java title="Approach 3: positions array (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -402,21 +402,21 @@ n is the array length and r the number of rounds (the answer, 1 ≤ r ≤ n).
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alt. Simulate the rounds | O(n · r), about n²/2 on a random permutation | O(n²) on a reversed array: 26 s measured at n = 2 · 10^5 | O(n) array |
-| 1. Sort (value, index) pairs | O(n log n) | O(n log n) per the JDK implementation note | O(n) array + n longs |
-| 2. Positions array | O(n) | O(n) | O(n) `pos` only |
+| 1. Simulate the rounds | O(n · r), about n²/2 on a random permutation | O(n²) on a reversed array: 26 s measured at n = 2 · 10^5 | O(n) array |
+| 2. Sort (value, index) pairs | O(n log n) | O(n log n) per the JDK implementation note | O(n) array + n longs |
+| 3. Positions array | O(n) | O(n) | O(n) `pos` only |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Alt. Simulate | No insight needed; correct by construction; a brute force for testing | Quadratic; misses the structure | To state the baseline, and as the test oracle |
-| 1. Sort pairs | Works for any distinct values, not only 1..n | n log n; the packing trick needs explaining | If the values were arbitrary distinct integers |
-| 2. Positions array | Linear, shortest, no sort | Needs values that are valid indices (here 1..n) | The CSES submission and the interview answer |
+| 1. Simulate | No insight needed; correct by construction; a brute force for testing | Quadratic; misses the structure | To state the baseline, and as the test oracle |
+| 2. Sort pairs | Works for any distinct values, not only 1..n | n log n; the packing trick needs explaining | If the values were arbitrary distinct integers |
+| 3. Positions array | Linear, shortest, no sort | Needs values that are valid indices (here 1..n) | The CSES submission and the interview answer |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution I recommend:** Approach 2. It is linear, about ten lines, and its correctness rests on one claim that takes twenty seconds to say. Approach 1 is worth mentioning as what you would do if the values were not exactly 1..n.
+**The solution I recommend:** Approach 3. It is linear, about ten lines, and its correctness rests on one claim that takes twenty seconds to say. Approach 2 is worth mentioning as what you would do if the values were not exactly 1..n.
 
-**Is it optimal?** In the worst case a correct algorithm must inspect essentially every element. Take the sorted array: it needs 1 round, and swapping any two of its entries gives another valid input that needs at least 2 (only a sorted array takes 1 round). An algorithm that left two entries unread could not tell those inputs apart, so on sorted input it must read at least n − 1 entries. That is an Ω(n) worst-case lower bound, and Approach 2 meets it. Stop here; the only remaining cost is reading the input.
+**Is it optimal?** In the worst case a correct algorithm must inspect essentially every element. Take the sorted array: it needs 1 round, and swapping any two of its entries gives another valid input that needs at least 2 (only a sorted array takes 1 round). An algorithm that left two entries unread could not tell those inputs apart, so on sorted input it must read at least n − 1 entries. That is an Ω(n) worst-case lower bound, and Approach 3 meets it. Stop here; the only remaining cost is reading the input.
 
 **In an interview,** start by playing the example, say the simulation and its O(n²) cost in one breath, then state the claim about k and k + 1 and prove it before writing code. The proof is what the interviewer is looking for; the code is short.
 
@@ -502,7 +502,7 @@ If stuck, write the example's positions under the values (1 at 2, 2 at 1, 3 at 4
 
 **How to reason:** the claim only needs "the next larger value" and positions.
 
-**What I say:** "Then 'k + 1' becomes 'the next larger value', and I can't index an array by value. Approach 1 handles it unchanged: sort (value, index) pairs and count where the index goes down. O(n log n)."
+**What I say:** "Then 'k + 1' becomes 'the next larger value', and I can't index an array by value. Approach 2 handles it unchanged: sort (value, index) pairs and count where the index goes down. O(n log n)."
 
 **Nuance:** with values up to about 10^6 a `pos` array over the value range still works, O(n + V) for a value range of size V, skipping values that are absent.
 
@@ -518,7 +518,7 @@ Walk k from 1 to n with `pos`; start a new line before k + 1 whenever `pos[k + 1
 The rule changes: in a left-to-right round k + 1 must be to the right, in a right-to-left round to the left. Walk k with `pos` and the current direction; when the next number is in the wrong direction, start a new round in the other direction and check again. Still O(n).
 
 **"The array holds distinct values, not 1..n."**
-Approach 1: sort (value, index) pairs. O(n log n).
+Approach 2: sort (value, index) pairs. O(n log n).
 
 ## 11. Common mistakes: reasoning and implementation
 
@@ -535,7 +535,7 @@ Approach 1: sort (value, index) pairs. O(n log n).
 
 - **Looping k up to n.** `pos[k + 1]` with k = n reads index n + 1, out of bounds for an array of size n + 1.
 - **Sizing `pos` as n.** Values run from 1 to n, so `pos[n]` needs an array of size n + 1.
-- **Packing without a cast.** In Approach 1, `x[i] << 32` on an `int` shifts by 32 mod 32 = 0 bits; it must be `(long) x[i] << 32`.
+- **Packing without a cast.** In Approach 2, `x[i] << 32` on an `int` shifts by 32 mod 32 = 0 bits; it must be `(long) x[i] << 32`.
 
 ## 12. Pattern recognition
 

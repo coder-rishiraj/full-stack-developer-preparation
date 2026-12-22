@@ -80,9 +80,9 @@ use it, say so on the page.
 - **Unrun bug claims.** Every claimed bug output must be run once; several drafts were wrong until
   they were run. The same goes for dry-run tables, which must match what the code actually does.
 - **Overflow bounds.** Compute them from the constraints and state them on the page.
-- **Approaches too slow for the largest tests.** These must not be numbered `### Approach N`,
-  because the verifier runs every approach on every test. Describe them in prose or as
-  `### Alternative: …`.
+- **Approaches too slow for the largest tests.** They keep their number in the ladder
+  (`### Approach 1: … (too slow)`). The verifier runs every program on every test, so the test
+  file must recognise the slow one, for example by a method name, and give it smaller inputs.
 - **Design-problem classes.** These declare the class the problem names (`MyHashSet`, `TimeMap`,
   …). The verifier names the file after the first top-level class. Judge-provided types
   (`ListNode`, `TreeNode`, `GuessGame`, `MountainArray`) go in the test file.

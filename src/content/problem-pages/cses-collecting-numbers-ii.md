@@ -123,9 +123,9 @@ These are in the original problem statement.
 
 From [[cses-collecting-numbers|Collecting Numbers]]: with `pos[v]` the position of v, the number of rounds is 1 plus the number of k in 1..n − 1 with `pos[k + 1] < pos[k]`. Call such a k a **break**: k + 1 sits before k and must wait for a new round. The ladder below first recomputes that count after every swap, then keeps it up to date by touching only the pairs a swap can change.
 
-### Alternative: recount from scratch after every swap
+### Approach 1: Recount from scratch after every swap (too slow)
 
-This rung is too slow for the largest tests (16.9 s measured at n = m = 2 · 10^5), so it is not a numbered approach. It is the baseline to state first.
+This rung is too slow for the largest tests (16.9 s measured at n = m = 2 · 10^5), so I would not submit it. It is the baseline to state first.
 
 #### What I say out loud
 
@@ -159,7 +159,7 @@ Input `5 3` / `4 2 1 5 3` / swaps `2 3`, `1 5`, `2 3`. Positions are 1-based.
 
 #### Java code
 
-```java title="Alternative: recount after every swap (too slow at n = m = 2 · 10^5)"
+```java title="Approach 1: recount after every swap (too slow at n = m = 2 · 10^5)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -229,7 +229,7 @@ public class Main {
 
 > "The recount looks at n − 1 pairs, but a swap moves only two numbers, u and v. Whether k is a break depends only on `pos[k]` and `pos[k + 1]`, so pair k can change only if k or k + 1 is u or v. That's k in {u − 1, u, v − 1, v}: at most four pairs. So I keep the count as a running total: before the swap, subtract the break status of those pairs; do the swap; add their new status. The thing to be careful about is a pair that is in the list twice. If v = u + 1, the pair (u, u + 1) is both 'u's right pair' and 'v's left pair', and counting it twice would change the total by two."
 
-### Approach 1: Subtract, swap, add over the touched pairs
+### Approach 2: Subtract, swap, add over the touched pairs
 
 #### What I say out loud
 
@@ -278,7 +278,7 @@ Second input `6 1` / `1 2 3 4 5 6` / swap `2 5`: u = 2, v = 5, not consecutive, 
 
 #### Java code
 
-```java title="Approach 1: subtract, swap, add over the touched pairs"
+```java title="Approach 2: subtract, swap, add over the touched pairs"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -374,7 +374,7 @@ public class Main {
 
 > "This works, but it has two traps that both come from computing a *difference*: the old status must be read before the swap, and each pair must be corrected only once. If I store each pair's status in a flag array, I don't need the old status at all. I swap, then for each touched pair recompute its status and compare with the stored flag. If it differs, I adjust the count and update the flag. Visiting the same pair twice is then harmless: the second visit finds the flag already up to date. The duplicate check and the ordering rule both disappear, for n extra booleans."
 
-### Approach 2: Keep a flag per pair and refresh the touched flags (recommended)
+### Approach 3: Keep a flag per pair and refresh the touched flags (recommended)
 
 #### What I say out loud
 
@@ -399,7 +399,7 @@ Store the terms of the sum, not just the sum. Then an update is "bring each poss
 **Invariant:** between swaps, (1) `isBreak[k]` equals `pos[k + 1] < pos[k]` for every k in 1..n − 1, and (2) `rounds` = 1 + the number of true flags. Together they say `rounds` is the number of rounds of the current array.
 
 - **Initially** both hold by construction.
-- **After the swap, only touched flags can be stale.** As in Approach 1, the swap changes `pos` only at u and v, so the true status of pair k can change only for k ∈ {u − 1, u, v − 1, v}. Every other flag is still correct.
+- **After the swap, only touched flags can be stale.** As in Approach 2, the swap changes `pos` only at u and v, so the true status of pair k can change only for k ∈ {u − 1, u, v − 1, v}. Every other flag is still correct.
 - **A refresh restores the flag and keeps (2).** If the recomputed status equals the flag, nothing changes. If it differs, the flag flips and `rounds` moves by the same ±1, so `rounds` is still 1 + the number of true flags.
 - **Duplicates are harmless.** When u and v are consecutive, or a = b, some k is visited twice. The first visit makes the flag correct; the second recomputes the same status (nothing changes between the two visits) and does nothing. So no pair is counted twice, without any duplicate check.
 - After all touched flags are refreshed, every flag is correct, so (1) and (2) hold again.
@@ -422,7 +422,7 @@ Second input `6 1` / `1 2 3 4 5 6` / swap `2 5`: all flags start false, `rounds`
 
 #### Java code
 
-```java title="Approach 2: refresh the flags of the touched pairs (recommended)"
+```java title="Approach 3: refresh the flags of the touched pairs (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -491,7 +491,7 @@ public class Main {
 
 #### Time complexity
 
-**O(n + m)**: O(n) to read the array and set the flags, then at most four refreshes of O(1) each per swap. Measured: about 0.19 s for the whole program at n = m = 2 · 10^5 with random swaps, JVM start included, the same as Approach 1; both are dominated by reading the input.
+**O(n + m)**: O(n) to read the array and set the flags, then at most four refreshes of O(1) each per swap. Measured: about 0.19 s for the whole program at n = m = 2 · 10^5 with random swaps, JVM start included, the same as Approach 2; both are dominated by reading the input.
 
 #### Space complexity
 
@@ -504,22 +504,22 @@ n is the array length and m the number of swaps.
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
 | Replay the rounds after each swap (prose only) | O(n² · m) worst case | O(n² · m) | O(n) |
-| Alt. Recount after every swap | O(n · m) | O(n · m): 16.9 s measured at n = m = 2 · 10^5 | O(n) + output |
-| 1. Subtract, swap, add over the touched pairs | O(n + m) | O(n + m) | O(n) + output |
-| 2. Refresh the flags of the touched pairs | O(n + m) | O(n + m) | O(n) + n flags + output |
+| 1. Recount after every swap | O(n · m) | O(n · m): 16.9 s measured at n = m = 2 · 10^5 | O(n) + output |
+| 2. Subtract, swap, add over the touched pairs | O(n + m) | O(n + m) | O(n) + output |
+| 3. Refresh the flags of the touched pairs | O(n + m) | O(n + m) | O(n) + n flags + output |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
 | Replay the rounds | Needs no insight at all | Hopeless at any real size | Never, except to check the formula on tiny inputs |
-| Alt. Recount | Reuses Collecting Numbers unchanged; easy to trust | Linear per swap | Small n · m; as the test oracle |
-| 1. Subtract, swap, add | Constant work per swap; stores only the total | The duplicate pair and the subtract-before-swap order are easy to get wrong | When the interviewer wants the difference argument spelled out |
-| 2. Refresh flags | Constant work per swap; no duplicate check, no ordering rule | n extra booleans | The CSES submission and the interview answer |
+| 1. Recount | Reuses Collecting Numbers unchanged; easy to trust | Linear per swap | Small n · m; as the test oracle |
+| 2. Subtract, swap, add | Constant work per swap; stores only the total | The duplicate pair and the subtract-before-swap order are easy to get wrong | When the interviewer wants the difference argument spelled out |
+| 3. Refresh flags | Constant work per swap; no duplicate check, no ordering rule | n extra booleans | The CSES submission and the interview answer |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution I recommend:** Approach 2. Approaches 1 and 2 are the rungs that fit the limits, with the same O(n + m) bound and the same measured time. Both rest on one argument: the answer is a sum of per-pair terms, and a swap changes at most four of them. Approach 2 stores the terms, so its update is idempotent: a pair visited twice is not counted twice, and there is no "read the old status before the swap" rule to forget. It costs n booleans, which is nothing here. Approach 1 is the version to present if the interviewer asks you to reason about the difference directly, and its duplicate check is the classic place for a bug.
+**The solution I recommend:** Approach 3. Approaches 2 and 3 are the rungs that fit the limits, with the same O(n + m) bound and the same measured time. Both rest on one argument: the answer is a sum of per-pair terms, and a swap changes at most four of them. Approach 3 stores the terms, so its update is idempotent: a pair visited twice is not counted twice, and there is no "read the old status before the swap" rule to forget. It costs n booleans, which is nothing here. Approach 2 is the version to present if the interviewer asks you to reason about the difference directly, and its duplicate check is the classic place for a bug.
 
-**Is it optimal?** The program must read the whole input and write m answers, so Ω(n + m) is a lower bound for any program that reads its input, and Approaches 1 and 2 are O(n + m). Stop here.
+**Is it optimal?** The program must read the whole input and write m answers, so Ω(n + m) is a lower bound for any program that reads its input, and Approaches 2 and 3 are O(n + m). Stop here.
 
 **In an interview,** say the recount first, with its O(n · m) cost; then say "a swap changes at most four terms" and immediately raise the consecutive-numbers case yourself before the interviewer does. Test it on the example's first swap, which is exactly that case.
 
@@ -541,7 +541,7 @@ n is the array length and m the number of swaps.
 
 **The example:** traced in section 4: 2, 3, 4.
 
-**Consecutive numbers, `4 1` / `1 2 3 4` / `2 3`:** u = 2, v = 3. After the swap `1 3 2 4`, the visits are k = 1 (no change), k = 2 (flips to true, rounds 2), k = 2 again (already true), k = 3 (no change). Prints 2. Approach 1 without its duplicate check would print 3.
+**Consecutive numbers, `4 1` / `1 2 3 4` / `2 3`:** u = 2, v = 3. After the swap `1 3 2 4`, the visits are k = 1 (no change), k = 2 (flips to true, rounds 2), k = 2 again (already true), k = 3 (no change). Prints 2. Approach 2 without its duplicate check would print 3.
 
 **a = b, `4 2` / `1 2 3 4` / `2 2`, `3 3`:** u = v, the swap writes back the same values, and every refreshed flag is unchanged: 1 and 1.
 
@@ -588,7 +588,7 @@ If stuck, draw the numbers 1..n on a line with the pairs between neighbours, cir
 
 **What I say:** "u = v − 1 or v = u − 1 when the numbers are consecutive, and all of them pair up when a = b. A duplicated pair gets its correction applied twice. For a = b that is harmless, because nothing changes, so the correction is zero. For consecutive numbers it is wrong whenever the shared pair flips: on the example the first swap exchanges 1 and 2, and the program without the duplicate check prints `1 1 3` instead of `2 3 4` (I ran it)."
 
-**Nuance:** Approach 2 avoids the question entirely: it stores each pair's status and refreshes it, and a refresh applied twice is the same as once. Deduplicating with a `HashSet` also works, with boxing and hashing for no gain.
+**Nuance:** Approach 3 avoids the question entirely: it stores each pair's status and refreshes it, and a refresh applied twice is the same as once. Deduplicating with a `HashSet` also works, with boxing and hashing for no gain.
 
 ### About the implementation
 
@@ -626,10 +626,10 @@ That is the initial count: print it first. No change in complexity.
 
 ### Implementation mistakes
 
-> [!MISTAKE] Counting the shared pair twice (Approach 1)
-> When the swapped numbers are consecutive, the pair between them is in the list as u's right pair and as v's left pair. Without removing the duplicate, the example prints `1 1 3` instead of `2 3 4` (verified). Approach 2's flags make this mistake impossible.
+> [!MISTAKE] Counting the shared pair twice (Approach 2)
+> When the swapped numbers are consecutive, the pair between them is in the list as u's right pair and as v's left pair. Without removing the duplicate, the example prints `1 1 3` instead of `2 3 4` (verified). Approach 3's flags make this mistake impossible.
 
-> [!MISTAKE] Swapping before subtracting (Approach 1)
+> [!MISTAKE] Swapping before subtracting (Approach 2)
 > If the swap is done first, the subtraction reads the new statuses, so the total never changes from its initial value: the example prints `3 3 3` (verified). Subtract, then swap, then add.
 
 - **Updating only `x` or only `pos`.** The next swap then reads wrong numbers or wrong positions.

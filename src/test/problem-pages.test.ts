@@ -46,6 +46,10 @@ describe('problem pages', () => {
     const id = file.replace(/\.md$/, '')
     const result = checkProblemPage(id, SOURCE_BY_FILE[file], ctx)
     expect(result.errors, `${file}:\n  ${result.errors.join('\n  ')}`).toEqual([])
+    // The ladder is Approach 1, 2, 3, … from naive to best; side options come after it.
+    const ladder = [...SOURCE_BY_FILE[file].matchAll(/^### (?:Approach (\d+)|Alternative):/gm)].map((m) => (m[1] ? Number(m[1]) : 0))
+    const steps = ladder.filter((n) => n > 0)
+    expect(ladder.slice(0, steps.length), `${file}: number the approaches 1, 2, 3, … and put every "### Alternative" after the last one`).toEqual(steps.map((_, i) => i + 1))
     expect(TESTED.has(id), `${file}: missing tests/${id}.java (see docs/PROBLEM_PAGE_GUIDE.md §6)`).toBe(true)
     expect(javaTests[`../content/problem-pages/tests/${id}.java`]).toMatch(/class Tests\b/)
   })

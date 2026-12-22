@@ -114,9 +114,9 @@ These are in the original problem statement.
 
 "Count distinct values" is the same as "count the positions where a value appears for the first time". Every approach below decides, for each number, whether its value was seen before; they differ only in how that question is answered.
 
-### Alternative: compare each value with every earlier one
+### Approach 1: Compare each value with every earlier one (too slow)
 
-This rung is too slow for the largest tests (3.5 s measured at n = 2 · 10^5 with all values different), so it is not a numbered approach. It is the baseline to state first.
+This rung is too slow for the largest tests (3.5 s measured at n = 2 · 10^5 with all values different), so I would not submit it. It is the baseline to state first.
 
 #### What I say out loud
 
@@ -154,7 +154,7 @@ Prints `2`.
 
 #### Java code
 
-```java title="Alternative: compare with every earlier value (too slow at n = 2 · 10^5)"
+```java title="Approach 1: compare with every earlier value (too slow at n = 2 · 10^5)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -212,7 +212,7 @@ public class Main {
 
 > "The waste is that each scan looks at the earlier values in no useful order. If equal values were next to each other, 'seen before' would just mean 'equal to my left neighbour', one comparison. Sorting puts them next to each other, for n log n."
 
-### Approach 1: Sort, then count where the value changes (recommended)
+### Approach 2: Sort, then count where the value changes (recommended)
 
 #### What I say out loud
 
@@ -251,7 +251,7 @@ Prints `2`.
 
 #### Java code
 
-```java title="Approach 1: sort, then count changes (recommended)"
+```java title="Approach 2: sort, then count changes (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -300,7 +300,7 @@ public class Main {
 
 > "Sorting does more than I need: it orders all the values, when I only need to know 'seen or not'. A hash set answers that one question in O(1) expected time per number, so the whole thing is O(n) expected. Let me see whether it is actually faster here, and what 'expected' is hiding."
 
-### Approach 2: Hash set of the values seen
+### Approach 3: Hash set of the values seen
 
 #### What I say out loud
 
@@ -338,7 +338,7 @@ Size 2, prints `2`.
 
 #### Java code
 
-```java title="Approach 2: hash set"
+```java title="Approach 3: hash set"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -384,7 +384,7 @@ What I measured (JDK 26, in-process timing of just the counting step, n = 2 · 1
 | Random values in 1..10^9 | about 26 ms | about 16 ms | about 29 ms |
 | Values built to share 105 buckets | about 10–13 ms | about 45 ms | about 47 ms |
 
-Whole-program times were 0.09–0.17 s for both approaches on every input. So on this problem both pass easily; the hash set wins slightly on random data and loses about 3× on colliding data.
+Whole-program times were 0.09–0.17 s for Approaches 2 and 3 on every input. So on this problem both pass easily; the hash set wins slightly on random data and loses about 3× on colliding data.
 
 #### Space complexity
 
@@ -396,19 +396,19 @@ n is the number of input values and d the number of distinct values.
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alt. Compare with every earlier value | O(n · d) | O(n²), 3.5 s at n = 2 · 10^5 | O(n) array |
-| 1. Sort, count changes | O(n log n) | O(n log n) per the JDK implementation note | O(n) array |
-| 2. Hash set | O(n), if hash codes spread well | O(n²) for chained buckets; about O(n log n) with current Java tree buckets for `Integer` keys (not an API guarantee) | O(n), tens of bytes per distinct value |
+| 1. Compare with every earlier value | O(n · d) | O(n²), 3.5 s at n = 2 · 10^5 | O(n) array |
+| 2. Sort, count changes | O(n log n) | O(n log n) per the JDK implementation note | O(n) array |
+| 3. Hash set | O(n), if hash codes spread well | O(n²) for chained buckets; about O(n log n) with current Java tree buckets for `Integer` keys (not an API guarantee) | O(n), tens of bytes per distinct value |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Alt. Compare with earlier | No data structure, no idea needed | Quadratic | Only to state the baseline |
-| 1. Sort | Deterministic bound; primitive `int[]`, no boxing; no hash assumptions | n log n; reorders the input | The CSES submission; any time inputs may be adversarial |
-| 2. Hash set | O(n) expected; the shortest code; keeps the input order; extends to streaming | Expected bound only; boxing and memory; slower on crafted collisions | Interviews where "expected O(n)" is the stated goal; values that cannot be sorted cheaply; online "seen before?" questions |
+| 1. Compare with earlier | No data structure, no idea needed | Quadratic | Only to state the baseline |
+| 2. Sort | Deterministic bound; primitive `int[]`, no boxing; no hash assumptions | n log n; reorders the input | The CSES submission; any time inputs may be adversarial |
+| 3. Hash set | O(n) expected; the shortest code; keeps the input order; extends to streaming | Expected bound only; boxing and memory; slower on crafted collisions | Interviews where "expected O(n)" is the stated goal; values that cannot be sorted cheaply; online "seen before?" questions |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution I recommend:** Approach 1, sort then count changes. Its bound does not depend on how the input was chosen, it uses a primitive array with no boxing, and on this problem it is as fast as the hash set in practice (both well under 0.2 s whole-program at the limit). Approach 2 is asymptotically better only in expectation, and its advantage at n = 2 · 10^5 is a few milliseconds on random data, reversed on colliding data.
+**The solution I recommend:** Approach 2, sort then count changes. Its bound does not depend on how the input was chosen, it uses a primitive array with no boxing, and on this problem it is as fast as the hash set in practice (both well under 0.2 s whole-program at the limit). Approach 3 is asymptotically better only in expectation, and its advantage at n = 2 · 10^5 is a few milliseconds on random data, reversed on colliding data.
 
 **In an interview,** say both. The hash set is often what the interviewer expects first ("O(n) expected"), and that is a fine answer as long as you say *expected* and what it assumes. If asked which you would ship against untrusted input, say the sort, and why.
 

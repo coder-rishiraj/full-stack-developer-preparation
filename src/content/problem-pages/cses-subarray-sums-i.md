@@ -119,9 +119,9 @@ These are in the original problem statement.
 
 Throughout: **n** is the array length, and **P(j)** is the sum of the first j values, with P(0) = 0, so the sum of `a[i..j-1]` is P(j) − P(i). The ladder: sum every subarray from scratch; use prefix sums so each sum is one subtraction; count matching prefix sums in a hash map; notice that positivity makes the prefix sums sorted and binary-search instead; and finally walk a window with two pointers.
 
-### Alternative: every subarray, summed from scratch
+### Approach 1: Every subarray, summed from scratch (too slow)
 
-This rung is O(n³). It cannot finish at n = 2 · 10^5 (about 10^15 additions), so it is not a numbered approach.
+This rung is O(n³). It cannot finish at n = 2 · 10^5 (about 10^15 additions), so I would not submit it.
 
 #### What I say out loud
 
@@ -158,7 +158,7 @@ Prints 3.
 
 #### Java code
 
-```java title="Alternative: every subarray from scratch (O(n³), too slow at n = 2 · 10^5)"
+```java title="Approach 1: every subarray from scratch (O(n³), too slow at n = 2 · 10^5)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -216,9 +216,9 @@ public class Main {
 
 > "Most of the work is re-adding the same values: the sum of `a[i..j]` and the sum of `a[i..j+1]` share everything but one element. If I precompute the running total of everything to the left of each position, any subarray's sum becomes one subtraction."
 
-### Alternative: prefix sums, every pair of boundaries
+### Approach 2: Prefix sums, every pair of boundaries (too slow)
 
-This rung is O(n²): about 2 · 10^10 subtractions at n = 2 · 10^5, far over the time limit, so it is not a numbered approach.
+This rung is O(n²): about 2 · 10^10 subtractions at n = 2 · 10^5, far over the time limit, so I would not submit it.
 
 #### What I say out loud
 
@@ -255,7 +255,7 @@ Prints 3. Notice that each row has at most one star, and the differences in a ro
 
 #### Java code
 
-```java title="Alternative: prefix sums over every pair (O(n²), too slow at n = 2 · 10^5)"
+```java title="Approach 2: prefix sums over every pair (O(n²), too slow at n = 2 · 10^5)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -309,7 +309,7 @@ public class Main {
 
 > "For a fixed right boundary j, I'm scanning all earlier boundaries for the ones with P(i) = P(j) − x. That's a lookup for one specific value. If, while walking j from left to right, I keep a hash map from each prefix sum seen so far to how many times I've seen it, the inner loop becomes one lookup."
 
-### Approach 1: Running prefix sum with a hash map of counts
+### Approach 3: Running prefix sum with a hash map of counts
 
 #### What I say out loud
 
@@ -349,7 +349,7 @@ Prints 3. Every count in the map is 1, as positivity promises.
 
 #### Java code
 
-```java title="Approach 1: prefix sum + hash map of counts"
+```java title="Approach 3: prefix sum + hash map of counts"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -400,7 +400,7 @@ public class Main {
 
 > "Positivity made every count 1 and handed me the prefix sums in increasing order. Searching a sorted array for one value is a binary search: deterministic, no boxing, no hashing assumption. I store the prefix sums in a `long[]` and, for each j, binary-search P(j) − x among P(0..j−1)."
 
-### Approach 2: Sorted prefix sums and binary search
+### Approach 4: Sorted prefix sums and binary search
 
 #### What I say out loud
 
@@ -438,7 +438,7 @@ Prints 3.
 
 #### Java code
 
-```java title="Approach 2: sorted prefix sums + binary search"
+```java title="Approach 4: sorted prefix sums + binary search"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -488,7 +488,7 @@ public class Main {
 
 > "Look at where the matches were found: i = 0, then 1, then 4. As j grows, P(j) − x grows, so the boundary I'm searching for only moves right. A search target that only moves right doesn't need a binary search: a second pointer that only moves forward will do. And if both pointers only move forward, I don't need the prefix array either; I can keep the sum between them."
 
-### Approach 3: Two-pointer window (recommended)
+### Approach 5: Two-pointer window (recommended)
 
 #### What I say out loud
 
@@ -530,7 +530,7 @@ Write S(l, r) for the sum of `a[l..r]`. Because every value is at least 1, for a
 
 Summing over all right ends counts each qualifying subarray once, at its last element.
 
-**Where this breaks without positivity.** With a negative value, dropping the left element can raise the sum, and "too big now" no longer means "too big forever". Take `3 1` / `2 -1 2` (outside this problem's constraints): `2 -1` sums to 1, and so does `-1 2`, so the answer is 2. The window adds 2 (sum 2 > 1) and drops it (sum 0), adds −1 (sum −1), adds 2 (sum 1 = x, count 1), and prints 1. It never counts `a[0..1]`, because start 0 was dropped for being too big before the −1 arrived to bring its sum back down. That problem is [[cses-subarray-sums-ii|Subarray Sums II]], solved with Approach 1.
+**Where this breaks without positivity.** With a negative value, dropping the left element can raise the sum, and "too big now" no longer means "too big forever". Take `3 1` / `2 -1 2` (outside this problem's constraints): `2 -1` sums to 1, and so does `-1 2`, so the answer is 2. The window adds 2 (sum 2 > 1) and drops it (sum 0), adds −1 (sum −1), adds 2 (sum 1 = x, count 1), and prints 1. It never counts `a[0..1]`, because start 0 was dropped for being too big before the −1 arrived to bring its sum back down. That problem is [[cses-subarray-sums-ii|Subarray Sums II]], solved with Approach 3.
 
 **The 25-second version to say to the interviewer:**
 
@@ -552,7 +552,7 @@ Prints 3. At right = 4 the loop drops three values in a row, which is why it is 
 
 #### Java code
 
-```java title="Approach 3: two-pointer window (recommended)"
+```java title="Approach 5: two-pointer window (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -609,23 +609,23 @@ n is the array length.
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alt. Every subarray from scratch | O(n³) | O(n³) | O(1) |
-| Alt. Prefix sums, every pair | O(n²) | O(n²) | O(n) |
-| 1. Prefix sum + hash map | O(n), if hash codes spread well | O(n²) for chained buckets; about O(n log n) with current Java tree buckets (not an API guarantee) | O(n), boxed entries |
-| 2. Prefix sums + binary search | O(n log n) | O(n log n) | O(n) `long[]` |
-| 3. Two-pointer window | O(n) | O(n) | O(1) |
+| 1. Every subarray from scratch | O(n³) | O(n³) | O(1) |
+| 2. Prefix sums, every pair | O(n²) | O(n²) | O(n) |
+| 3. Prefix sum + hash map | O(n), if hash codes spread well | O(n²) for chained buckets; about O(n log n) with current Java tree buckets (not an API guarantee) | O(n), boxed entries |
+| 4. Prefix sums + binary search | O(n log n) | O(n log n) | O(n) `long[]` |
+| 5. Two-pointer window | O(n) | O(n) | O(1) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Alt. From scratch | Nothing to get wrong | Cubic | Only as the baseline |
-| Alt. Prefix pairs | Introduces the identity every later rung uses | Quadratic | As the step that explains prefix sums |
-| 1. Hash map | Works with zero and negative values too; one pass | Expected bound only; boxing; ignores the positivity it was given | When values may be negative, as in Subarray Sums II |
-| 2. Binary search | Deterministic, uses positivity, short | An extra log factor and an O(n) array | When the prefix array already exists, or for "at least x" variants |
-| 3. Window | O(n), O(1) memory, no hashing, shortest code | Wrong as soon as a value can be ≤ 0 | The CSES submission and the interview answer |
+| 1. From scratch | Nothing to get wrong | Cubic | Only as the baseline |
+| 2. Prefix pairs | Introduces the identity every later rung uses | Quadratic | As the step that explains prefix sums |
+| 3. Hash map | Works with zero and negative values too; one pass | Expected bound only; boxing; ignores the positivity it was given | When values may be negative, as in Subarray Sums II |
+| 4. Binary search | Deterministic, uses positivity, short | An extra log factor and an O(n) array | When the prefix array already exists, or for "at least x" variants |
+| 5. Window | O(n), O(1) memory, no hashing, shortest code | Wrong as soon as a value can be ≤ 0 | The CSES submission and the interview answer |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution I recommend:** Approach 3, the window. It is linear in every case, needs no extra array and no hashing, and is about ten lines. Say out loud that it depends on positivity, and show that you know the fallback (Approach 1) for arrays with negatives.
+**The solution I recommend:** Approach 5, the window. It is linear in every case, needs no extra array and no hashing, and is about ten lines. Say out loud that it depends on positivity, and show that you know the fallback (Approach 3) for arrays with negatives.
 
 **When another is better:** if the interviewer changes the problem to allow zero or negative values, switch to the hash map of prefix sums; the window and the binary search both rely on strictly increasing prefix sums. With zeros allowed but no negatives, the window can still be made to work, but it needs care with runs of zeros (section 10).
 
@@ -722,7 +722,7 @@ If stuck, fix a right end, write the sums for each start in a row, and ask what 
 ## 10. Follow-up questions the interviewer might ask
 
 **"Values may be negative."**
-The window and the binary search break. Use the prefix-sum hash map (Approach 1): O(n) expected. That is [[cses-subarray-sums-ii|Subarray Sums II]] and [[nc-subarray-sum-equals-k|Subarray Sum Equals K]].
+The window and the binary search break. Use the prefix-sum hash map (Approach 3): O(n) expected. That is [[cses-subarray-sums-ii|Subarray Sums II]] and [[nc-subarray-sum-equals-k|Subarray Sum Equals K]].
 
 **"Values may be zero, but not negative."**
 Sums are now only non-decreasing, so several starts can give x for one right end (`0 0 3`, x = 3 has three). The window still works if, after shrinking past values above x, you count how many starts in a row give x; simpler is the hash map. O(n) either way (expected for the map).
@@ -747,7 +747,7 @@ Remainders of prefix sums, counted in an array: [[cses-subarray-divisibility|Sub
 ### Implementation mistakes
 
 > [!MISTAKE] `int` prefix sums
-> A prefix sum reaches 2 · 10^14, far past `Integer.MAX_VALUE` = 2,147,483,647. In Approach 2 with an `int[]` prefix array, the sums wrap around to negative numbers, the array is no longer sorted, and the binary search returns nonsense: the second official test (100 values of 10^9, x = 10^9) prints 27 instead of 100 (verified). Prefix sums are `long`. The window sum, by contrast, never exceeds x + 10^9 = 2 · 10^9 and would fit in an `int`, but only just.
+> A prefix sum reaches 2 · 10^14, far past `Integer.MAX_VALUE` = 2,147,483,647. In Approach 4 with an `int[]` prefix array, the sums wrap around to negative numbers, the array is no longer sorted, and the binary search returns nonsense: the second official test (100 values of 10^9, x = 10^9) prints 27 instead of 100 (verified). Prefix sums are `long`. The window sum, by contrast, never exceeds x + 10^9 = 2 · 10^9 and would fit in an `int`, but only just.
 
 - **`if (sum > x)` instead of `while`.** One drop is not always enough: the example prints 2 instead of 3, because at right = 4 the sum 14 needs three drops (verified).
 - **`while (sum >= x)`.** Shrinks the matching window before counting it: the example prints 0 (verified).

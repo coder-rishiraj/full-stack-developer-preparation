@@ -122,9 +122,9 @@ These are in the original problem statement.
 
 The problem is a maximum matching between applicants and apartments, where an edge means "this apartment is acceptable". General matching needs heavy machinery, but here the edges have a special shape: each applicant accepts an interval of sizes, and all the intervals have the same width 2k. The ladder goes from trying every assignment, through two greedy rules that fail, to a greedy rule that is provably optimal, and then makes that rule fast.
 
-### Alternative: try every assignment
+### Approach 1: Try every assignment (too slow)
 
-This rung is exponential: it is only a baseline and a checker for tiny inputs (1.4 s measured at n = m = 10 when every apartment suits everyone, 21.6 s at n = m = 11), so it is not a numbered approach.
+This rung is exponential: it is only a baseline and a checker for tiny inputs (1.4 s measured at n = m = 10 when every apartment suits everyone, 21.6 s at n = m = 11), so I would not submit it.
 
 #### What I say out loud
 
@@ -161,7 +161,7 @@ The maximum is 2.
 
 #### Java code
 
-```java title="Alternative: try every assignment (exponential)"
+```java title="Approach 1: try every assignment (exponential)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -228,9 +228,9 @@ These rules are wrong; they are on the page because a candidate reaches them fir
 
 > "Two lessons. Order matters: an applicant with small desired size should choose before one with a large size. And the choice matters: an applicant should take the apartment that is least useful to everyone after them, which, if the later applicants want larger sizes, is the smallest acceptable one."
 
-### Alternative: sorted applicants, each scanning for the smallest free acceptable apartment
+### Approach 2: Sorted applicants, each scanning for the smallest free acceptable apartment (too slow)
 
-This rung is correct but O(n · m): 106 s measured at n = m = 2 · 10^5, far over the 1 s limit, so it is not a numbered approach.
+This rung is correct but O(n · m): 106 s measured at n = m = 2 · 10^5, far over the 1 s limit, so I would not submit it.
 
 #### What I say out loud
 
@@ -249,7 +249,7 @@ Applicants in increasing order of desired size have acceptable ranges [a − k, 
 
 #### Why it is correct
 
-This is the same greedy choice as the recommended approach, made with a slower search, so the exchange argument in Approach 2 applies unchanged: at each step, giving the smallest remaining applicant the smallest acceptable free apartment is part of some optimal matching of the applicants and apartments still in play. Apartments the scan skips because they are too small can never be used by later applicants, whose ranges start further right.
+This is the same greedy choice as the recommended approach, made with a slower search, so the exchange argument in Approach 4 applies unchanged: at each step, giving the smallest remaining applicant the smallest acceptable free apartment is part of some optimal matching of the applicants and apartments still in play. Apartments the scan skips because they are too small can never be used by later applicants, whose ranges start further right.
 
 #### Dry run
 
@@ -266,7 +266,7 @@ Prints `2`.
 
 #### Java code
 
-```java title="Alternative: sorted applicants, scan all apartments (O(n·m), too slow at the limits)"
+```java title="Approach 2: sorted applicants, scan all apartments (O(n·m), too slow at the limits)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -332,7 +332,7 @@ public class Main {
 
 > "The scan asks one question: what is the smallest free size that is at least d − k? That is a ceiling query on a set of numbers with deletions, which a balanced search tree answers in O(log m). Duplicates matter, so I'll keep a count per size."
 
-### Approach 1: Sorted applicants, a TreeMap of free apartment sizes
+### Approach 3: Sorted applicants, a TreeMap of free apartment sizes
 
 #### What I say out loud
 
@@ -351,7 +351,7 @@ The greedy rule only ever needs "the smallest free size ≥ some bound", which i
 
 #### Why it is correct
 
-`ceilingKey(d − k)` returns the smallest free size ≥ d − k. If it is ≤ d + k, it is the smallest free acceptable apartment; if it is larger or missing, no free apartment is acceptable. So each step makes exactly the choice of the previous alternative, whose correctness is proved in Approach 2. The counts make duplicates behave as separate apartments.
+`ceilingKey(d − k)` returns the smallest free size ≥ d − k. If it is ≤ d + k, it is the smallest free acceptable apartment; if it is larger or missing, no free apartment is acceptable. So each step makes exactly the choice of the previous approach, whose correctness is proved in Approach 4. The counts make duplicates behave as separate apartments.
 
 #### Dry run
 
@@ -368,7 +368,7 @@ Prints `2`.
 
 #### Java code
 
-```java title="Approach 1: TreeMap of free sizes"
+```java title="Approach 3: TreeMap of free sizes"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -426,7 +426,7 @@ public class Main {
 
 > "The applicants are sorted, and every bound d − k they ask about only grows. So the 'too small' apartments are discarded from the left and never come back. If I sort the apartments too, a single index moving left to right replaces the tree."
 
-### Approach 2: Sort both lists, then two pointers (recommended)
+### Approach 4: Sort both lists, then two pointers (recommended)
 
 #### What I say out loud
 
@@ -486,7 +486,7 @@ Now i = 4 = n: prints `2`.
 
 #### Java code
 
-```java title="Approach 2: sort both, two pointers (recommended)"
+```java title="Approach 4: sort both, two pointers (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -548,25 +548,25 @@ n is the number of applicants, m the number of apartments. Nothing here hashes o
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alt. Try every assignment | exponential | exponential; 21.6 s at n = m = 11 | O(n + m) |
+| 1. Try every assignment | exponential | exponential; 21.6 s at n = m = 11 | O(n + m) |
 | Greedy in input order | O(n · m) | O(n · m) | O(m) |
-| Alt. Sorted applicants, scan apartments | O(n log n + n · m) | same; 106 s at n = m = 2 · 10^5 | O(n + m) |
-| 1. TreeMap of free sizes | O(n log n + m log m) | O(n log n + m log m) | O(n + m), boxed nodes |
-| 2. Sort both, two pointers | O(n log n + m log m) | O(n log n + m log m) | O(n + m) primitive arrays |
+| 2. Sorted applicants, scan apartments | O(n log n + n · m) | same; 106 s at n = m = 2 · 10^5 | O(n + m) |
+| 3. TreeMap of free sizes | O(n log n + m log m) | O(n log n + m log m) | O(n + m), boxed nodes |
+| 4. Sort both, two pointers | O(n log n + m log m) | O(n log n + m log m) | O(n + m) primitive arrays |
 
 The "greedy in input order" row is listed because candidates reach it; it is **wrong** (Example 2 gives 1 instead of 2), so its speed is irrelevant.
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Alt. Try every assignment | Correct by definition | Exponential | A checker for tiny inputs |
+| 1. Try every assignment | Correct by definition | Exponential | A checker for tiny inputs |
 | Greedy in input order | Simple | Wrong | Never; use it to show why order matters |
-| Alt. Scan apartments | The right rule, no data structure | Quadratic | To state the rule before optimizing it |
-| 1. TreeMap | Works when apartments arrive or leave over time | Boxing, a heavier structure, larger constant | Online versions where sorting everything up front is impossible |
-| 2. Two pointers | Simplest code, primitive arrays, deterministic bound | Needs both lists up front | The submission and the interview answer |
+| 2. Scan apartments | The right rule, no data structure | Quadratic | To state the rule before optimizing it |
+| 3. TreeMap | Works when apartments arrive or leave over time | Boxing, a heavier structure, larger constant | Online versions where sorting everything up front is impossible |
+| 4. Two pointers | Simplest code, primitive arrays, deterministic bound | Needs both lists up front | The submission and the interview answer |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution I recommend:** Approach 2, sort both and use two pointers. It is the shortest code, uses only primitive arrays, and its bound does not depend on the input. The TreeMap version is the same rule with a slower search and is worth mentioning only as the step that leads to it.
+**The solution I recommend:** Approach 4, sort both and use two pointers. It is the shortest code, uses only primitive arrays, and its bound does not depend on the input. The TreeMap version is the same rule with a slower search and is worth mentioning only as the step that leads to it.
 
 **Is it optimal?** The sorting dominates. Without the sort, the loop is O(n + m), which is necessary in the worst case: a correct algorithm must look at essentially every size, so Ω(n + m). Whether the sort can be avoided in the comparison model is not something I would claim in an interview; with sizes up to 10^9 there is no cheap counting sort. Stop here.
 
@@ -632,7 +632,7 @@ If the proof will not come, argue the two "drop" cases first: they are easy and 
 
 **What I say:** "No longer directly. The swap used that both ends of the range grow with the desired size, which holds only because every range has the same width. With different widths, ranges can nest. The fix is to process applicants by the right end of their range, a_i + k_i, and give each the smallest free apartment that is at least a_i − k_i and at most a_i + k_i, using a `TreeMap` for the search: the classic greedy for matching points to intervals. That's O((n + m) log m)."
 
-**Nuance:** this is exactly why Approach 1 is worth knowing: the two-pointer version depends on equal widths, the ordered-map version does not.
+**Nuance:** this is exactly why Approach 3 is worth knowing: the two-pointer version depends on equal widths, the ordered-map version does not.
 
 ### About the implementation
 

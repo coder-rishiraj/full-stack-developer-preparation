@@ -13,7 +13,7 @@ import java.util.Random;
  * Any valid array is accepted, so a checker validates each answer: YES exactly when a solution
  * exists (decided independently), then n integers in [-10^15, 10^15] that satisfy every constraint.
  *
- * The page's sweep alternative runs these tests too. It is recognised by its method `solveBySweeps`;
+ * The page's sweep approach runs these tests too. It is recognised by its method `solveBySweeps`;
  * its two worst cases (one new prefix sum per sweep, and many free prefix sums, each costing a full
  * sweep; 1.6 s and 1.9 s measured at n = 5000, m = 2 * 10^5) are replaced for it by the same inputs at
  * m = 20,000.
@@ -108,10 +108,10 @@ class Tests {
         check(input(n, broken), false);
 
         // Alternating +-10^9 singles in decreasing index order after filler that repeats the last
-        // one: each sweep of the sweep alternative fixes just one more prefix sum.
+        // one: each sweep of the sweep approach fixes just one more prefix sum.
         check(input(n, adversarialOrder(n, SWEEPS ? 20_000 : m)), true);
         // Every constraint covers the whole array: one group {P0, Pn}, all others free.
-        // (Many free prefix sums: the sweep alternative needs a full sweep per free one, so it gets
+        // (Many free prefix sums: the sweep approach needs a full sweep per free one, so it gets
         // m = 20,000 here.)
         int mWhole = SWEEPS ? 20_000 : m;
         int[][] whole = new int[mWhole][];

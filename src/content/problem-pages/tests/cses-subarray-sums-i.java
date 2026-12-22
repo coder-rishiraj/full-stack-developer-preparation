@@ -13,7 +13,7 @@ import java.util.Random;
  * Expected answers come from two independent references written here: a brute force over every
  * subarray (small inputs) and a count over sorted prefix sums with a two-sided merge (large inputs).
  *
- * The page's slow alternatives are recognised by their method names: `countFromScratch` (O(n^3))
+ * The page's slow approaches are recognised by their method names: `countFromScratch` (O(n^3))
  * gets the large inputs at n = 300, and `countByPrefixPairs` (O(n^2)) at n = 4,000, instead of
  * n = 2 * 10^5. The fast approaches run every large input at n = 2 * 10^5.
  */

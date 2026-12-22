@@ -122,9 +122,9 @@ These are in the original problem statement.
 
 > "The direct method computes every window from scratch, and neighbouring windows share k − 1 elements, so almost everything repeats. The ladder: recompute each window; precompute prefix xors so a window is one xor of two of them; keep one running xor and repair it with one xor in and one xor out; then notice the final answer only depends on how many windows contain each element, which removes the array."
 
-### Alternative: recompute every window
+### Approach 1: Recompute every window (too slow)
 
-This rung is O(n·k), hours at the largest sizes, so it is not a numbered approach.
+This rung is O(n·k), hours at the largest sizes, so I would not submit it.
 
 #### What I say out loud
 
@@ -160,7 +160,7 @@ Prints `0`.
 
 #### Java code
 
-```java title="Alternative: recompute every window (O(n·k), too slow when k is near n/2)"
+```java title="Approach 1: recompute every window (O(n·k), too slow when k is near n/2)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -209,7 +209,7 @@ public class Main {
 
 > "Every window is rebuilt from nothing. For sums I'd use prefix sums: the total before the end minus the total before the start. Does xor have a 'minus'? Yes: xor undoes itself, because y ^ y = 0. So the xor of everything before the end, xored with the xor of everything before the start, leaves exactly the window."
 
-### Approach 1: Prefix xors
+### Approach 2: Prefix xors
 
 #### What I say out loud
 
@@ -252,7 +252,7 @@ Prints `0`.
 
 #### Java code
 
-```java title="Approach 1: prefix xors"
+```java title="Approach 2: prefix xors"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -292,7 +292,7 @@ public class Main {
 
 > "I store n + 1 prefixes but only ever use two of them at a time, and they move right in step. The windows come in order, so one running value is enough: xor in the element that enters, and xor in the element that leaves to cancel it."
 
-### Approach 2: Running window xor (recommended)
+### Approach 3: Running window xor (recommended)
 
 #### What I say out loud
 
@@ -345,7 +345,7 @@ Prints `0`.
 
 #### Java code
 
-```java title="Approach 2: running window xor (recommended)"
+```java title="Approach 3: running window xor (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -385,7 +385,7 @@ public class Main {
 
 > "The array is only there to read v[i − k]. Can I avoid needing it? Look at what the answer is: a xor of window xors, which is one big xor in which each value appears once per window that contains it. A value that appears an even number of times cancels; an odd number of times, it survives once. So I only need, for each position, the parity of the number of windows covering it, and that is a formula in i, n and k."
 
-### Approach 3: Count the windows covering each element
+### Approach 4: Count the windows covering each element
 
 #### What I say out loud
 
@@ -435,7 +435,7 @@ Prints `0`.
 
 #### Java code
 
-```java title="Approach 3: count the windows covering each element"
+```java title="Approach 4: count the windows covering each element"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -476,25 +476,25 @@ n is the number of elements, k the window size.
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Alt. Recompute every window | O(n·k) | O((n − k + 1)·k), about 2.5 · 10^13 at n = 10^7, k = n/2 | O(n) `int` (40 MB) |
-| 1. Prefix xors | O(n) | O(n) | O(n) `int` (40 MB) |
-| 2. Running window xor | O(n) | O(n) | O(n) `int` (40 MB) |
-| 3. Count covering windows | O(n) | O(n) | O(1) |
+| 1. Recompute every window | O(n·k) | O((n − k + 1)·k), about 2.5 · 10^13 at n = 10^7, k = n/2 | O(n) `int` (40 MB) |
+| 2. Prefix xors | O(n) | O(n) | O(n) `int` (40 MB) |
+| 3. Running window xor | O(n) | O(n) | O(n) `int` (40 MB) |
+| 4. Count covering windows | O(n) | O(n) | O(1) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Alt. Recompute | Correct by definition | Hopeless when k is near n/2 | Test reference only |
-| 1. Prefix xors | Any range xor in O(1) | Stores n + 1 values | Arbitrary range-xor queries |
-| 2. Running xor | The standard fixed-window pattern; gives every window's xor in order | Stores the array | The default; and whenever each window's result is needed |
-| 3. Count windows | No memory, one generator | Only works because the output is a xor of the window xors | This exact output, when memory matters |
+| 1. Recompute | Correct by definition | Hopeless when k is near n/2 | Test reference only |
+| 2. Prefix xors | Any range xor in O(1) | Stores n + 1 values | Arbitrary range-xor queries |
+| 3. Running xor | The standard fixed-window pattern; gives every window's xor in order | Stores the array | The default; and whenever each window's result is needed |
+| 4. Count windows | No memory, one generator | Only works because the output is a xor of the window xors | This exact output, when memory matters |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution I recommend:** Approach 2, the running xor. It is the same fixed-window pattern as a running sum, with one line explaining why xor removes the leaving element, and it would still work if the problem asked for each window's xor. Then mention Approach 3 as the finishing touch for this exact output: it needs no array and shows you understand why xor cancels.
+**The solution I recommend:** Approach 3, the running xor. It is the same fixed-window pattern as a running sum, with one line explaining why xor removes the leaving element, and it would still work if the problem asked for each window's xor. Then mention Approach 4 as the finishing touch for this exact output: it needs no array and shows you understand why xor cancels.
 
-**Is it optimal?** The input is only six numbers, so the usual "must read every value" lower bound does not apply directly. The values are defined one after another by a modular recurrence, and I know of no shortcut that combines them without generating them, so one pass, O(n), is the natural target; I would not claim a proven lower bound. All three numbered approaches are one pass with a small constant, and the generator dominates their cost.
+**Is it optimal?** The input is only six numbers, so the usual "must read every value" lower bound does not apply directly. The values are defined one after another by a modular recurrence, and I know of no shortcut that combines them without generating them, so one pass, O(n), is the natural target; I would not claim a proven lower bound. Approaches 2, 3 and 4 are one pass with a small constant, and the generator dominates their cost.
 
-**Where to stop:** at Approach 2 or 3. Both run in about 0.15 s at the largest size, mostly the generator.
+**Where to stop:** at Approach 3 or 4. Both run in about 0.15 s at the largest size, mostly the generator.
 
 ## 7. Interview script: code it and test it
 
@@ -508,7 +508,7 @@ n is the number of elements, k the window size.
 
 **Example 1:** windows 8, 15, 8, 15 cancel in pairs: prints `0` (trace in section 4).
 
-**Example 2, `5 2` / `1 1 1 1000`:** windows 3, 1, 7, 1, answer 4. In Approach 3's terms, the window counts are 1, 2, 2, 2, 1, so only the first and last values survive: 1 ^ 5 = 4. Prints `4`.
+**Example 2, `5 2` / `1 1 1 1000`:** windows 3, 1, 7, 1, answer 4. In Approach 4's terms, the window counts are 1, 2, 2, 2, 1, so only the first and last values survive: 1 ^ 5 = 4. Prints `4`.
 
 **k = 1:** each element is a window, so the answer is the xor of everything: on `8 1` / `3 7 1 11` that is 13. Prints `13`.
 
@@ -520,7 +520,7 @@ n is the number of elements, k the window size.
 
 **Generator overflow:** `3 3` / `1000000000 1000000000 0 999999937` gives the values 10^9, 3969, 250047 and prints `999888190`; this needs `long` arithmetic in the generator.
 
-**Official tests:** all five programs on this page print the expected output on the 3 official CSES tests stored with this site, on a real JVM; the recompute-every-window alternative was run only on the two small ones (the n = 10^7, k = 5 · 10^6 test would take hours).
+**Official tests:** all five programs on this page print the expected output on the 3 official CSES tests stored with this site, on a real JVM; the recompute-every-window approach was run only on the two small ones (the n = 10^7, k = 5 · 10^6 test would take hours).
 
 ## 8. Time plan for the interview
 
@@ -572,7 +572,7 @@ If stuck on removal, ask: "what do I do to a xor to undo the effect of a value?"
 ## 10. Follow-up questions the interviewer might ask
 
 **"Print every window's xor instead of combining them."**
-Approach 2 with an output buffer: O(n) time, but n − k + 1 numbers of output, about 100 MB of text at n = 10^7. Approach 3 no longer applies.
+Approach 3 with an output buffer: O(n) time, but n − k + 1 numbers of output, about 100 MB of text at n = 10^7. Approach 4 no longer applies.
 
 **"Answer q arbitrary range-xor queries."**
 Prefix xors, O(n) to build and O(1) per query: [[cses-range-xor-queries|Range Xor Queries]].

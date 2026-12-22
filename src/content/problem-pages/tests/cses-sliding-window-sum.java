@@ -12,7 +12,7 @@ import java.util.Random;
  * Expected answers come from the statement's examples, the official CSES tests, and an independent
  * reference: small inputs sum each window from scratch, large inputs use prefix sums held in this file.
  *
- * The page's recompute-every-window alternative (O(n*k)) is recognised by its method `sumOf`. It runs
+ * The page's recompute-every-window approach (O(n*k)) is recognised by its method `sumOf`. It runs
  * every case except the n = 10^7 inputs whose k is near n/2 (about 2.5 * 10^13 additions); for those it
  * gets n = 4,000, k = 2,000 instead. At k = 1 and k = n it does about n additions, so it runs the
  * n = 10^7 inputs like every other program.

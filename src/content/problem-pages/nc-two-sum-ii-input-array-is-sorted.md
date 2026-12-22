@@ -262,10 +262,6 @@ class Solution {
 
 > "Let me also think about it the other way, as eliminating elements. If I add the smallest and the largest value and the sum is too small, the smallest value is useless: its best possible partner wasn't enough. That's the exact argument from the sorted version of Two Sum, and here I don't even need to sort."
 
-### Alternative: the hash map from Two Sum
-
-The one-pass hash map from [[nc-two-sum|Two Sum]] works unchanged (adding 1 to each index): O(n) expected time and O(n) extra space. It ignores the sorted order and breaks the constant-space rule, so it is not an acceptable answer here. Mention it in one sentence to show you know why it is excluded, not as a candidate.
-
 ### Approach 3: Two pointers from both ends (recommended)
 
 #### What I say out loud
@@ -348,6 +344,10 @@ class Solution {
 
 **O(1) auxiliary**: two indices and the sum. The input is not modified.
 
+### Alternative: the hash map from Two Sum
+
+The one-pass hash map from [[nc-two-sum|Two Sum]] works unchanged (adding 1 to each index): O(n) expected time and O(n) extra space. It ignores the sorted order and breaks the constant-space rule, so it is not an acceptable answer here. Mention it in one sentence to show you know why it is excluded, not as a candidate.
+
 ## 5. Comparison table
 
 n = `numbers.length`.
@@ -356,15 +356,15 @@ n = `numbers.length`.
 |---|---|---|---|
 | 1. Brute force | O(n²) | O(n²) | O(1) |
 | 2. Binary search per element | O(n log n) | O(n log n) | O(1) |
-| Alt. Hash map (Two Sum) | O(n) | O(n²) in general for hash tables | O(n): breaks the constraint |
 | 3. Two pointers | O(n) | O(n) | O(1) |
+| Alt. Hash map (Two Sum) | O(n) | O(n²) in general for hash tables | O(n): breaks the constraint |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
 | 1. Brute force | Correct by inspection, since it checks every pair | Quadratic; ignores the sorted order | Only as the stated baseline |
 | 2. Binary search | Meets the space rule; uses a well-known tool | Extra log factor; off-by-one risk in the search bounds | When only a few complements must be looked up in a large sorted array |
-| Alt. Hash map | Familiar from Two Sum | O(n) memory, forbidden here; expected rather than guaranteed time | Never for this problem; it is the answer for unsorted input |
 | 3. Two pointers | Linear, guaranteed, O(1) space, shortest code | Needs sorted input | The default answer |
+| Alt. Hash map | Familiar from Two Sum | O(n) memory, forbidden here; expected rather than guaranteed time | Never for this problem; it is the answer for unsorted input |
 
 ## 6. Which solution to give, and when to stop optimizing
 
