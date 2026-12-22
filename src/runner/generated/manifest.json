@@ -16,7 +16,7 @@
     "sliding-window": "e1337954a5be64e4",
     "sorting-searching": "0cd86aa1c8035dfb",
     "stack": "2bf3c43310976496",
-    "trees": "8ede1def0ec908ba",
+    "trees": "bba3167bac057da8",
     "two-pointers": "8e0ace82f8508a4a"
   },
   "pages": {
@@ -2054,6 +2054,38 @@
         }
       ]
     },
+    "nc-balanced-binary-tree": {
+      "chunk": "trees",
+      "format": "leetcode",
+      "hint": "One value per line, for example root = [3, 9, 20, null, null, 15, 7].",
+      "programs": [
+        {
+          "key": "nc-balanced-binary-tree#1",
+          "title": "Approach 1: measure both sides at every node",
+          "hash": "34030d5d"
+        },
+        {
+          "key": "nc-balanced-binary-tree#2",
+          "title": "Approach 2: store every height in a map",
+          "hash": "bba29a59"
+        },
+        {
+          "key": "nc-balanced-binary-tree#3",
+          "title": "Approach 3: one walk that returns the height or -1 (recommended)",
+          "hash": "73de3ac8"
+        },
+        {
+          "key": "nc-balanced-binary-tree#4",
+          "title": "Alternative: return both facts in a small object",
+          "hash": "f4e3753f"
+        },
+        {
+          "key": "nc-balanced-binary-tree#5",
+          "title": "Balanced tree: height or -1",
+          "hash": "646dfd39"
+        }
+      ]
+    },
     "nc-baseball-game": {
       "chunk": "stack",
       "format": "leetcode",
@@ -2149,6 +2181,183 @@
           "key": "nc-binary-search#3",
           "title": "Alternative: recursive binary search",
           "hash": "54aeb329"
+        }
+      ]
+    },
+    "nc-binary-tree-inorder-traversal": {
+      "chunk": "trees",
+      "format": "leetcode",
+      "hint": "One value per line, for example root = [1, null, 2, 3].",
+      "programs": [
+        {
+          "key": "nc-binary-tree-inorder-traversal#1",
+          "title": "Approach 1: return a list from every call",
+          "hash": "2d0f2e38"
+        },
+        {
+          "key": "nc-binary-tree-inorder-traversal#2",
+          "title": "Approach 2: one shared list",
+          "hash": "29070656"
+        },
+        {
+          "key": "nc-binary-tree-inorder-traversal#3",
+          "title": "Approach 3: explicit stack (recommended)",
+          "hash": "b68977e7"
+        },
+        {
+          "key": "nc-binary-tree-inorder-traversal#4",
+          "title": "Approach 4: Morris traversal, no stack",
+          "hash": "6b4cdfa4"
+        }
+      ]
+    },
+    "nc-binary-tree-level-order-traversal": {
+      "chunk": "trees",
+      "format": "leetcode",
+      "hint": "One value per line, for example root = [3, 9, 20, null, null, 15, 7].",
+      "programs": [
+        {
+          "key": "nc-binary-tree-level-order-traversal#1",
+          "title": "Approach 1: one walk from the root per level",
+          "hash": "25b0cdf5"
+        },
+        {
+          "key": "nc-binary-tree-level-order-traversal#2",
+          "title": "Approach 2: one walk, with the depth as the index",
+          "hash": "c027d62b"
+        },
+        {
+          "key": "nc-binary-tree-level-order-traversal#3",
+          "title": "Approach 3: two lists, this level and the next",
+          "hash": "2b5667a8"
+        },
+        {
+          "key": "nc-binary-tree-level-order-traversal#4",
+          "title": "Approach 4: one queue, one level per round (recommended)",
+          "hash": "5376ec4e"
+        }
+      ]
+    },
+    "nc-binary-tree-max-path-sum": {
+      "chunk": "trees",
+      "format": "leetcode",
+      "hint": "One value per line, for example root = [-10, 9, 20, null, null, 15, 7].",
+      "programs": [
+        {
+          "key": "nc-binary-tree-max-path-sum#1",
+          "title": "Approach 1: try every start and every end (only for small trees)",
+          "hash": "e65c340b"
+        },
+        {
+          "key": "nc-binary-tree-max-path-sum#2",
+          "title": "Approach 2: every node as the top, ways down measured again",
+          "hash": "dbb75e1a"
+        },
+        {
+          "key": "nc-binary-tree-max-path-sum#3",
+          "title": "Approach 3: one walk, return one arm, record two (recommended)",
+          "hash": "640be9bd"
+        },
+        {
+          "key": "nc-binary-tree-max-path-sum#4",
+          "title": "Alternative: the same walk with my own stacks",
+          "hash": "e71efb12"
+        },
+        {
+          "key": "nc-binary-tree-max-path-sum#5",
+          "title": "Max path sum: return one arm, record two",
+          "hash": "39c8bf63"
+        }
+      ]
+    },
+    "nc-binary-tree-postorder-traversal": {
+      "chunk": "trees",
+      "format": "leetcode",
+      "hint": "One value per line, for example root = [1, null, 2, 3].",
+      "programs": [
+        {
+          "key": "nc-binary-tree-postorder-traversal#1",
+          "title": "Approach 1: return a list from every call",
+          "hash": "54cefb0d"
+        },
+        {
+          "key": "nc-binary-tree-postorder-traversal#2",
+          "title": "Approach 2: one shared list",
+          "hash": "327834e8"
+        },
+        {
+          "key": "nc-binary-tree-postorder-traversal#3",
+          "title": "Approach 3: write it backwards and reverse",
+          "hash": "1feda26a"
+        },
+        {
+          "key": "nc-binary-tree-postorder-traversal#4",
+          "title": "Approach 4: every node goes on the stack twice",
+          "hash": "246e3a3a"
+        },
+        {
+          "key": "nc-binary-tree-postorder-traversal#5",
+          "title": "Approach 5: one stack and the node finished last (recommended)",
+          "hash": "5b0a15e9"
+        },
+        {
+          "key": "nc-binary-tree-postorder-traversal#6",
+          "title": "Alternative: threads and a reversal",
+          "hash": "76f08aaf"
+        }
+      ]
+    },
+    "nc-binary-tree-preorder-traversal": {
+      "chunk": "trees",
+      "format": "leetcode",
+      "hint": "One value per line, for example root = [1, null, 2, 3].",
+      "programs": [
+        {
+          "key": "nc-binary-tree-preorder-traversal#1",
+          "title": "Approach 1: join the lists of the children",
+          "hash": "60629ce8"
+        },
+        {
+          "key": "nc-binary-tree-preorder-traversal#2",
+          "title": "Approach 2: one shared list",
+          "hash": "3d4c6464"
+        },
+        {
+          "key": "nc-binary-tree-preorder-traversal#3",
+          "title": "Approach 3: a stack of subtrees still to do (recommended)",
+          "hash": "e01f4317"
+        },
+        {
+          "key": "nc-binary-tree-preorder-traversal#4",
+          "title": "Approach 4: only right children on the stack",
+          "hash": "b1d218a1"
+        },
+        {
+          "key": "nc-binary-tree-preorder-traversal#5",
+          "title": "Approach 5: Morris traversal, no stack",
+          "hash": "dbc00fad"
+        }
+      ]
+    },
+    "nc-binary-tree-right-side-view": {
+      "chunk": "trees",
+      "format": "leetcode",
+      "hint": "One value per line, for example root = [1, 2, 3, null, 5, null, 4].",
+      "programs": [
+        {
+          "key": "nc-binary-tree-right-side-view#1",
+          "title": "Approach 1: collect all levels, then take the last value of each",
+          "hash": "a6ca3924"
+        },
+        {
+          "key": "nc-binary-tree-right-side-view#2",
+          "title": "Approach 2: level by level, keep only the last node (recommended)",
+          "hash": "1ecff722"
+        },
+        {
+          "key": "nc-binary-tree-right-side-view#3",
+          "title": "Approach 3: depth first, right child first",
+          "hash": "e01e2162"
         }
       ]
     },
@@ -2466,6 +2675,28 @@
         }
       ]
     },
+    "nc-count-good-nodes-in-tree": {
+      "chunk": "trees",
+      "format": "leetcode",
+      "hint": "One value per line, for example root = [3, 1, 4, 3, null, 1, 5].",
+      "programs": [
+        {
+          "key": "nc-count-good-nodes-in-tree#1",
+          "title": "Approach 1: compare each node with its whole path (only for small trees)",
+          "hash": "a78e4165"
+        },
+        {
+          "key": "nc-count-good-nodes-in-tree#2",
+          "title": "Approach 2: carry the maximum down with recursion",
+          "hash": "7d47f316"
+        },
+        {
+          "key": "nc-count-good-nodes-in-tree#3",
+          "title": "Approach 3: carry the maximum on an explicit stack (recommended)",
+          "hash": "da69b5d6"
+        }
+      ]
+    },
     "nc-daily-temperatures": {
       "chunk": "stack",
       "format": "leetcode",
@@ -2512,6 +2743,28 @@
           "key": "nc-decode-string#3",
           "title": "Approach 3: two stacks (recommended)",
           "hash": "be5192be"
+        }
+      ]
+    },
+    "nc-delete-leaves-with-given-value": {
+      "chunk": "trees",
+      "format": "leetcode",
+      "hint": "One value per line, for example root = [1, 2, 3, 2, null, 2, 4], target = 2.",
+      "programs": [
+        {
+          "key": "nc-delete-leaves-with-given-value#1",
+          "title": "Approach 1: walk over the tree again until nothing changes",
+          "hash": "0081fc7d"
+        },
+        {
+          "key": "nc-delete-leaves-with-given-value#2",
+          "title": "Approach 2: one walk, children first (recommended)",
+          "hash": "6366bb1e"
+        },
+        {
+          "key": "nc-delete-leaves-with-given-value#3",
+          "title": "Alternative: read the level order backwards",
+          "hash": "74395c0c"
         }
       ]
     },
@@ -2645,6 +2898,38 @@
           "key": "nc-detect-squares#7",
           "title": "DetectSquares, column index",
           "hash": "ac5ea000"
+        }
+      ]
+    },
+    "nc-diameter-of-binary-tree": {
+      "chunk": "trees",
+      "format": "leetcode",
+      "hint": "One value per line, for example root = [1, 2, 3, 4, 5].",
+      "programs": [
+        {
+          "key": "nc-diameter-of-binary-tree#1",
+          "title": "Approach 1: walk through the tree from every node (only for small trees)",
+          "hash": "998fccc2"
+        },
+        {
+          "key": "nc-diameter-of-binary-tree#2",
+          "title": "Approach 2: height of both sides at every node",
+          "hash": "5c150a19"
+        },
+        {
+          "key": "nc-diameter-of-binary-tree#3",
+          "title": "Approach 3: one walk, return the height and record the path (recommended)",
+          "hash": "e106ef7f"
+        },
+        {
+          "key": "nc-diameter-of-binary-tree#4",
+          "title": "Alternative: two searches",
+          "hash": "d520b97d"
+        },
+        {
+          "key": "nc-diameter-of-binary-tree#5",
+          "title": "Diameter: return the height, record the sum",
+          "hash": "8d0432f9"
         }
       ]
     },
@@ -2994,6 +3279,38 @@
         }
       ]
     },
+    "nc-house-robber-iii": {
+      "chunk": "trees",
+      "format": "leetcode",
+      "hint": "One value per line, for example root = [3, 2, 3, null, 3, null, 1].",
+      "programs": [
+        {
+          "key": "nc-house-robber-iii#1",
+          "title": "Approach 1: rob or skip, with a look at the grandchildren (only for small heights)",
+          "hash": "7532681d"
+        },
+        {
+          "key": "nc-house-robber-iii#2",
+          "title": "Approach 2: remember the answer of every node",
+          "hash": "d5ceac8d"
+        },
+        {
+          "key": "nc-house-robber-iii#3",
+          "title": "Approach 3: two numbers per house (recommended)",
+          "hash": "82a22bf3"
+        },
+        {
+          "key": "nc-house-robber-iii#4",
+          "title": "Alternative: the same two numbers without recursion",
+          "hash": "cb8eba5f"
+        },
+        {
+          "key": "nc-house-robber-iii#5",
+          "title": "House Robber III: take and skip",
+          "hash": "f5f5a12d"
+        }
+      ]
+    },
     "nc-implement-queue-using-stacks": {
       "chunk": "stack",
       "format": "leetcode",
@@ -3062,6 +3379,28 @@
           "key": "nc-insert-greatest-common-divisors-in-linked-list#3",
           "title": "Approach 3: insert in place, Euclid's algorithm (recommended)",
           "hash": "e46505d4"
+        }
+      ]
+    },
+    "nc-invert-binary-tree": {
+      "chunk": "trees",
+      "format": "leetcode",
+      "hint": "One value per line, for example root = [5, 2, 8, 1, null, 6, 9].",
+      "programs": [
+        {
+          "key": "nc-invert-binary-tree#1",
+          "title": "Approach 1: build a new, mirrored tree",
+          "hash": "18258b5e"
+        },
+        {
+          "key": "nc-invert-binary-tree#2",
+          "title": "Approach 2: exchange the links in place (recommended)",
+          "hash": "2c4a3199"
+        },
+        {
+          "key": "nc-invert-binary-tree#3",
+          "title": "Approach 3: exchange the links with my own stack",
+          "hash": "2d7a8aa8"
         }
       ]
     },
@@ -3453,6 +3792,28 @@
           "key": "nc-matchsticks-to-square#5",
           "title": "Matchsticks: longest first, skip equal sides",
           "hash": "48d0c9a7"
+        }
+      ]
+    },
+    "nc-maximum-depth-of-binary-tree": {
+      "chunk": "trees",
+      "format": "leetcode",
+      "hint": "One value per line, for example root = [3, 9, 20, null, null, 15, 7].",
+      "programs": [
+        {
+          "key": "nc-maximum-depth-of-binary-tree#1",
+          "title": "Approach 1: count on the way down, remember the maximum",
+          "hash": "08731c96"
+        },
+        {
+          "key": "nc-maximum-depth-of-binary-tree#2",
+          "title": "Approach 2: ask both children, take the larger answer (recommended)",
+          "hash": "ac3860e7"
+        },
+        {
+          "key": "nc-maximum-depth-of-binary-tree#3",
+          "title": "Approach 3: count the levels with a queue",
+          "hash": "a32d6052"
         }
       ]
     },
@@ -4374,6 +4735,28 @@
         }
       ]
     },
+    "nc-same-tree": {
+      "chunk": "trees",
+      "format": "leetcode",
+      "hint": "One value per line, for example p = [1, 2, 3], q = [1, 2, 3].",
+      "programs": [
+        {
+          "key": "nc-same-tree#1",
+          "title": "Approach 1: write both trees as text and compare",
+          "hash": "3bb9f164"
+        },
+        {
+          "key": "nc-same-tree#2",
+          "title": "Approach 2: walk through both trees together (recommended)",
+          "hash": "9e07893b"
+        },
+        {
+          "key": "nc-same-tree#3",
+          "title": "Approach 3: compare pairs from a queue",
+          "hash": "44d1f03b"
+        }
+      ]
+    },
     "nc-search-a-2d-matrix": {
       "chunk": "binary-search",
       "format": "leetcode",
@@ -4766,6 +5149,43 @@
           "key": "nc-subsets-ii#5",
           "title": "Subsets II: one more line than Subsets",
           "hash": "1f488e10"
+        }
+      ]
+    },
+    "nc-subtree-of-another-tree": {
+      "chunk": "trees",
+      "format": "leetcode",
+      "hint": "One value per line, for example root = [3, 4, 5, 1, 2], subRoot = [4, 1, 2].",
+      "programs": [
+        {
+          "key": "nc-subtree-of-another-tree#1",
+          "title": "Approach 1: compare at every node",
+          "hash": "117fae1a"
+        },
+        {
+          "key": "nc-subtree-of-another-tree#2",
+          "title": "Approach 2: write both trees as text and search",
+          "hash": "7287fe7b"
+        },
+        {
+          "key": "nc-subtree-of-another-tree#3",
+          "title": "Approach 3: write both trees as numbers and search with KMP",
+          "hash": "83ea3547"
+        },
+        {
+          "key": "nc-subtree-of-another-tree#4",
+          "title": "Approach 4: compare only where the sizes agree (recommended)",
+          "hash": "61291201"
+        },
+        {
+          "key": "nc-subtree-of-another-tree#5",
+          "title": "Alternative: give every different subtree a number",
+          "hash": "e1bb2aa3"
+        },
+        {
+          "key": "nc-subtree-of-another-tree#6",
+          "title": "Subtree: compare only where the sizes agree",
+          "hash": "70fd892d"
         }
       ]
     },
