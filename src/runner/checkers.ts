@@ -500,6 +500,197 @@ function checkCommonSubsequence(input: string, output: string): Verdict {
   return { ok: true, message: `Valid: a common subsequence of the greatest length, ${ends.length}.` }
 }
 
+/** The value of `name = …` in a LeetCode-style input; undefined when there is no such line. */
+function namedValue(input: string, name: string): Value | undefined {
+  const line = input.split('\n').find((l) => new RegExp(`^\\s*${name}\\s*=`).test(l))
+  return line === undefined ? undefined : parseValue(line.slice(line.indexOf('=') + 1).trim())
+}
+
+/** The program's answer: the last line that is not blank (anything before it is the reader's own printing). */
+const lastLine = (output: string) => output.split('\n').filter((l) => l.trim()).at(-1)?.trim() ?? ''
+
+/** The values of a list of whole numbers and nulls, or null when it is anything else. */
+function levelOrder(v: Value | undefined): (number | null)[] | null {
+  if (!Array.isArray(v)) return null
+  const out: (number | null)[] = []
+  for (const x of v) {
+    if (x === null) out.push(null)
+    else if (typeof x === 'object' && !Array.isArray(x) && Number.isInteger(x.num)) out.push(x.num)
+    else return null
+  }
+  return out
+}
+
+/** The first value that breaks the search-tree order of a level-order list, "shape" for a malformed list, or null. */
+function bstProblem(order: (number | null)[]): number | 'shape' | null {
+  if (order.length === 0) return null
+  if (order[0] === null) return order.length === 1 ? null : 'shape'
+  const open: { low: number; high: number; value: number }[] = [{ low: -Infinity, high: Infinity, value: order[0] }]
+  let parent = 0
+  for (let i = 1; i < order.length; parent++) {
+    if (parent >= open.length) return order.slice(i).every((x) => x === null) ? null : 'shape'
+    const { low, high, value } = open[parent]
+    for (const [lo, hi] of [[low, value], [value, high]]) {
+      if (i >= order.length) break
+      const child = order[i++]
+      if (child === null) continue
+      if (child <= lo || child >= hi) return child
+      open.push({ low: lo, high: hi, value: child })
+    }
+  }
+  return null
+}
+
+/** Insert into / delete from a BST: any valid search tree with exactly the right values. */
+function checkBstSameValues(input: string, output: string): Verdict {
+  const root = levelOrder(namedValue(input, 'root'))
+  const val = namedValue(input, 'val')
+  const key = namedValue(input, 'key')
+  const change = val ?? key
+  if (!root || bstProblem(root) !== null || change === null || typeof change !== 'object' || Array.isArray(change)) return null
+  const want = new Set(root.filter((x): x is number => x !== null))
+  if (val !== undefined) want.add(change.num)
+  else want.delete(change.num)
+  const got = levelOrder(parseValue(lastLine(output)))
+  if (!got) return { ok: false, message: 'The answer is not a tree in level order, such as [4, 2, 7, null, 3].' }
+  const wrong = bstProblem(got)
+  if (wrong === 'shape') return { ok: false, message: 'The level order has values that belong to no parent.' }
+  if (wrong !== null) return { ok: false, message: `${wrong} is on the wrong side of a node above it, so this is not a search tree.` }
+  const have = got.filter((x): x is number => x !== null)
+  for (const x of want) if (!have.includes(x)) return { ok: false, message: `The value ${x} is missing from the tree.` }
+  for (const x of have) if (!want.has(x)) return { ok: false, message: `The value ${x} should not be in the tree.` }
+  return { ok: true, message: `Valid: a search tree with the right ${want.size === 1 ? 'value' : `${want.size} values`}.` }
+}
+
+/** Prüfer Code: the n - 1 edges of the one tree with this code, in any order and direction. */
+function checkPruferEdges(input: string, output: string): Verdict {
+  const t = tokens(input).map(Number)
+  const n = t[0]
+  if (!Number.isInteger(n) || n < 3 || n > 1_000_000 || t.length !== n - 1) return null
+  const code = t.slice(1)
+  if (code.some((v) => !Number.isInteger(v) || v < 1 || v > n)) return null
+  const id = (a: number, b: number) => Math.min(a, b) * (n + 1) + Math.max(a, b)
+  const degree = new Int32Array(n + 1).fill(1)
+  for (const v of code) degree[v]++
+  const edges = new Set<number>()
+  let next = 1
+  while (degree[next] !== 1) next++
+  let leaf = next
+  for (const v of code) {
+    edges.add(id(leaf, v))
+    if (--degree[v] === 1 && v < next) leaf = v
+    else {
+      next++
+      while (degree[next] !== 1) next++
+      leaf = next
+    }
+  }
+  edges.add(id(leaf, n))
+  const out = tokens(output).map(Number)
+  if (out.length !== 2 * (n - 1)) return { ok: false, message: `Expected ${n - 1} edges with two nodes each, got ${out.length} numbers.` }
+  for (let i = 0; i < out.length; i += 2) {
+    const [a, b] = [out[i], out[i + 1]]
+    if (!Number.isInteger(a) || !Number.isInteger(b) || a < 1 || b < 1 || a > n || b > n) return { ok: false, message: `Edge ${i / 2 + 1} uses a node that is not between 1 and ${n}.` }
+    if (!edges.delete(id(a, b))) return { ok: false, message: `The edge ${a} ${b} is not in the tree, or it was printed twice.` }
+  }
+  return { ok: true, message: `Valid: all ${n - 1} edges of the tree (any order).` }
+}
+
+/** Reorganize String: the same letters with no two equal neighbours, or "" when that is impossible. */
+function checkReorganizedString(input: string, output: string): Verdict {
+  const s = namedValue(input, 's')
+  if (typeof s !== 'string' || !/^[a-z]+$/.test(s)) return null
+  const got = parseValue(lastLine(output))
+  if (typeof got !== 'string') return { ok: false, message: 'The answer is not a string in quotes.' }
+  const count: Record<string, number> = {}
+  for (const c of s) count[c] = (count[c] ?? 0) + 1
+  const possible = Math.max(...Object.values(count)) <= Math.ceil(s.length / 2)
+  if (got === '') return possible ? { ok: false, message: 'A rearrangement exists, so the empty string is wrong.' } : { ok: true, message: 'No rearrangement exists, so the empty string is right.' }
+  if (!possible) return { ok: false, message: 'No rearrangement exists here; expected the empty string.' }
+  if ([...got].sort().join('') !== [...s].sort().join('')) return { ok: false, message: 'The answer does not use exactly the letters of s.' }
+  for (let i = 1; i < got.length; i++) if (got[i] === got[i - 1]) return { ok: false, message: `Two "${got[i]}" stand next to each other at index ${i - 1}.` }
+  return { ok: true, message: 'Valid: the same letters, and no two equal ones are neighbours.' }
+}
+
+/** Longest Happy String: at most a, b and c letters, no three equal in a row, and the greatest length. */
+function checkHappyString(input: string, output: string): Verdict {
+  const limits: Record<string, number> = {}
+  for (const name of ['a', 'b', 'c']) {
+    const v = namedValue(input, name)
+    if (v === undefined || v === null || typeof v !== 'object' || Array.isArray(v) || !Number.isInteger(v.num) || v.num < 0) return null
+    limits[name] = v.num
+  }
+  const total = limits.a + limits.b + limits.c
+  const most = Math.max(limits.a, limits.b, limits.c)
+  // Every other letter opens one more gap, and a gap holds at most two of the most common letter.
+  const best = Math.min(total, total - most + 2 * (total - most + 1))
+  const got = parseValue(lastLine(output))
+  if (typeof got !== 'string') return { ok: false, message: 'The answer is not a string in quotes.' }
+  const used: Record<string, number> = { a: 0, b: 0, c: 0 }
+  for (let i = 0; i < got.length; i++) {
+    const c = got[i]
+    if (!(c in used)) return { ok: false, message: `"${c}" is not one of the letters a, b, c.` }
+    if (++used[c] > limits[c]) return { ok: false, message: `The answer uses more than ${limits[c]} of the letter ${c}.` }
+    if (i >= 2 && got[i - 1] === c && got[i - 2] === c) return { ok: false, message: `"${c.repeat(3)}" appears at index ${i - 2}.` }
+  }
+  if (got.length < best) return { ok: false, message: `A happy string of length ${best} exists; this one has length ${got.length}.` }
+  return { ok: true, message: `Valid: a happy string of the greatest length, ${best}.` }
+}
+
+/** Room Allocation: the fewest rooms, and nobody in a room that is taken, on any day of the stay. */
+function checkRooms(input: string, output: string): Verdict {
+  const t = tokens(input).map(Number)
+  const n = t[0]
+  if (!Number.isInteger(n) || n < 1 || n > 200_000 || t.length !== 1 + 2 * n) return null
+  for (let i = 0; i < n; i++) {
+    const [a, b] = [t[1 + 2 * i], t[2 + 2 * i]]
+    if (!Number.isInteger(a) || !Number.isInteger(b) || a < 1 || b < a) return null
+  }
+  const arrive = Array.from({ length: n }, (_, i) => i).sort((x, y) => t[1 + 2 * x] - t[1 + 2 * y])
+  const leave = Array.from({ length: n }, (_, i) => t[2 + 2 * i]).sort((x, y) => x - y)
+  let best = 0
+  for (let i = 0, gone = 0; i < n; i++) {
+    // Someone who leaves on the arrival day still holds the room.
+    while (leave[gone] < t[1 + 2 * arrive[i]]) gone++
+    best = Math.max(best, i + 1 - gone)
+  }
+  const out = tokens(output).map(Number)
+  if (out[0] !== best) return { ok: false, message: `The smallest number of rooms is ${best}, not ${tokens(output)[0] ?? 'nothing'}.` }
+  if (out.length !== n + 1) return { ok: false, message: `Expected ${n} room numbers after the first line, got ${out.length - 1}.` }
+  const last = new Map<number, number>()
+  for (const i of arrive) {
+    const room = out[1 + i]
+    if (!Number.isInteger(room) || room < 1 || room > best) return { ok: false, message: `Customer ${i + 1} gets room "${tokens(output)[1 + i]}", which is not between 1 and ${best}.` }
+    const before = last.get(room)
+    if (before !== undefined && t[2 + 2 * before] >= t[1 + 2 * i]) return { ok: false, message: `Customers ${before + 1} and ${i + 1} are in room ${room} on the same day.` }
+    last.set(room, i)
+  }
+  return { ok: true, message: `Valid: ${best} ${best === 1 ? 'room' : 'rooms'}, the smallest number, and no shared room.` }
+}
+
+/** Shortest Subsequence: a shortest DNA string that is not a subsequence of the input. */
+function checkShortestAbsent(input: string, output: string): Verdict {
+  const s = tokens(input)
+  if (s.length !== 1 || !/^[ACGT]+$/.test(s[0])) return null
+  // Each time all four letters have been seen, one more letter of every string fits.
+  let best = 1
+  let seen = new Set<string>()
+  for (const c of s[0]) {
+    seen.add(c)
+    if (seen.size === 4) {
+      best++
+      seen = new Set()
+    }
+  }
+  const got = tokens(output)
+  if (got.length !== 1 || !/^[ACGT]+$/.test(got[0])) return { ok: false, message: 'The answer must be one string of the letters A, C, G and T.' }
+  let i = 0
+  for (const c of s[0]) if (c === got[0][i]) i++
+  if (i === got[0].length) return { ok: false, message: 'The answer is a subsequence of the input.' }
+  if (got[0].length !== best) return { ok: false, message: `The answer is no subsequence, but a shorter string of length ${best} exists.` }
+  return { ok: true, message: `Valid: not a subsequence, and no shorter string than ${best} is possible.` }
+}
+
 /**
  * Checks a run's output. Answers with one right output are compared with `expected`
  * (known only for the statement's samples); CSES problems with many correct answers are
@@ -515,6 +706,12 @@ export function check(runnable: Pick<Runnable, 'check' | 'format'>, input: strin
   if (kind === 'two-stacks') return checkTwoStacks(input, output)
   if (kind === 'gray-code') return checkGrayCode(input, output)
   if (kind === 'common-subsequence') return checkCommonSubsequence(input, output)
+  if (kind === 'bst-same-values') return checkBstSameValues(input, output)
+  if (kind === 'prufer-edges') return checkPruferEdges(input, output)
+  if (kind === 'rooms') return checkRooms(input, output)
+  if (kind === 'shortest-absent') return checkShortestAbsent(input, output)
+  if (kind === 'reorganized-string') return checkReorganizedString(input, output)
+  if (kind === 'happy-string') return checkHappyString(input, output)
   if (kind === 'sum-of-2' || kind === 'sum-of-3' || kind === 'sum-of-4') return checkKSum(input, output, Number(kind.slice(-1)))
   if (expected === undefined) return null
   const same = runnable.format === 'stdin' ? sameTokens(output, expected) : sameValues(output, expected, kind)

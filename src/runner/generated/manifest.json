@@ -16,7 +16,7 @@
     "sliding-window": "e1337954a5be64e4",
     "sorting-searching": "0cd86aa1c8035dfb",
     "stack": "2bf3c43310976496",
-    "trees": "bba3167bac057da8",
+    "trees": "92c6eea9f47efa77",
     "two-pointers": "8e0ace82f8508a4a"
   },
   "pages": {
@@ -2768,6 +2768,33 @@
         }
       ]
     },
+    "nc-delete-node-in-a-bst": {
+      "chunk": "trees",
+      "format": "leetcode",
+      "hint": "One value per line, for example root = [5, 3, 6, 2, 4, null, 7], key = 3.",
+      "programs": [
+        {
+          "key": "nc-delete-node-in-a-bst#1",
+          "title": "Approach 1: rebuild the tree without the key",
+          "hash": "19ceb2d2"
+        },
+        {
+          "key": "nc-delete-node-in-a-bst#2",
+          "title": "Approach 2: hang the left subtree under the right one",
+          "hash": "3b50afdd"
+        },
+        {
+          "key": "nc-delete-node-in-a-bst#3",
+          "title": "Approach 3: copy the successor, then delete it (recommended)",
+          "hash": "d6da14a4"
+        },
+        {
+          "key": "nc-delete-node-in-a-bst#4",
+          "title": "Alternative: move the successor node, with a loop",
+          "hash": "b7b283fd"
+        }
+      ]
+    },
     "nc-design-circular-queue": {
       "chunk": "linked-list",
       "format": "leetcode",
@@ -3382,6 +3409,28 @@
         }
       ]
     },
+    "nc-insert-into-a-bst": {
+      "chunk": "trees",
+      "format": "leetcode",
+      "hint": "One value per line, for example root = [4, 2, 7, 1, 3], val = 5.",
+      "programs": [
+        {
+          "key": "nc-insert-into-a-bst#1",
+          "title": "Approach 1: rebuild the whole tree",
+          "hash": "af872987"
+        },
+        {
+          "key": "nc-insert-into-a-bst#2",
+          "title": "Approach 2: recursive descent",
+          "hash": "6cd7b342"
+        },
+        {
+          "key": "nc-insert-into-a-bst#3",
+          "title": "Approach 3: walk down with two references (recommended)",
+          "hash": "9519d6fc"
+        }
+      ]
+    },
     "nc-invert-binary-tree": {
       "chunk": "trees",
       "format": "leetcode",
@@ -3426,6 +3475,38 @@
         }
       ]
     },
+    "nc-kth-smallest-element-in-a-bst": {
+      "chunk": "trees",
+      "format": "leetcode",
+      "hint": "One value per line, for example root = [3, 1, 4, null, 2], k = 1.",
+      "programs": [
+        {
+          "key": "nc-kth-smallest-element-in-a-bst#1",
+          "title": "Approach 1: collect and sort",
+          "hash": "25e42016"
+        },
+        {
+          "key": "nc-kth-smallest-element-in-a-bst#2",
+          "title": "Approach 2: inorder into a list",
+          "hash": "6fd1a0bc"
+        },
+        {
+          "key": "nc-kth-smallest-element-in-a-bst#3",
+          "title": "Approach 3: recursive inorder that stops",
+          "hash": "be113ca5"
+        },
+        {
+          "key": "nc-kth-smallest-element-in-a-bst#4",
+          "title": "Approach 4: iterative inorder with a stack (recommended)",
+          "hash": "73e5aabe"
+        },
+        {
+          "key": "nc-kth-smallest-element-in-a-bst#5",
+          "title": "Alternative: subtree sizes",
+          "hash": "f846f9ad"
+        }
+      ]
+    },
     "nc-largest-rectangle-in-histogram": {
       "chunk": "stack",
       "format": "leetcode",
@@ -3445,6 +3526,38 @@
           "key": "nc-largest-rectangle-in-histogram#3",
           "title": "Approach 3: one pass with a sentinel (recommended)",
           "hash": "063e8eeb"
+        }
+      ]
+    },
+    "nc-lca-of-a-bst": {
+      "chunk": "trees",
+      "format": "leetcode",
+      "hint": "One value per line, for example root = [6, 2, 8, 0, 4, 7, 9], p = 2, q = 8.",
+      "programs": [
+        {
+          "key": "nc-lca-of-a-bst#1",
+          "title": "Approach 1: search the whole tree for both paths",
+          "hash": "58ac9115"
+        },
+        {
+          "key": "nc-lca-of-a-bst#2",
+          "title": "Approach 2: one search for both, as in any binary tree",
+          "hash": "f4c2a09d"
+        },
+        {
+          "key": "nc-lca-of-a-bst#3",
+          "title": "Approach 3: follow the order to find both paths",
+          "hash": "80075449"
+        },
+        {
+          "key": "nc-lca-of-a-bst#4",
+          "title": "Approach 4: send both down together, recursive",
+          "hash": "b74110ed"
+        },
+        {
+          "key": "nc-lca-of-a-bst#5",
+          "title": "Approach 5: send both down together, iterative (recommended)",
+          "hash": "6fa7f059"
         }
       ]
     },
@@ -5463,6 +5576,38 @@
           "key": "nc-valid-sudoku#4",
           "title": "Alternative: bitmask records",
           "hash": "0b6af164"
+        }
+      ]
+    },
+    "nc-validate-bst": {
+      "chunk": "trees",
+      "format": "leetcode",
+      "hint": "One value per line, for example root = [2, 1, 3].",
+      "programs": [
+        {
+          "key": "nc-validate-bst#1",
+          "title": "Approach 1: check both subtrees of every node",
+          "hash": "a7356688"
+        },
+        {
+          "key": "nc-validate-bst#2",
+          "title": "Approach 2: inorder list, then compare neighbours",
+          "hash": "fe2d4f26"
+        },
+        {
+          "key": "nc-validate-bst#3",
+          "title": "Approach 3: inorder with a stack and the previous node",
+          "hash": "8f1a4229"
+        },
+        {
+          "key": "nc-validate-bst#4",
+          "title": "Approach 4: carry a lower and an upper limit down (recommended)",
+          "hash": "d1bd4039"
+        },
+        {
+          "key": "nc-validate-bst#5",
+          "title": "Validate a BST with limits",
+          "hash": "8c7be87c"
         }
       ]
     },

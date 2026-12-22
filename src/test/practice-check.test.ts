@@ -80,6 +80,54 @@ describe('Check verdicts', () => {
     expect(verdict(ps, two, '2\n3 1\n', '2\n1 3\n').result).toBe('fail')
     expect(verdict(ps, two, '2\n2\n', '2\n1 3\n').result).toBe('fail')
     expect(verdict(ps, '2 1\n2 1\n1\n', '1\n2\n', '1\n1\n').result).toBe('fail')
+    // Prüfer Code: the edges of the one tree, in any order and direction.
+    const pc = cses(false, 'cses-pr-fer-code')
+    const code = '5\n2 2 4\n'
+    expect(verdict(pc, code, '4 5\n4 2\n2 1\n3 2\n', '1 2\n2 3\n2 4\n4 5\n').result).toBe('pass')
+    expect(verdict(pc, code, '1 2\n2 3\n2 4\n2 5\n', '1 2\n2 3\n2 4\n4 5\n').result).toBe('fail')
+    expect(verdict(pc, code, '1 2\n2 1\n2 4\n4 5\n', '1 2\n2 3\n2 4\n4 5\n').result).toBe('fail')
+    expect(verdict(pc, code, '1 2\n2 3\n2 4\n', '1 2\n2 3\n2 4\n4 5\n').result).toBe('fail')
+    expect(verdict(pc, '4\n4 1\n', '2 4\n3 1\n1 4\n', '').result).toBe('pass')
+    // Room Allocation: the fewest rooms, with any numbering that never shares one.
+    const ra = cses(true, 'cses-room-allocation')
+    const three = '3\n1 2\n2 4\n4 4\n'
+    expect(verdict(ra, three, '2\n2 1 2\n', '2\n1 2 1\n').result).toBe('pass')
+    expect(verdict(ra, three, '2\n1 2 2\n', '2\n1 2 1\n').result).toBe('fail')
+    expect(verdict(ra, three, '3\n1 2 3\n', '2\n1 2 1\n').result).toBe('fail')
+    expect(verdict(ra, three, '2\n1 2\n', '2\n1 2 1\n').result).toBe('fail')
+    // Shortest Subsequence: any shortest string that does not occur.
+    const sa = cses(true, 'cses-shortest-subsequence')
+    expect(verdict(sa, 'ACGTACGT\n', 'TTA\n', 'AAA\n').result).toBe('pass')
+    expect(verdict(sa, 'ACGTACGT\n', 'AT\n', 'AAA\n').result).toBe('fail')
+    expect(verdict(sa, 'ACGTACGT\n', 'AAAA\n', 'AAA\n').result).toBe('fail')
+  })
+
+  test('LeetCode problems with many valid answers are checked by rule', () => {
+    const rule = (problemId: string) => ({ source: 'leetcode' as const, problemId, anyOrder: false })
+    const ins = rule('nc-insert-into-a-bst')
+    const tree = 'root = [4,2,7,1,3]\nval = 5\n'
+    expect(verdict(ins, tree, '[4, 2, 7, 1, 3, 5]\n', '[4,2,7,1,3,5]').result).toBe('pass')
+    expect(verdict(ins, tree, '[5, 2, 7, 1, 3, null, null, null, null, null, 4]\n', '[4,2,7,1,3,5]').result).toBe('pass')
+    expect(verdict(ins, tree, '[4, 2, 7, 1, 3, null, 5]\n', '[4,2,7,1,3,5]').result).toBe('fail')
+    expect(verdict(ins, tree, '[4, 2, 7, 1, 3]\n', '[4,2,7,1,3,5]').result).toBe('fail')
+    expect(verdict(ins, 'root = []\nval = 5\n', '[5]\n', '[5]').result).toBe('pass')
+    const del = rule('nc-delete-node-in-a-bst')
+    const seven = 'root = [5,3,6,2,4,null,7]\nkey = 3\n'
+    expect(verdict(del, seven, '[5, 2, 6, null, 4, null, 7]\n', '[5,4,6,2,null,null,7]').result).toBe('pass')
+    expect(verdict(del, seven, '[5, 3, 6, 2, 4, null, 7]\n', '[5,4,6,2,null,null,7]').result).toBe('fail')
+    expect(verdict(del, seven, '[5, 4, 6, null, 2, null, 7]\n', '[5,4,6,2,null,null,7]').result).toBe('fail')
+    expect(verdict(del, 'root = [1]\nkey = 1\n', '[]\n', '[]').result).toBe('pass')
+    const org = rule('nc-reorganize-string')
+    expect(verdict(org, 's = "aabb"\n', '"baba"\n', '"abab"').result).toBe('pass')
+    expect(verdict(org, 's = "aabb"\n', '"abba"\n', '"abab"').result).toBe('fail')
+    expect(verdict(org, 's = "aabb"\n', '"abac"\n', '"abab"').result).toBe('fail')
+    expect(verdict(org, 's = "aabb"\n', '""\n', '"abab"').result).toBe('fail')
+    expect(verdict(org, 's = "aaab"\n', '""\n', '""').result).toBe('pass')
+    const happy = rule('nc-longest-happy-string')
+    expect(verdict(happy, 'a = 1\nb = 1\nc = 7\n', '"ccbccacc"\n', '"ccaccbcc"').result).toBe('pass')
+    expect(verdict(happy, 'a = 1\nb = 1\nc = 7\n', '"ccbccac"\n', '"ccaccbcc"').result).toBe('fail')
+    expect(verdict(happy, 'a = 1\nb = 1\nc = 7\n', '"cccbccac"\n', '"ccaccbcc"').result).toBe('fail')
+    expect(verdict(happy, 'a = 7\nb = 1\nc = 0\n', '"aabaab"\n', '"aabaa"').result).toBe('fail')
   })
 })
 

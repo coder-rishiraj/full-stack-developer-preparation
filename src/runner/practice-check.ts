@@ -45,7 +45,7 @@ export function verdict(tests: CsesTests | LeetCodeTests, input: string, output:
   if (expected === null) return { result: 'unknown', note: 'The expected output could not be read from the statement.' }
   if (tests.source === 'cses') {
     if (sameTokens(output, expected)) return { result: 'pass' }
-    const checkers: Record<string, 'permutations' | 'two-sets' | 'palindrome' | 'sum-of-2' | 'sum-of-3' | 'sum-of-4' | 'swap-rounds' | 'subarray-constraints' | 'two-stacks' | 'gray-code' | 'common-subsequence'> = {
+    const checkers: Record<string, 'permutations' | 'two-sets' | 'palindrome' | 'sum-of-2' | 'sum-of-3' | 'sum-of-4' | 'swap-rounds' | 'subarray-constraints' | 'two-stacks' | 'gray-code' | 'common-subsequence' | 'prufer-edges' | 'rooms' | 'shortest-absent'> = {
       'cses-permutations': 'permutations',
       'cses-two-sets': 'two-sets',
       'cses-palindrome-reorder': 'palindrome',
@@ -57,6 +57,9 @@ export function verdict(tests: CsesTests | LeetCodeTests, input: string, output:
       'cses-two-stacks-sorting': 'two-stacks',
       'cses-gray-code': 'gray-code',
       'cses-permutation-subsequence': 'common-subsequence',
+      'cses-pr-fer-code': 'prufer-edges',
+      'cses-room-allocation': 'rooms',
+      'cses-shortest-subsequence': 'shortest-absent',
     }
     if (checkers[tests.problemId]) {
       const kind = checkers[tests.problemId]
@@ -67,6 +70,16 @@ export function verdict(tests: CsesTests | LeetCodeTests, input: string, output:
       return { result: 'unknown', note: 'This problem accepts any valid answer; yours differs from the official one, so check it against the statement.' }
     }
     return { result: 'fail' }
+  }
+  const rules: Record<string, 'bst-same-values' | 'reorganized-string' | 'happy-string'> = {
+    'nc-insert-into-a-bst': 'bst-same-values',
+    'nc-delete-node-in-a-bst': 'bst-same-values',
+    'nc-reorganize-string': 'reorganized-string',
+    'nc-longest-happy-string': 'happy-string',
+  }
+  if (rules[tests.problemId]) {
+    const v = check({ check: rules[tests.problemId], format: 'leetcode' }, input, output, undefined)
+    if (v) return { result: v.ok ? 'pass' : 'fail', note: v.message }
   }
   const lines = output.split('\n').filter((l) => l.trim())
   const answer = lines.at(-1) ?? ''
