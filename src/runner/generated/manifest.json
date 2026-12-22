@@ -1,7 +1,7 @@
 {
   "chunks": {
     "additional-1": "de0fc13e34c870ee",
-    "additional-2": "5ba62735be3f3e6a",
+    "additional-2": "b47c37d9925a8b9f",
     "advanced-graphs": "9b086ff7cdabed19",
     "advanced-techniques": "52496eecd90066a7",
     "arrays-hashing": "3015921a60fe04a9",
@@ -9,9 +9,10 @@
     "binary-search": "8782821db2c11d5c",
     "bit-manipulation": "8ca37aabab270341",
     "graphs": "c598890b81ece350",
+    "heap": "ac6c3fe2a04099b4",
     "interactive": "b405f36dc73c9027",
     "introductory": "77d3583796c01f51",
-    "linked-list": "27aee1d9a6e7a75a",
+    "linked-list": "d0eeefec15ef279c",
     "math-geometry": "8bcbc79f279d5990",
     "mathematics": "8fd798b0f0ce7080",
     "range-queries": "f1359f006c69da67",
@@ -895,6 +896,70 @@
           "key": "cses-josephus-queries#5",
           "title": "Josephus Queries, halving",
           "hash": "10ab37e9"
+        }
+      ]
+    },
+    "cses-k-subset-sums-i": {
+      "chunk": "additional-2",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-k-subset-sums-i#1",
+          "title": "Approach 1: all subset sums, sorted, O(n · 2^n) (only for small n)",
+          "hash": "6d009ae3"
+        },
+        {
+          "key": "cses-k-subset-sums-i#2",
+          "title": "Approach 2: merge with each element, keep k, O(n · k) (only for small n · k)",
+          "hash": "caae1190"
+        },
+        {
+          "key": "cses-k-subset-sums-i#3",
+          "title": "Approach 3: heap, add every later step, O(n · k · log(n · k)) (only for small n · k)",
+          "hash": "06dc6c13"
+        },
+        {
+          "key": "cses-k-subset-sums-i#4",
+          "title": "Approach 4: heap with extend and replace (O(n log n + k log k))",
+          "hash": "3ee93324"
+        },
+        {
+          "key": "cses-k-subset-sums-i#5",
+          "title": "K Subset Sums I, extend and replace",
+          "hash": "37433501"
+        }
+      ]
+    },
+    "cses-k-subset-sums-ii": {
+      "chunk": "additional-2",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-k-subset-sums-ii#1",
+          "title": "Approach 1: all subsets of size m, sorted (only for small n)",
+          "hash": "7b4e6c0e"
+        },
+        {
+          "key": "cses-k-subset-sums-ii#2",
+          "title": "Approach 2: k smallest sums per size, O(n · m · k) (only for small n · m · k)",
+          "hash": "c5ab62b0"
+        },
+        {
+          "key": "cses-k-subset-sums-ii#3",
+          "title": "Approach 3: heap of whole subsets with a seen set (only for small k · m)",
+          "hash": "d0d7a994"
+        },
+        {
+          "key": "cses-k-subset-sums-ii#4",
+          "title": "Approach 4: one walking token (O(n log n + k log k))",
+          "hash": "636ac330"
+        },
+        {
+          "key": "cses-k-subset-sums-ii#5",
+          "title": "K Subset Sums II, one walking token",
+          "hash": "83c54ce6"
         }
       ]
     },
@@ -1796,6 +1861,38 @@
           "key": "cses-static-range-sum-queries#4",
           "title": "Static Range Sum Queries, prefix sums",
           "hash": "1b6c12c6"
+        }
+      ]
+    },
+    "cses-stick-divisions": {
+      "chunk": "additional-2",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-stick-divisions#1",
+          "title": "Approach 1: try every split, with memory, O(3^n) (only for small n)",
+          "hash": "18df2a2b"
+        },
+        {
+          "key": "cses-stick-divisions#2",
+          "title": "Approach 2: join the two shortest, sorted insertion, O(n²) (only for small n)",
+          "hash": "6302324d"
+        },
+        {
+          "key": "cses-stick-divisions#3",
+          "title": "Approach 3: min-heap (O(n log n))",
+          "hash": "fb5008b1"
+        },
+        {
+          "key": "cses-stick-divisions#4",
+          "title": "Approach 4: sort once, then two queues (O(n log n), linear after the sort)",
+          "hash": "063fcc65"
+        },
+        {
+          "key": "cses-stick-divisions#5",
+          "title": "Stick Divisions, min-heap",
+          "hash": "3d04a5de"
         }
       ]
     },
@@ -3324,6 +3421,33 @@
         }
       ]
     },
+    "nc-design-twitter": {
+      "chunk": "heap",
+      "format": "leetcode",
+      "hint": "Line 1: the Twitter operations to call. Line 2: their arguments, LeetCode style.",
+      "programs": [
+        {
+          "key": "nc-design-twitter#1",
+          "title": "Approach 1: one global log, read backwards",
+          "hash": "e97f3651"
+        },
+        {
+          "key": "nc-design-twitter#2",
+          "title": "Approach 2: tweets per author, collect and sort",
+          "hash": "3b1708b0"
+        },
+        {
+          "key": "nc-design-twitter#3",
+          "title": "Approach 3: merge with a heap, stop at ten (recommended)",
+          "hash": "19b80899"
+        },
+        {
+          "key": "nc-design-twitter#4",
+          "title": "Design Twitter, core",
+          "hash": "93759093"
+        }
+      ]
+    },
     "nc-detect-squares": {
       "chunk": "math-geometry",
       "format": "leetcode",
@@ -3510,6 +3634,38 @@
           "key": "nc-find-k-closest-elements#3",
           "title": "Approach 3: binary search for the window start (recommended)",
           "hash": "cdab1481"
+        }
+      ]
+    },
+    "nc-find-median-from-data-stream": {
+      "chunk": "heap",
+      "format": "leetcode",
+      "hint": "Line 1: the MedianFinder operations to call. Line 2: their arguments, LeetCode style.",
+      "programs": [
+        {
+          "key": "nc-find-median-from-data-stream#1",
+          "title": "Approach 1: sort at each question (only for small inputs)",
+          "hash": "a93cfcb8"
+        },
+        {
+          "key": "nc-find-median-from-data-stream#2",
+          "title": "Approach 2: sorted list with binary insertion",
+          "hash": "8617df3c"
+        },
+        {
+          "key": "nc-find-median-from-data-stream#3",
+          "title": "Approach 3: two heaps (recommended)",
+          "hash": "6d7aae0b"
+        },
+        {
+          "key": "nc-find-median-from-data-stream#4",
+          "title": "Alternative: counters for 0 to 100, sorted lists for the rest",
+          "hash": "d9233fe8"
+        },
+        {
+          "key": "nc-find-median-from-data-stream#5",
+          "title": "Median from a data stream, core",
+          "hash": "5ce71817"
         }
       ]
     },
@@ -3891,6 +4047,60 @@
         }
       ]
     },
+    "nc-ipo": {
+      "chunk": "heap",
+      "format": "leetcode",
+      "hint": "One value per parameter of findMaximizedCapital(int k, int w, int[] profits, int[] capital), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-ipo#1",
+          "title": "Approach 1: try every order (only for small n)",
+          "hash": "4600a734"
+        },
+        {
+          "key": "nc-ipo#2",
+          "title": "Approach 2: scan for the best open project (O(n · k))",
+          "hash": "79094f33"
+        },
+        {
+          "key": "nc-ipo#3",
+          "title": "Approach 3: sort by capital, max-heap of profits (recommended)",
+          "hash": "9d41cfb8"
+        },
+        {
+          "key": "nc-ipo#4",
+          "title": "Alternative: two heaps",
+          "hash": "4db00cf8"
+        }
+      ]
+    },
+    "nc-k-closest-points-to-origin": {
+      "chunk": "heap",
+      "format": "leetcode",
+      "hint": "One value per parameter of kClosest(int[][] points, int k), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-k-closest-points-to-origin#1",
+          "title": "Approach 1: pick the closest point, k times",
+          "hash": "59a297bb"
+        },
+        {
+          "key": "nc-k-closest-points-to-origin#2",
+          "title": "Approach 2: sort by distance",
+          "hash": "f6165041"
+        },
+        {
+          "key": "nc-k-closest-points-to-origin#3",
+          "title": "Approach 3: max-heap of size k (recommended)",
+          "hash": "c82d0fbd"
+        },
+        {
+          "key": "nc-k-closest-points-to-origin#4",
+          "title": "Approach 4: quickselect with a random pivot",
+          "hash": "696fbf19"
+        }
+      ]
+    },
     "nc-koko-eating-bananas": {
       "chunk": "binary-search",
       "format": "leetcode",
@@ -3910,6 +4120,70 @@
           "key": "nc-koko-eating-bananas#3",
           "title": "Approach 3: binary search on a range narrowed by the total",
           "hash": "f1ada9e1"
+        }
+      ]
+    },
+    "nc-kth-largest-element-in-array": {
+      "chunk": "heap",
+      "format": "leetcode",
+      "hint": "One value per parameter of findKthLargest(int[] nums, int k), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-kth-largest-element-in-array#1",
+          "title": "Approach 1: remove the maximum k times (only for small n · k)",
+          "hash": "b1c818d6"
+        },
+        {
+          "key": "nc-kth-largest-element-in-array#2",
+          "title": "Approach 2: sort and read one index",
+          "hash": "78d35dec"
+        },
+        {
+          "key": "nc-kth-largest-element-in-array#3",
+          "title": "Approach 3: min-heap of size k",
+          "hash": "b1155fc9"
+        },
+        {
+          "key": "nc-kth-largest-element-in-array#4",
+          "title": "Approach 4: quickselect with three zones (recommended)",
+          "hash": "323e8588"
+        },
+        {
+          "key": "nc-kth-largest-element-in-array#5",
+          "title": "Alternative: count every value",
+          "hash": "2ee14b7e"
+        }
+      ]
+    },
+    "nc-kth-largest-element-in-stream": {
+      "chunk": "heap",
+      "format": "leetcode",
+      "hint": "Line 1: the KthLargest operations to call. Line 2: their arguments, LeetCode style.",
+      "programs": [
+        {
+          "key": "nc-kth-largest-element-in-stream#1",
+          "title": "Approach 1: keep everything, sort on every add",
+          "hash": "544ac5b6"
+        },
+        {
+          "key": "nc-kth-largest-element-in-stream#2",
+          "title": "Approach 2: sorted list with binary insertion",
+          "hash": "a5f8a76f"
+        },
+        {
+          "key": "nc-kth-largest-element-in-stream#3",
+          "title": "Approach 3: min-heap of size k (recommended)",
+          "hash": "be99ec90"
+        },
+        {
+          "key": "nc-kth-largest-element-in-stream#4",
+          "title": "Alternative: count the scores and move a border",
+          "hash": "e28f3e58"
+        },
+        {
+          "key": "nc-kth-largest-element-in-stream#5",
+          "title": "Kth largest in a stream, the whole class in short form",
+          "hash": "453c6b12"
         }
       ]
     },
@@ -3964,6 +4238,38 @@
           "key": "nc-largest-rectangle-in-histogram#3",
           "title": "Approach 3: one pass with a sentinel (recommended)",
           "hash": "063e8eeb"
+        }
+      ]
+    },
+    "nc-last-stone-weight": {
+      "chunk": "heap",
+      "format": "leetcode",
+      "hint": "One value per parameter of lastStoneWeight(int[] stones), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-last-stone-weight#1",
+          "title": "Approach 1: sort before every round",
+          "hash": "0f318211"
+        },
+        {
+          "key": "nc-last-stone-weight#2",
+          "title": "Approach 2: scan for the heaviest stone",
+          "hash": "6b6f1119"
+        },
+        {
+          "key": "nc-last-stone-weight#3",
+          "title": "Approach 3: keep the pile sorted",
+          "hash": "9e636b15"
+        },
+        {
+          "key": "nc-last-stone-weight#4",
+          "title": "Approach 4: max-heap (recommended)",
+          "hash": "9eb98306"
+        },
+        {
+          "key": "nc-last-stone-weight#5",
+          "title": "Alternative: count the stones of each weight",
+          "hash": "43d79d7e"
         }
       ]
     },
@@ -4151,6 +4457,33 @@
           "key": "nc-longest-consecutive-sequence#4",
           "title": "Alternative: union-find",
           "hash": "d9899819"
+        }
+      ]
+    },
+    "nc-longest-happy-string": {
+      "chunk": "heap",
+      "format": "leetcode",
+      "hint": "One value per parameter of longestDiverseString(int a, int b, int c), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-longest-happy-string#1",
+          "title": "Approach 1: try every happy string (only for small counts)",
+          "hash": "4affa413"
+        },
+        {
+          "key": "nc-longest-happy-string#2",
+          "title": "Approach 2: a table over the copies left",
+          "hash": "709043b8"
+        },
+        {
+          "key": "nc-longest-happy-string#3",
+          "title": "Approach 3: greedy with a max-heap",
+          "hash": "9aa02043"
+        },
+        {
+          "key": "nc-longest-happy-string#4",
+          "title": "Approach 4: greedy with three counts (recommended)",
+          "hash": "5456eae4"
         }
       ]
     },
@@ -4414,6 +4747,38 @@
           "key": "nc-median-of-two-sorted-arrays#3",
           "title": "Approach 3: binary search for the partition (recommended)",
           "hash": "12dcfadf"
+        }
+      ]
+    },
+    "nc-merge-k-sorted-lists": {
+      "chunk": "linked-list",
+      "format": "leetcode",
+      "hint": "One value per line, for example lists = [[1, 4, 5], [1, 3, 4], [2, 6]].",
+      "programs": [
+        {
+          "key": "nc-merge-k-sorted-lists#1",
+          "title": "Approach 1: collect all nodes and sort",
+          "hash": "8510c83b"
+        },
+        {
+          "key": "nc-merge-k-sorted-lists#2",
+          "title": "Approach 2: compare the first nodes of all lists",
+          "hash": "397b0c58"
+        },
+        {
+          "key": "nc-merge-k-sorted-lists#3",
+          "title": "Approach 3: merge one list after another",
+          "hash": "ed15017c"
+        },
+        {
+          "key": "nc-merge-k-sorted-lists#4",
+          "title": "Approach 4: min-heap of first nodes (recommended)",
+          "hash": "b5a244b9"
+        },
+        {
+          "key": "nc-merge-k-sorted-lists#5",
+          "title": "Approach 5: merge in pairs, round by round",
+          "hash": "5d37f20b"
         }
       ]
     },
@@ -5075,6 +5440,33 @@
         }
       ]
     },
+    "nc-reorganize-string": {
+      "chunk": "heap",
+      "format": "leetcode",
+      "hint": "One value per parameter of reorganizeString(String s), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-reorganize-string#1",
+          "title": "Approach 1: fill the places and go back when stuck (only for small inputs)",
+          "hash": "8f6bb433"
+        },
+        {
+          "key": "nc-reorganize-string#2",
+          "title": "Approach 2: always take the letter with the most copies left",
+          "hash": "9883dd31"
+        },
+        {
+          "key": "nc-reorganize-string#3",
+          "title": "Approach 3: max-heap, and hold the last letter back",
+          "hash": "087dc06e"
+        },
+        {
+          "key": "nc-reorganize-string#4",
+          "title": "Approach 4: fill the even places, then the odd ones (recommended)",
+          "hash": "b17dbefc"
+        }
+      ]
+    },
     "nc-reverse-integer": {
       "chunk": "bit-manipulation",
       "format": "leetcode",
@@ -5482,6 +5874,28 @@
         }
       ]
     },
+    "nc-single-threaded-cpu": {
+      "chunk": "heap",
+      "format": "leetcode",
+      "hint": "One value per parameter of getOrder(int[][] tasks), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-single-threaded-cpu#1",
+          "title": "Approach 1: look at all tasks for every decision (only for small n)",
+          "hash": "0a8a58ee"
+        },
+        {
+          "key": "nc-single-threaded-cpu#2",
+          "title": "Approach 2: sort by arrival, search the waiting list (only for small n)",
+          "hash": "ff0dd1af"
+        },
+        {
+          "key": "nc-single-threaded-cpu#3",
+          "title": "Approach 3: sort by arrival, min-heap by length and index (recommended)",
+          "hash": "5b0b2c96"
+        }
+      ]
+    },
     "nc-sliding-window-maximum": {
       "chunk": "sliding-window",
       "format": "leetcode",
@@ -5769,6 +6183,33 @@
           "key": "nc-subtree-of-another-tree#6",
           "title": "Subtree: compare only where the sizes agree",
           "hash": "70fd892d"
+        }
+      ]
+    },
+    "nc-task-scheduler": {
+      "chunk": "heap",
+      "format": "leetcode",
+      "hint": "One value per parameter of leastInterval(char[] tasks, int n), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-task-scheduler#1",
+          "title": "Approach 1: try every order (only for small inputs)",
+          "hash": "7d2a8168"
+        },
+        {
+          "key": "nc-task-scheduler#2",
+          "title": "Approach 2: greedy simulation, scan the 26 counts",
+          "hash": "9aa5df7b"
+        },
+        {
+          "key": "nc-task-scheduler#3",
+          "title": "Approach 3: max-heap for ready letters, queue for waiting ones",
+          "hash": "b6de49d9"
+        },
+        {
+          "key": "nc-task-scheduler#4",
+          "title": "Approach 4: count the blocks of the most frequent letter (recommended)",
+          "hash": "71e36cb8"
         }
       ]
     },
