@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Icon } from '@/components/ui/Icon'
 import { authErrorMessage, useAuthStore, VERIFY_RESEND_COOLDOWN_S } from '@/stores/auth-store'
 
 const DISMISS_KEY = 'se-prep:verify-banner-dismissed'
@@ -121,7 +122,7 @@ export function VerifyEmailBanner() {
           }}
           className="text-[var(--text-faint)] hover:text-[var(--text)]"
         >
-          ✕
+          <Icon name="close" size={16} />
         </button>
       </span>
     </div>

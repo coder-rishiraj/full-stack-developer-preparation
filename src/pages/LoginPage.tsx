@@ -5,8 +5,7 @@ import { authErrorMessage, useAuthStore } from '@/stores/auth-store'
 
 type Mode = 'signin' | 'signup' | 'reset'
 
-const inputClass =
-  'w-full rounded-md border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm text-[var(--text)] outline-none focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]'
+const inputClass = 'ui-field w-full'
 
 function GoogleMark() {
   return (
@@ -78,14 +77,14 @@ export function LoginPage() {
 
   if (status === 'disabled') {
     return (
-      <div className="mx-auto max-w-md px-4 py-12">
-        <h1 className="text-2xl font-semibold text-[var(--heading)]">Accounts aren’t set up yet</h1>
+      <div className="ui-page max-w-md">
+        <h1 className="ui-title">Accounts aren’t set up yet</h1>
         <p className="mt-2 text-sm text-[var(--text-muted)]">
           This build has no Firebase project configured, so progress is saved in this browser only. Add the{' '}
           <code>VITE_FIREBASE_*</code> values described in <code>docs/AUTH_SETUP.md</code> to enable sign-in and
           cloud sync.
         </p>
-        <Link to="/" className="mt-4 inline-block text-sm text-[var(--accent)] hover:underline">
+        <Link to="/" className="ui-link mt-4 inline-block text-sm">
           ← Back to dashboard
         </Link>
       </div>
@@ -103,8 +102,8 @@ export function LoginPage() {
 
   return (
     <div className="mx-auto flex max-w-md flex-col px-4 py-10 md:py-16">
-      <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-6 shadow-sm md:p-8">
-        <h1 className="text-2xl font-semibold text-[var(--heading)]">{title}</h1>
+      <div className="ui-card p-6 md:p-8">
+        <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[var(--heading)]">{title}</h1>
         <p className="mt-1.5 text-sm text-[var(--text-muted)]">{subtitle}</p>
 
         {mode !== 'reset' && (
@@ -127,9 +126,9 @@ export function LoginPage() {
           </>
         )}
 
-        <form className={`space-y-3 ${mode === 'reset' ? 'mt-6' : ''}`} onSubmit={onSubmit} noValidate>
+        <form className={`space-y-4 ${mode === 'reset' ? 'mt-6' : ''}`} onSubmit={onSubmit} noValidate>
           {mode === 'signup' && (
-            <label className="block space-y-1">
+            <label className="block space-y-1.5">
               <span className="text-sm font-medium text-[var(--heading)]">Name</span>
               <input
                 className={inputClass}
@@ -140,7 +139,7 @@ export function LoginPage() {
               />
             </label>
           )}
-          <label className="block space-y-1">
+          <label className="block space-y-1.5">
             <span className="text-sm font-medium text-[var(--heading)]">Email</span>
             <input
               className={inputClass}
@@ -153,13 +152,13 @@ export function LoginPage() {
             />
           </label>
           {mode !== 'reset' && (
-            <label className="block space-y-1">
+            <label className="block space-y-1.5">
               <span className="flex items-baseline justify-between">
                 <span className="text-sm font-medium text-[var(--heading)]">Password</span>
                 {mode === 'signin' && (
                   <button
                     type="button"
-                    className="text-xs text-[var(--accent)] hover:underline"
+                    className="ui-link text-[13px]"
                     onClick={() => switchMode('reset')}
                   >
                     Forgot password?
@@ -207,7 +206,7 @@ export function LoginPage() {
           {mode === 'signin' && (
             <>
               New here?{' '}
-              <button type="button" className="text-[var(--accent)] hover:underline" onClick={() => switchMode('signup')}>
+              <button type="button" className="ui-link" onClick={() => switchMode('signup')}>
                 Create a free account
               </button>
             </>
@@ -215,19 +214,19 @@ export function LoginPage() {
           {mode === 'signup' && (
             <>
               Already have an account?{' '}
-              <button type="button" className="text-[var(--accent)] hover:underline" onClick={() => switchMode('signin')}>
+              <button type="button" className="ui-link" onClick={() => switchMode('signin')}>
                 Sign in
               </button>
             </>
           )}
           {mode === 'reset' && (
-            <button type="button" className="text-[var(--accent)] hover:underline" onClick={() => switchMode('signin')}>
+            <button type="button" className="ui-link" onClick={() => switchMode('signin')}>
               ← Back to sign in
             </button>
           )}
         </p>
       </div>
-      <p className="mt-4 text-center text-xs text-[var(--text-faint)]">
+      <p className="mt-4 text-center text-[13px] leading-relaxed text-[var(--text-faint)]">
         Progress you made before signing in on this device is merged into your account automatically.
       </p>
     </div>

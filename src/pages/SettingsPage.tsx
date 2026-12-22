@@ -1,5 +1,7 @@
 import { useRef, useState } from 'react'
 import { Button } from '@/components/ui/Button'
+import { Icon } from '@/components/ui/Icon'
+import { PageHeader } from '@/components/ui/PageHeader'
 import { AccountSettings } from '@/components/layout/AccountSettings'
 import { useAuthStore } from '@/stores/auth-store'
 import { useUserStore } from '@/stores/user-store'
@@ -20,13 +22,10 @@ function Choice<T extends string>({
   return (
     <fieldset className="space-y-1.5">
       <legend className="text-sm font-medium text-[var(--heading)]">{label}</legend>
-      <div className="inline-flex rounded-md bg-[var(--bg-muted)] p-0.5">
+      <div className="ui-seg">
         {options.map((o) => (
           <label
             key={o.value}
-            className={`cursor-pointer rounded px-3 py-1 text-sm ${
-              value === o.value ? 'bg-[var(--bg-elevated)] font-medium text-[var(--heading)] shadow-sm' : 'text-[var(--text-muted)]'
-            }`}
           >
             <input type="radio" className="sr-only" checked={value === o.value} onChange={() => onChange(o.value)} />
             {o.label}
@@ -75,19 +74,16 @@ export function SettingsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl space-y-8 px-4 py-8 md:px-6">
-      <div>
-        <h1 className="text-2xl font-semibold">Settings</h1>
-        <p className="text-sm text-[var(--text-muted)]">
-          Your account, appearance, reading and learning preferences, and portable backups of your progress.
-        </p>
-      </div>
+    <div className="ui-page max-w-3xl space-y-5">
+      <PageHeader title="Settings">
+        Your account, appearance, reading and learning preferences, and portable backups of your progress.
+      </PageHeader>
 
       <AccountSettings />
 
-      <section className="space-y-3">
-        <h2 className="font-semibold text-[var(--heading)]">Theme</h2>
-        <div className="grid gap-2 sm:grid-cols-2">
+      <section className="ui-card space-y-4 p-5 md:p-6">
+        <h2 className="ui-heading">Theme</h2>
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
           {THEMES.map((t) => (
             <button
               key={t.id}
@@ -95,13 +91,18 @@ export function SettingsPage() {
               onClick={() => setTheme(t.id)}
               aria-pressed={theme === t.id}
               data-theme={t.id === 'system' ? undefined : t.id}
-              className={`rounded-md border p-3 text-left ${
-                theme === t.id ? 'border-[var(--accent)] ring-1 ring-[var(--accent)]' : 'border-[var(--border)]'
+              className={`rounded-lg border p-3 text-left transition-colors ${
+                theme === t.id ? 'border-[var(--accent)] ring-1 ring-[var(--accent)]' : 'border-[var(--border)] hover:border-[var(--border-strong)]'
               } bg-[var(--bg)]`}
             >
               <div className="flex items-center justify-between">
                 <span className="text-sm font-medium text-[var(--heading)]">{t.label}</span>
-                {theme === t.id && <span className="text-xs text-[var(--accent)]">Active</span>}
+                {theme === t.id && (
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent)]">
+                    <Icon name="check" size={13} />
+                    Active
+                  </span>
+                )}
               </div>
               <div className="mt-2 rounded border border-[var(--border)] bg-[var(--bg-elevated)] p-2">
                 <div className="h-1.5 w-2/3 rounded bg-[var(--heading)] opacity-80" />
@@ -117,11 +118,11 @@ export function SettingsPage() {
             </button>
           ))}
         </div>
-        <p className="text-xs text-[var(--text-faint)]">Printing always uses a light, ink-friendly palette.</p>
+        <p className="text-[13px] text-[var(--text-faint)]">Printing always uses a light, ink-friendly palette.</p>
       </section>
 
-      <section className="space-y-4">
-        <h2 className="font-semibold text-[var(--heading)]">Reading</h2>
+      <section className="ui-card space-y-5 p-5 md:p-6">
+        <h2 className="ui-heading">Reading</h2>
         <Choice<ReadingPrefs['font']>
           label="Lesson typeface"
           value={reading.font}
@@ -151,14 +152,14 @@ export function SettingsPage() {
             { value: 'wide', label: 'Wide' },
           ]}
         />
-        <p className="prose-content rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] p-3 text-[var(--text)]" style={{ maxWidth: 'var(--measure)' }}>
+        <p className="prose-content rounded-lg bg-[var(--bg-sunken)] p-4 text-[var(--text)]" style={{ maxWidth: 'var(--measure)' }}>
           Binary search works because sorted order lets one comparison rule out a whole half of the remaining candidates.
         </p>
       </section>
 
-      <section className="space-y-3">
-        <h2 className="font-semibold text-[var(--heading)]">Learning</h2>
-        <label className="flex items-start gap-2 text-sm">
+      <section className="ui-card space-y-4 p-5 md:p-6">
+        <h2 className="ui-heading">Learning</h2>
+        <label className="flex items-start gap-3 text-sm">
           <input
             type="checkbox"
             className="mt-1"
@@ -184,22 +185,23 @@ export function SettingsPage() {
         />
       </section>
 
-      <section className="space-y-2">
-        <h2 className="font-semibold">Interview date</h2>
+      <section className="ui-card space-y-3 p-5 md:p-6">
+        <h2 className="ui-heading">Interview date</h2>
         <input
           type="date"
-          className="rounded border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-1.5 text-sm"
+          className="ui-field"
+          aria-label="Interview date"
           value={interviewDate ?? ''}
           onChange={(e) => setInterviewDate(e.target.value || undefined)}
         />
-        <p className="text-xs text-[var(--text-muted)]">
+        <p className="text-[13px] text-[var(--text-muted)]">
           Fills Rev 8 (Sunday before interview) on every studied topic’s revision
           calendar.
         </p>
       </section>
 
-      <section className="space-y-2">
-        <h2 className="font-semibold">Import / Export</h2>
+      <section className="ui-card space-y-3 p-5 md:p-6">
+        <h2 className="ui-heading">Import / Export</h2>
         <div className="flex flex-wrap gap-2">
           <Button variant="primary" onClick={downloadExport}>
             Export JSON
@@ -216,14 +218,14 @@ export function SettingsPage() {
             }}
           />
         </div>
-        <p className="text-xs text-[var(--text-muted)]">
+        <p className="text-[13px] text-[var(--text-muted)]">
           Exports progress, DSA status, revision schedules, notes, bookmarks, extra points, and custom
           topics — not the shipped curriculum files.
         </p>
       </section>
 
-      <section className="space-y-2">
-        <h2 className="font-semibold">Danger zone</h2>
+      <section className="ui-card space-y-3 p-5 md:p-6">
+        <h2 className="ui-heading">Danger zone</h2>
         <Button
           variant="danger"
           onClick={() => {
@@ -241,7 +243,11 @@ export function SettingsPage() {
         </Button>
       </section>
 
-      {message && <p className="text-sm text-[var(--success)]">{message}</p>}
+      {message && (
+        <p role="status" className="text-sm text-[var(--success)]">
+          {message}
+        </p>
+      )}
     </div>
   )
 }

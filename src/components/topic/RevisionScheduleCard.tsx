@@ -1,5 +1,6 @@
 import { getRevisionBucket } from '@/domain/revision'
 import { nextPendingSlot } from '@/domain/revision-schedule'
+import { buttonClass } from '@/components/ui/Button'
 import type { TopicProgress } from '@/domain/types'
 
 function formatDate(value: string): string {
@@ -18,8 +19,8 @@ export function RevisionScheduleCard({
   const schedule = progress.revisionSchedule ?? []
   if (schedule.length === 0) {
     return (
-      <section className="rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-4">
-        <h2 className="font-semibold">Revision schedule</h2>
+      <section className="ui-card p-5">
+        <h2 className="ui-heading">Revision schedule</h2>
         <p className="mt-1 text-sm text-[var(--text-muted)]">
           Mark this topic as Learning or First Pass to populate the revision
           calendar: same day, next day, day 3, next Sundays, month-end Sunday,
@@ -33,10 +34,10 @@ export function RevisionScheduleCard({
   const done = schedule.filter((slot) => slot.completedAt).length
 
   return (
-    <section className="rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-4">
+    <section className="ui-card p-5">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h2 className="font-semibold">Revision schedule</h2>
+          <h2 className="ui-heading">Revision schedule</h2>
           <p className="text-sm text-[var(--text-muted)]">
             {done}/{schedule.length} completed
             {pending
@@ -47,7 +48,7 @@ export function RevisionScheduleCard({
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
-            className="rounded border border-[var(--border)] px-2 py-1 text-xs"
+            className={buttonClass({ size: 'sm' })}
             onClick={onRevise}
             disabled={!pending}
           >
@@ -55,7 +56,7 @@ export function RevisionScheduleCard({
           </button>
           <button
             type="button"
-            className="rounded border border-[var(--border)] px-2 py-1 text-xs"
+            className={buttonClass({ size: 'sm' })}
             onClick={onReschedule}
           >
             Reschedule from today
@@ -71,7 +72,7 @@ export function RevisionScheduleCard({
           return (
             <li
               key={slot.id}
-              className={`grid grid-cols-[6.5rem_7.5rem_minmax(0,1fr)] items-center gap-2 rounded-md px-2 py-1.5 text-sm ${
+              className={`grid grid-cols-[6rem_minmax(0,1fr)] items-baseline gap-x-3 rounded-lg px-3 py-1.5 text-sm sm:grid-cols-[6.5rem_8rem_minmax(0,1fr)] ${
                 slot.completedAt
                   ? 'text-[var(--text-faint)] line-through'
                   : current
@@ -81,7 +82,7 @@ export function RevisionScheduleCard({
             >
               <span className="tabular-nums">{formatDate(slot.date)}</span>
               <span className="font-medium">{slot.name}</span>
-              <span className="truncate text-xs text-[var(--text-muted)]">
+              <span className="text-[13px] text-[var(--text-muted)] max-sm:col-start-2">
                 {slot.task}
                 {current && bucket !== 'later' && bucket !== 'none'
                   ? ` · ${bucket.replace('_', ' ')}`

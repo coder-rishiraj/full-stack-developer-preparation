@@ -111,14 +111,14 @@ export function AddCustomTopicControl({
     <form
       onSubmit={onSubmit}
       onClick={(event) => event.stopPropagation()}
-      className={`space-y-2 rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] p-3 ${className}`}
+      className={`ui-card my-2 w-full max-w-md space-y-3 p-4 ${className}`}
     >
       {mode === 'section' && (
         <label className="block space-y-1 text-sm">
           <span className="text-[var(--text-muted)]">Section name</span>
           <input
             autoFocus
-            className="w-full rounded border border-[var(--border)] bg-[var(--bg)] px-2 py-1.5"
+            className="ui-field w-full"
             value={newSectionTitle}
             onChange={(event) => setNewSectionTitle(event.target.value)}
             placeholder="e.g. Company X interview notes"
@@ -129,7 +129,7 @@ export function AddCustomTopicControl({
         <span className="text-[var(--text-muted)]">Topic title</span>
         <input
           autoFocus={mode === 'topic'}
-          className="w-full rounded border border-[var(--border)] bg-[var(--bg)] px-2 py-1.5"
+          className="ui-field w-full"
           value={title}
           onChange={(event) => setTitle(event.target.value)}
           placeholder="e.g. Auth deep dive"
@@ -138,7 +138,7 @@ export function AddCustomTopicControl({
       <label className="block space-y-1 text-sm">
         <span className="text-[var(--text-muted)]">Knowledge tier</span>
         <select
-          className="w-full rounded border border-[var(--border)] bg-[var(--bg)] px-2 py-1.5"
+          className="ui-field w-full"
           value={priority}
           onChange={(event) => setPriority(event.target.value as Priority)}
         >

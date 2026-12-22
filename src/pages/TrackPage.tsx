@@ -20,7 +20,10 @@ import { TopicListRow } from '@/components/topic/TopicListRow'
 import { useUserStore } from '@/stores/user-store'
 import { LESSON_MANIFEST, hasLesson } from '@/content/lessons'
 import { completionPercent } from '@/domain/progress-selectors'
+import { Chevron } from '@/components/ui/Icon'
+import { PageHeader } from '@/components/ui/PageHeader'
 import { ProgressBar } from '@/components/ui/Progress'
+import { TrackTile } from '@/components/ui/TrackTile'
 import type { TopicMeta, TrackId } from '@/domain/types'
 
 function setOpenItem(
@@ -108,6 +111,16 @@ function customDisplayGroups(
       title: topics[0]!.sectionTitle,
       sections: [{ id: sectionId, title: topics[0]!.sectionTitle }],
     }))
+}
+
+/** "D4 — Title" with the code set apart; the dash stays for screen readers and copied text. */
+function CodedTitle({ id, title }: { id: string; title: string }) {
+  return (
+    <>
+      <span className="mr-1 font-medium tabular-nums text-[var(--text-faint)]">{id}</span> <span className="sr-only">—</span>{' '}
+      {title}
+    </>
+  )
 }
 
 export function TrackPage() {
@@ -204,12 +217,12 @@ export function TrackPage() {
 
   if (!track) {
     return (
-      <div className="p-6">
+      <div className="ui-page space-y-3">
         <p>Unknown track.</p>
-        <ul>
+        <ul className="space-y-1">
           {TRACKS.map((t) => (
             <li key={t.id}>
-              <Link to={`/tracks/${t.id}`}>Track {t.id}</Link>
+              <Link className="ui-link" to={`/tracks/${t.id}`}>Track {t.id}</Link>
             </li>
           ))}
         </ul>
@@ -269,26 +282,26 @@ export function TrackPage() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 px-4 py-6 md:px-6">
+    <div className="ui-page space-y-6">
       <div>
-        <div
-          className="mb-2 h-1 w-16 rounded"
-          style={{ background: track.accent }}
-          aria-hidden
-        />
-        <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[var(--text-faint)]">Track {track.id}</p>
-        <h1 className="mt-1 text-[1.9rem] font-semibold leading-tight tracking-tight text-[var(--heading)]">{track.name}</h1>
-        <p className="mt-1 max-w-3xl text-[15px] text-[var(--text-muted)]">{track.description}</p>
-        <div className="mt-4 grid max-w-3xl gap-4 sm:grid-cols-[1fr_auto]">
+        <div className="flex items-start gap-4">
+          <span className="hidden sm:block">
+            <TrackTile id={track.id} size={48} />
+          </span>
+          <PageHeader eyebrow={`Track ${track.id}`} title={track.name}>
+            {track.description}
+          </PageHeader>
+        </div>
+        <div className="ui-card mt-6 grid gap-x-10 gap-y-3 px-5 py-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
           <ProgressBar label="Your progress" value={trackPct} accent={track.accent} />
-          <p className="text-xs leading-relaxed text-[var(--text-faint)] sm:text-right">
+          <p className="text-[13px] leading-relaxed text-[var(--text-muted)]">
             {displayGroups.length} modules · {classifiedTopics.length} topics · {curriculumTopics.length - classifiedTopics.length} nested concepts
             <br />
             {lessons} full lessons · about {Math.round(totalMinutes / 60)} hours of study
             {customForTrack.length ? ` · ${customForTrack.length} custom` : ''}
           </p>
         </div>
-        <div className="mt-3 flex flex-wrap items-center gap-2" aria-label="Curriculum section controls">
+        <div className="mt-5 flex flex-wrap items-center gap-2" role="group" aria-label="Curriculum section controls">
           <Button
             size="sm"
             type="button"
@@ -320,6 +333,7 @@ export function TrackPage() {
         </div>
       </div>
 
+      <div className="space-y-3">
       {displayGroups.map((group) => {
         const sectionTopics = topicsInDisplaySection(topics, group)
         const hasSubsections = group.sections.length > 1
@@ -345,10 +359,10 @@ export function TrackPage() {
             key={group.id}
             id={`curriculum-section-${group.id}`}
             open={groupOpen}
-            className="group/track scroll-mt-4"
+            className="ui-card group/track scroll-mt-4 overflow-hidden"
           >
             <summary
-              className="mb-2 flex cursor-pointer list-none items-center gap-2 rounded-md bg-[var(--bg-muted)] px-3 py-2.5 text-[13px] font-semibold text-[var(--heading)] hover:bg-[color-mix(in_srgb,var(--bg-muted)_70%,var(--border))] [&::-webkit-details-marker]:hidden"
+              className="ui-summary flex items-center gap-3 px-4 py-3.5 transition-colors hover:bg-[var(--bg-sunken)]"
               onClick={(event) => {
                 event.preventDefault()
                 setOpenGroups((current) =>
@@ -356,65 +370,58 @@ export function TrackPage() {
                 )
               }}
             >
-              <span
-                aria-hidden
-                className="inline-block text-[10px] transition-transform group-open/track:rotate-90"
-              >
-                ▶
-              </span>
-              <h2 className="inline">{groupLabel}</h2>
+              <Chevron open={groupOpen} size={16} />
+              <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3 gap-y-0.5">
+              <h2 className="text-[15px] font-semibold leading-snug text-[var(--heading)]">
+                {isCustomSectionId(group.id) ? group.title : <CodedTitle id={group.id} title={group.title} />}
+              </h2>
               {isCustomSectionId(group.id) && (
                 <Badge tone="info">Custom section</Badge>
               )}
-              <span className="font-normal normal-case tracking-normal">
+              <span className="text-[13px] text-[var(--text-faint)]">
                 {classified} items
                 {nested > 0 ? ` · ${nested} nested` : ''}
               </span>
-              <span className="ml-auto font-normal normal-case tracking-normal tabular-nums">
-                {groupLessons > 0 && <span className="mr-3 text-[var(--accent)]">{groupLessons} lessons</span>}
-                {groupDone}/{classified} done
+              </span>
+              <span className="flex shrink-0 items-center gap-4 text-[13px] tabular-nums text-[var(--text-muted)]">
+                {groupLessons > 0 && <span className="hidden text-[var(--text-faint)] lg:inline">{groupLessons} lessons</span>}
+                <span className="hidden w-20 sm:block" aria-hidden>
+                  <ProgressBar value={classified ? Math.round((groupDone / classified) * 100) : 0} accent={track.accent} />
+                </span>
+                <span>
+                  {groupDone}/{classified} done
+                </span>
               </span>
             </summary>
 
-            {groupOpen && (
-              <div className="mb-3 flex flex-wrap items-center gap-3">
-                <AddCustomTopicControl
-                  trackId={track.id}
-                  sectionId={defaultSectionId}
-                  sectionTitle={defaultSectionTitle}
-                  label={hasSubsections ? 'Add topic to section' : 'Add topic'}
-                  onCreated={(_id, sectionId) => openAfterCreate(sectionId)}
-                />
-                {group.id === 'A8' && (
-                  <>
+            {groupOpen && group.id === 'A8' && (
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-[var(--border)] bg-[var(--bg-sunken)] px-4 py-2">
                     <Link
                       to="/print/graph-core"
-                      className="text-sm text-[var(--accent)] underline"
+                      className="ui-link text-[13px]"
                     >
                       Core algorithms (memorize)
                     </Link>
                     <Link
                       to="/print/graph-algorithms"
-                      className="text-sm text-[var(--accent)] underline"
+                      className="ui-link text-[13px]"
                     >
                       All graph topics
                     </Link>
                     <Link
                       to="/print/graphs"
-                      className="text-sm text-[var(--accent)] underline"
+                      className="ui-link text-[13px]"
                     >
                       Print full Graphs handbook
                     </Link>
-                  </>
-                )}
               </div>
             )}
 
             {groupOpen &&
               (hasSubsections ? (
-                <div className="space-y-3 pl-2 md:pl-4">
+                <div className="ui-rows border-t border-[var(--border)]">
                   {looseRows.length > 0 && (
-                    <ul className="mb-3 space-y-2">{renderTopicRows(looseRows)}</ul>
+                    <ul className="ui-rows">{renderTopicRows(looseRows)}</ul>
                   )}
                   {group.sections.map((subsection) => {
                     const rows = sectionTopics.filter(
@@ -430,7 +437,7 @@ export function TrackPage() {
                         className="group/subsection scroll-mt-4"
                       >
                         <summary
-                          className="mb-2 flex cursor-pointer list-none items-center gap-2 rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2 text-[11px] font-semibold uppercase tracking-wide text-[var(--text-faint)] hover:border-[var(--border-strong)] hover:text-[var(--text)] [&::-webkit-details-marker]:hidden"
+                          className="ui-summary flex items-center gap-2.5 py-2.5 pl-6 pr-4 transition-colors hover:bg-[var(--bg-sunken)] md:pl-9"
                           onClick={(event) => {
                             event.preventDefault()
                             setOpenSubsections((current) =>
@@ -442,22 +449,21 @@ export function TrackPage() {
                             )
                           }}
                         >
-                          <span
-                            aria-hidden
-                            className="inline-block text-[9px] transition-transform group-open/subsection:rotate-90"
-                          >
-                            ▶
-                          </span>
-                          <h3 className="inline">
-                            {subsection.id} — {subsection.title}
+                          <Chevron open={subsectionOpen} />
+                          <h3 className="min-w-0 flex-1 text-sm font-medium leading-snug text-[var(--text)]">
+                            <CodedTitle id={subsection.id} title={subsection.title} />
                           </h3>
-                          <span className="font-normal normal-case tracking-normal">
+                          <span className="shrink-0 text-xs tabular-nums text-[var(--text-faint)]">
                             {counts.classified} items
                             {counts.nested > 0 ? ` · ${counts.nested} nested` : ''}
                           </span>
                         </summary>
                         {subsectionOpen && (
-                          <div className="space-y-2 pl-2">
+                          <div className="border-t border-[var(--border)] bg-[color-mix(in_srgb,var(--bg-sunken)_45%,var(--bg-elevated))] md:pl-5">
+                            {rows.length > 0 && (
+                              <ul className="ui-rows">{renderTopicRows(rows)}</ul>
+                            )}
+                            <div className="border-t border-[var(--border)] px-3 py-1.5">
                             <AddCustomTopicControl
                               trackId={track.id}
                               sectionId={subsection.id}
@@ -467,9 +473,7 @@ export function TrackPage() {
                                 openAfterCreate(sectionId)
                               }
                             />
-                            {rows.length > 0 && (
-                              <ul className="space-y-2">{renderTopicRows(rows)}</ul>
-                            )}
+                            </div>
                           </div>
                         )}
                       </details>
@@ -477,11 +481,24 @@ export function TrackPage() {
                   })}
                 </div>
               ) : (
-                <ul className="space-y-2">{renderTopicRows(sectionTopics)}</ul>
+                <ul className="ui-rows border-t border-[var(--border)]">{renderTopicRows(sectionTopics)}</ul>
               ))}
+
+            {groupOpen && (
+              <div className="border-t border-[var(--border)] px-3 py-1.5">
+                <AddCustomTopicControl
+                  trackId={track.id}
+                  sectionId={defaultSectionId}
+                  sectionTitle={defaultSectionTitle}
+                  label={hasSubsections ? 'Add topic to section' : 'Add topic'}
+                  onCreated={(_id, sectionId) => openAfterCreate(sectionId)}
+                />
+              </div>
+            )}
           </details>
         )
       })}
+      </div>
     </div>
   )
 }

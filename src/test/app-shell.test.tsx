@@ -5,6 +5,12 @@ import { AppShell } from '@/components/layout/AppShell'
 import { EMPTY_USER_STATE } from '@/lib/import-export'
 import { normalizeUserState, useUserStore } from '@/stores/user-store'
 
+// jsdom has no IndexedDB; the store saves in the background.
+vi.mock('@/lib/idb', async (original) => ({
+  ...(await original<typeof import('@/lib/idb')>()),
+  saveUserState: vi.fn(async () => {}),
+}))
+
 function renderAt(path: string) {
   return render(
     <MemoryRouter initialEntries={[path]}>
@@ -25,6 +31,7 @@ function renderAt(path: string) {
 
 describe('AppShell focused mode', () => {
   beforeEach(() => {
+    Element.prototype.scrollIntoView = vi.fn()
     useUserStore.setState({ hydrated: true, theme: 'light', sidebarHidden: false })
   })
 
@@ -102,5 +109,22 @@ describe('AppShell focused mode', () => {
     fireEvent.keyDown(window, { key: 'Escape' })
     expect(menu).toHaveAttribute('aria-expanded', 'false')
     expect(menu).toHaveFocus()
+  })
+
+  it('contains absolutely positioned content in the scroll area, so no empty space appears below the app', () => {
+    renderAt('/revision')
+    expect(document.getElementById('main-scroll')).toHaveClass('relative', 'overflow-y-auto')
+  })
+
+  it('groups the curriculum into modules and opens the way to the current lesson', () => {
+    renderAt('/topics/d1-encapsulation/study')
+    const modules = document.querySelectorAll('[data-sidebar] ul > li > button[aria-expanded]')
+    expect(modules).toHaveLength(10) // D1–D10, not one row per subsection
+    expect(document.querySelector('[data-tree-topic="d1-encapsulation"]')).toHaveAttribute('aria-current', 'page')
+
+    // Only one module is open at a time, and single-lesson subsections link straight to the lesson.
+    fireEvent.click(screen.getByRole('button', { name: /^Distributed Systems Foundations/ }))
+    expect(document.querySelector('[data-tree-topic="d1-encapsulation"]')).toBeNull()
+    expect(document.querySelectorAll('[data-tree-topic]')).toHaveLength(12)
   })
 })

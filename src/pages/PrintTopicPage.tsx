@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { getTopicMeta, TOPICS } from '@/content/taxonomy'
 import { loadTopicContent } from '@/content/topics'
 import { TopicBody } from '@/components/topic/TopicBody'
-import { Button } from '@/components/ui/Button'
+import { Button, buttonClass } from '@/components/ui/Button'
 import { useUserStore } from '@/stores/user-store'
 import { isJavaLanguageRound } from '@/domain/progress-selectors'
 import { useTopicContent } from '@/hooks/useTopicContent'
@@ -80,13 +80,13 @@ export function PrintPreviewPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-6">
       <div
-        className="print-hidden mb-6 space-y-3 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-4"
+        className="ui-card print-hidden mb-6 space-y-4 p-5"
         data-screen-only
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h1 className="text-lg font-semibold">Print Preview</h1>
+          <h1 className="text-xl font-semibold tracking-tight text-[var(--heading)]">Print Preview</h1>
           <div className="flex gap-2">
-            <Link to="/print" className="text-sm text-[var(--accent)] underline">
+            <Link to="/print" className={buttonClass({ variant: 'ghost' })}>
               Back
             </Link>
             <Button variant="primary" onClick={() => window.print()} disabled={busy}>
@@ -94,11 +94,11 @@ export function PrintPreviewPage() {
             </Button>
           </div>
         </div>
-        <div className="flex flex-wrap gap-4 text-sm">
-          <label className="flex items-center gap-1">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
+          <label className="flex items-center gap-2">
             Content
             <select
-              className="rounded border border-[var(--border)] bg-[var(--bg)] px-2 py-1"
+              className="ui-field ui-field-sm"
               value={mode}
               onChange={(e) => setMode(e.target.value as 'full' | 'quick')}
             >
@@ -124,7 +124,7 @@ export function PrintPreviewPage() {
                   ['DSA Problems', dsaProblems, setDsaProblems],
                 ]) as [string, boolean, (v: boolean) => void][]
           ).map(([label, value, set]) => (
-            <label key={label} className="flex items-center gap-1">
+            <label key={label} className="flex items-center gap-2">
               <input type="checkbox" checked={value} onChange={(e) => set(e.target.checked)} />
               {label}
             </label>

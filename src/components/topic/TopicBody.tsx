@@ -104,7 +104,7 @@ export function TopicBody({
             <ul className="space-y-2">
               {content.interviewQuestions.map((q) => (
                 <li key={q.question} className="text-sm">
-                  <span className="font-mono text-xs uppercase text-[var(--text-faint)]">
+                  <span className="text-xs font-medium capitalize text-[var(--text-faint)]">
                     {q.level}
                   </span>{' '}
                   {q.question}
@@ -268,7 +268,7 @@ export function TopicBody({
           <ul className="space-y-3">
             {content.interviewQuestions.map((q) => (
               <li key={q.question}>
-                <div className="text-xs font-semibold uppercase text-[var(--text-faint)]">
+                <div className="text-xs font-semibold capitalize text-[var(--text-faint)]">
                   {q.level}
                 </div>
                 <div className="font-medium">{q.question}</div>

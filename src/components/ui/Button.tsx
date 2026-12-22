@@ -1,39 +1,31 @@
 import type { ButtonHTMLAttributes, PropsWithChildren } from 'react'
 
 const variants = {
-  primary:
-    'bg-[var(--accent)] text-white hover:opacity-90 dark:text-[var(--bg)]',
+  primary: 'bg-[var(--accent)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)]',
   secondary:
-    'bg-[var(--bg-muted)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--border-strong)]',
-  ghost: 'bg-transparent text-[var(--text-muted)] hover:bg-[var(--bg-muted)]',
-  danger: 'bg-[var(--danger)] text-white hover:opacity-90',
+    'border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text)] hover:bg-[var(--bg-muted)]',
+  ghost: 'text-[var(--text-muted)] hover:bg-[var(--bg-muted)] hover:text-[var(--text)]',
+  danger: 'border border-[var(--danger)] text-[var(--danger)] hover:bg-[color-mix(in_srgb,var(--danger)_10%,transparent)]',
 } as const
 
 const sizes = {
-  sm: 'px-2.5 py-1 text-xs',
-  md: 'px-3 py-1.5 text-sm',
-  lg: 'px-4 py-2 text-sm',
+  sm: 'min-h-8 px-3 py-1 text-[13px]',
+  md: 'min-h-9 px-3.5 py-1.5 text-sm',
+  lg: 'min-h-10 px-4 py-2 text-sm',
 } as const
 
-type Props = PropsWithChildren<
-  ButtonHTMLAttributes<HTMLButtonElement> & {
-    variant?: keyof typeof variants
-    size?: keyof typeof sizes
-  }
->
+type Look = { variant?: keyof typeof variants; size?: keyof typeof sizes }
 
-export function Button({
-  variant = 'secondary',
-  size = 'md',
-  className = '',
-  children,
-  ...rest
-}: Props) {
+/** Button styling for elements that are not buttons, such as links. */
+export function buttonClass({ variant = 'secondary', size = 'md' }: Look = {}, className = '') {
+  return `inline-flex items-center justify-center gap-1.5 rounded-lg font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${variants[variant]} ${sizes[size]} ${className}`
+}
+
+type Props = PropsWithChildren<ButtonHTMLAttributes<HTMLButtonElement> & Look>
+
+export function Button({ variant, size, className = '', children, ...rest }: Props) {
   return (
-    <button
-      className={`inline-flex items-center justify-center gap-1.5 rounded-md font-medium transition-opacity disabled:opacity-50 ${variants[variant]} ${sizes[size]} ${className}`}
-      {...rest}
-    >
+    <button className={buttonClass({ variant, size }, className)} {...rest}>
       {children}
     </button>
   )

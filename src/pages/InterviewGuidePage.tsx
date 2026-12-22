@@ -1,6 +1,8 @@
 import { useEffect, useId, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ContentBlocks } from '@/components/topic/ContentBlocks'
+import { Icon } from '@/components/ui/Icon'
+import { PageHeader } from '@/components/ui/PageHeader'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import type { ReactInterviewItem, ReactInterviewSection } from '@/content/interview/types'
@@ -29,11 +31,11 @@ function McqBlock({ item }: { item: ReactInterviewItem }) {
           return (
             <label
               key={option}
-              className={`flex cursor-pointer gap-2 rounded-md border px-3 py-2 text-sm ${
+              className={`flex cursor-pointer gap-2.5 rounded-lg border px-3.5 py-2.5 text-sm transition-colors ${
                 revealed && index === mcq.correctIndex
-                  ? 'border-[var(--success)] bg-green-50 dark:bg-green-950/30'
+                  ? 'border-[var(--success)] bg-[color-mix(in_srgb,var(--success)_10%,transparent)]'
                   : revealed && index === picked
-                    ? 'border-[var(--danger)] bg-red-50 dark:bg-red-950/30'
+                    ? 'border-[var(--danger)] bg-[color-mix(in_srgb,var(--danger)_10%,transparent)]'
                     : 'border-[var(--border)] hover:bg-[var(--bg-muted)]'
               }`}
             >
@@ -85,7 +87,7 @@ function RelatedTopics({ ids }: { ids?: string[] }) {
     .filter((t): t is NonNullable<typeof t> => Boolean(t))
   if (topics.length === 0) return null
   return (
-    <p className="text-xs text-[var(--text-faint)]">
+    <p className="text-[13px] text-[var(--text-faint)]">
       Deep notes:{' '}
       {topics.map((t, i) => (
         <span key={t.id}>
@@ -112,21 +114,18 @@ function QuestionCard({
   return (
     <details
       id={id}
-      className="group rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] open:border-[var(--border-strong)]"
+      className="group scroll-mt-4"
     >
-      <summary className="cursor-pointer list-none px-4 py-3 marker:content-none [&::-webkit-details-marker]:hidden">
+      <summary className="ui-summary px-4 py-3 transition-colors hover:bg-[var(--bg-sunken)] md:px-5">
         <div className="flex items-start gap-3">
-          <span className="mt-0.5 w-8 shrink-0 font-mono text-xs text-[var(--text-faint)]">
+          <span className="w-7 shrink-0 text-sm tabular-nums text-[var(--text-faint)]">
             {index + 1}.
           </span>
-          <span className="flex-1 text-sm font-medium text-[var(--text)]">{item.question}</span>
-          <span className="shrink-0 text-xs text-[var(--text-faint)] group-open:hidden">Show</span>
-          <span className="hidden shrink-0 text-xs text-[var(--text-faint)] group-open:inline">
-            Hide
-          </span>
+          <span className="flex-1 text-[15px] font-medium leading-snug text-[var(--heading)]">{item.question}</span>
+          <Icon name="chevron" size={16} className="mt-0.5 text-[var(--text-faint)] transition-transform group-open:rotate-90" />
         </div>
       </summary>
-      <div className="space-y-4 border-t border-[var(--border)] px-4 py-3 pl-[3.25rem]">
+      <div className="space-y-4 px-4 pb-5 pt-1 md:pl-[3.75rem] md:pr-8">
         {item.mcq ? <McqBlock item={item} /> : <ContentBlocks blocks={item.answer} />}
         <RelatedTopics ids={item.relatedTopicIds} />
       </div>
@@ -157,30 +156,29 @@ export function InterviewGuidePage({
   }, [location.hash])
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-6 md:px-6">
-      <div className="mb-6">
-        <p className="text-xs text-[var(--text-faint)]">
-          <Link to="/interview" className="text-[var(--accent)] hover:underline">
-            Interview Prep
-          </Link>
-          <span aria-hidden> / </span>
-          {crumb}
-        </p>
-        <h1 className="mt-1 text-2xl font-semibold">{title}</h1>
-        <p className="mt-1 max-w-2xl text-sm text-[var(--text-muted)]">
-          {total} questions. {intro}
-        </p>
-      </div>
+    <div className="ui-page">
+      <PageHeader
+        eyebrow={
+          <span className="flex items-center gap-1.5">
+            <Link to="/interview" className="text-[var(--text-muted)] hover:text-[var(--accent)]">
+              Interview Prep
+            </Link>
+            <Icon name="chevron" size={13} />
+            {crumb}
+          </span>
+        }
+        title={title}
+      >
+        {total} questions. {intro}
+      </PageHeader>
 
-      <div className="flex flex-col gap-8 lg:flex-row">
+      <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:gap-12">
         <nav
           aria-label="Question sections"
-          className="lg:sticky lg:top-4 lg:h-fit lg:w-56 lg:shrink-0"
+          className="cd-scroll lg:sticky lg:top-6 lg:max-h-[calc(100vh-7rem)] lg:w-60 lg:shrink-0 lg:self-start lg:overflow-y-auto"
         >
-          <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-faint)]">
-            On this page
-          </p>
-          <ul className="space-y-3 text-sm">
+          <p className="ui-label mb-3">On this page</p>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm lg:block lg:space-y-4">
             {sections.map((section) => (
               <li key={section.id}>
                 <a
@@ -189,7 +187,7 @@ export function InterviewGuidePage({
                 >
                   {section.title}
                 </a>
-                <ul className="mt-1 max-h-40 space-y-0.5 overflow-y-auto text-xs text-[var(--text-muted)] lg:max-h-none">
+                <ul className="mt-1.5 hidden space-y-1 border-l border-[var(--border)] pl-3 text-[13px] text-[var(--text-muted)] lg:block">
                   {section.items.map((item, i) => (
                     <li key={item.id}>
                       <a
@@ -209,9 +207,9 @@ export function InterviewGuidePage({
         <div className="min-w-0 flex-1 space-y-10">
           {sections.map((section) => (
             <section key={section.id} id={section.id} className="scroll-mt-4">
-              <h2 className="text-lg font-semibold">{section.title}</h2>
-              <p className="mb-3 text-sm text-[var(--text-muted)]">{section.blurb}</p>
-              <div className="space-y-2">
+              <h2 className="text-xl font-semibold tracking-tight text-[var(--heading)]">{section.title}</h2>
+              <p className="mb-4 mt-1 text-sm text-[var(--text-muted)]">{section.blurb}</p>
+              <div className="ui-card ui-rows overflow-hidden">
                 {section.items.map((item, index) => (
                   <QuestionCard key={item.id} section={section} item={item} index={index} />
                 ))}

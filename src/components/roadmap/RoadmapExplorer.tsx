@@ -17,10 +17,16 @@ import {
   topicsForPhase,
   type RoadmapPhase,
 } from '@/domain/roadmap'
+import { buttonClass } from '@/components/ui/Button'
+import { Icon } from '@/components/ui/Icon'
+import { TrackTile } from '@/components/ui/TrackTile'
 import {
+  Badge,
   ExecutionPriorityBadge,
   PriorityBadge,
   StatusBadge,
+  StudyStatusIcon,
+  TierDot,
 } from '@/components/ui/Badge'
 import type {
   ExecutionPriority,
@@ -101,8 +107,8 @@ export function RoadmapExplorer() {
   return (
     <section className="space-y-4">
       <div>
-        <h2 className="text-lg font-semibold">12-month plan</h2>
-        <p className="text-sm text-[var(--text-muted)]">
+        <h2 className="ui-heading">12-month plan</h2>
+        <p className="ui-lead mt-1">
           {catalog.sections} sections · {catalog.total} classified ·{' '}
           {catalog.nestedConcepts} nested. Filter by month, track, knowledge
           tier, execution priority, or status — then open a phase to browse the
@@ -110,7 +116,7 @@ export function RoadmapExplorer() {
         </p>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="ui-card grid grid-cols-2 gap-y-4 px-5 py-4 lg:grid-cols-4">
         <PlanStat label="Classified (filtered)" value={classifiedCount} />
         <PlanStat label="Nested (filtered)" value={nestedCount} />
         <PlanStat
@@ -125,7 +131,7 @@ export function RoadmapExplorer() {
         data-screen-only
       >
         <select
-          className="rounded border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-1.5 text-sm"
+          className="ui-field max-sm:w-full"
           value={month}
           onChange={(event) =>
             setMonth(event.target.value === '' ? '' : Number(event.target.value))
@@ -140,7 +146,7 @@ export function RoadmapExplorer() {
           ))}
         </select>
         <select
-          className="rounded border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-1.5 text-sm"
+          className="ui-field max-sm:w-full"
           value={track}
           onChange={(event) => setTrack(event.target.value as TrackId | '')}
           aria-label="Roadmap track"
@@ -153,7 +159,7 @@ export function RoadmapExplorer() {
           ))}
         </select>
         <select
-          className="rounded border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-1.5 text-sm"
+          className="ui-field max-sm:w-full"
           value={knowledgeTier}
           onChange={(event) =>
             setKnowledgeTier(event.target.value as Priority | '')
@@ -161,12 +167,12 @@ export function RoadmapExplorer() {
           aria-label="Knowledge importance"
         >
           <option value="">All knowledge tiers</option>
-          <option value="tier1">🔴 Tier 1 · Must know deeply</option>
-          <option value="tier2">🟠 Tier 2 · Working knowledge</option>
-          <option value="tier3">🟡 Tier 3 · Learn later</option>
+          <option value="tier1">Tier 1 · Must know deeply</option>
+          <option value="tier2">Tier 2 · Working knowledge</option>
+          <option value="tier3">Tier 3 · Learn later</option>
         </select>
         <select
-          className="rounded border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-1.5 text-sm"
+          className="ui-field max-sm:w-full"
           value={executionPriority}
           onChange={(event) =>
             setExecutionPriority(
@@ -182,7 +188,7 @@ export function RoadmapExplorer() {
           <option value="later">Later · Defer</option>
         </select>
         <select
-          className="rounded border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-1.5 text-sm"
+          className="ui-field max-sm:w-full"
           value={status}
           onChange={(event) =>
             setStatus(event.target.value as StudyStatus | '')
@@ -199,7 +205,7 @@ export function RoadmapExplorer() {
         {filtersActive && (
           <button
             type="button"
-            className="rounded border border-[var(--border)] px-2 py-1.5 text-sm text-[var(--accent)]"
+            className={buttonClass({ variant: 'ghost' })}
             onClick={resetFilters}
           >
             Reset filters
@@ -234,9 +240,9 @@ function PlanStat({
   value: string | number
 }) {
   return (
-    <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-3">
-      <div className="text-xl font-semibold">{value}</div>
-      <div className="text-xs text-[var(--text-muted)]">{label}</div>
+    <div>
+      <div className="text-xl font-semibold tabular-nums tracking-tight text-[var(--heading)]">{value}</div>
+      <div className="text-[13px] text-[var(--text-muted)]">{label}</div>
     </div>
   )
 }
@@ -253,14 +259,17 @@ function SectionCountStrip({
   nested: number
 }) {
   return (
-    <div className="grid shrink-0 grid-cols-[5.75rem_3.25rem_3.25rem_3.25rem_4.75rem] items-center gap-x-2 text-right text-[11px] tabular-nums text-[var(--text-faint)]">
-      <span className="whitespace-nowrap">
+    <div className="flex shrink-0 flex-wrap items-center gap-x-3 text-xs tabular-nums text-[var(--text-faint)]">
+      <span className="whitespace-nowrap md:order-last md:w-20 md:text-right">
         {done}/{total} done
       </span>
-      <span className="whitespace-nowrap">🔴 {byTier.tier1}</span>
-      <span className="whitespace-nowrap">🟠 {byTier.tier2}</span>
-      <span className="whitespace-nowrap">🟡 {byTier.tier3}</span>
-      <span className="whitespace-nowrap">{nested > 0 ? `${nested} nested` : ''}</span>
+      {nested > 0 && <span className="whitespace-nowrap max-sm:hidden">{nested} nested</span>}
+      {(['tier1', 'tier2', 'tier3'] as const).map((tier, i) => (
+        <span key={tier} className="inline-flex items-center gap-1.5 whitespace-nowrap max-md:hidden md:w-8" title={`Tier ${i + 1} topics`}>
+          <TierDot priority={tier} />
+          {byTier[tier]}
+        </span>
+      ))}
     </div>
   )
 }
@@ -295,33 +304,36 @@ function PhaseTree({
   return (
     <details
       open={defaultOpen}
-      className="rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)]"
+      className="ui-card group/phase"
     >
-      <summary className="cursor-pointer list-none p-4">
+      <summary className="ui-summary flex gap-3 rounded-xl p-4 hover:bg-[var(--bg-sunken)] md:p-5">
+        <Icon name="chevron" size={16} className="mt-1 text-[var(--text-faint)] transition-transform group-open/phase:rotate-90" />
+        <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-faint)]">
+            <p className="text-[13px] font-medium text-[var(--text-faint)]">
               Phase {phase.id} · {monthLabel}
             </p>
-            <h3 className="font-semibold">{phase.title}</h3>
+            <h3 className="mt-0.5 font-semibold text-[var(--heading)]">{phase.title}</h3>
             <p className="mt-1 text-sm text-[var(--text-muted)]">
               {phase.focus}
             </p>
           </div>
-          <div className="text-right text-xs text-[var(--text-muted)]">
+          <div className="text-[13px] text-[var(--text-faint)] sm:text-right">
             <div>{classified} classified items</div>
             <div>
               {completed}/{topics.length} concepts completed
             </div>
           </div>
         </div>
-        <p className="mt-3 text-xs text-[var(--text-muted)]">
+        <p className="mt-2 text-[13px] text-[var(--text-muted)]">
           <strong className="text-[var(--text)]">Outcome:</strong>{' '}
           {phase.outcome}
         </p>
+        </div>
       </summary>
 
-      <div className="space-y-3 border-t border-[var(--border)] p-4">
+      <div className="space-y-2 border-t border-[var(--border)] p-3 md:p-4">
         {topics.length === 0 ? (
           <p className="text-sm text-[var(--text-faint)]">
             No items match the active filters.
@@ -335,16 +347,13 @@ function PhaseTree({
               <details
                 key={track.id}
                 open={filtersActive}
-                className="rounded-md border border-[var(--border)]"
+                className="group/track rounded-lg border border-[var(--border)]"
               >
-                <summary className="cursor-pointer list-none px-3 py-2.5">
+                <summary className="ui-summary flex items-center gap-2.5 rounded-lg px-3 py-2.5 hover:bg-[var(--bg-sunken)]">
+                  <Icon name="chevron" size={14} className="text-[var(--text-faint)] transition-transform group-open/track:rotate-90" />
                   <span className="flex flex-wrap items-center gap-2">
-                    <span
-                      className="h-2.5 w-2.5 rounded-full"
-                      style={{ background: track.accent }}
-                      aria-hidden
-                    />
-                    <strong className="text-sm">
+                    <TrackTile id={track.id} />
+                    <strong className="text-sm font-semibold text-[var(--heading)]">
                       Track {track.id} — {track.shortName}
                     </strong>
                     <span className="text-xs text-[var(--text-faint)]">
@@ -358,7 +367,7 @@ function PhaseTree({
                     </span>
                   </span>
                 </summary>
-                <div className="space-y-2 border-t border-[var(--border)] p-3">
+                <div className="space-y-1 border-t border-[var(--border)] p-2">
                   {groupSectionsForDisplay(sectionsForTopics(trackTopics)).map(
                     (group) => {
                       const sectionTopics = topicsInDisplaySection(
@@ -453,10 +462,11 @@ function SectionTree({
     : topics.map((topic) => ({ kind: 'topic' as const, topic }))
 
   return (
-    <details open={defaultOpen} className="rounded-md bg-[var(--bg-muted)]">
-      <summary className="cursor-pointer list-none px-3 py-2">
-        <div className="flex items-center justify-between gap-3">
-          <span className="min-w-0 truncate text-sm font-semibold">
+    <details open={defaultOpen} className="group/section rounded-lg">
+      <summary className="ui-summary rounded-lg px-2 py-1.5 hover:bg-[var(--bg-sunken)]">
+        <div className="flex items-center gap-2.5">
+          <Icon name="chevron" size={13} className="text-[var(--text-faint)] transition-transform group-open/section:rotate-90" />
+          <span className="min-w-0 flex-1 text-sm font-medium text-[var(--text)]">
             {sectionId} — {sectionTitle}
           </span>
           <SectionCountStrip
@@ -468,15 +478,15 @@ function SectionTree({
         </div>
       </summary>
 
-      <ul className="space-y-2 border-t border-[var(--border)] bg-[var(--bg-elevated)] p-3">
+      <ul className="mb-2 ml-[14px] mt-1 border-l border-[var(--border)] pl-2">
         {rows.map((row) => {
           if (row.kind === 'label') {
             return (
               <li
                 key={`${row.subsection.id}-label`}
-                className="px-1 pt-2 first:pt-0"
+                className="px-2 pb-1 pt-3 first:pt-1"
               >
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--text-faint)]">
+                <p className="ui-label">
                   {row.subsection.id} — {row.subsection.title}
                 </p>
               </li>
@@ -490,28 +500,29 @@ function SectionTree({
           return (
             <li
               key={topic.id}
-              className="rounded border border-[var(--border)] px-3 py-2"
+              className="rounded-lg px-2 py-2 hover:bg-[var(--bg-sunken)]"
             >
-              <div className="grid grid-cols-[minmax(0,1fr)_5.75rem_6.5rem_8.25rem_7.5rem] items-center gap-x-2">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                <StudyStatusIcon status={progress.status} />
                 <div
-                  className={`min-w-0 ${
+                  className={`min-w-0 flex-1 basis-48 ${
                     topic.curriculumLevel === 'nested-concept' ? 'pl-4' : ''
                   }`}
                 >
                   <Link
-                    className="block truncate font-medium text-[var(--accent)] hover:underline"
+                    className="block text-sm font-medium text-[var(--text)] hover:text-[var(--accent)]"
                     to={`/topics/${topic.id}`}
                   >
                     {topic.title}
                   </Link>
-                  <div className="truncate text-[11px] text-[var(--text-faint)]">
+                  <div className="text-xs text-[var(--text-faint)]">
                     Study window: M{topic.targetMonths.join(', M')}
                     {parent ? (
                       <>
                         {' '}
                         · Under{' '}
                         <Link
-                          className="text-[var(--accent)] hover:underline"
+                          className="hover:text-[var(--accent)] hover:underline"
                           to={`/topics/${parent.id}`}
                         >
                           {parent.title}
@@ -520,26 +531,12 @@ function SectionTree({
                     ) : null}
                   </div>
                 </div>
-                <span className="justify-self-start">
+                <span className="flex flex-wrap items-center gap-1.5 max-sm:pl-[30px]">
                   <PriorityBadge priority={topic.priority} />
-                </span>
-                <span className="justify-self-start">
                   <ExecutionPriorityBadge priority={topic.executionPriority} />
-                </span>
-                <span className="justify-self-start">
-                  <StatusBadge status={progress.status} />
-                </span>
-                <span className="justify-self-start">
-                  {topic.curriculumLevel === 'nested-concept' && (
-                    <span className="rounded border border-[var(--border)] px-1.5 py-0.5 text-[10px] text-[var(--text-faint)]">
-                      Nested
-                    </span>
-                  )}
-                  {topic.id.startsWith('custom-') && (
-                    <span className="rounded bg-[var(--accent-soft)] px-1.5 py-0.5 text-[10px] font-semibold uppercase text-[var(--accent)]">
-                      Custom
-                    </span>
-                  )}
+                  {progress.status !== 'not_started' && <StatusBadge status={progress.status} />}
+                  {topic.curriculumLevel === 'nested-concept' && <Badge>Nested</Badge>}
+                  {topic.id.startsWith('custom-') && <Badge tone="info">Custom</Badge>}
                 </span>
               </div>
             </li>

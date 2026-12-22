@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { getTopicMeta } from '@/content/taxonomy'
 import { hasLesson } from '@/content/lessons'
@@ -14,23 +14,16 @@ import {
   type RoadmapLevel,
   type RoadmapTier,
 } from '@/content/problems'
+import { DsaFilterBar } from '@/components/dsa/DsaFilterBar'
 import { RoadmapTopicNav, roadmapTopicAnchor } from '@/components/dsa/RoadmapTopicNav'
-import { DsaStatusBadge, PriorityBadge } from '@/components/ui/Badge'
+import { DsaStatusBadge, DsaStatusIcon, PriorityBadge } from '@/components/ui/Badge'
+import { Icon } from '@/components/ui/Icon'
+import { PageHeader } from '@/components/ui/PageHeader'
 import { ProgressBar } from '@/components/ui/Progress'
 import type { DsaListFilters, DsaProblem, DsaStatus } from '@/domain/types'
 import { useDsaListView } from '@/hooks/useDsaListView'
 import { DEFAULT_DSA_FILTERS } from '@/lib/import-export'
 import { useUserStore } from '@/stores/user-store'
-
-const STATUS_LABEL: Record<DsaStatus, string> = {
-  not_attempted: 'Not attempted',
-  attempted: 'Attempted',
-  could_not_solve: 'Could not solve',
-  solved_with_hint: 'Solved with hint',
-  solved_independently: 'Solved independently',
-  revision_due: 'Revision due',
-  mastered: 'Mastered',
-}
 
 const SOLVED = new Set<DsaStatus>(['solved_independently', 'solved_with_hint', 'mastered'])
 
@@ -50,7 +43,7 @@ function LevelTag({ problem }: { problem: DsaProblem }) {
   if (!entry) return <span className="text-xs text-[var(--text-faint)]">—</span>
   const source = problem.difficulty === 'unknown' ? '' : `LeetCode ${problem.difficulty}; `
   return (
-    <span className={`whitespace-nowrap text-xs ${LEVEL_COLOR[entry.level]}`} title={`${source}${entry.basis}`}>
+    <span className={`whitespace-nowrap text-[13px] ${LEVEL_COLOR[entry.level]}`} title={`${source}${entry.basis}`}>
       {LEVEL_LABEL[entry.level]} <span className="tabular-nums text-[var(--text-faint)]">{entry.score.toFixed(1)}</span>
     </span>
   )
@@ -59,7 +52,10 @@ function LevelTag({ problem }: { problem: DsaProblem }) {
 /** Marks problems that have a written interview walkthrough on their page. */
 function WalkthroughMark() {
   return (
-    <span className="ml-1.5 text-[10.5px] font-semibold uppercase text-[var(--accent)]">walkthrough</span>
+    <span className="ml-2 inline-flex items-center gap-1 whitespace-nowrap align-middle text-xs font-medium text-[var(--accent)]">
+      <Icon name="book" size={13} />
+      walkthrough
+    </span>
   )
 }
 
@@ -145,7 +141,18 @@ function DsaExplorer({ topic }: { topic: string }) {
     return starts
   }, [filtered])
   const shownTopics = useMemo(() => ROADMAP_TOPICS.filter((t) => topicStarts.has(t.id)), [topicStarts])
-  const topicMenu = useRef<HTMLDetailsElement>(null)
+
+  // The bar stays in view while scrolling, so a filter can change far down the list: show the new
+  // results from their start.
+  const listRef = useRef<HTMLDivElement>(null)
+  const shownFilters = useRef(filters)
+  useEffect(() => {
+    if (shownFilters.current === filters) return
+    shownFilters.current = filters
+    const root = document.getElementById('main-scroll')
+    const list = listRef.current
+    if (root && list && list.getBoundingClientRect().top < root.getBoundingClientRect().top) list.scrollIntoView?.({ block: 'start' })
+  }, [filters])
 
   const solved = PROBLEMS.filter((p) => {
     const s = problemsState[p.id]?.status
@@ -156,136 +163,41 @@ function DsaExplorer({ topic }: { topic: string }) {
   const csesTotal = PROBLEMS.filter((p) => p.source === 'cses').length
 
   return (
-    <div className="mx-auto flex max-w-[82rem] gap-10 px-4 py-6 md:px-6">
-    <div className="min-w-0 flex-1 space-y-4">
-      <div>
-        <h1 className="text-[1.9rem] font-semibold tracking-tight text-[var(--heading)]">DSA Problems</h1>
-        <p className="mt-1 text-[15px] text-[var(--text-muted)]">
-          NeetCode 250 ({ncTotal}) and CSES ({csesTotal}) in one roadmap of {ROADMAP_TOPICS.length} topics. Each
-          topic starts with its Core problems and ends with a Challenge tier; problems that use the same technique are
-          grouped, easiest first. Each problem links to its official statement.
-        </p>
-      </div>
-
-      <ProgressBar label={`Progress ${solved}/${PROBLEMS.length}`} value={Math.round((solved / PROBLEMS.length) * 100)} />
+    <div className="ui-page flex max-w-[84rem] gap-10">
+    <div className="min-w-0 flex-1 space-y-5">
+      <PageHeader
+        title="DSA Problems"
+        actions={
+          <div className="w-60">
+            <ProgressBar label={`${solved} of ${PROBLEMS.length} solved`} value={Math.round((solved / PROBLEMS.length) * 100)} />
+          </div>
+        }
+      >
+        {ncTotal} NeetCode and {csesTotal} CSES problems in {ROADMAP_TOPICS.length} topics, easiest first.
+      </PageHeader>
 
       {topic && (
-        <div className="flex flex-wrap items-center gap-2 rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2 text-sm">
+        <div className="flex flex-wrap items-center gap-2 rounded-lg bg-[var(--accent-soft)] px-4 py-2.5 text-sm">
           <span className="text-[var(--text-muted)]">Problems for</span>
           <Link className="cd-link font-medium" to={`/topics/${topic}`}>
             {topicMeta?.title ?? topic}
           </Link>
-          <button type="button" className="ml-auto text-xs text-[var(--text-muted)] hover:text-[var(--text)]" onClick={() => setParams({})}>
-            Show all problems ×
+          <button type="button" className="ml-auto inline-flex items-center gap-1 text-[13px] font-medium text-[var(--accent)] hover:underline" onClick={() => setParams({})}>
+            Show all problems
+            <Icon name="close" size={14} />
           </button>
         </div>
       )}
 
-      <div className="print-hidden flex flex-wrap gap-2" data-screen-only>
-        <div className="inline-flex rounded-md bg-[var(--bg-muted)] p-0.5 text-xs" role="group" aria-label="Layout">
-          <button type="button" aria-pressed={grouped} onClick={() => update({ grouped: true })} className={`rounded px-2.5 py-1 ${grouped ? 'bg-[var(--bg-elevated)] font-medium text-[var(--heading)] shadow-sm' : 'text-[var(--text-muted)]'}`}>
-            Roadmap
-          </button>
-          <button type="button" aria-pressed={!grouped} onClick={() => update({ grouped: false })} className={`rounded px-2.5 py-1 ${!grouped ? 'bg-[var(--bg-elevated)] font-medium text-[var(--heading)] shadow-sm' : 'text-[var(--text-muted)]'}`}>
-            List
-          </button>
-        </div>
-        <input
-          className="min-w-[12rem] flex-1 rounded border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-1.5 text-sm"
-          placeholder="Search problems…"
-          value={query}
-          onChange={(e) => update({ query: e.target.value })}
-        />
-        <select
-          className="rounded border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-1.5 text-sm"
-          value={source}
-          onChange={(e) => update({ source: e.target.value as typeof source })}
-        >
-          <option value="">All sources</option>
-          <option value="cses">CSES</option>
-          <option value="neetcode250">NeetCode 250</option>
-        </select>
-        <select
-          className="max-w-[16rem] rounded border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-1.5 text-sm"
-          value={roadmapTopic}
-          onChange={(e) => update({ roadmapTopic: e.target.value })}
-          aria-label="Roadmap topic"
-        >
-          <option value="">All topics</option>
-          {ROADMAP_TOPICS.map((t) => (
-            <option key={t.id} value={t.id}>
-              {t.order}. {t.title}
-            </option>
-          ))}
-        </select>
-        <select
-          className="rounded border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-1.5 text-sm"
-          value={level}
-          onChange={(e) => update({ level: e.target.value })}
-          aria-label="Level"
-        >
-          <option value="">All levels</option>
-          {ROADMAP_LEVELS.map((l) => (
-            <option key={l.id} value={l.id}>
-              {l.label}
-            </option>
-          ))}
-        </select>
-        <select className="rounded border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-1.5 text-sm" value={status} onChange={(e) => update({ status: e.target.value })}>
-          <option value="">All statuses</option>
-          {(
-            [
-              'not_attempted',
-              'attempted',
-              'could_not_solve',
-              'solved_with_hint',
-              'solved_independently',
-              'revision_due',
-              'mastered',
-            ] as DsaStatus[]
-          ).map((s) => (
-            <option key={s} value={s}>
-              {STATUS_LABEL[s]}
-            </option>
-          ))}
-        </select>
-        <label className="flex items-center gap-1 text-xs">
-          <input type="checkbox" checked={coreOnly} onChange={(e) => update({ coreOnly: e.target.checked })} />
-          Core only
-        </label>
-        <label className="flex items-center gap-1 text-xs">
-          <input type="checkbox" checked={unsolved} onChange={(e) => update({ unsolved: e.target.checked })} />
-          Unsolved
-        </label>
-        <label className="flex items-center gap-1 text-xs">
-          <input type="checkbox" checked={needsRevision} onChange={(e) => update({ needsRevision: e.target.checked })} />
-          Needs revision
-        </label>
-        <label className="flex items-center gap-1 text-xs">
-          <input type="checkbox" checked={solvedIndependently} onChange={(e) => update({ solvedIndependently: e.target.checked })} />
-          Independent
-        </label>
-        <label className="flex items-center gap-1 text-xs">
-          <input type="checkbox" checked={solvedWithHints} onChange={(e) => update({ solvedWithHints: e.target.checked })} />
-          With hints
-        </label>
-      </div>
+      <DsaFilterBar filters={filters} onChange={update} count={filtered.length} topics={shownTopics} />
 
-      {shownTopics.length > 1 && (
-        <details ref={topicMenu} className="print-hidden rounded-md border border-[var(--border)] px-3 py-2 xl:hidden" data-screen-only>
-          <summary className="cursor-pointer text-sm font-medium text-[var(--text-muted)]">Jump to a topic</summary>
-          <div className="cd-scroll mt-2 max-h-72 overflow-y-auto">
-            <RoadmapTopicNav topics={shownTopics} onJump={() => topicMenu.current?.removeAttribute('open')} />
-          </div>
-        </details>
-      )}
-
+      <div ref={listRef} className="!mt-2 scroll-mt-[4.5rem]">
       {grouped ? (
         <GroupedProblems problems={filtered} problemsState={problemsState} />
       ) : (
-      <div className="overflow-x-auto rounded-lg border border-[var(--border)]">
+      <div className="ui-card cd-scroll overflow-x-auto">
         <table className="w-full text-left text-sm">
-          <thead className="bg-[var(--bg-muted)] text-xs uppercase text-[var(--text-faint)]">
+          <thead className="border-b border-[var(--border)] bg-[var(--bg-sunken)] text-xs text-[var(--text-faint)] [&_th]:font-semibold">
             <tr>
               <th className="px-3 py-2">#</th>
               <th className="px-3 py-2">Problem</th>
@@ -305,10 +217,10 @@ function DsaExplorer({ topic }: { topic: string }) {
                   key={p.id}
                   id={topicStarts.get(ROADMAP[p.id]?.topicId ?? '') === p.id ? roadmapTopicAnchor(ROADMAP[p.id].topicId) : undefined}
                   data-problem-id={p.id}
-                  className="border-t border-[var(--border)]">
+                  className="scroll-mt-[4.5rem] border-t border-[var(--border)] first:border-t-0 hover:bg-[var(--bg-sunken)]">
                   <td className="px-3 py-2 tabular-nums text-[var(--text-faint)]">{ROADMAP[p.id]?.order ?? '—'}</td>
                   <td className="px-3 py-2">
-                    <Link className="font-medium text-[var(--accent)] hover:underline" to={`/dsa/${p.id}`}>
+                    <Link className="font-medium text-[var(--heading)] hover:text-[var(--accent)]" to={`/dsa/${p.id}`}>
                       {p.name}
                     </Link>
                     {hasProblemPage(p.id) && <WalkthroughMark />}
@@ -341,7 +253,7 @@ function DsaExplorer({ topic }: { topic: string }) {
         </table>
       </div>
       )}
-      <p className="text-xs text-[var(--text-faint)]">{filtered.length} problems shown</p>
+      </div>
     </div>
       {shownTopics.length > 1 && (
         <aside className="print-hidden hidden w-[var(--rail-width)] shrink-0 xl:block" data-screen-only aria-label="Topic navigation">
@@ -360,7 +272,7 @@ function LearnLink({ topicId, fallback }: { topicId: string; fallback: string })
   return (
     <Link to={`/topics/${meta.id}`} className="hover:text-[var(--accent)]">
       {meta.title}
-      {hasLesson(meta.id) && <span className="ml-1.5 text-[10.5px] font-semibold uppercase text-[var(--accent)]">lesson</span>}
+      {hasLesson(meta.id) && <span className="ml-1.5 text-xs font-medium text-[var(--accent)]">lesson</span>}
     </Link>
   )
 }
@@ -420,7 +332,7 @@ function GroupedProblems({
 }) {
   const blocks = useMemo(() => toBlocks(problems), [problems])
 
-  if (blocks.length === 0) return <p className="text-sm text-[var(--text-muted)]">No problems match these filters.</p>
+  if (blocks.length === 0) return <p className="ui-empty">No problems match these filters.</p>
 
   return (
     <div className="space-y-4">
@@ -429,46 +341,58 @@ function GroupedProblems({
         const lesson = mainLesson(block.problems)
         const solved = block.problems.filter((p) => SOLVED.has(problemsState[p.id]?.status ?? 'not_attempted')).length
         return (
-          <section key={block.topicId} id={roadmapTopicAnchor(block.topicId)} className="scroll-mt-3 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)]">
-            <header className="border-b border-[var(--border)] px-4 py-2.5">
-              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <h2 className="text-sm font-semibold text-[var(--heading)]">
+          <section key={block.topicId} id={roadmapTopicAnchor(block.topicId)} className="ui-card scroll-mt-[4.5rem] overflow-hidden">
+            <header className="border-b border-[var(--border)] px-4 py-3.5 md:px-5">
+              <div className="flex items-baseline justify-between gap-4">
+                <h2 className="ui-heading">
                   <span className="tabular-nums text-[var(--text-faint)]">{topic?.order}.</span> {topic?.title ?? block.topicId}
                 </h2>
-                {lesson && (
-                  <Link to={`/topics/${lesson.id}`} className="text-xs font-medium text-[var(--accent)]">
-                    Lesson: {lesson.title} →
-                  </Link>
-                )}
-                <span className="ml-auto text-xs tabular-nums text-[var(--text-faint)]">
+                <span className="shrink-0 text-[13px] tabular-nums text-[var(--text-faint)]">
                   {solved}/{block.problems.length} solved
                 </span>
               </div>
-              {topic?.focus && <p className="mt-0.5 text-xs text-[var(--text-muted)]">{topic.focus}</p>}
+              <div className="mt-1 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-[13px]">
+                {topic?.focus && <p className="text-[var(--text-muted)]">{topic.focus}</p>}
+                {lesson && (
+                  <Link to={`/topics/${lesson.id}`} className="ui-link inline-flex items-center gap-1">
+                    Lesson: {lesson.title}
+                    <Icon name="arrow" size={14} />
+                  </Link>
+                )}
+              </div>
             </header>
             {block.tiers.map((tier) => (
               <div key={tier.tier}>
-                <div className="border-b border-[var(--border)] bg-[var(--bg-muted)] px-4 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--text-faint)]">
+                <div className={`border-b border-[var(--border)] bg-[var(--bg-sunken)] px-4 py-1.5 text-[13px] font-semibold text-[var(--text)] md:px-5 ${tier.tier === 'challenge' ? 'border-t' : ''}`}>
                   {TIER_LABEL[tier.tier]}
-                  {tier.tier === 'challenge' && <span className="ml-2 font-normal normal-case tracking-normal">harder problems for a second pass</span>}
+                  {tier.tier === 'challenge' && <span className="ml-2 font-normal text-[var(--text-faint)]">harder problems for a second pass</span>}
                 </div>
                 {tier.groups.map((group) => (
                   <div key={group.name}>
-                    <h3 className="px-4 pt-2.5 text-xs font-medium text-[var(--text-muted)]">{group.name}</h3>
-                    <ul className="divide-y divide-[var(--border)]">
+                    <h3 className="ui-label px-4 pb-1 pt-4 md:px-5">{group.name}</h3>
+                    <ul className="pb-1.5">
                       {group.problems.map((p) => {
                         const st = (problemsState[p.id]?.status ?? 'not_attempted') as DsaStatus
                         return (
-                          <li key={p.id} data-problem-id={p.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 text-sm">
-                            <Link className="min-w-0 flex-1 font-medium text-[var(--text)] hover:text-[var(--accent)]" to={`/dsa/${p.id}`}>
-                              {p.name}
-                              {hasProblemPage(p.id) && <WalkthroughMark />}
-                            </Link>
-                            <span className="text-xs text-[var(--text-faint)]">{p.source === 'cses' ? 'CSES' : 'NeetCode'}</span>
-                            <span className="w-24">
-                              <LevelTag problem={p} />
+                          <li key={p.id} data-problem-id={p.id} className="relative flex items-center gap-3 px-4 py-2 text-sm transition-colors hover:bg-[var(--bg-sunken)] md:px-5">
+                            <DsaStatusIcon status={st} />
+                            <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-0.5">
+                              {/* The link covers the whole row. */}
+                              <Link
+                                className="min-w-0 flex-1 basis-52 font-medium text-[var(--text)] after:absolute after:inset-0 hover:text-[var(--accent)]"
+                                to={`/dsa/${p.id}`}
+                              >
+                                {p.name}
+                                {hasProblemPage(p.id) && <WalkthroughMark />}
+                              </Link>
+                              <span className="flex items-center gap-x-4 max-sm:w-full">
+                                {st !== 'not_attempted' && <DsaStatusBadge status={st} />}
+                                <span className="text-[13px] text-[var(--text-faint)] sm:w-16">{p.source === 'cses' ? 'CSES' : 'NeetCode'}</span>
+                                <span className="relative sm:w-24">
+                                  <LevelTag problem={p} />
+                                </span>
+                              </span>
                             </span>
-                            <DsaStatusBadge status={st} />
                           </li>
                         )
                       })}

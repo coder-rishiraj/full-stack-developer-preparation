@@ -4,6 +4,8 @@ import { TOPICS } from '@/content/taxonomy'
 import { parseLesson, type MdBlock, type ParsedLesson } from '@/lib/lesson-markdown'
 import { LessonBlocks, TaskContext } from '@/components/lesson/LessonBlocks'
 import { TableOfContents } from '@/components/lesson/LessonRail'
+import { Icon } from '@/components/ui/Icon'
+import { PageHeader } from '@/components/ui/PageHeader'
 import { ProgressBar } from '@/components/ui/Progress'
 import { useUserStore } from '@/stores/user-store'
 
@@ -60,15 +62,13 @@ export function CapstonePage() {
   const taskCtx = useMemo(() => ({ isDone: (t: string) => Boolean(done[key(t)]), toggle: (t: string) => toggle(key(t)) }), [done, toggle])
 
   return (
-    <div className="mx-auto flex max-w-[82rem] gap-12 px-4 py-8 md:px-8">
+    <div className="ui-page flex max-w-[84rem] gap-14">
       <div className="min-w-0 flex-1 space-y-8">
-        <header className="space-y-3">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[var(--text-faint)]">Capstone project</p>
-          <h1 className="text-[1.9rem] font-semibold leading-tight tracking-tight text-[var(--heading)]">Ticket Booking &amp; Flash Sale</h1>
-          <p className="max-w-[var(--measure)] text-[15px] leading-relaxed text-[var(--text-muted)]">
+        <header className="space-y-5">
+          <PageHeader eyebrow="Capstone project" title={<>Ticket Booking &amp; Flash Sale</>}>
             {guide?.frontmatter.summary ??
               'One realistic system, built in stages, that pulls the whole curriculum together: React and TypeScript, Java and Spring Boot, PostgreSQL, Redis, Kafka, Docker and AWS.'}
-          </p>
+          </PageHeader>
           {totalTasks > 0 && (
             <div className="max-w-md">
               <ProgressBar label={`${doneTasks} of ${totalTasks} tasks complete`} value={Math.round((doneTasks / totalTasks) * 100)} />
@@ -77,17 +77,17 @@ export function CapstonePage() {
         </header>
 
         {milestones.length > 0 && (
-          <section aria-labelledby="milestones-title" className="rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-4">
-            <h2 id="milestones-title" className="mb-3 text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--text-faint)]">
+          <section aria-labelledby="milestones-title" className="ui-card p-4 md:p-5">
+            <h2 id="milestones-title" className="ui-heading mb-3 px-2">
               Milestones
             </h2>
-            <ol className="grid gap-2 md:grid-cols-2">
+            <ol className="grid gap-x-4 gap-y-1 md:grid-cols-2">
               {milestones.map((m) => {
                 const d = m.tasks.filter((t) => done[key(t)]).length
                 const complete = m.tasks.length > 0 && d === m.tasks.length
                 return (
                   <li key={m.id}>
-                    <a href={`#${m.id}`} className="flex items-center gap-3 rounded-md px-2 py-1.5 hover:bg-[var(--bg-muted)]">
+                    <a href={`#${m.id}`} className="flex items-center gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-[var(--bg-sunken)]">
                       <span
                         className="grid h-6 w-6 shrink-0 place-items-center rounded-full border text-[11px] font-semibold"
                         style={{
@@ -96,7 +96,7 @@ export function CapstonePage() {
                           color: complete ? 'var(--accent-contrast)' : 'var(--text-muted)',
                         }}
                       >
-                        {complete ? '✓' : m.id.slice(1)}
+                        {complete ? <Icon name="check" size={13} /> : m.id.slice(1)}
                       </span>
                       <span className="min-w-0 flex-1 text-sm text-[var(--heading)]">{m.title.replace(/^Milestone \d+\s*[—-]\s*/, '')}</span>
                       <span className="text-xs tabular-nums text-[var(--text-faint)]">
@@ -121,23 +121,23 @@ export function CapstonePage() {
         )}
 
         {guide === null && (
-          <p className="rounded-md border border-dashed border-[var(--border-strong)] p-4 text-sm text-[var(--text-muted)]">
+          <p className="ui-empty">
             The step-by-step project guide is being written. The curriculum topics it uses are listed below.
           </p>
         )}
 
         <section className="space-y-3 border-t border-[var(--border)] pt-8">
-          <h2 className="text-lg font-semibold text-[var(--heading)]">Curriculum used in this project</h2>
+          <h2 className="ui-heading">Curriculum used in this project</h2>
           {CAPSTONE_TOPICS.length === 0 ? (
             <p className="text-sm text-[var(--text-faint)]">No linked topics yet.</p>
           ) : (
-            <ul className="grid gap-2 md:grid-cols-2">
+            <ul className="ui-card ui-rows">
               {CAPSTONE_TOPICS.map((t) => (
-                <li key={t.id} className="rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] p-3 text-sm">
+                <li key={t.id} className="px-5 py-3.5 text-sm">
                   <Link className="font-medium text-[var(--heading)] hover:text-[var(--accent)]" to={`/topics/${t.id}`}>
                     {t.title}
                   </Link>
-                  <p className="mt-1 text-[var(--text-muted)]">{t.usedInCapstone}</p>
+                  <p className="mt-0.5 text-[13px] leading-relaxed text-[var(--text-muted)]">{t.usedInCapstone}</p>
                 </li>
               ))}
             </ul>
@@ -146,14 +146,14 @@ export function CapstonePage() {
 
         {AI_CAPSTONES.length > 0 && (
           <section className="space-y-3">
-            <h2 className="text-lg font-semibold text-[var(--heading)]">Applied AI capstones</h2>
+            <h2 className="ui-heading">Applied AI capstones</h2>
             <p className="text-sm text-[var(--text-muted)]">
               Track E ends with its own projects, taught as lessons with architecture and staged implementation.
             </p>
             <ul className="grid gap-2 md:grid-cols-2">
               {AI_CAPSTONES.map((t) => (
                 <li key={t.id}>
-                  <Link className="block rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] p-3 text-sm font-medium text-[var(--heading)] hover:border-[var(--border-strong)]" to={`/topics/${t.id}`}>
+                  <Link className="ui-card block h-full px-5 py-3.5 text-sm font-medium text-[var(--heading)] hover:text-[var(--accent)]" to={`/topics/${t.id}`}>
                     {t.title}
                     <span className="block text-xs font-normal text-[var(--text-faint)]">{t.sectionTitle}</span>
                   </Link>

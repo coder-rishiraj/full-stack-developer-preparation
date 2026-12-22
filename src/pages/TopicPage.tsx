@@ -23,6 +23,8 @@ import {
 import { useUserStore } from '@/stores/user-store'
 import type { Confidence, StudyStatus, TopicContent, TopicMeta } from '@/domain/types'
 import { PriorityBadge, TrackBadge, Badge } from '@/components/ui/Badge'
+import { buttonClass } from '@/components/ui/Button'
+import { Icon } from '@/components/ui/Icon'
 import { useTopicContent } from '@/hooks/useTopicContent'
 import { useLesson } from '@/hooks/useLesson'
 import type { ResolvedLesson } from '@/content/lessons'
@@ -102,9 +104,9 @@ export function TopicPage({ mode = 'full' }: { mode?: Mode }) {
 
   if (!meta) {
     return (
-      <div className="p-6">
+      <div className="ui-page space-y-3">
         <p>Topic not found.</p>
-        <Link to="/">Back to home</Link>
+        <Link className="ui-link" to="/">Back to home</Link>
       </div>
     )
   }
@@ -127,7 +129,7 @@ export function TopicPage({ mode = 'full' }: { mode?: Mode }) {
 
   const personalTools =
     mode === 'full' ? (
-      <div className="space-y-6 pt-4">
+      <div className="space-y-4 pt-10">
         <RevisionScheduleCard
           progress={progress}
           onRevise={() => markTopicRevised(meta.id)}
@@ -218,7 +220,7 @@ export function TopicPage({ mode = 'full' }: { mode?: Mode }) {
   if (!content || (!isCustom && !meta.contentReady)) {
     return (
       <Layout mode={mode} header={header}>
-        <div className="rounded-md border border-[var(--border)] bg-[var(--bg-muted)] p-4 text-sm">
+        <div className="ui-card p-5 text-sm">
           <p className="font-semibold text-[var(--heading)]">Lesson in preparation</p>
           <p className="mt-1 text-[var(--text-muted)]">
             This topic is in the curriculum but has no written lesson yet. Use the related topics and
@@ -296,13 +298,13 @@ function Layout({
 }) {
   const showRail = Boolean(rail) && mode !== 'study'
   return (
-    <div className={`mx-auto flex gap-12 px-4 py-8 md:px-8 ${showRail ? 'max-w-[82rem]' : 'max-w-[56rem]'}`}>
+    <div className={`ui-page flex gap-14 ${showRail ? 'max-w-[84rem]' : 'max-w-[56rem]'}`}>
       <div className={`min-w-0 flex-1 ${mode === 'study' ? 'mx-auto max-w-[calc(var(--measure)+2rem)]' : ''}`}>
         <div className="space-y-8">
           {header}
           {outline && outline.filter((o) => o.level === 2).length > 2 && (
-            <details className={`print-hidden rounded-md border border-[var(--border)] px-3 py-2 ${showRail ? 'xl:hidden' : ''}`} data-screen-only>
-              <summary className="cursor-pointer text-sm font-medium text-[var(--text-muted)]">On this page</summary>
+            <details className={`ui-card print-hidden px-4 py-2.5 ${showRail ? 'xl:hidden' : ''}`} data-screen-only>
+              <summary className="ui-summary ui-disclosure">On this page</summary>
               <div className="mt-2">
                 <TableOfContents outline={outline} title="" />
               </div>
@@ -323,14 +325,14 @@ function Layout({
 function Objectives({ items }: { items?: string[] }) {
   if (!items?.length) return null
   return (
-    <section className="mb-10 rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] px-5 py-4" aria-labelledby="objectives-title">
-      <h2 id="objectives-title" className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--text-faint)]">
+    <section className="ui-card mb-10 px-5 py-5 md:px-6" aria-labelledby="objectives-title">
+      <h2 id="objectives-title" className="ui-heading">
         What you will be able to do
       </h2>
-      <ul className="mt-2 space-y-1.5 text-[0.95rem] text-[var(--text)]">
+      <ul className="mt-3 space-y-2 text-[0.9375rem] leading-relaxed text-[var(--text)]">
         {items.map((o) => (
           <li key={o} className="flex gap-2.5">
-            <span aria-hidden className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
+            <Icon name="check" size={16} className="mt-[0.28em] text-[var(--accent)]" />
             <span>{o}</span>
           </li>
         ))}
@@ -343,7 +345,7 @@ function FocusedConcept({ lesson, meta }: { lesson: ResolvedLesson; meta: TopicM
   const parent = getTopicMeta(lesson.lessonId)
   return (
     <>
-      <div className="mb-8 rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3 text-sm text-[var(--text-muted)]">
+      <div className="mb-8 rounded-lg bg-[var(--accent-soft)] px-4 py-3 text-sm leading-relaxed text-[var(--text-muted)]">
         <strong className="text-[var(--heading)]">{meta.title}</strong> is taught as part of the lesson{' '}
         <Link className="cd-link" to={`/topics/${lesson.lessonId}`}>
           {parent?.title ?? lesson.lessonId}
@@ -379,7 +381,7 @@ function LessonFooter({
   return (
     <div className="print-hidden mt-14 space-y-4" data-screen-only>
       {mode !== 'revision' && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 ui-card px-5 py-4">
           <p className="text-sm text-[var(--text-muted)]">
             {completed ? 'You have completed this topic.' : 'Finished reading and tried the exercises?'}
           </p>
@@ -387,9 +389,10 @@ function LessonFooter({
             type="button"
             onClick={onComplete}
             disabled={completed}
-            className="rounded-md bg-[var(--accent)] px-3 py-1.5 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] disabled:cursor-default disabled:opacity-60"
+            className={buttonClass({ variant: 'primary' })}
           >
-            {completed ? 'Completed ✓' : 'Mark as complete'}
+            {completed && <Icon name="check" size={16} />}
+            {completed ? 'Completed' : 'Mark as complete'}
           </button>
         </div>
       )}
@@ -397,10 +400,13 @@ function LessonFooter({
         {nav.prev ? (
           <Link
             to={`/topics/${nav.prev.id}${suffix}`}
-            className="rounded-md border border-[var(--border)] px-4 py-3 hover:border-[var(--border-strong)]"
+            className="ui-card group flex items-center gap-3 px-5 py-4"
           >
-            <div className="text-[11px] uppercase tracking-wider text-[var(--text-faint)]">← Previous</div>
-            <div className="mt-0.5 text-sm font-medium text-[var(--heading)]">{nav.prev.title}</div>
+            <Icon name="back" className="text-[var(--text-faint)]" />
+            <span className="min-w-0">
+              <span className="ui-label block">Previous</span>
+              <span className="mt-0.5 block text-sm font-medium text-[var(--heading)] group-hover:text-[var(--accent)]">{nav.prev.title}</span>
+            </span>
           </Link>
         ) : (
           <span />
@@ -408,15 +414,18 @@ function LessonFooter({
         {nav.next && (
           <Link
             to={`/topics/${nav.next.id}${suffix}`}
-            className="rounded-md border border-[var(--border)] px-4 py-3 text-right hover:border-[var(--border-strong)]"
+            className="ui-card group flex items-center justify-end gap-3 px-5 py-4 text-right"
           >
-            <div className="text-[11px] uppercase tracking-wider text-[var(--text-faint)]">Next →</div>
-            <div className="mt-0.5 text-sm font-medium text-[var(--heading)]">{nav.next.title}</div>
+            <span className="min-w-0">
+              <span className="ui-label block">Next</span>
+              <span className="mt-0.5 block text-sm font-medium text-[var(--heading)] group-hover:text-[var(--accent)]">{nav.next.title}</span>
+            </span>
+            <Icon name="arrow" className="text-[var(--text-faint)]" />
           </Link>
         )}
       </nav>
-      <p className="text-center text-xs">
-        <Link className="text-[var(--text-faint)] hover:text-[var(--accent)]" to={`/tracks/${meta.track}?section=${encodeURIComponent(meta.sectionId)}`}>
+      <p className="text-center text-[13px]">
+        <Link className="text-[var(--text-muted)] hover:text-[var(--accent)]" to={`/tracks/${meta.track}?section=${encodeURIComponent(meta.sectionId)}`}>
           Back to {meta.sectionId} · {meta.sectionTitle}
         </Link>
       </p>
@@ -459,7 +468,7 @@ function NotesView({
     <Layout mode={mode} header={header} rail={<LessonRail meta={meta} outline={outline} />}>
       {customControls}
       {!isCustom && (
-        <p className="print-hidden mb-6 rounded-md border border-dashed border-[var(--border-strong)] px-4 py-3 text-sm text-[var(--text-muted)]" data-screen-only>
+        <p className="print-hidden mb-6 rounded-lg border border-dashed border-[var(--border-strong)] px-4 py-3 text-sm text-[var(--text-muted)]" data-screen-only>
           {content.generated
             ? 'These are outline notes generated from the module structure. A full lesson for this topic is being written.'
             : 'These are condensed study notes. A full step-by-step lesson for this topic is being written.'}
@@ -486,8 +495,8 @@ function CustomTopicBasics({
   onSave: (patch: { whatIsIt?: string; whyExists?: string; mentalModel?: string }) => void
 }) {
   return (
-    <section className="print-hidden my-6 space-y-2 rounded-lg border border-dashed border-[var(--border)] p-3" data-screen-only>
-      <h2 className="text-sm font-semibold">Edit basics</h2>
+    <section className="ui-card print-hidden my-6 space-y-3 p-5" data-screen-only>
+      <h2 className="ui-heading">Edit basics</h2>
       {(
         [
           ['What is it?', 'whatIsIt', whatIsIt],
@@ -498,7 +507,7 @@ function CustomTopicBasics({
         <label key={key} className="block space-y-1 text-sm">
           <span className="text-xs text-[var(--text-muted)]">{label}</span>
           <textarea
-            className="min-h-16 w-full rounded border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-1.5"
+            className="ui-field min-h-16 w-full"
             defaultValue={value}
             onBlur={(e) => onSave({ [key]: e.target.value })}
           />
@@ -510,10 +519,11 @@ function CustomTopicBasics({
 
 function PersonalNotes({ note, onChange }: { note: string; onChange: (v: string) => void }) {
   return (
-    <section className="print-hidden" data-screen-only>
-      <h2 className="mb-2 text-sm font-semibold text-[var(--heading)]">My notes</h2>
+    <section className="ui-card print-hidden p-5" data-screen-only>
+      <h2 className="ui-heading mb-3">My notes</h2>
       <textarea
-        className="min-h-28 w-full rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] p-2 text-sm"
+        className="ui-field min-h-28 w-full"
+        aria-label="My notes"
         value={note}
         onChange={(e) => onChange(e.target.value)}
         placeholder="Personal notes for this topic (saved in this browser)"

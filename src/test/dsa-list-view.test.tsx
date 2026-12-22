@@ -54,6 +54,7 @@ describe('DSA list view', () => {
     expect(links()).toHaveLength(ROADMAP_TOPICS.length)
     for (const link of links()) expect(document.getElementById(link.getAttribute('href')!.slice(1))).not.toBeNull()
 
+    fireEvent.click(screen.getByRole('button', { name: 'Filters' }))
     fireEvent.change(screen.getByLabelText('Level'), { target: { value: 'beginner' } })
     expect(links().length).toBeLessThan(ROADMAP_TOPICS.length)
   })

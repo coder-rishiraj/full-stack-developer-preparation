@@ -27,7 +27,7 @@ export function RoadmapTopicNav({ topics, title, onJump }: { topics: RoadmapTopi
   return (
     <nav ref={navRef} aria-label="Roadmap topics" className="cd-toc">
       {title && (
-        <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--text-faint)]">{title}</div>
+        <div className="ui-label mb-2">{title}</div>
       )}
       {topics.map((t) => {
         const id = roadmapTopicAnchor(t.id)

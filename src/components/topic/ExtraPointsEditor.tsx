@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { OVERLAY_FIELDS } from '@/domain/user-content'
+import { buttonClass } from '@/components/ui/Button'
 import type { OverlayListField, TopicOverlay } from '@/domain/types'
 
 export function ExtraPointsEditor({
@@ -25,12 +26,12 @@ export function ExtraPointsEditor({
 
   return (
     <section
-      className="print-hidden space-y-4 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-4"
+      className="ui-card print-hidden space-y-4 p-5"
       data-screen-only
     >
       <div>
-        <h2 className="text-sm font-semibold">Your additions</h2>
-        <p className="text-xs text-[var(--text-muted)]">
+        <h2 className="ui-heading">Your additions</h2>
+        <p className="mt-1 text-[13px] text-[var(--text-muted)]">
           Extra points are saved locally and layered on top of curriculum notes. They export with
           your backup JSON.
         </p>
@@ -38,7 +39,7 @@ export function ExtraPointsEditor({
 
       <div className="flex flex-col gap-2 sm:flex-row">
         <select
-          className="rounded border border-[var(--border)] bg-[var(--bg)] px-2 py-1.5 text-sm"
+          className="ui-field"
           value={field}
           onChange={(e) => setField(e.target.value as OverlayListField)}
           aria-label="Section for new point"
@@ -50,7 +51,7 @@ export function ExtraPointsEditor({
           ))}
         </select>
         <input
-          className="min-w-0 flex-1 rounded border border-[var(--border)] bg-[var(--bg)] px-2 py-1.5 text-sm"
+          className="ui-field min-w-[12rem] flex-1"
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={(e) => {
@@ -64,7 +65,7 @@ export function ExtraPointsEditor({
         />
         <button
           type="button"
-          className="rounded bg-[var(--accent)] px-3 py-1.5 text-sm font-medium text-white"
+          className={buttonClass({ variant: 'primary' })}
           onClick={submit}
         >
           Add
@@ -77,21 +78,21 @@ export function ExtraPointsEditor({
           if (items.length === 0) return null
           return (
             <div key={f}>
-              <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-[var(--text-faint)]">
+              <h3 className="ui-label mb-1">
                 {label}
               </h3>
               <ul className="space-y-1.5">
                 {items.map((item, index) => (
                   <li key={`${f}-${index}`} className="flex gap-2">
                     <input
-                      className="min-w-0 flex-1 rounded border border-[var(--border)] bg-[var(--bg)] px-2 py-1 text-sm"
+                      className="ui-field ui-field-sm min-w-0 flex-1"
                       value={item}
                       onChange={(e) => onUpdate(f, index, e.target.value)}
                       aria-label={`Edit ${label} point ${index + 1}`}
                     />
                     <button
                       type="button"
-                      className="shrink-0 rounded border border-[var(--border)] px-2 py-1 text-xs text-[var(--danger)]"
+                      className={buttonClass({ variant: 'ghost', size: 'sm' }, 'hover:!text-[var(--danger)]')}
                       onClick={() => onRemove(f, index)}
                     >
                       Remove
@@ -120,7 +121,7 @@ export function UserPointsList({
     <ul className="mt-2 list-disc space-y-1 pl-5">
       {items.map((item) => (
         <li key={item} className="text-[var(--text)]">
-          <span className="mr-1.5 rounded bg-[var(--accent-soft)] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[var(--accent)]">
+          <span className="mr-1.5 rounded bg-[var(--accent-soft)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--accent)]">
             {label}
           </span>
           {item}

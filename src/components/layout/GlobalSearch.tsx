@@ -7,6 +7,7 @@ import {
   TrackBadge,
 } from '@/components/ui/Badge'
 import type { ExecutionPriority, Priority, TrackId } from '@/domain/types'
+import { Icon } from '@/components/ui/Icon'
 import { listCustomTopicsFromMap } from '@/domain/user-content'
 import { useUserStore } from '@/stores/user-store'
 
@@ -60,6 +61,12 @@ export function GlobalSearch() {
     }
   }, [query])
 
+  // Keep the highlighted result in view while moving with the arrow keys.
+  useEffect(() => {
+    if (!open) return
+    document.getElementById(listId)?.querySelector('[aria-selected="true"]')?.scrollIntoView?.({ block: 'nearest' })
+  }, [activeIndex, open, listId])
+
   function goTo(index: number) {
     const hit = results[index]
     if (!hit) return
@@ -69,7 +76,8 @@ export function GlobalSearch() {
   }
 
   return (
-    <div ref={rootRef} className="relative min-w-0 flex-1 max-w-xl">
+    <div ref={rootRef} className="relative min-w-0 max-w-xl flex-1">
+      <Icon name="search" size={17} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-faint)]" />
       <input
         ref={inputRef}
         type="search"
@@ -96,22 +104,27 @@ export function GlobalSearch() {
             goTo(activeIndex)
           }
         }}
-        placeholder="Search topics & DSA… ⌘K"
+        placeholder="Search topics & DSA…"
         aria-label="Search curriculum and DSA problems"
         aria-controls={listId}
         aria-expanded={open}
         aria-autocomplete="list"
-        className="w-full rounded-md border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-sm outline-none placeholder:text-[var(--text-faint)] focus:border-[var(--border-strong)]"
+        className="h-9 w-full rounded-lg border border-[var(--border)] text-ellipsis bg-[var(--bg)] pl-9 pr-3 text-sm transition-colors hover:border-[var(--border-strong)] focus:border-[var(--accent)] focus:bg-[var(--bg-elevated)] sm:pr-12"
       />
+      {!query && (
+        <kbd className="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded border border-[var(--border)] bg-[var(--bg-elevated)] px-1.5 font-[family-name:var(--font-ui)] text-[11px] leading-5 text-[var(--text-faint)] sm:block">
+          ⌘K
+        </kbd>
+      )}
 
       {open && (
         <div
           id={listId}
           role="listbox"
-          className="absolute left-0 right-0 top-full z-50 mt-1 max-h-80 overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] shadow-lg"
+          className="absolute left-0 right-0 top-full z-50 cd-scroll mt-2 max-h-[min(28rem,70vh)] overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-1.5 shadow-[var(--shadow-float)] max-sm:fixed max-sm:inset-x-3 max-sm:top-14"
         >
           {results.length === 0 ? (
-            <p className="px-3 py-2 text-sm text-[var(--text-faint)]">No matches.</p>
+            <p className="px-3 py-6 text-center text-sm text-[var(--text-muted)]">No matches.</p>
           ) : (
             <ul>
               {results.map((hit, index) => {
@@ -121,7 +134,7 @@ export function GlobalSearch() {
                   <li key={hit.id} role="option" aria-selected={active}>
                     <Link
                       to={href}
-                      className={`block px-3 py-2 text-sm hover:bg-[var(--bg-muted)] ${
+                      className={`block rounded-lg px-3 py-2 text-sm hover:bg-[var(--bg-muted)] ${
                         active ? 'bg-[var(--bg-muted)]' : ''
                       }`}
                       onMouseEnter={() => setActiveIndex(index)}
@@ -130,8 +143,12 @@ export function GlobalSearch() {
                         setOpen(false)
                       }}
                     >
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono text-[10px] uppercase text-[var(--text-faint)]">
+                      <div className="font-medium text-[var(--heading)]">{hit.title}</div>
+                      <div className="truncate text-xs text-[var(--text-muted)]">
+                        …{hit.context}…
+                      </div>
+                      <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                        <span className="mr-0.5 text-xs capitalize text-[var(--text-faint)]">
                           {hit.type}
                           {hit.topic?.startsWith('custom-') ? ' · custom' : ''}
                         </span>
@@ -142,10 +159,6 @@ export function GlobalSearch() {
                             priority={hit.executionPriority as ExecutionPriority}
                           />
                         )}
-                      </div>
-                      <div className="mt-0.5 font-medium text-[var(--text)]">{hit.title}</div>
-                      <div className="truncate text-xs text-[var(--text-muted)]">
-                        …{hit.context}…
                       </div>
                     </Link>
                   </li>

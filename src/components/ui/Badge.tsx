@@ -8,9 +8,9 @@ import type {
 } from '@/domain/types'
 
 const priorityLabel: Record<Priority, string> = {
-  tier1: '🔴 Tier 1',
-  tier2: '🟠 Tier 2',
-  tier3: '🟡 Tier 3',
+  tier1: 'Tier 1',
+  tier2: 'Tier 2',
+  tier3: 'Tier 3',
 }
 
 const executionLabel: Record<ExecutionPriority, string> = {
@@ -38,27 +38,46 @@ const dsaLabel: Record<DsaStatus, string> = {
   mastered: 'Mastered',
 }
 
+const DSA_TONE: Record<DsaStatus, Tone> = {
+  not_attempted: 'neutral',
+  attempted: 'info',
+  could_not_solve: 'danger',
+  solved_with_hint: 'success',
+  solved_independently: 'success',
+  revision_due: 'warning',
+  mastered: 'success',
+}
+
+type Tone = 'neutral' | 'tier1' | 'tier2' | 'tier3' | 'track' | 'success' | 'warning' | 'danger' | 'info'
+
+/** Every tone comes from the theme, so badges stay readable in all of them. */
+const TONE_COLOR: Record<Tone, string> = {
+  neutral: 'var(--text-muted)',
+  tier1: 'var(--tier1)',
+  tier2: 'var(--tier2)',
+  tier3: 'var(--tier3)',
+  track: 'var(--accent)',
+  success: 'var(--success)',
+  warning: 'var(--warning)',
+  danger: 'var(--danger)',
+  info: 'var(--info)',
+}
+
 export function Badge({
   children,
   tone = 'neutral',
 }: {
   children: ReactNode
-  tone?: 'neutral' | 'tier1' | 'tier2' | 'tier3' | 'track' | 'success' | 'warning' | 'danger' | 'info'
+  tone?: Tone
 }) {
-  const tones: Record<string, string> = {
-    neutral: 'bg-[var(--bg-muted)] text-[var(--text-muted)] border-[var(--border)]',
-    tier1: 'bg-red-50 text-[var(--tier1)] border-red-200 dark:bg-red-950/40 dark:border-red-900',
-    tier2: 'bg-amber-50 text-[var(--tier2)] border-amber-200 dark:bg-amber-950/40',
-    tier3: 'bg-yellow-50 text-[var(--tier3)] border-yellow-200 dark:bg-yellow-950/40',
-    track: 'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--border)]',
-    success: 'bg-green-50 text-[var(--success)] border-green-200 dark:bg-green-950/40',
-    warning: 'bg-amber-50 text-[var(--warning)] border-amber-200',
-    danger: 'bg-red-50 text-[var(--danger)] border-red-200',
-    info: 'bg-sky-50 text-[var(--info)] border-sky-200 dark:bg-sky-950/40',
-  }
+  const color = TONE_COLOR[tone]
   return (
     <span
-      className={`inline-flex items-center rounded border px-1.5 py-0.5 text-[11px] font-medium tracking-wide ${tones[tone]}`}
+      className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-0.5 text-xs font-medium"
+      style={{
+        color: tone === 'neutral' ? color : `color-mix(in srgb, ${color} 82%, var(--heading))`,
+        background: tone === 'neutral' ? 'var(--bg-muted)' : `color-mix(in srgb, ${color} 11%, var(--bg-elevated))`,
+      }}
     >
       {children}
     </span>
@@ -66,7 +85,12 @@ export function Badge({
 }
 
 export function PriorityBadge({ priority }: { priority: Priority }) {
-  return <Badge tone={priority}>{priorityLabel[priority]}</Badge>
+  return (
+    <Badge tone={priority}>
+      <TierDot priority={priority} />
+      {priorityLabel[priority]}
+    </Badge>
+  )
 }
 
 export function ExecutionPriorityBadge({
@@ -100,7 +124,53 @@ export function StatusBadge({ status }: { status: StudyStatus }) {
 }
 
 export function DsaStatusBadge({ status }: { status: DsaStatus }) {
-  return <Badge tone="neutral">{dsaLabel[status]}</Badge>
+  return <Badge tone={DSA_TONE[status]}>{dsaLabel[status]}</Badge>
+}
+
+export function TierDot({ priority }: { priority: Priority }) {
+  return <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: `var(--${priority})` }} />
+}
+
+/**
+ * Progress as a small circle: empty, half or ticked. It replaces a text badge on rows where nearly
+ * every item is "not started"; the words stay available to screen readers and as a tooltip.
+ */
+function StatusCircle({ state, label }: { state: 'empty' | 'active' | 'alert' | 'done'; label: string }) {
+  const color = { empty: 'var(--border-strong)', active: 'var(--accent)', alert: 'var(--warning)', done: 'var(--success)' }[state]
+  return (
+    <svg role="img" aria-label={label} viewBox="0 0 18 18" width="18" height="18" className="shrink-0">
+      <title>{label}</title>
+      <circle cx="9" cy="9" r="7.25" fill={state === 'done' ? color : 'none'} stroke={color} strokeWidth="1.5" />
+      {(state === 'active' || state === 'alert') && <path d="M9 4.5a4.5 4.5 0 0 1 0 9z" fill={color} />}
+      {state === 'done' && (
+        <path d="M5.6 9.3l2.3 2.3 4.5-4.8" fill="none" stroke="var(--bg-elevated)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      )}
+    </svg>
+  )
+}
+
+export function StudyStatusIcon({ status }: { status: StudyStatus }) {
+  const state =
+    status === 'first_pass' || status === 'interview_ready'
+      ? 'done'
+      : status === 'needs_revision'
+        ? 'alert'
+        : status === 'learning'
+          ? 'active'
+          : 'empty'
+  return <StatusCircle state={state} label={statusLabel[status]} />
+}
+
+export function DsaStatusIcon({ status }: { status: DsaStatus }) {
+  const state =
+    status === 'solved_independently' || status === 'solved_with_hint' || status === 'mastered'
+      ? 'done'
+      : status === 'could_not_solve' || status === 'revision_due'
+        ? 'alert'
+        : status === 'attempted'
+          ? 'active'
+          : 'empty'
+  return <StatusCircle state={state} label={dsaLabel[status]} />
 }
 
 export function TrackBadge({ track }: { track: TrackId }) {

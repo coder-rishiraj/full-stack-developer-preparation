@@ -1,20 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { GlobalSearch } from './GlobalSearch'
-import { Sidebar } from './Sidebar'
+import { BrandMark, Sidebar } from './Sidebar'
+import { ThemeMenu } from './ThemeMenu'
+import { Icon } from '@/components/ui/Icon'
 import { AccountMenu } from './AccountMenu'
 import { VerifyEmailBanner } from './VerifyEmailBanner'
 import { useAuthStore } from '@/stores/auth-store'
 import { useUserStore } from '@/stores/user-store'
 import { applyAppearance } from '@/lib/appearance'
 import { useLastLocation } from '@/hooks/useLastLocation'
-import { THEMES } from '@/lib/import-export'
-import type { ThemeName } from '@/domain/types'
 
 export function AppShell() {
   const theme = useUserStore((s) => s.theme)
   const reading = useUserStore((s) => s.reading)
-  const setTheme = useUserStore((s) => s.setTheme)
   const hydrated = useUserStore((s) => s.hydrated)
   const hydrate = useUserStore((s) => s.hydrate)
   const location = useLocation()
@@ -105,7 +104,7 @@ export function AppShell() {
         className={`print-hidden fixed inset-y-0 left-0 z-40 transform ${
           // Visible at once on opening, so focus can move in; hidden only after it has slid out.
           menuOpen
-            ? 'visible translate-x-0 shadow-xl transition-transform'
+            ? 'visible translate-x-0 shadow-[var(--shadow-float)] transition-transform'
             : 'invisible -translate-x-full transition-[transform,visibility]'
         } ${docked ? 'md:visible md:static md:translate-x-0 md:shadow-none md:transition-none' : ''}`}
         onClick={(e) => {
@@ -128,55 +127,47 @@ export function AppShell() {
       <div className="flex min-w-0 flex-1 flex-col">
         <header
           data-screen-only
-          className="print-hidden flex items-center gap-3 border-b border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2 md:px-5"
+          className="print-hidden flex h-14 shrink-0 items-center gap-2 border-b border-[var(--border)] bg-[var(--bg-elevated)] px-3 md:px-5"
         >
           <button
             type="button"
             ref={menuButtonRef}
-            className={`shrink-0 rounded-md border border-[var(--border)] px-2 py-1 text-sm text-[var(--text-muted)] hover:text-[var(--text)] ${docked ? 'md:hidden' : ''}`}
+            className={`inline-flex h-9 min-w-9 shrink-0 items-center justify-center gap-2 rounded-lg text-sm font-medium text-[var(--text-muted)] hover:bg-[var(--bg-muted)] hover:text-[var(--heading)] md:px-2.5 ${docked ? 'md:hidden' : ''}`}
             onClick={openMenu}
             aria-label="Open navigation menu"
             aria-expanded={menuOpen}
           >
-            ☰<span className="ml-1.5 hidden md:inline">Menu</span>
+            <Icon name="menu" />
+            <span className="hidden md:inline">Menu</span>
           </button>
           {!docked && !isFocusedStudy && (
             <Link
               to="/"
               aria-label="Career Duo home"
               title="Home"
-              className="hidden h-7 w-7 shrink-0 place-items-center rounded-md bg-[var(--accent)] font-[family-name:var(--font-serif)] text-[15px] font-bold text-[var(--accent-contrast)] md:grid"
+              className="mr-2 hidden md:block"
             >
-              C
+              <BrandMark />
             </Link>
           )}
           {isFocusedStudy && (
             <Link
               to="/"
-              className="shrink-0 text-sm text-[var(--accent)] hover:underline"
+              className="shrink-0 rounded-lg px-2 py-1.5 text-sm font-medium text-[var(--accent)] hover:bg-[var(--accent-soft)]"
             >
               ← Exit focused mode
             </Link>
           )}
           <GlobalSearch />
-          <label className="hidden shrink-0 items-center gap-1.5 text-xs text-[var(--text-faint)] sm:flex">
-            <span>Theme</span>
-            <select
-              className="rounded-md border border-[var(--border)] bg-[var(--bg)] px-1.5 py-1 text-xs text-[var(--text)]"
-              value={theme}
-              onChange={(e) => setTheme(e.target.value as ThemeName)}
-            >
-              {THEMES.map((t) => (
-                <option key={t.id} value={t.id}>
-                  {t.id === 'system' ? 'System' : t.label}
-                </option>
-              ))}
-            </select>
-          </label>
-          <AccountMenu />
+          <div className="ml-auto flex shrink-0 items-center gap-1.5">
+            <ThemeMenu />
+            <AccountMenu />
+          </div>
         </header>
         <VerifyEmailBanner />
-        <main id="main-scroll" tabIndex={-1} className="cd-scroll flex-1 overflow-y-auto focus:outline-none">
+        {/* `relative` keeps absolutely positioned children (such as sr-only text) inside this scroll
+            area; without it they stretch the whole document and leave empty space below the app. */}
+        <main id="main-scroll" tabIndex={-1} className="cd-scroll relative flex-1 overflow-y-auto focus:outline-none">
           <Outlet />
         </main>
       </div>

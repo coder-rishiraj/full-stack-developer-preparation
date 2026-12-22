@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import { buttonClass } from '@/components/ui/Button'
 import { useAuthStore, type SyncStatus } from '@/stores/auth-store'
 
 const SYNC_LABEL: Record<SyncStatus, string> = {
@@ -88,16 +89,16 @@ export function AccountMenu() {
   if (status === 'signed_out' || !user) {
     const next = encodeURIComponent(location.pathname + location.search)
     return (
-      <div className="flex shrink-0 items-center gap-2">
+      <div className="flex shrink-0 items-center gap-1">
         <Link
           to={`/login?next=${next}`}
-          className="rounded-md px-2.5 py-1 text-sm font-medium text-[var(--text-muted)] hover:bg-[var(--bg-muted)] hover:text-[var(--text)]"
+          className={buttonClass({ variant: 'ghost' }, 'whitespace-nowrap max-sm:px-2')}
         >
           Sign in
         </Link>
         <Link
           to={`/login?mode=signup&next=${next}`}
-          className="hidden rounded-md bg-[var(--accent)] px-2.5 py-1 text-sm font-medium text-[var(--accent-contrast)] hover:opacity-90 sm:inline-block"
+          className={buttonClass({ variant: 'primary' }, 'max-sm:hidden')}
         >
           Sign up
         </Link>
@@ -124,7 +125,7 @@ export function AccountMenu() {
       {open && (
         <div
           role="menu"
-          className="absolute right-0 z-50 mt-2 w-64 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-1.5 shadow-lg"
+          className="absolute right-0 z-50 mt-2 w-64 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-1.5 shadow-[var(--shadow-float)]"
         >
           <div className="flex items-center gap-2.5 px-2.5 py-2">
             <Avatar size={36} />

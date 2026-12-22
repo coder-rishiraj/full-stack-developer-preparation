@@ -5,9 +5,10 @@ import { getTopicMeta } from '@/content/taxonomy'
 import { practiceGateIndex, type ProblemPage } from '@/content/problem-pages'
 import { DsaStatusBadge, PriorityBadge } from '@/components/ui/Badge'
 import { ProblemPractice } from '@/components/problem/ProblemPractice'
-import { Button } from '@/components/ui/Button'
+import { Button, buttonClass } from '@/components/ui/Button'
+import { Icon } from '@/components/ui/Icon'
 import { LessonBlocks } from '@/components/lesson/LessonBlocks'
-import { TableOfContents, scrollToHeading, useReadingProgress } from '@/components/lesson/LessonRail'
+import { TableOfContents, scrollToHeading, ReadingProgress } from '@/components/lesson/LessonRail'
 import { useProblemPage } from '@/hooks/useProblemPage'
 import { CodeRunContext, JavaBlocksContext } from '@/runner/context'
 import { javaCodeBlocks } from '@/lib/java-blocks'
@@ -52,9 +53,9 @@ export function DsaProblemPage() {
 
   if (!problem) {
     return (
-      <div className="p-6">
+      <div className="ui-page space-y-3">
         <p>Problem not found.</p>
-        <Link to="/dsa">Back to explorer</Link>
+        <Link className="ui-link" to="/dsa">Back to explorer</Link>
       </div>
     )
   }
@@ -76,62 +77,83 @@ export function DsaProblemPage() {
   const levelLabel = ROADMAP_LEVELS.find((l) => l.id === roadmap?.level)?.label
 
   const header = (
-    <div>
-      <div className="flex flex-wrap gap-2">
-        <PriorityBadge priority={problem.priority} />
-        <DsaStatusBadge status={progress?.status ?? 'not_attempted'} />
-        <span className="text-xs text-[var(--text-faint)]">{problem.source}</span>
-      </div>
-      <h1 className="mt-2 text-2xl font-semibold">{problem.name}</h1>
-      <p className="text-sm text-[var(--text-muted)]">
-        #{problem.listOrder}
-        {!hidden && (
-          <>
-            {' '}· {problem.category.replace(/-/g, ' ')} · Pattern: {problem.primaryPattern}
-            {problem.secondaryPatterns.length > 0 && ` · ${problem.secondaryPatterns.join(', ')}`}
-          </>
-        )}
-      </p>
-      {roadmap && (
-        <p className="mt-1 flex flex-wrap items-baseline gap-x-2 text-sm text-[var(--text-muted)]">
-          <span>
-            Roadmap #{roadmap.order} · <span title={roadmap.basis}>{levelLabel} ({roadmap.score.toFixed(1)}/10)</span>
-            {!hidden && roadmapTopic && (
-              <>
-                {' '}· {roadmapTopic.order}. {roadmapTopic.title} · {roadmap.tier === 'core' ? 'Core' : 'Challenge'} · {roadmap.group}
-              </>
-            )}
-          </span>
-          <span className="print-hidden ml-auto flex gap-3 text-xs" data-screen-only>
+    <header>
+      <div className="print-hidden mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[13px]" data-screen-only>
+        <Link to="/dsa" className="inline-flex items-center gap-1.5 font-medium text-[var(--text-muted)] hover:text-[var(--accent)]">
+          <Icon name="back" size={15} />
+          DSA Problems
+        </Link>
+        {roadmap && (
+          <nav aria-label="Previous and next problem" className="flex min-w-0 flex-wrap gap-x-4 gap-y-1">
             {previous && (
-              <Link className="text-[var(--accent)] hover:underline" to={`/dsa/${previous.id}`}>
-                ← {previous.name}
+              <Link className="ui-link inline-flex min-w-0 items-center gap-1" to={`/dsa/${previous.id}`}>
+                <Icon name="back" size={14} />
+                <span className="truncate">{previous.name}</span>
               </Link>
             )}
             {next && (
-              <Link className="text-[var(--accent)] hover:underline" to={`/dsa/${next.id}`}>
-                Next: {next.name} →
+              <Link className="ui-link inline-flex min-w-0 items-center gap-1" to={`/dsa/${next.id}`}>
+                <span className="truncate">Next: {next.name}</span>
+                <Icon name="arrow" size={14} />
               </Link>
             )}
+          </nav>
+        )}
+      </div>
+      <div className="flex items-start justify-between gap-4">
+        <h1 className="ui-title">{problem.name}</h1>
+        <button
+          type="button"
+          className={`ui-icon-btn print-hidden ${bookmarked ? 'text-[var(--accent)]' : ''}`}
+          onClick={() => toggleBookmark(problem.id)}
+          aria-pressed={bookmarked}
+          aria-label={bookmarked ? 'Unbookmark' : 'Bookmark'}
+          title={bookmarked ? 'Unbookmark' : 'Bookmark'}
+        >
+          <Icon name="bookmark" filled={bookmarked} />
+        </button>
+      </div>
+      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[13px] text-[var(--text-muted)]">
+        <PriorityBadge priority={problem.priority} />
+        <DsaStatusBadge status={progress?.status ?? 'not_attempted'} />
+        <span>
+          {problem.source} #{problem.listOrder}
+        </span>
+        {roadmap && (
+          <span>
+            Roadmap #{roadmap.order} · <span title={roadmap.basis}>{levelLabel} ({roadmap.score.toFixed(1)}/10)</span>
           </span>
+        )}
+      </div>
+      {!hidden && (
+        <p className="mt-2 text-[13px] leading-relaxed text-[var(--text-faint)]">
+          {roadmap && roadmapTopic && (
+            <>
+              {roadmapTopic.order}. {roadmapTopic.title} · {roadmap.tier === 'core' ? 'Core' : 'Challenge'} · {roadmap.group}
+              <br />
+            </>
+          )}
+          {problem.category.replace(/-/g, ' ')} · Pattern: {problem.primaryPattern}
+          {problem.secondaryPatterns.length > 0 && ` · ${problem.secondaryPatterns.join(', ')}`}
         </p>
       )}
-    </div>
+    </header>
   )
 
   const sourceLink = (
-    <section className="rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-4 text-sm">
-      <h2 className="font-semibold">Problem Link</h2>
+    <section className="ui-card p-5 text-sm">
+      <h2 className="ui-heading">Problem Link</h2>
       <p className="mt-1 text-[var(--text-muted)]">
         Canonical statement lives at the source. Do not rely on copied problem text.
       </p>
       <a
-        className="mt-2 inline-block text-[var(--accent)] underline"
+        className={buttonClass({ size: 'md' }, 'mt-3')}
         href={problem.sourceUrl}
         target="_blank"
         rel="noreferrer"
       >
         Open on {problem.source === 'cses' ? 'CSES' : 'LeetCode / NeetCode'}
+        <Icon name="external" size={15} />
       </a>
       {!problem.urlVerified && (
         <p className="mt-2 text-xs text-[var(--warning)]">
@@ -142,35 +164,44 @@ export function DsaProblemPage() {
   )
 
   const status = (
-    <section>
-      <h2 className="mb-2 text-sm font-semibold">Status</h2>
-      <div className="print-hidden flex flex-wrap gap-2" data-screen-only>
-        {STATUSES.map((s) => (
-          <Button key={s} size="sm" onClick={() => setProblemStatus(problem.id, s)}>
-            {s.replace(/_/g, ' ')}
-          </Button>
-        ))}
-        <Button size="sm" onClick={() => toggleBookmark(problem.id)}>
-          {bookmarked ? 'Unbookmark' : 'Bookmark'}
-        </Button>
+    <section className="ui-card print-hidden px-5 py-4" data-screen-only>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h2 className="ui-heading">Status</h2>
+        <p className="text-[13px] text-[var(--text-faint)]">
+          Attempts: {progress?.attempts ?? 0}
+          {progress?.lastAttempted && ` · Last: ${new Date(progress.lastAttempted).toLocaleString()}`}
+        </p>
       </div>
-      <p className="mt-2 text-xs text-[var(--text-muted)]">
-        Attempts: {progress?.attempts ?? 0}
-        {progress?.lastAttempted &&
-          ` · Last: ${new Date(progress.lastAttempted).toLocaleString()}`}
-      </p>
+      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Set status">
+        {STATUSES.map((s) => {
+          const on = progress?.status === s
+          return (
+            <button
+              key={s}
+              type="button"
+              aria-pressed={on}
+              className="ui-chip aria-pressed:border-[var(--accent)] aria-pressed:bg-[var(--accent-soft)] aria-pressed:font-medium aria-pressed:text-[var(--accent)]"
+              onClick={() => setProblemStatus(problem.id, s)}
+            >
+              {on && <Icon name="check" size={14} />}
+              <span className="inline-block first-letter:uppercase">{s.replace(/_/g, ' ')}</span>
+            </button>
+          )
+        })}
+      </div>
     </section>
   )
 
   const notes = (
     <section className="space-y-2 text-sm">
-      <h2 className="font-semibold">My Attempts / Approach Notes</h2>
-      <p className="text-xs text-[var(--text-faint)]">
+      <h2 className="ui-heading">My Attempts / Approach Notes</h2>
+      <p className="text-[13px] text-[var(--text-muted)]">
         Brute force, key insight, optimal approach, complexity, edge cases — keep these in My
         Notes (copyright-safe).
       </p>
       <textarea
-        className="min-h-40 w-full rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] p-2"
+        className="ui-field min-h-40 w-full"
+        aria-label="My attempts and approach notes"
         value={note}
         onChange={(e) => setNote(problem.id, e.target.value)}
         placeholder="Brute force → insight → optimal Java approach → mistakes → pattern takeaway"
@@ -180,8 +211,8 @@ export function DsaProblemPage() {
 
   const history = progress?.attemptHistory && progress.attemptHistory.length > 0 && (
     <section>
-      <h2 className="mb-2 text-sm font-semibold">Revision / Attempt History</h2>
-      <ul className="space-y-1 text-xs text-[var(--text-muted)]">
+      <h2 className="ui-heading mb-2">Revision / Attempt History</h2>
+      <ul className="space-y-1 text-[13px] text-[var(--text-muted)]">
         {progress.attemptHistory.map((a, i) => (
           <li key={`${a.at}-${i}`}>
             {new Date(a.at).toLocaleString()} — {a.outcome}
@@ -197,18 +228,18 @@ export function DsaProblemPage() {
     const shownIds = new Set(blocks.flatMap((b) => (b.type === 'heading' ? [b.id] : [])))
     const outline = page.doc.outline.filter((o) => shownIds.has(o.id))
     return (
-      <div className="mx-auto flex max-w-[82rem] gap-12 px-4 py-8 md:px-8">
-        <div className="min-w-0 flex-1 space-y-8">
+      <div className="ui-page flex max-w-[84rem] gap-12">
+        <div className="min-w-0 flex-1 space-y-6">
           {header}
           <WalkthroughFacts problem={problem} page={page} hidden={hidden} />
           {status}
-          <details className="print-hidden rounded-md border border-[var(--border)] px-3 py-2 xl:hidden" data-screen-only>
-            <summary className="cursor-pointer text-sm font-medium text-[var(--text-muted)]">On this page</summary>
+          <details className="ui-card print-hidden px-4 py-2.5 xl:hidden" data-screen-only>
+            <summary className="ui-summary ui-disclosure">On this page</summary>
             <div className="mt-2">
               <TableOfContents outline={outline} title="" />
             </div>
           </details>
-          <article className="cd-article">
+          <article className="cd-article pt-4">
             <CodeRunContext.Provider value={(code, language) => (language === 'java' ? findRunnable(problem.id, code) : null)}>
               <JavaBlocksContext.Provider value={javaCodeBlocks(blocks)}>
                 <LessonBlocks blocks={blocks} />
@@ -217,15 +248,15 @@ export function DsaProblemPage() {
           </article>
           <ProblemPractice problem={problem} />
           {hidden && (
-            <section className="rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] px-5 py-4" aria-labelledby="practice-gate-title">
-              <h2 id="practice-gate-title" className="text-sm font-semibold text-[var(--heading)]">
+            <section className="rounded-xl bg-[var(--accent-soft)] px-6 py-5" aria-labelledby="practice-gate-title">
+              <h2 id="practice-gate-title" className="ui-heading">
                 The walkthrough is hidden while you practise
               </h2>
               <p className="mt-1 text-sm text-[var(--text-muted)]">
                 The approaches, code, pattern name and interview script stay out of sight until you ask for them.
               </p>
-              <div className="mt-3">
-                <Button size="sm" onClick={() => setRevealedFor(problem.id)}>
+              <div className="mt-4">
+                <Button variant="primary" onClick={() => setRevealedFor(problem.id)}>
                   Show the full walkthrough
                 </Button>
               </div>
@@ -245,21 +276,21 @@ export function DsaProblemPage() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6 px-4 py-6 md:px-6">
+    <div className="ui-page max-w-4xl space-y-6">
       {header}
       {sourceLink}
       {status}
       <ProblemPractice problem={problem} />
 
       <section className="space-y-2 text-sm">
-        <h2 className="font-semibold">Recognition Clues</h2>
+        <h2 className="ui-heading">Recognition Clues</h2>
         <p className="text-[var(--text-muted)]">
           {loading
             ? 'Loading interview walkthrough…'
             : 'Contiguous segment + constraint or fixed window size → start from the Sliding Window template. See topic notes for pattern depth.'}
         </p>
         {topic && (
-          <Link className="text-[var(--accent)] underline" to={`/topics/${topic.id}`}>
+          <Link className="ui-link" to={`/topics/${topic.id}`}>
             Open topic: {topic.title}
           </Link>
         )}
@@ -274,7 +305,7 @@ export function DsaProblemPage() {
 function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="min-w-0">
-      <dt className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--text-faint)]">{label}</dt>
+      <dt className="ui-label">{label}</dt>
       <dd className="mt-1 text-sm text-[var(--text)]">{children}</dd>
     </div>
   )
@@ -286,7 +317,7 @@ function WalkthroughFacts({ problem, page, hidden }: { problem: DsaProblem; page
   // Pattern names and lesson titles give the approach away, so they wait for the reveal.
   const lessons = hidden ? [] : fm.relatedLessons.map((id) => getTopicMeta(id)).filter((m) => m !== undefined)
   return (
-    <dl className="grid gap-x-8 gap-y-4 rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] px-5 py-4 sm:grid-cols-2 lg:grid-cols-4">
+    <dl className="ui-card grid grid-cols-2 gap-x-8 gap-y-4 px-5 py-4 lg:grid-cols-4">
       <Fact label="Difficulty">
         <span className="capitalize">{fm.difficulty ?? problem.difficulty}</span>
       </Fact>
@@ -298,7 +329,7 @@ function WalkthroughFacts({ problem, page, hidden }: { problem: DsaProblem; page
         </a>
       </Fact>
       {lessons.length > 0 && (
-        <div className="sm:col-span-2 lg:col-span-4">
+        <div className="col-span-2 lg:col-span-4">
           <Fact label="Related lessons">
             <span className="flex flex-wrap gap-x-4 gap-y-1">
               {lessons.map((m) => (
@@ -311,25 +342,10 @@ function WalkthroughFacts({ problem, page, hidden }: { problem: DsaProblem; page
         </div>
       )}
       {fm.companies.length > 0 && (
-        <div className="sm:col-span-2 lg:col-span-4">
+        <div className="col-span-2 lg:col-span-4">
           <Fact label="Asked at">{fm.companies.join(', ')}</Fact>
         </div>
       )}
     </dl>
-  )
-}
-
-function ReadingProgress() {
-  const pct = useReadingProgress()
-  return (
-    <div>
-      <div className="mb-1 flex items-baseline justify-between text-[11px] text-[var(--text-faint)]">
-        <span className="font-semibold uppercase tracking-[0.1em]">Progress</span>
-        <span className="tabular-nums">{pct}%</span>
-      </div>
-      <div className="h-1 overflow-hidden rounded-full bg-[var(--bg-muted)]" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Reading progress">
-        <div className="h-full rounded-full bg-[var(--accent)] transition-[width]" style={{ width: `${pct}%` }} />
-      </div>
-    </div>
   )
 }

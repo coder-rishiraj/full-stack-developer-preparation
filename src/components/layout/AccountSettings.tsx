@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Button } from '@/components/ui/Button'
+import { Button, buttonClass } from '@/components/ui/Button'
 import { Avatar } from '@/components/layout/AccountMenu'
 import { authErrorMessage, useAuthStore } from '@/stores/auth-store'
 
@@ -23,8 +23,8 @@ export function AccountSettings() {
 
   if (status === 'disabled') {
     return (
-      <section id="account" className="space-y-2">
-        <h2 className="font-semibold text-[var(--heading)]">Account</h2>
+      <section id="account" className="ui-card space-y-3 p-5 md:p-6">
+        <h2 className="ui-heading">Account</h2>
         <p className="text-sm text-[var(--text-muted)]">
           Cloud accounts are not configured for this build, so progress is saved in this browser only. Use Export
           JSON below to back it up.
@@ -35,22 +35,22 @@ export function AccountSettings() {
 
   if (status !== 'signed_in' || !user) {
     return (
-      <section id="account" className="space-y-3">
-        <h2 className="font-semibold text-[var(--heading)]">Account</h2>
+      <section id="account" className="ui-card space-y-3 p-5 md:p-6">
+        <h2 className="ui-heading">Account</h2>
         <p className="text-sm text-[var(--text-muted)]">
           You’re using the site as a guest — progress is saved in this browser only. Sign in to save lessons,
           problem status, notes and revision schedules to your account and use them on any device.
         </p>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2 pt-1">
           <Link
             to="/login?next=/settings"
-            className="rounded-md bg-[var(--accent)] px-3 py-1.5 text-sm font-medium text-[var(--accent-contrast)] hover:opacity-90"
+            className={buttonClass({ variant: 'primary' })}
           >
             Sign in
           </Link>
           <Link
             to="/login?mode=signup&next=/settings"
-            className="rounded-md border border-[var(--border)] bg-[var(--bg-muted)] px-3 py-1.5 text-sm font-medium text-[var(--text)]"
+            className={buttonClass()}
           >
             Create free account
           </Link>
@@ -60,9 +60,9 @@ export function AccountSettings() {
   }
 
   return (
-    <section id="account" className="space-y-3">
-      <h2 className="font-semibold text-[var(--heading)]">Account</h2>
-      <div className="flex items-center gap-3 rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] p-3">
+    <section id="account" className="ui-card space-y-3 p-5 md:p-6">
+      <h2 className="ui-heading">Account</h2>
+      <div className="flex items-center gap-3 rounded-lg bg-[var(--bg-sunken)] p-3">
         <Avatar size={40} />
         <div className="min-w-0 flex-1">
           <div className="truncate text-sm font-medium text-[var(--heading)]">
@@ -116,7 +116,7 @@ export function AccountSettings() {
       </div>
       {syncError && <p className="text-xs text-[var(--danger)]">{syncError}</p>}
       {note && <p className="text-xs text-[var(--success)]">{note}</p>}
-      <p className="text-xs text-[var(--text-faint)]">
+      <p className="text-[13px] text-[var(--text-faint)]">
         Everything below — theme, reading preferences, topic progress, DSA status, notes, bookmarks and custom
         topics — is saved to your account automatically.
       </p>

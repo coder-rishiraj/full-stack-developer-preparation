@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { TRACKS, TOPICS, getTopicMeta, getTrack, curriculumStats } from '@/content/taxonomy'
 import { hasLesson, lessonIds, lessonInfo } from '@/content/lessons'
@@ -10,7 +11,11 @@ import {
   revisionSummary,
   trackProgress,
 } from '@/domain/progress-selectors'
+import { buttonClass } from '@/components/ui/Button'
+import { Icon, type IconName } from '@/components/ui/Icon'
+import { PageHeader } from '@/components/ui/PageHeader'
 import { ProgressBar } from '@/components/ui/Progress'
+import { TrackTile } from '@/components/ui/TrackTile'
 import { useUserStore } from '@/stores/user-store'
 
 export function DashboardPage() {
@@ -30,85 +35,84 @@ export function DashboardPage() {
   const resume = recent[0]
   const recommended = recommendNext(state, resume)
 
+  const current = resume ?? getTopicMeta('a1-java-syntax-competitive') ?? TOPICS[0]
+  const currentInfo = lessonInfo(current.id)
+  const currentStatus = state.topics[current.id]?.status ?? 'not_started'
+  const focusColumns = [
+    { title: 'Currently learning', items: focus.learning, empty: freshStart ? undefined : 'Nothing in progress' },
+    { title: 'Up next', items: focus.upNext, empty: freshStart ? undefined : 'Nothing queued' },
+    { title: 'Needs revision', items: focus.needsRevision },
+    { title: 'Recently completed', items: focus.recentlyCompleted.slice(0, 5) },
+  ].filter((c) => c.items.length > 0 || c.empty)
+
   return (
-    <div className="mx-auto max-w-6xl space-y-8 px-4 py-8 md:px-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[var(--text-faint)]">Career Duo</p>
-          <h1 className="mt-1 text-[1.9rem] font-semibold leading-tight tracking-tight text-[var(--heading)]">
-            {resume ? 'Welcome back' : 'Learn software engineering, properly'}
-          </h1>
-          <p className="mt-1 max-w-2xl text-[15px] text-[var(--text-muted)]">
-            Five tracks — from problem solving to production AI — taught as complete lessons with
-            examples, diagrams, practice and revision.
-          </p>
-        </div>
-        <div className="text-right">
-          <div className="text-[1.9rem] font-semibold tabular-nums text-[var(--heading)]">{overall.overall}%</div>
-          <div className="text-xs text-[var(--text-muted)]">
-            of {stats.total} topics complete · {lessonCount} full lessons
+    <div className="ui-page space-y-10">
+      <PageHeader title={resume ? 'Welcome back' : 'Learn software engineering, properly'}>
+        Five tracks — from problem solving to production AI — taught as complete lessons with examples, diagrams,
+        practice and revision.
+      </PageHeader>
+
+      <section className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <div className="ui-card flex flex-col p-5 md:p-6">
+          <h2 className="ui-label">{resume ? 'Continue learning' : 'Start here'}</h2>
+          <Link
+            to={`/topics/${current.id}`}
+            className="mt-3 block text-[1.375rem] font-semibold leading-snug tracking-[-0.015em] text-[var(--heading)] hover:text-[var(--accent)]"
+          >
+            {current.title}
+          </Link>
+          <div className="mt-1.5 flex items-center gap-2 text-[13px] text-[var(--text-faint)]">
+            <TrackTile id={current.track} />
+            <span className="min-w-0 truncate">
+              {getTrack(current.track)?.name} · {current.sectionId} {current.sectionTitle}
+            </span>
+          </div>
+          {currentInfo?.summary && (
+            <p className="mt-3 line-clamp-3 max-w-[65ch] text-sm leading-relaxed text-[var(--text-muted)]">{currentInfo.summary}</p>
+          )}
+          <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-5">
+            <Link to={`/topics/${current.id}`} className={buttonClass({ variant: 'primary', size: 'lg' })}>
+              {resume ? 'Resume lesson' : 'Begin'}
+              <Icon name="arrow" size={16} />
+            </Link>
+            <span className="text-[13px] text-[var(--text-faint)]">
+              {currentInfo?.minutes ? `~${currentInfo.minutes} min · ` : ''}
+              {currentStatus === 'not_started' ? 'Not started' : currentStatus === 'learning' ? 'In progress' : 'Completed'}
+            </span>
           </div>
         </div>
-      </div>
 
-      <section className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-5">
-          <h2 className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--text-faint)]">
-            {resume ? 'Continue learning' : 'Start here'}
-          </h2>
-          {(() => {
-            const t = resume ?? getTopicMeta('a1-java-syntax-competitive') ?? TOPICS[0]
-            const info = lessonInfo(t.id)
-            const status = state.topics[t.id]?.status ?? 'not_started'
-            return (
-              <div className="mt-2">
-                <div className="text-[12px] text-[var(--text-faint)]">
-                  {getTrack(t.track)?.name} · {t.sectionId} {t.sectionTitle}
-                </div>
-                <Link to={`/topics/${t.id}`} className="mt-1 block text-xl font-semibold text-[var(--heading)] hover:text-[var(--accent)]">
-                  {t.title}
-                </Link>
-                {info?.summary && <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[var(--text-muted)]">{info.summary}</p>}
-                <div className="mt-4 flex flex-wrap items-center gap-3">
-                  <Link
-                    to={`/topics/${t.id}`}
-                    className="rounded-md bg-[var(--accent)] px-3.5 py-1.5 text-sm font-medium text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)]"
-                  >
-                    {resume ? 'Resume lesson' : 'Begin'}
-                  </Link>
-                  <span className="text-xs text-[var(--text-faint)]">
-                    {info?.minutes ? `~${info.minutes} min · ` : ''}
-                    {status === 'not_started' ? 'Not started' : status === 'learning' ? 'In progress' : 'Completed'}
-                  </span>
-                </div>
-              </div>
-            )
-          })()}
-        </div>
-
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-5">
-          <h2 className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--text-faint)]">Recommended next</h2>
-          <ul className="mt-2 space-y-2.5">
-            {recommended.map((t) => (
-              <li key={t.id}>
-                <Link to={`/topics/${t.id}`} className="group block">
-                  <span className="text-sm font-medium text-[var(--heading)] group-hover:text-[var(--accent)]">{t.title}</span>
-                  <span className="block text-xs text-[var(--text-faint)]">
-                    {getTrack(t.track)?.shortName} · {t.sectionTitle}
-                    {hasLesson(t.id) ? ' · full lesson' : ''}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <div className="ui-card ui-rows flex flex-col">
+          <div className="p-5">
+            <div className="flex items-baseline justify-between gap-3">
+              <h2 className="ui-label">Your progress</h2>
+              <span className="text-2xl font-semibold tabular-nums tracking-tight text-[var(--heading)]">{overall.overall}%</span>
+            </div>
+            <div className="mt-2">
+              <ProgressBar value={overall.overall} ariaLabel="Topics complete" />
+            </div>
+            <p className="mt-2 text-[13px] text-[var(--text-faint)]">
+              of {stats.total} topics complete · {lessonCount} full lessons
+            </p>
+          </div>
+          <StatusLink to="/revision" icon="revision" title="Revision">
+            <strong className={revision.overdue > 0 ? 'text-[var(--danger)]' : undefined}>{revision.overdue} overdue</strong> ·{' '}
+            {revision.dueToday} today · {revision.thisWeek} this week
+          </StatusLink>
+          <StatusLink to="/dsa" icon="code" title="DSA">
+            {dsa.attempted} attempted · {dsa.solvedIndependently} independent
+            <br />
+            CSES {dsa.csesProgress}% · NeetCode {dsa.neetcodeProgress}%
+          </StatusLink>
+          <StatusLink to="/interview" icon="interview" title="Interview prep" />
         </div>
       </section>
 
       <section aria-labelledby="tracks-title">
-        <h2 id="tracks-title" className="mb-3 text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--text-faint)]">
+        <h2 id="tracks-title" className="ui-heading mb-3">
           Learning tracks
         </h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="ui-card ui-rows overflow-hidden">
           {TRACKS.map((t) => {
             const classified = TOPICS.filter((x) => x.track === t.id && x.curriculumLevel === 'classified-item')
             const ready = classified.filter((x) => hasLesson(x.id)).length
@@ -116,33 +120,77 @@ export function DashboardPage() {
               <Link
                 key={t.id}
                 to={`/tracks/${t.id}`}
-                className="flex flex-col rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-4 hover:border-[var(--border-strong)]"
+                className="group grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-3 px-4 py-4 transition-colors hover:bg-[var(--bg-sunken)] md:grid-cols-[auto_minmax(0,1fr)_13rem_auto] md:px-5"
               >
-                <span className="h-1 w-8 rounded-full" style={{ background: t.accent }} aria-hidden />
-                <span className="mt-3 text-sm font-semibold leading-snug text-[var(--heading)]">{t.name}</span>
-                <span className="mt-1 line-clamp-3 flex-1 text-xs leading-relaxed text-[var(--text-muted)]">{t.description}</span>
-                <div className="mt-3">
+                <TrackTile id={t.id} size={36} />
+                <span className="min-w-0">
+                  <span className="block font-semibold leading-snug text-[var(--heading)] group-hover:text-[var(--accent)]">{t.name}</span>
+                  <span className="mt-0.5 block text-[13px] leading-relaxed text-[var(--text-muted)]">{t.description}</span>
+                </span>
+                <span className="col-start-2 md:col-start-auto">
                   <ProgressBar label={`${classified.length} topics`} value={tracks[t.id]} accent={t.accent} />
-                  <span className="mt-1 block text-[11px] text-[var(--text-faint)]">{ready} full lessons</span>
-                </div>
+                  <span className="mt-1 block text-xs text-[var(--text-faint)]">{ready} full lessons</span>
+                </span>
+                <Icon name="chevron" size={16} className="hidden text-[var(--text-faint)] md:block" />
               </Link>
             )
           })}
         </div>
       </section>
 
+      <section className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+        <div className="ui-card overflow-hidden">
+          <h2 className="ui-heading px-5 pb-2 pt-4">Recommended next</h2>
+          <ul className="pb-2">
+            {recommended.map((t) => (
+              <li key={t.id}>
+                <Link to={`/topics/${t.id}`} className="group flex items-center gap-3 px-5 py-2 hover:bg-[var(--bg-sunken)]">
+                  <TrackTile id={t.track} size={24} />
+                  <span className="min-w-0">
+                    <span className="block truncate text-sm font-medium text-[var(--heading)] group-hover:text-[var(--accent)]">{t.title}</span>
+                    <span className="block truncate text-xs text-[var(--text-faint)]">
+                      {getTrack(t.track)?.shortName} · {t.sectionTitle}
+                      {hasLesson(t.id) ? ' · full lesson' : ''}
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="ui-card p-5">
+          {focusColumns.length > 0 && (
+            <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
+              {focusColumns.map((c) => (
+                <FocusColumn key={c.title} {...c} />
+              ))}
+            </div>
+          )}
+          {freshStart && (
+            <p className={`text-sm text-[var(--text-muted)] ${focusColumns.length > 0 ? 'mt-4' : ''}`}>
+              Start with{' '}
+              <Link className="ui-link" to="/topics/a2-sliding-window">
+                Sliding Window
+              </Link>{' '}
+              or{' '}
+              <Link className="ui-link" to="/topics/c7-isolation-levels">
+                Isolation Levels
+              </Link>
+              .
+            </p>
+          )}
+        </div>
+      </section>
+
       {recent.length > 1 && (
         <section aria-labelledby="recent-title">
-          <h2 id="recent-title" className="mb-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--text-faint)]">
+          <h2 id="recent-title" className="ui-heading mb-3">
             Recently visited
           </h2>
           <div className="flex flex-wrap gap-2">
             {recent.slice(1, 9).map((t) => (
-              <Link
-                key={t.id}
-                to={`/topics/${t.id}`}
-                className="rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-1 text-sm text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text)]"
-              >
+              <Link key={t.id} to={`/topics/${t.id}`} className="ui-chip">
                 {t.title}
               </Link>
             ))}
@@ -150,145 +198,51 @@ export function DashboardPage() {
         </section>
       )}
 
-      <section className="rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-4">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[var(--text-muted)]">
-          <Link to="/revision" className="hover:text-[var(--accent)]">
-            Revision:{' '}
-            <span className="tabular-nums text-[var(--text)]">
-              {revision.overdue} overdue
-            </span>
-            {' · '}
-            <span className="tabular-nums text-[var(--text)]">
-              {revision.dueToday} today
-            </span>
-            {' · '}
-            <span className="tabular-nums text-[var(--text)]">
-              {revision.thisWeek} this week
-            </span>
-          </Link>
-          <span className="text-[var(--border-strong)]" aria-hidden>
-            |
-          </span>
-          <Link to="/dsa" className="hover:text-[var(--accent)]">
-            DSA:{' '}
-            <span className="tabular-nums text-[var(--text)]">
-              {dsa.attempted} attempted
-            </span>
-            {' · '}
-            <span className="tabular-nums text-[var(--text)]">
-              {dsa.solvedIndependently} independent
-            </span>
-            {' · '}
-            CSES {dsa.csesProgress}% · NeetCode {dsa.neetcodeProgress}%
-          </Link>
-          <span className="text-[var(--border-strong)]" aria-hidden>
-            |
-          </span>
-          <Link to="/interview" className="hover:text-[var(--accent)]">
-            Interview prep →
-          </Link>
-        </div>
-
-        <div className="mt-4 grid gap-4 md:grid-cols-2">
-          <FocusColumn
-            title="Currently learning"
-            items={focus.learning}
-            empty={freshStart ? undefined : 'Nothing in progress'}
-          />
-          <FocusColumn
-            title="Up next"
-            items={focus.upNext}
-            empty={freshStart ? undefined : 'Nothing queued'}
-          />
-        </div>
-
-        {(focus.needsRevision.length > 0 ||
-          focus.recentlyCompleted.length > 0) && (
-          <div className="mt-4 grid gap-4 border-t border-[var(--border)] pt-4 md:grid-cols-2">
-            {focus.needsRevision.length > 0 && (
-              <FocusColumn title="Needs revision" items={focus.needsRevision} />
-            )}
-            {focus.recentlyCompleted.length > 0 && (
-              <FocusColumn
-                title="Recently completed"
-                items={focus.recentlyCompleted.slice(0, 5)}
-              />
-            )}
-          </div>
-        )}
-
-        {freshStart && (
-          <p className="mt-3 text-sm text-[var(--text-muted)]">
-            Start with{' '}
-            <Link
-              className="text-[var(--accent)] underline"
-              to="/topics/a2-sliding-window"
-            >
-              Sliding Window
-            </Link>{' '}
-            or{' '}
-            <Link
-              className="text-[var(--accent)] underline"
-              to="/topics/c7-isolation-levels"
-            >
-              Isolation Levels
-            </Link>
-            .
-          </p>
-        )}
-      </section>
-
-      <a
-        href="/nidhi/index.html"
-        className="block rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3 hover:border-[var(--border-strong)]"
-      >
-        <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--accent)]">Europe plan</span>
-        <span className="mt-0.5 block text-sm font-medium text-[var(--heading)]">Open the plan and course →</span>
-        <span className="block text-xs text-[var(--text-muted)]">
-          16-week talent acquisition plan, Excel course, and interview practice.
-        </span>
-      </a>
-
       <RoadmapExplorer />
+
+      <a href="/nidhi/index.html" className="ui-card group flex items-center gap-4 px-5 py-4">
+        <span className="min-w-0 flex-1">
+          <span className="ui-label block">Europe plan</span>
+          <span className="mt-0.5 block text-sm font-medium text-[var(--heading)] group-hover:text-[var(--accent)]">Open the plan and course</span>
+          <span className="block text-[13px] text-[var(--text-muted)]">
+            16-week talent acquisition plan, Excel course, and interview practice.
+          </span>
+        </span>
+        <Icon name="arrow" size={18} className="text-[var(--text-faint)]" />
+      </a>
     </div>
   )
 }
 
-function FocusColumn({
-  title,
-  items,
-  empty,
-}: {
-  title: string
-  items: { id: string; title: string }[]
-  empty?: string
-}) {
+function StatusLink({ to, icon, title, children }: { to: string; icon: IconName; title: string; children?: ReactNode }) {
   return (
-    <div>
-      <h2 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--text-faint)]">
-        {title}
-      </h2>
+    <Link to={to} className="group flex flex-1 items-center gap-3 px-5 py-3 transition-colors last:rounded-b-xl hover:bg-[var(--bg-sunken)]">
+      <Icon name={icon} size={18} className="text-[var(--text-faint)] group-hover:text-[var(--accent)]" />
+      <span className="min-w-0 flex-1">
+        <span className="block text-sm font-medium text-[var(--heading)]">{title}</span>
+        {children && <span className="block text-[13px] leading-snug text-[var(--text-muted)]">{children}</span>}
+      </span>
+      <Icon name="chevron" size={15} className="text-[var(--text-faint)]" />
+    </Link>
+  )
+}
+
+function FocusColumn({ title, items, empty }: { title: string; items: { id: string; title: string }[]; empty?: string }) {
+  return (
+    <div className="min-w-0">
+      <h2 className="ui-label mb-1.5">{title}</h2>
       {items.length === 0 ? (
-        empty ? (
-          <p className="text-sm text-[var(--text-faint)]">{empty}</p>
-        ) : null
+        <p className="text-sm text-[var(--text-faint)]">{empty}</p>
       ) : (
-        <ul className="space-y-0.5 text-sm">
+        <ul className="space-y-1 text-sm">
           {items.slice(0, 6).map((t) => (
             <li key={t.id}>
-              <Link
-                className="text-[var(--accent)] hover:underline"
-                to={`/topics/${t.id}`}
-              >
+              <Link className="block truncate text-[var(--text)] hover:text-[var(--accent)]" to={`/topics/${t.id}`}>
                 {getTopicMeta(t.id)?.title ?? t.title}
               </Link>
             </li>
           ))}
-          {items.length > 6 && (
-            <li className="text-xs text-[var(--text-faint)]">
-              +{items.length - 6} more
-            </li>
-          )}
+          {items.length > 6 && <li className="text-xs text-[var(--text-faint)]">+{items.length - 6} more</li>}
         </ul>
       )}
     </div>

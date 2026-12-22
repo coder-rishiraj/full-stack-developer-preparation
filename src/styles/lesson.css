@@ -212,13 +212,11 @@
   padding: 0.35rem 0.5rem 0.35rem 0.85rem;
   border-bottom: 1px solid var(--code-border);
   font-family: var(--font-ui);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--text-faint);
 }
 
 .cd-code-lang {
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   font-weight: 600;
 }
 
@@ -263,10 +261,8 @@
 .cd-code-output-label {
   padding: 0.35rem 0.85rem 0;
   font-family: var(--font-ui);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--text-faint);
 }
 
@@ -329,10 +325,9 @@
 /* Callouts */
 .cd-callout {
   --c: var(--callout-note);
-  border-left: 3px solid var(--c);
-  background: color-mix(in srgb, var(--c) 7%, var(--bg));
-  border-radius: 0 var(--radius) var(--radius) 0;
-  padding: 0.75rem 1rem 0.8rem;
+  background: color-mix(in srgb, var(--c) 8%, var(--bg));
+  border-radius: var(--radius-card);
+  padding: 0.9rem 1.15rem 1rem;
   font-size: 0.96em;
 }
 
@@ -420,6 +415,13 @@
   color: var(--text-muted);
 }
 
+/* Mermaid measures each diagram in a temporary box at the end of <body>; keep it out of the page's height. */
+body > div[id^='dmmd-'] {
+  position: fixed;
+  inset: 0 0 auto;
+  visibility: hidden;
+}
+
 /* Table of contents rail */
 .cd-toc a {
   display: block;
@@ -499,10 +501,8 @@
 }
 .cd-run-label,
 .cd-run-status {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--text-faint);
 }
 .cd-run-samples {
@@ -778,7 +778,7 @@ li[data-result='unknown'] .cd-practice-mark {
   cursor: pointer;
   font: inherit;
   white-space: pre;
-  color: var(--color-muted, #8a8a8a);
+  color: var(--text-faint);
 }
 .cd-fold-toggle:hover .cd-fold-label,
 .cd-fold-toggle:focus-visible .cd-fold-label {
@@ -795,7 +795,6 @@ li[data-result='unknown'] .cd-practice-mark {
 }
 .cd-fold-label {
   font-style: italic;
-  opacity: 0.85;
   border-radius: 4px;
   padding: 0 0.35em;
   background: rgba(128, 128, 128, 0.14);
