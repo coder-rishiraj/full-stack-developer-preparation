@@ -263,6 +263,129 @@
  "nc-valid-palindrome-ii#2": {
   "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String s = runner.In.toStr(runner.In.arg(in, 0, \"s\"));\n        boolean result = new Solution().validPalindrome(s);\n        System.out.println(runner.Show.of(result));\n    }\n}"
  },
+ "nc-add-binary#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String a = runner.In.toStr(runner.In.arg(in, 0, \"a\"));\n        String b = runner.In.toStr(runner.In.arg(in, 1, \"b\"));\n        String result = new Solution().addBinary(a, b);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-add-binary#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String a = runner.In.toStr(runner.In.arg(in, 0, \"a\"));\n        String b = runner.In.toStr(runner.In.arg(in, 1, \"b\"));\n        String result = new Solution().addBinary(a, b);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-add-binary#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String a = runner.In.toStr(runner.In.arg(in, 0, \"a\"));\n        String b = runner.In.toStr(runner.In.arg(in, 1, \"b\"));\n        String result = new Solution().addBinary(a, b);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-bitwise-and-of-numbers-range#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int left = runner.In.toInt(runner.In.arg(in, 0, \"left\"));\n        int right = runner.In.toInt(runner.In.arg(in, 1, \"right\"));\n        int result = new Solution().rangeBitwiseAnd(left, right);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-bitwise-and-of-numbers-range#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int left = runner.In.toInt(runner.In.arg(in, 0, \"left\"));\n        int right = runner.In.toInt(runner.In.arg(in, 1, \"right\"));\n        int result = new Solution().rangeBitwiseAnd(left, right);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-bitwise-and-of-numbers-range#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int left = runner.In.toInt(runner.In.arg(in, 0, \"left\"));\n        int right = runner.In.toInt(runner.In.arg(in, 1, \"right\"));\n        int result = new Solution().rangeBitwiseAnd(left, right);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-bitwise-and-of-numbers-range#4": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int left = runner.In.toInt(runner.In.arg(in, 0, \"left\"));\n        int right = runner.In.toInt(runner.In.arg(in, 1, \"right\"));\n        int result = new Solution().rangeBitwiseAnd(left, right);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-counting-bits#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int n = runner.In.toInt(runner.In.arg(in, 0, \"n\"));\n        int[] result = new Solution().countBits(n);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-counting-bits#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int n = runner.In.toInt(runner.In.arg(in, 0, \"n\"));\n        int[] result = new Solution().countBits(n);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-counting-bits#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int n = runner.In.toInt(runner.In.arg(in, 0, \"n\"));\n        int[] result = new Solution().countBits(n);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-counting-bits#4": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int n = runner.In.toInt(runner.In.arg(in, 0, \"n\"));\n        int[] result = new Solution().countBits(n);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-minimum-array-end#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int n = runner.In.toInt(runner.In.arg(in, 0, \"n\"));\n        int x = runner.In.toInt(runner.In.arg(in, 1, \"x\"));\n        long result = new Solution().minEnd(n, x);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-minimum-array-end#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int n = runner.In.toInt(runner.In.arg(in, 0, \"n\"));\n        int x = runner.In.toInt(runner.In.arg(in, 1, \"x\"));\n        long result = new Solution().minEnd(n, x);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-minimum-array-end#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int n = runner.In.toInt(runner.In.arg(in, 0, \"n\"));\n        int x = runner.In.toInt(runner.In.arg(in, 1, \"x\"));\n        long result = new Solution().minEnd(n, x);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-missing-number#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int result = new Solution().missingNumber(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-missing-number#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int result = new Solution().missingNumber(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-missing-number#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int result = new Solution().missingNumber(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-missing-number#4": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int result = new Solution().missingNumber(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-missing-number#5": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int result = new Solution().missingNumber(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-missing-number#6": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int result = new Solution().missingNumber(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-missing-number#7": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int result = new Solution().missingNumber(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-number-of-1-bits#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int n = runner.In.toInt(runner.In.arg(in, 0, \"n\"));\n        int result = new Solution().hammingWeight(n);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-number-of-1-bits#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int n = runner.In.toInt(runner.In.arg(in, 0, \"n\"));\n        int result = new Solution().hammingWeight(n);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-number-of-1-bits#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int n = runner.In.toInt(runner.In.arg(in, 0, \"n\"));\n        int result = new Solution().hammingWeight(n);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-number-of-1-bits#4": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int n = runner.In.toInt(runner.In.arg(in, 0, \"n\"));\n        int result = new Solution().hammingWeight(n);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-number-of-1-bits#5": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int n = runner.In.toInt(runner.In.arg(in, 0, \"n\"));\n        int result = new Solution().hammingWeight(n);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-reverse-bits#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int n = runner.In.toInt(runner.In.arg(in, 0, \"n\"));\n        int result = new Solution().reverseBits(n);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-reverse-bits#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int n = runner.In.toInt(runner.In.arg(in, 0, \"n\"));\n        int result = new Solution().reverseBits(n);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-reverse-bits#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int n = runner.In.toInt(runner.In.arg(in, 0, \"n\"));\n        int result = new Solution().reverseBits(n);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-reverse-bits#4": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int n = runner.In.toInt(runner.In.arg(in, 0, \"n\"));\n        int result = new Solution().reverseBits(n);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-reverse-integer#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int x = runner.In.toInt(runner.In.arg(in, 0, \"x\"));\n        int result = new Solution().reverse(x);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-reverse-integer#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int x = runner.In.toInt(runner.In.arg(in, 0, \"x\"));\n        int result = new Solution().reverse(x);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-reverse-integer#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int x = runner.In.toInt(runner.In.arg(in, 0, \"x\"));\n        int result = new Solution().reverse(x);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-single-number#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int result = new Solution().singleNumber(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-single-number#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int result = new Solution().singleNumber(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-single-number#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int result = new Solution().singleNumber(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-single-number#4": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int result = new Solution().singleNumber(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-single-number#5": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int result = new Solution().singleNumber(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-sum-of-two-integers#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int a = runner.In.toInt(runner.In.arg(in, 0, \"a\"));\n        int b = runner.In.toInt(runner.In.arg(in, 1, \"b\"));\n        int result = new Solution().getSum(a, b);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-sum-of-two-integers#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int a = runner.In.toInt(runner.In.arg(in, 0, \"a\"));\n        int b = runner.In.toInt(runner.In.arg(in, 1, \"b\"));\n        int result = new Solution().getSum(a, b);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-sum-of-two-integers#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int a = runner.In.toInt(runner.In.arg(in, 0, \"a\"));\n        int b = runner.In.toInt(runner.In.arg(in, 1, \"b\"));\n        int result = new Solution().getSum(a, b);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
  "nc-add-two-numbers#1": {
   "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        Harness.run(in);\n    }\n}",
   "extra": "// Run-panel harness for nc-add-two-numbers (see scripts/build-java-runner.mjs).\n// Input: l1 = [2, 4, 3], l2 = [5, 6, 4]. Prints the sum as a list.\n\nclass ListNode {\n    int val;\n    ListNode next;\n\n    ListNode() {}\n\n    ListNode(int val) {\n        this.val = val;\n    }\n\n    ListNode(int val, ListNode next) {\n        this.val = val;\n        this.next = next;\n    }\n}\n\nclass Harness {\n    static void run(java.util.List<Object> in) {\n        ListNode l1 = build(runner.In.toIntArray(runner.In.arg(in, 0, \"l1\")));\n        ListNode l2 = build(runner.In.toIntArray(runner.In.arg(in, 1, \"l2\")));\n        System.out.println(show(new Solution().addTwoNumbers(l1, l2)));\n    }\n\n    /** Builds a list from [1, 2, 3]. */\n    static ListNode build(int[] values) {\n        ListNode dummy = new ListNode();\n        ListNode tail = dummy;\n        for (int v : values) {\n            tail.next = new ListNode(v);\n            tail = tail.next;\n        }\n        return dummy.next;\n    }\n\n    /** Prints a list as [1, 2, 3]; stops with an error if the links form a cycle. */\n    static String show(ListNode head) {\n        java.util.List<Integer> values = new java.util.ArrayList<>();\n        for (ListNode n = head; n != null; n = n.next) {\n            if (values.size() == 200_000) throw new IllegalStateException(\"the returned list never ends: its links form a cycle\");\n            values.add(n.val);\n        }\n        return runner.Show.of(values);\n    }\n}\n"
@@ -1938,6 +2061,15 @@
  "nc-subsets-ii#5": {
   "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        java.util.List<java.util.List<Integer>> result = new Solution().subsetsWithDup(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
  },
+ "nc-sum-of-all-subsets-xor-total#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int result = new Solution().subsetXORSum(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-sum-of-all-subsets-xor-total#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int result = new Solution().subsetXORSum(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-sum-of-all-subsets-xor-total#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int result = new Solution().subsetXORSum(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
  "nc-word-search#1": {
   "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        char[][] board = runner.In.toCharArray2(runner.In.arg(in, 0, \"board\"));\n        String word = runner.In.toStr(runner.In.arg(in, 1, \"word\"));\n        boolean result = new Solution().exist(board, word);\n        System.out.println(runner.Show.of(result));\n    }\n}"
  },
@@ -2240,36 +2372,6 @@
  },
  "nc-non-overlapping-intervals#5": {
   "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] intervals = runner.In.toIntArray2(runner.In.arg(in, 0, \"intervals\"));\n        int result = new Solution().eraseOverlapIntervals(intervals);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-missing-number#1": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int result = new Solution().missingNumber(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-missing-number#2": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int result = new Solution().missingNumber(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-missing-number#3": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int result = new Solution().missingNumber(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-missing-number#4": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int result = new Solution().missingNumber(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-missing-number#5": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int result = new Solution().missingNumber(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-missing-number#6": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int result = new Solution().missingNumber(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-missing-number#7": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int result = new Solution().missingNumber(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-reverse-integer#1": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int x = runner.In.toInt(runner.In.arg(in, 0, \"x\"));\n        int result = new Solution().reverse(x);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-reverse-integer#2": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int x = runner.In.toInt(runner.In.arg(in, 0, \"x\"));\n        int result = new Solution().reverse(x);\n        System.out.println(runner.Show.of(result));\n    }\n}"
- },
- "nc-reverse-integer#3": {
-  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int x = runner.In.toInt(runner.In.arg(in, 0, \"x\"));\n        int result = new Solution().reverse(x);\n        System.out.println(runner.Show.of(result));\n    }\n}"
  },
  "nc-verifying-an-alien-dictionary#1": {
   "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        String[] words = runner.In.toStrArray(runner.In.arg(in, 0, \"words\"));\n        String order = runner.In.toStr(runner.In.arg(in, 1, \"order\"));\n        boolean result = new Solution().isAlienSorted(words, order);\n        System.out.println(runner.Show.of(result));\n    }\n}"

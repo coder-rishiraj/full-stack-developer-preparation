@@ -3,11 +3,12 @@
     "additional-1": "c19999a4723b778e",
     "additional-2": "2262780eb7daf8dd",
     "advanced-graphs": "9b086ff7cdabed19",
-    "advanced-techniques": "52496eecd90066a7",
+    "advanced-techniques": "f28b6c18461aeb99",
     "arrays-hashing": "3015921a60fe04a9",
-    "backtracking": "68a1dbc3754b693c",
+    "backtracking": "17c45c90e2a8f036",
     "binary-search": "8782821db2c11d5c",
-    "bit-manipulation": "8ca37aabab270341",
+    "bit-manipulation": "a637fe6bdfd4768f",
+    "bitwise": "5f34389aa96d0d9f",
     "dynamic-programming": "f69aeaae1727ed45",
     "graphs": "c598890b81ece350",
     "greedy": "4e86a9773c970bac",
@@ -429,6 +430,33 @@
         }
       ]
     },
+    "cses-counting-bits": {
+      "chunk": "bitwise",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-counting-bits#1",
+          "title": "Approach 1: count the ones of every number (only for small n)",
+          "hash": "63196b6e"
+        },
+        {
+          "key": "cses-counting-bits#2",
+          "title": "Approach 2: count the ones of every column (recommended)",
+          "hash": "51136683"
+        },
+        {
+          "key": "cses-counting-bits#3",
+          "title": "Alternative: split at the highest power of two",
+          "hash": "d7510f38"
+        },
+        {
+          "key": "cses-counting-bits#4",
+          "title": "Count ones by column",
+          "hash": "5088edba"
+        }
+      ]
+    },
     "cses-creating-strings": {
       "chunk": "introductory",
       "format": "stdin",
@@ -800,6 +828,33 @@
           "key": "cses-grid-path-description#6",
           "title": "Grid Path Description: target, cut, dead ends",
           "hash": "5d72b40f"
+        }
+      ]
+    },
+    "cses-hamming-distance": {
+      "chunk": "advanced-techniques",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-hamming-distance#1",
+          "title": "Approach 1: compare all pairs character by character (only for small n)",
+          "hash": "f531cd2a"
+        },
+        {
+          "key": "cses-hamming-distance#2",
+          "title": "Approach 2: pack each string into an int (recommended)",
+          "hash": "036e0aa3"
+        },
+        {
+          "key": "cses-hamming-distance#3",
+          "title": "Alternative: search from all strings at once (only for small k)",
+          "hash": "c00aa9c9"
+        },
+        {
+          "key": "cses-hamming-distance#4",
+          "title": "Closest pair of bit strings",
+          "hash": "31628fa8"
         }
       ]
     },
@@ -3069,6 +3124,28 @@
         }
       ]
     },
+    "nc-add-binary": {
+      "chunk": "bit-manipulation",
+      "format": "leetcode",
+      "hint": "One value per parameter of addBinary(String a, String b), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-add-binary#1",
+          "title": "Approach 1: convert to long (only for small lengths, up to 63 digits)",
+          "hash": "2baee524"
+        },
+        {
+          "key": "nc-add-binary#2",
+          "title": "Approach 2: BigInteger",
+          "hash": "df68b5c7"
+        },
+        {
+          "key": "nc-add-binary#3",
+          "title": "Approach 3: column by column with a carry (O(n + m))",
+          "hash": "7b48aad1"
+        }
+      ]
+    },
     "nc-add-two-numbers": {
       "chunk": "linked-list",
       "format": "leetcode",
@@ -3417,6 +3494,33 @@
           "key": "nc-binary-tree-right-side-view#3",
           "title": "Approach 3: depth first, right child first",
           "hash": "e01e2162"
+        }
+      ]
+    },
+    "nc-bitwise-and-of-numbers-range": {
+      "chunk": "bit-manipulation",
+      "format": "leetcode",
+      "hint": "One value per parameter of rangeBitwiseAnd(int left, int right), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-bitwise-and-of-numbers-range#1",
+          "title": "Approach 1: combine all numbers in a loop (only for small ranges)",
+          "hash": "18887399"
+        },
+        {
+          "key": "nc-bitwise-and-of-numbers-range#2",
+          "title": "Approach 2: cut digits off until both are equal",
+          "hash": "a96cefa0"
+        },
+        {
+          "key": "nc-bitwise-and-of-numbers-range#3",
+          "title": "Approach 3: remove the lowest ones of right (recommended)",
+          "hash": "62db2a14"
+        },
+        {
+          "key": "nc-bitwise-and-of-numbers-range#4",
+          "title": "Alternative: find the first difference directly",
+          "hash": "73b51a78"
         }
       ]
     },
@@ -3839,6 +3943,33 @@
           "key": "nc-count-good-nodes-in-tree#3",
           "title": "Approach 3: carry the maximum on an explicit stack (recommended)",
           "hash": "da69b5d6"
+        }
+      ]
+    },
+    "nc-counting-bits": {
+      "chunk": "bit-manipulation",
+      "format": "leetcode",
+      "hint": "One value per parameter of countBits(int n), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-counting-bits#1",
+          "title": "Approach 1: digit by digit for every number (O(n log n))",
+          "hash": "37f4af18"
+        },
+        {
+          "key": "nc-counting-bits#2",
+          "title": "Approach 2: jump from one to the next (O(n log n))",
+          "hash": "756f5e0d"
+        },
+        {
+          "key": "nc-counting-bits#3",
+          "title": "Approach 3: look up i without its last digit (O(n))",
+          "hash": "a2eb69a4"
+        },
+        {
+          "key": "nc-counting-bits#4",
+          "title": "Alternative: look up i without its lowest one (O(n))",
+          "hash": "cd56adf3"
         }
       ]
     },
@@ -5890,6 +6021,28 @@
         }
       ]
     },
+    "nc-minimum-array-end": {
+      "chunk": "bit-manipulation",
+      "format": "leetcode",
+      "hint": "One value per parameter of minEnd(int n, int x), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-minimum-array-end#1",
+          "title": "Approach 1: go up one by one and test (only for small answers)",
+          "hash": "f2256a8e"
+        },
+        {
+          "key": "nc-minimum-array-end#2",
+          "title": "Approach 2: jump from hit to hit",
+          "hash": "c9760f43"
+        },
+        {
+          "key": "nc-minimum-array-end#3",
+          "title": "Approach 3: write n - 1 into the free places (recommended)",
+          "hash": "add732d3"
+        }
+      ]
+    },
     "nc-minimum-interval-to-include-each-query": {
       "chunk": "intervals",
       "format": "leetcode",
@@ -6128,6 +6281,38 @@
           "key": "nc-non-overlapping-intervals#5",
           "title": "Alternative: sort by start, drop the one that ends later",
           "hash": "bddb0dca"
+        }
+      ]
+    },
+    "nc-number-of-1-bits": {
+      "chunk": "bit-manipulation",
+      "format": "leetcode",
+      "hint": "One value per parameter of hammingWeight(int n), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-number-of-1-bits#1",
+          "title": "Approach 1: check all 32 positions",
+          "hash": "53d6aeeb"
+        },
+        {
+          "key": "nc-number-of-1-bits#2",
+          "title": "Approach 2: shift until n is 0",
+          "hash": "5dbc4dfa"
+        },
+        {
+          "key": "nc-number-of-1-bits#3",
+          "title": "Approach 3: remove the lowest 1 (one step per 1)",
+          "hash": "e34cc8a1"
+        },
+        {
+          "key": "nc-number-of-1-bits#4",
+          "title": "Alternative: a table for one byte (many calls)",
+          "hash": "cf64500d"
+        },
+        {
+          "key": "nc-number-of-1-bits#5",
+          "title": "Alternative: add neighbouring groups (five lines, no loop)",
+          "hash": "fd66d37a"
         }
       ]
     },
@@ -6558,6 +6743,33 @@
         }
       ]
     },
+    "nc-reverse-bits": {
+      "chunk": "bit-manipulation",
+      "format": "leetcode",
+      "hint": "One value per parameter of reverseBits(int n), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-reverse-bits#1",
+          "title": "Approach 1: reverse a text of 32 characters",
+          "hash": "fa1dac0e"
+        },
+        {
+          "key": "nc-reverse-bits#2",
+          "title": "Approach 2: move one bit per step (32 steps)",
+          "hash": "da26f274"
+        },
+        {
+          "key": "nc-reverse-bits#3",
+          "title": "Approach 3: swap groups of 16, 8, 4, 2 and 1 bits (5 rounds)",
+          "hash": "ace5e9fb"
+        },
+        {
+          "key": "nc-reverse-bits#4",
+          "title": "Alternative: a table for one byte (many calls)",
+          "hash": "323f285a"
+        }
+      ]
+    },
     "nc-reverse-integer": {
       "chunk": "bit-manipulation",
       "format": "leetcode",
@@ -6965,6 +7177,38 @@
         }
       ]
     },
+    "nc-single-number": {
+      "chunk": "bit-manipulation",
+      "format": "leetcode",
+      "hint": "One value per parameter of singleNumber(int[] nums), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-single-number#1",
+          "title": "Approach 1: count with a second loop (only for small n)",
+          "hash": "2dd29688"
+        },
+        {
+          "key": "nc-single-number#2",
+          "title": "Approach 2: sort a copy, compare neighbours (O(n log n))",
+          "hash": "9cf4c6c1"
+        },
+        {
+          "key": "nc-single-number#3",
+          "title": "Approach 3: hash set of open values (O(n) expected)",
+          "hash": "c5dba0bb"
+        },
+        {
+          "key": "nc-single-number#4",
+          "title": "Approach 4: XOR of all elements (O(n) time, O(1) space)",
+          "hash": "59d69251"
+        },
+        {
+          "key": "nc-single-number#5",
+          "title": "Alternative: count the ones per bit position (O(32 n))",
+          "hash": "181b0185"
+        }
+      ]
+    },
     "nc-single-threaded-cpu": {
       "chunk": "heap",
       "format": "leetcode",
@@ -7274,6 +7518,50 @@
           "key": "nc-subtree-of-another-tree#6",
           "title": "Subtree: compare only where the sizes agree",
           "hash": "70fd892d"
+        }
+      ]
+    },
+    "nc-sum-of-all-subsets-xor-total": {
+      "chunk": "backtracking",
+      "format": "leetcode",
+      "hint": "One value per parameter of subsetXORSum(int[] nums), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-sum-of-all-subsets-xor-total#1",
+          "title": "Approach 1: one bitmask per subset (O(n · 2^n))",
+          "hash": "c9a0e649"
+        },
+        {
+          "key": "nc-sum-of-all-subsets-xor-total#2",
+          "title": "Approach 2: take or skip, carrying the XOR (O(2^n))",
+          "hash": "0cfc216c"
+        },
+        {
+          "key": "nc-sum-of-all-subsets-xor-total#3",
+          "title": "Approach 3: OR times 2^(n-1) (O(n))",
+          "hash": "2487424c"
+        }
+      ]
+    },
+    "nc-sum-of-two-integers": {
+      "chunk": "bit-manipulation",
+      "format": "leetcode",
+      "hint": "One value per parameter of getSum(int a, int b), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-sum-of-two-integers#1",
+          "title": "Approach 1: count one step at a time",
+          "hash": "9594ed5d"
+        },
+        {
+          "key": "nc-sum-of-two-integers#2",
+          "title": "Approach 2: add column by column with a carry",
+          "hash": "f1a6af5d"
+        },
+        {
+          "key": "nc-sum-of-two-integers#3",
+          "title": "Approach 3: xor for the digits, and for the carries (recommended)",
+          "hash": "3641dae1"
         }
       ]
     },
