@@ -71,6 +71,15 @@ describe('Check verdicts', () => {
     expect(verdict(gc, '2\n', '00\n01\n00\n10\n', '00\n01\n11\n10\n').result).toBe('fail')
     expect(verdict(gc, '2\n', '0\n1\n11\n10\n', '00\n01\n11\n10\n').result).toBe('fail')
     expect(verdict(gc, '2\n', '00\n01\n11\n', '00\n01\n11\n10\n').result).toBe('fail')
+    // Permutation Subsequence: any common subsequence of the greatest length.
+    const ps = cses(true, 'cses-permutation-subsequence')
+    const two = '3 3\n1 2 3\n2 1 3\n'
+    expect(verdict(ps, two, '2\n2 3\n', '2\n1 3\n').result).toBe('pass')
+    expect(verdict(ps, two, '1\n3\n', '2\n1 3\n').result).toBe('fail')
+    expect(verdict(ps, two, '2\n1 2\n', '2\n1 3\n').result).toBe('fail')
+    expect(verdict(ps, two, '2\n3 1\n', '2\n1 3\n').result).toBe('fail')
+    expect(verdict(ps, two, '2\n2\n', '2\n1 3\n').result).toBe('fail')
+    expect(verdict(ps, '2 1\n2 1\n1\n', '1\n2\n', '1\n1\n').result).toBe('fail')
   })
 })
 

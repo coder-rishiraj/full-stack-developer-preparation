@@ -455,6 +455,52 @@ function checkGrayCode(input: string, output: string): Verdict {
 }
 
 /**
+ * CSES Permutation Subsequence: the length of the longest common subsequence of two permutations,
+ * then any such subsequence. The best length is found as a longest increasing run of positions.
+ */
+function checkCommonSubsequence(input: string, output: string): Verdict {
+  const t = tokens(input).map(Number)
+  const [n, m] = t
+  if (!Number.isInteger(n) || !Number.isInteger(m) || n < 1 || m < 1 || t.length !== 2 + n + m) return null
+  const placesOf = (from: number, size: number): number[] | null => {
+    const place = new Array<number>(size + 1).fill(-1)
+    for (let i = 0; i < size; i++) {
+      const v = t[from + i]
+      if (!Number.isInteger(v) || v < 1 || v > size || place[v] !== -1) return null
+      place[v] = i
+    }
+    return place
+  }
+  const inA = placesOf(2, n)
+  const inB = placesOf(2 + n, m)
+  if (!inA || !inB) return null
+  // ends[k]: the smallest position in b where a common subsequence of length k + 1 can end.
+  const ends: number[] = []
+  for (let i = 0; i < n; i++) {
+    const p = inB[t[2 + i]] ?? -1
+    if (p === -1) continue
+    let lo = 0
+    let hi = ends.length
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1
+      if (ends[mid] < p) lo = mid + 1
+      else hi = mid
+    }
+    ends[lo] = p
+  }
+  const out = tokens(output).map(Number)
+  if (out[0] !== ends.length) return { ok: false, message: `The longest common subsequence has length ${ends.length}, not ${tokens(output)[0] ?? 'nothing'}.` }
+  if (out.length !== ends.length + 1) return { ok: false, message: `Expected ${ends.length} numbers after the length, got ${out.length - 1}.` }
+  for (let i = 1; i < out.length; i++) {
+    const v = out[i]
+    if (!Number.isInteger(v) || v < 1 || v > n || v > m) return { ok: false, message: `${tokens(output)[i]} is not in both arrays.` }
+    if (i > 1 && inA[v] <= inA[out[i - 1]]) return { ok: false, message: `${v} does not come after ${out[i - 1]} in the first array.` }
+    if (i > 1 && inB[v] <= inB[out[i - 1]]) return { ok: false, message: `${v} does not come after ${out[i - 1]} in the second array.` }
+  }
+  return { ok: true, message: `Valid: a common subsequence of the greatest length, ${ends.length}.` }
+}
+
+/**
  * Checks a run's output. Answers with one right output are compared with `expected`
  * (known only for the statement's samples); CSES problems with many correct answers are
  * checked by rule, on any input.
@@ -468,6 +514,7 @@ export function check(runnable: Pick<Runnable, 'check' | 'format'>, input: strin
   if (kind === 'subarray-constraints') return checkSubarrayConstraints(input, output)
   if (kind === 'two-stacks') return checkTwoStacks(input, output)
   if (kind === 'gray-code') return checkGrayCode(input, output)
+  if (kind === 'common-subsequence') return checkCommonSubsequence(input, output)
   if (kind === 'sum-of-2' || kind === 'sum-of-3' || kind === 'sum-of-4') return checkKSum(input, output, Number(kind.slice(-1)))
   if (expected === undefined) return null
   const same = runnable.format === 'stdin' ? sameTokens(output, expected) : sameValues(output, expected, kind)

@@ -1,13 +1,15 @@
 {
   "chunks": {
-    "additional-1": "e1c04798a2f7060a",
+    "additional-1": "de0fc13e34c870ee",
     "additional-2": "5ba62735be3f3e6a",
+    "advanced-techniques": "52496eecd90066a7",
     "arrays-hashing": "3015921a60fe04a9",
+    "backtracking": "68a1dbc3754b693c",
     "binary-search": "8782821db2c11d5c",
     "bit-manipulation": "8ca37aabab270341",
     "graphs": "c598890b81ece350",
     "interactive": "b405f36dc73c9027",
-    "introductory": "ca797db09df73819",
+    "introductory": "77d3583796c01f51",
     "linked-list": "27aee1d9a6e7a75a",
     "math-geometry": "8bcbc79f279d5990",
     "range-queries": "f1359f006c69da67",
@@ -84,6 +86,38 @@
           "key": "cses-apartments#5",
           "title": "Apartments, sort both and two pointers",
           "hash": "ecbca9e8"
+        }
+      ]
+    },
+    "cses-apple-division": {
+      "chunk": "introductory",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-apple-division#1",
+          "title": "Approach 1: try every division with a bitmask",
+          "hash": "e037895e"
+        },
+        {
+          "key": "cses-apple-division#2",
+          "title": "Approach 2: recursion with a running sum",
+          "hash": "08a276d7"
+        },
+        {
+          "key": "cses-apple-division#3",
+          "title": "Approach 3: fix the first apple (recommended)",
+          "hash": "fa99992f"
+        },
+        {
+          "key": "cses-apple-division#4",
+          "title": "Approach 4: divide the apples into two halves and combine",
+          "hash": "9f47d748"
+        },
+        {
+          "key": "cses-apple-division#5",
+          "title": "Apple Division: in or out, with the first apple fixed",
+          "hash": "dc3122e0"
         }
       ]
     },
@@ -210,6 +244,43 @@
         }
       ]
     },
+    "cses-chessboard-and-queens": {
+      "chunk": "introductory",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-chessboard-and-queens#1",
+          "title": "Approach 1: one queen per row, checked at the end",
+          "hash": "24f0bc07"
+        },
+        {
+          "key": "cses-chessboard-and-queens#2",
+          "title": "Approach 2: unused columns only, diagonals checked at the end",
+          "hash": "1c10529c"
+        },
+        {
+          "key": "cses-chessboard-and-queens#3",
+          "title": "Approach 3: check against the queens above before placing",
+          "hash": "2e5e25a3"
+        },
+        {
+          "key": "cses-chessboard-and-queens#4",
+          "title": "Approach 4: three arrays of marks (recommended)",
+          "hash": "693ef1f1"
+        },
+        {
+          "key": "cses-chessboard-and-queens#5",
+          "title": "Alternative: filter the 92 solutions of the empty board",
+          "hash": "ecf1fba8"
+        },
+        {
+          "key": "cses-chessboard-and-queens#6",
+          "title": "Chessboard and Queens: one row per call, three marks",
+          "hash": "cb766f61"
+        }
+      ]
+    },
     "cses-coin-piles": {
       "chunk": "introductory",
       "format": "stdin",
@@ -288,6 +359,33 @@
           "key": "cses-collecting-numbers-ii#4",
           "title": "Collecting Numbers II, refresh the touched flags",
           "hash": "83a00224"
+        }
+      ]
+    },
+    "cses-creating-strings": {
+      "chunk": "introductory",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-creating-strings#1",
+          "title": "Approach 1: all orders into a sorted set",
+          "hash": "19176ef8"
+        },
+        {
+          "key": "cses-creating-strings#2",
+          "title": "Approach 2: choose letters by their counts (recommended)",
+          "hash": "1acce90d"
+        },
+        {
+          "key": "cses-creating-strings#3",
+          "title": "Alternative: step to the next string without recursion",
+          "hash": "8746699f"
+        },
+        {
+          "key": "cses-creating-strings#4",
+          "title": "Creating Strings with letter counts",
+          "hash": "0b6b92ac"
         }
       ]
     },
@@ -564,6 +662,43 @@
         }
       ]
     },
+    "cses-grid-path-description": {
+      "chunk": "introductory",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-grid-path-description#1",
+          "title": "Approach 1: visited squares only (only for small grids)",
+          "hash": "8c78263f"
+        },
+        {
+          "key": "cses-grid-path-description#2",
+          "title": "Approach 2: the target ends the path (only for small grids)",
+          "hash": "5798355d"
+        },
+        {
+          "key": "cses-grid-path-description#3",
+          "title": "Approach 3: stop when the free squares are cut in two",
+          "hash": "0d128cce"
+        },
+        {
+          "key": "cses-grid-path-description#4",
+          "title": "Approach 4: target, cut and dead ends (recommended)",
+          "hash": "08fc73ce"
+        },
+        {
+          "key": "cses-grid-path-description#5",
+          "title": "Alternative: remember results by visited squares and position",
+          "hash": "bbcf4ef1"
+        },
+        {
+          "key": "cses-grid-path-description#6",
+          "title": "Grid Path Description: target, cut, dead ends",
+          "hash": "5d72b40f"
+        }
+      ]
+    },
     "cses-hidden-integer": {
       "chunk": "interactive",
       "format": "leetcode",
@@ -721,6 +856,43 @@
           "key": "cses-maximum-subarray-sum-ii#5",
           "title": "Maximum Subarray Sum II, monotonic deque",
           "hash": "3b2505db"
+        }
+      ]
+    },
+    "cses-meet-in-the-middle": {
+      "chunk": "advanced-techniques",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-meet-in-the-middle#1",
+          "title": "Approach 1: try all subsets (only for small n)",
+          "hash": "9008621e"
+        },
+        {
+          "key": "cses-meet-in-the-middle#2",
+          "title": "Approach 2: search and cut hopeless branches (only for small answers)",
+          "hash": "450b3f0a"
+        },
+        {
+          "key": "cses-meet-in-the-middle#3",
+          "title": "Approach 3: two halves and a hash map",
+          "hash": "c11c0289"
+        },
+        {
+          "key": "cses-meet-in-the-middle#4",
+          "title": "Approach 4: two halves, sorted, with two pointers (recommended)",
+          "hash": "2b438b63"
+        },
+        {
+          "key": "cses-meet-in-the-middle#5",
+          "title": "Approach 5: build the sums in sorted order by merging",
+          "hash": "8e037c90"
+        },
+        {
+          "key": "cses-meet-in-the-middle#6",
+          "title": "Meet in the Middle: two sorted lists of sums",
+          "hash": "459a0fe4"
         }
       ]
     },
@@ -891,6 +1063,43 @@
           "key": "cses-palindrome-reorder#4",
           "title": "Palindrome Reorder, count and mirror",
           "hash": "b2f72368"
+        }
+      ]
+    },
+    "cses-permutation-subsequence": {
+      "chunk": "additional-1",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-permutation-subsequence#1",
+          "title": "Approach 1: try all subsequences (only for small n)",
+          "hash": "91c721c3"
+        },
+        {
+          "key": "cses-permutation-subsequence#2",
+          "title": "Approach 2: a table over both arrays (only for small n)",
+          "hash": "dd78d236"
+        },
+        {
+          "key": "cses-permutation-subsequence#3",
+          "title": "Approach 3: places in b, longest increasing choice in quadratic time (only for small n)",
+          "hash": "727fb8b0"
+        },
+        {
+          "key": "cses-permutation-subsequence#4",
+          "title": "Approach 4: one chain per length, and binary search (recommended)",
+          "hash": "c3139083"
+        },
+        {
+          "key": "cses-permutation-subsequence#5",
+          "title": "Alternative: a Fenwick tree over the places",
+          "hash": "d9576408"
+        },
+        {
+          "key": "cses-permutation-subsequence#6",
+          "title": "Permutation Subsequence: places, one end per length, links",
+          "hash": "d3ddcde2"
         }
       ]
     },
@@ -2019,6 +2228,102 @@
         }
       ]
     },
+    "nc-combination-sum": {
+      "chunk": "backtracking",
+      "format": "leetcode",
+      "hint": "One value per parameter of combinationSum(int[] candidates, int target), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-combination-sum#1",
+          "title": "Approach 1: try every candidate at every step (only for small targets)",
+          "hash": "1c773731"
+        },
+        {
+          "key": "nc-combination-sum#2",
+          "title": "Approach 2: never go back to an earlier candidate",
+          "hash": "1469f96d"
+        },
+        {
+          "key": "nc-combination-sum#3",
+          "title": "Approach 3: sort, and stop at the first candidate that is too large (recommended)",
+          "hash": "18f747a8"
+        },
+        {
+          "key": "nc-combination-sum#4",
+          "title": "Alternative: store the combinations for every sum",
+          "hash": "1fbfa46d"
+        },
+        {
+          "key": "nc-combination-sum#5",
+          "title": "Combination sum: start index and sorted stop",
+          "hash": "2d090e12"
+        }
+      ]
+    },
+    "nc-combination-sum-ii": {
+      "chunk": "backtracking",
+      "format": "leetcode",
+      "hint": "One value per parameter of combinationSum2(int[] candidates, int target), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-combination-sum-ii#1",
+          "title": "Approach 1: try all subsets (only for small n)",
+          "hash": "f4535955"
+        },
+        {
+          "key": "nc-combination-sum-ii#2",
+          "title": "Approach 2: sort and stop early, with a set (only for small numbers of equal values)",
+          "hash": "eda76694"
+        },
+        {
+          "key": "nc-combination-sum-ii#3",
+          "title": "Approach 3: skip equal values within one loop (recommended)",
+          "hash": "d9ac164a"
+        },
+        {
+          "key": "nc-combination-sum-ii#4",
+          "title": "Alternative: count the copies of each value",
+          "hash": "723ec5c4"
+        },
+        {
+          "key": "nc-combination-sum-ii#5",
+          "title": "Combination sum II: early stop and skip rule",
+          "hash": "99ccb5e3"
+        }
+      ]
+    },
+    "nc-combinations": {
+      "chunk": "backtracking",
+      "format": "leetcode",
+      "hint": "One value per parameter of combine(int n, int k), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-combinations#1",
+          "title": "Approach 1: go through all sets and keep those of size k",
+          "hash": "15f8bbab"
+        },
+        {
+          "key": "nc-combinations#2",
+          "title": "Approach 2: build each group from small to large",
+          "hash": "d86fb718"
+        },
+        {
+          "key": "nc-combinations#3",
+          "title": "Approach 3: stop when too few numbers are left (recommended)",
+          "hash": "8e389160"
+        },
+        {
+          "key": "nc-combinations#4",
+          "title": "Alternative: compute the next group from the current one",
+          "hash": "e2981532"
+        },
+        {
+          "key": "nc-combinations#5",
+          "title": "Combinations: start value and loop limit",
+          "hash": "26c7c641"
+        }
+      ]
+    },
     "nc-concatenation-of-array": {
       "chunk": "arrays-hashing",
       "format": "leetcode",
@@ -2554,6 +2859,38 @@
         }
       ]
     },
+    "nc-generate-parentheses": {
+      "chunk": "backtracking",
+      "format": "leetcode",
+      "hint": "One value per parameter of generateParenthesis(int n), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-generate-parentheses#1",
+          "title": "Approach 1: write every string, then check it",
+          "hash": "e71a90a0"
+        },
+        {
+          "key": "nc-generate-parentheses#2",
+          "title": "Approach 2: put one more pair into the smaller answers",
+          "hash": "ed4e8bf6"
+        },
+        {
+          "key": "nc-generate-parentheses#3",
+          "title": "Approach 3: write only brackets that can still work (recommended)",
+          "hash": "b912f848"
+        },
+        {
+          "key": "nc-generate-parentheses#4",
+          "title": "Alternative: split at the partner of the first bracket",
+          "hash": "4960d5cb"
+        },
+        {
+          "key": "nc-generate-parentheses#5",
+          "title": "Generate parentheses: two counters",
+          "hash": "0fb2dfdd"
+        }
+      ]
+    },
     "nc-greatest-common-divisor-of-strings": {
       "chunk": "math-geometry",
       "format": "leetcode",
@@ -2769,6 +3106,38 @@
           "key": "nc-largest-rectangle-in-histogram#3",
           "title": "Approach 3: one pass with a sentinel (recommended)",
           "hash": "063e8eeb"
+        }
+      ]
+    },
+    "nc-letter-combinations-of-phone": {
+      "chunk": "backtracking",
+      "format": "leetcode",
+      "hint": "One value per parameter of letterCombinations(String digits), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-letter-combinations-of-phone#1",
+          "title": "Approach 1: four nested loops",
+          "hash": "6c0cf2d1"
+        },
+        {
+          "key": "nc-letter-combinations-of-phone#2",
+          "title": "Approach 2: make a list of beginnings longer, digit by digit",
+          "hash": "6bf73f32"
+        },
+        {
+          "key": "nc-letter-combinations-of-phone#3",
+          "title": "Approach 3: one call per digit (recommended)",
+          "hash": "a807d08e"
+        },
+        {
+          "key": "nc-letter-combinations-of-phone#4",
+          "title": "Alternative: read the word off its number",
+          "hash": "81a9a366"
+        },
+        {
+          "key": "nc-letter-combinations-of-phone#5",
+          "title": "Letter combinations: one call per digit",
+          "hash": "3f8331a2"
         }
       ]
     },
@@ -3055,6 +3424,38 @@
         }
       ]
     },
+    "nc-matchsticks-to-square": {
+      "chunk": "backtracking",
+      "format": "leetcode",
+      "hint": "One value per parameter of makesquare(int[] matchsticks), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-matchsticks-to-square#1",
+          "title": "Approach 1: put every stick on every side (only for small n)",
+          "hash": "b2d1e540"
+        },
+        {
+          "key": "nc-matchsticks-to-square#2",
+          "title": "Approach 2: check first, and never make a side too long",
+          "hash": "23d6f936"
+        },
+        {
+          "key": "nc-matchsticks-to-square#3",
+          "title": "Approach 3: longest first, and skip equal sides (recommended)",
+          "hash": "26209f03"
+        },
+        {
+          "key": "nc-matchsticks-to-square#4",
+          "title": "Approach 4: one entry per set of used sticks",
+          "hash": "caeba7ca"
+        },
+        {
+          "key": "nc-matchsticks-to-square#5",
+          "title": "Matchsticks: longest first, skip equal sides",
+          "hash": "48d0c9a7"
+        }
+      ]
+    },
     "nc-maximum-frequency-stack": {
       "chunk": "stack",
       "format": "leetcode",
@@ -3320,6 +3721,75 @@
         }
       ]
     },
+    "nc-n-queens": {
+      "chunk": "backtracking",
+      "format": "leetcode",
+      "hint": "One value per parameter of solveNQueens(int n), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-n-queens#1",
+          "title": "Approach 1: every column in every row (only for small n)",
+          "hash": "e3a6bd02"
+        },
+        {
+          "key": "nc-n-queens#2",
+          "title": "Approach 2: a character board, checked upwards",
+          "hash": "fc1d4314"
+        },
+        {
+          "key": "nc-n-queens#3",
+          "title": "Approach 3: one column per row and three arrays of marks (recommended)",
+          "hash": "c2f82dc6"
+        },
+        {
+          "key": "nc-n-queens#4",
+          "title": "Approach 4: boards made from n shared row strings",
+          "hash": "8855065b"
+        },
+        {
+          "key": "nc-n-queens#5",
+          "title": "N-Queens: columns, marks, draw at the end",
+          "hash": "e598e4b4"
+        }
+      ]
+    },
+    "nc-n-queens-ii": {
+      "chunk": "backtracking",
+      "format": "leetcode",
+      "hint": "One value per parameter of totalNQueens(int n), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-n-queens-ii#1",
+          "title": "Approach 1: all orders of the columns, checked at the end",
+          "hash": "a3ff14f9"
+        },
+        {
+          "key": "nc-n-queens-ii#2",
+          "title": "Approach 2: compare with the queens above before placing",
+          "hash": "965b4b90"
+        },
+        {
+          "key": "nc-n-queens-ii#3",
+          "title": "Approach 3: boolean arrays for columns and diagonals",
+          "hash": "fd5245e5"
+        },
+        {
+          "key": "nc-n-queens-ii#4",
+          "title": "Approach 4: three bitmasks (recommended)",
+          "hash": "d881e1ef"
+        },
+        {
+          "key": "nc-n-queens-ii#5",
+          "title": "Approach 5: half of the first row, doubled",
+          "hash": "bd676d77"
+        },
+        {
+          "key": "nc-n-queens-ii#6",
+          "title": "N-Queens II with three masks",
+          "hash": "794134e2"
+        }
+      ]
+    },
     "nc-online-stock-span": {
       "chunk": "stack",
       "format": "leetcode",
@@ -3339,6 +3809,70 @@
           "key": "nc-online-stock-span#3",
           "title": "Online Stock Span, stack of blocks",
           "hash": "306f8e2c"
+        }
+      ]
+    },
+    "nc-palindrome-partitioning": {
+      "chunk": "backtracking",
+      "format": "leetcode",
+      "hint": "One value per parameter of partition(String s), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-palindrome-partitioning#1",
+          "title": "Approach 1: try every combination of cuts",
+          "hash": "ac8f21c1"
+        },
+        {
+          "key": "nc-palindrome-partitioning#2",
+          "title": "Approach 2: choose the next piece, check it, go on",
+          "hash": "2be0127d"
+        },
+        {
+          "key": "nc-palindrome-partitioning#3",
+          "title": "Approach 3: the same search with a palindrome table (recommended)",
+          "hash": "bf39e07a"
+        },
+        {
+          "key": "nc-palindrome-partitioning#4",
+          "title": "Alternative: store the cuttings of every rest",
+          "hash": "38b2b1c9"
+        },
+        {
+          "key": "nc-palindrome-partitioning#5",
+          "title": "Palindrome Partitioning with a table",
+          "hash": "5d07176a"
+        }
+      ]
+    },
+    "nc-partition-to-k-equal-sum-subsets": {
+      "chunk": "backtracking",
+      "format": "leetcode",
+      "hint": "One value per parameter of canPartitionKSubsets(int[] nums, int k), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-partition-to-k-equal-sum-subsets#1",
+          "title": "Approach 1: every number chooses a group (only for small n)",
+          "hash": "f716d974"
+        },
+        {
+          "key": "nc-partition-to-k-equal-sum-subsets#2",
+          "title": "Approach 2: fill one group after the other",
+          "hash": "04b36b6c"
+        },
+        {
+          "key": "nc-partition-to-k-equal-sum-subsets#3",
+          "title": "Approach 3: remember the sets that failed",
+          "hash": "313b323a"
+        },
+        {
+          "key": "nc-partition-to-k-equal-sum-subsets#4",
+          "title": "Approach 4: a table over all sets (recommended)",
+          "hash": "c670502a"
+        },
+        {
+          "key": "nc-partition-to-k-equal-sum-subsets#5",
+          "title": "Alternative: every number chooses a group, with pruning",
+          "hash": "cb9c4251"
         }
       ]
     },
@@ -3366,6 +3900,75 @@
           "key": "nc-permutation-in-string#4",
           "title": "Approach 4: match counter (co-recommended)",
           "hash": "a151cdec"
+        }
+      ]
+    },
+    "nc-permutations": {
+      "chunk": "backtracking",
+      "format": "leetcode",
+      "hint": "One value per parameter of permute(int[] nums), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-permutations#1",
+          "title": "Approach 1: try all tuples and keep the valid ones",
+          "hash": "95860a28"
+        },
+        {
+          "key": "nc-permutations#2",
+          "title": "Approach 2: insert each number into every gap",
+          "hash": "8b257fcf"
+        },
+        {
+          "key": "nc-permutations#3",
+          "title": "Approach 3: build one row, choose and undo (recommended)",
+          "hash": "b1284b81"
+        },
+        {
+          "key": "nc-permutations#4",
+          "title": "Approach 4: swap inside the array",
+          "hash": "360b6dc6"
+        },
+        {
+          "key": "nc-permutations#5",
+          "title": "Alternative: next permutation in a loop",
+          "hash": "d30246c3"
+        },
+        {
+          "key": "nc-permutations#6",
+          "title": "Permutations: choose, go deeper, undo",
+          "hash": "64504c9f"
+        }
+      ]
+    },
+    "nc-permutations-ii": {
+      "chunk": "backtracking",
+      "format": "leetcode",
+      "hint": "One value per parameter of permuteUnique(int[] nums), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-permutations-ii#1",
+          "title": "Approach 1: all orders into a set",
+          "hash": "9b703bb4"
+        },
+        {
+          "key": "nc-permutations-ii#2",
+          "title": "Approach 2: sort and skip a twin",
+          "hash": "982f57a5"
+        },
+        {
+          "key": "nc-permutations-ii#3",
+          "title": "Approach 3: count the copies of each value (recommended)",
+          "hash": "c046bf31"
+        },
+        {
+          "key": "nc-permutations-ii#4",
+          "title": "Alternative: swap in place, with a set per place",
+          "hash": "f79223fd"
+        },
+        {
+          "key": "nc-permutations-ii#5",
+          "title": "Permutations II with counters",
+          "hash": "e3b51ea6"
         }
       ]
     },
@@ -4097,6 +4700,75 @@
         }
       ]
     },
+    "nc-subsets": {
+      "chunk": "backtracking",
+      "format": "leetcode",
+      "hint": "One value per parameter of subsets(int[] nums), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-subsets#1",
+          "title": "Approach 1: pick in every order, throw away repeats (only for small arrays)",
+          "hash": "ec2717a2"
+        },
+        {
+          "key": "nc-subsets#2",
+          "title": "Approach 2: grow the list, one element at a time",
+          "hash": "33bd8dab"
+        },
+        {
+          "key": "nc-subsets#3",
+          "title": "Approach 3: count in binary",
+          "hash": "4d16feba"
+        },
+        {
+          "key": "nc-subsets#4",
+          "title": "Approach 4: take or skip each element",
+          "hash": "9905018b"
+        },
+        {
+          "key": "nc-subsets#5",
+          "title": "Approach 5: choose the next element (recommended)",
+          "hash": "5ea7ab05"
+        },
+        {
+          "key": "nc-subsets#6",
+          "title": "Subsets: save, then choose the next element",
+          "hash": "619d719c"
+        }
+      ]
+    },
+    "nc-subsets-ii": {
+      "chunk": "backtracking",
+      "format": "leetcode",
+      "hint": "One value per parameter of subsetsWithDup(int[] nums), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-subsets-ii#1",
+          "title": "Approach 1: make all subsets, let a set remove the repeats",
+          "hash": "7702a08d"
+        },
+        {
+          "key": "nc-subsets-ii#2",
+          "title": "Approach 2: a repeat extends only the last batch",
+          "hash": "0df7556f"
+        },
+        {
+          "key": "nc-subsets-ii#3",
+          "title": "Approach 3: choose how many copies of each value",
+          "hash": "3e97e802"
+        },
+        {
+          "key": "nc-subsets-ii#4",
+          "title": "Approach 4: skip equal values in the same loop (recommended)",
+          "hash": "79a1b27f"
+        },
+        {
+          "key": "nc-subsets-ii#5",
+          "title": "Subsets II: one more line than Subsets",
+          "hash": "1f488e10"
+        }
+      ]
+    },
     "nc-time-based-key-value-store": {
       "chunk": "binary-search",
       "format": "leetcode",
@@ -4398,6 +5070,38 @@
           "key": "nc-verifying-an-alien-dictionary#4",
           "title": "Approach 4: neighbours in place, int[26] ranks (recommended)",
           "hash": "02d3930b"
+        }
+      ]
+    },
+    "nc-word-search": {
+      "chunk": "backtracking",
+      "format": "leetcode",
+      "hint": "One value per parameter of exist(char[][] board, String word), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-word-search#1",
+          "title": "Approach 1: walk every path, then compare (only for small boards)",
+          "hash": "2906c215"
+        },
+        {
+          "key": "nc-word-search#2",
+          "title": "Approach 2: compare each letter, with a copied set",
+          "hash": "e1150ed5"
+        },
+        {
+          "key": "nc-word-search#3",
+          "title": "Approach 3: mark in the board, and restore (recommended)",
+          "hash": "176a71cf"
+        },
+        {
+          "key": "nc-word-search#4",
+          "title": "Approach 4: look at the letters before searching",
+          "hash": "c958b24c"
+        },
+        {
+          "key": "nc-word-search#5",
+          "title": "Word Search: mark, try four directions, restore",
+          "hash": "ec63390a"
         }
       ]
     }
