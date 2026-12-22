@@ -45,7 +45,7 @@ export function verdict(tests: CsesTests | LeetCodeTests, input: string, output:
   if (expected === null) return { result: 'unknown', note: 'The expected output could not be read from the statement.' }
   if (tests.source === 'cses') {
     if (sameTokens(output, expected)) return { result: 'pass' }
-    const checkers: Record<string, 'permutations' | 'two-sets' | 'palindrome' | 'sum-of-2' | 'sum-of-3' | 'sum-of-4' | 'swap-rounds' | 'subarray-constraints' | 'two-stacks'> = {
+    const checkers: Record<string, 'permutations' | 'two-sets' | 'palindrome' | 'sum-of-2' | 'sum-of-3' | 'sum-of-4' | 'swap-rounds' | 'subarray-constraints' | 'two-stacks' | 'gray-code'> = {
       'cses-permutations': 'permutations',
       'cses-two-sets': 'two-sets',
       'cses-palindrome-reorder': 'palindrome',
@@ -55,6 +55,7 @@ export function verdict(tests: CsesTests | LeetCodeTests, input: string, output:
       'cses-swap-round-sorting': 'swap-rounds',
       'cses-subarray-sum-constraints': 'subarray-constraints',
       'cses-two-stacks-sorting': 'two-stacks',
+      'cses-gray-code': 'gray-code',
     }
     if (checkers[tests.problemId]) {
       const kind = checkers[tests.problemId]

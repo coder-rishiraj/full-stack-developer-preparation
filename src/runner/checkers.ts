@@ -433,6 +433,27 @@ export function sameValues(output: string, expected: string, mode: CheckKind): b
   })
 }
 
+/** CSES Gray Code: all 2^n bit strings of length n, each differing from the one before in one bit. */
+function checkGrayCode(input: string, output: string): Verdict {
+  const t = tokens(input)
+  const n = Number(t[0])
+  if (t.length !== 1 || !Number.isInteger(n) || n < 1 || n > 16) return null
+  const lines = tokens(output)
+  if (lines.length !== 1 << n) return { ok: false, message: `Expected ${1 << n} strings, got ${lines.length}.` }
+  const seen = new Uint8Array(1 << n)
+  for (let i = 0; i < lines.length; i++) {
+    if (lines[i].length !== n || /[^01]/.test(lines[i])) return { ok: false, message: `"${lines[i]}" is not a bit string of length ${n}.` }
+    const v = parseInt(lines[i], 2)
+    if (seen[v]) return { ok: false, message: `${lines[i]} appears twice.` }
+    seen[v] = 1
+    if (i > 0) {
+      const diff = v ^ parseInt(lines[i - 1], 2)
+      if ((diff & (diff - 1)) !== 0) return { ok: false, message: `${lines[i - 1]} and ${lines[i]} are neighbours but differ in more than one bit.` }
+    }
+  }
+  return { ok: true, message: `A valid Gray code: ${lines.length} different strings, one bit changed at each step.` }
+}
+
 /**
  * Checks a run's output. Answers with one right output are compared with `expected`
  * (known only for the statement's samples); CSES problems with many correct answers are
@@ -446,6 +467,7 @@ export function check(runnable: Pick<Runnable, 'check' | 'format'>, input: strin
   if (kind === 'swap-rounds') return checkSwapRounds(input, output)
   if (kind === 'subarray-constraints') return checkSubarrayConstraints(input, output)
   if (kind === 'two-stacks') return checkTwoStacks(input, output)
+  if (kind === 'gray-code') return checkGrayCode(input, output)
   if (kind === 'sum-of-2' || kind === 'sum-of-3' || kind === 'sum-of-4') return checkKSum(input, output, Number(kind.slice(-1)))
   if (expected === undefined) return null
   const same = runnable.format === 'stdin' ? sameTokens(output, expected) : sameValues(output, expected, kind)

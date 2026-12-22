@@ -7,13 +7,14 @@
     "bit-manipulation": "8ca37aabab270341",
     "graphs": "c598890b81ece350",
     "interactive": "b405f36dc73c9027",
-    "introductory": "8676fb8dd1d351aa",
+    "introductory": "ca797db09df73819",
     "linked-list": "27aee1d9a6e7a75a",
-    "math-geometry": "8d95f8485ba50b00",
+    "math-geometry": "8bcbc79f279d5990",
     "range-queries": "f1359f006c69da67",
     "sliding-window": "e1337954a5be64e4",
     "sorting-searching": "0cd86aa1c8035dfb",
     "stack": "2bf3c43310976496",
+    "trees": "8ede1def0ec908ba",
     "two-pointers": "8e0ace82f8508a4a"
   },
   "pages": {
@@ -528,6 +529,38 @@
           "key": "cses-forest-queries#4",
           "title": "Forest Queries, 2D prefix sums",
           "hash": "89a16b33"
+        }
+      ]
+    },
+    "cses-gray-code": {
+      "chunk": "introductory",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-gray-code#1",
+          "title": "Approach 1: search with backtracking (only for small n)",
+          "hash": "72a903e8"
+        },
+        {
+          "key": "cses-gray-code#2",
+          "title": "Approach 2: mirror the list and add a character",
+          "hash": "1ce6b208"
+        },
+        {
+          "key": "cses-gray-code#3",
+          "title": "Approach 3: recursion that prints directly",
+          "hash": "41055a9c"
+        },
+        {
+          "key": "cses-gray-code#4",
+          "title": "Approach 4: compute the i-th string directly (recommended)",
+          "hash": "e3bd1546"
+        },
+        {
+          "key": "cses-gray-code#5",
+          "title": "Gray code in one loop",
+          "hash": "db1273fb"
         }
       ]
     },
@@ -1552,6 +1585,38 @@
         }
       ]
     },
+    "cses-tower-of-hanoi": {
+      "chunk": "introductory",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-tower-of-hanoi#1",
+          "title": "Approach 1: breadth-first search over all positions (only for small n)",
+          "hash": "b7733de3"
+        },
+        {
+          "key": "cses-tower-of-hanoi#2",
+          "title": "Approach 2: recursion (recommended)",
+          "hash": "3e1f38f0"
+        },
+        {
+          "key": "cses-tower-of-hanoi#3",
+          "title": "Approach 3: read move number m from its bits",
+          "hash": "f4d17738"
+        },
+        {
+          "key": "cses-tower-of-hanoi#4",
+          "title": "Alternative: move the smallest disk every second time",
+          "hash": "41ebb5ee"
+        },
+        {
+          "key": "cses-tower-of-hanoi#5",
+          "title": "Tower of Hanoi: aside, largest, on top",
+          "hash": "ddd02f61"
+        }
+      ]
+    },
     "cses-trailing-zeros": {
       "chunk": "introductory",
       "format": "stdin",
@@ -1973,6 +2038,33 @@
           "key": "nc-concatenation-of-array#3",
           "title": "Concatenation in five lines",
           "hash": "79c8d203"
+        }
+      ]
+    },
+    "nc-construct-quad-tree": {
+      "chunk": "trees",
+      "format": "leetcode",
+      "hint": "One value per line, for example grid = [[0, 1], [1, 0]].",
+      "programs": [
+        {
+          "key": "nc-construct-quad-tree#1",
+          "title": "Approach 1: count the ones in every square",
+          "hash": "1cf6f3d7"
+        },
+        {
+          "key": "nc-construct-quad-tree#2",
+          "title": "Approach 2: count with prefix sums",
+          "hash": "af13364e"
+        },
+        {
+          "key": "nc-construct-quad-tree#3",
+          "title": "Approach 3: build the children first, then merge (recommended)",
+          "hash": "fffc7875"
+        },
+        {
+          "key": "nc-construct-quad-tree#4",
+          "title": "Quad tree: children first, then merge",
+          "hash": "46e4a019"
         }
       ]
     },
@@ -3291,6 +3383,28 @@
           "key": "nc-plus-one#2",
           "title": "Approach 2: in place with early return (recommended)",
           "hash": "5da2509c"
+        }
+      ]
+    },
+    "nc-pow-x-n": {
+      "chunk": "math-geometry",
+      "format": "leetcode",
+      "hint": "One value per line, for example x = 2.10000, n = 3.",
+      "programs": [
+        {
+          "key": "nc-pow-x-n#1",
+          "title": "Approach 1: multiply n times (only for small exponents)",
+          "hash": "1639924d"
+        },
+        {
+          "key": "nc-pow-x-n#2",
+          "title": "Approach 2: halve the exponent, with recursion",
+          "hash": "41e33d99"
+        },
+        {
+          "key": "nc-pow-x-n#3",
+          "title": "Approach 3: read the exponent bit by bit (recommended)",
+          "hash": "88b5e078"
         }
       ]
     },

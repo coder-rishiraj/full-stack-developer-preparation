@@ -64,6 +64,13 @@ describe('Check verdicts', () => {
     expect(verdict(ts, '5\n2 3 1 5 4\n', '1 2 1 1\n', '1 2 1 1 2\n').result).toBe('fail')
     expect(verdict(ts, '4\n2 3 4 1\n', '1 2 1 1\n', 'IMPOSSIBLE\n').result).toBe('fail')
     expect(verdict(ts, '4\n2 3 4 1\n', 'IMPOSSIBLE\n', 'IMPOSSIBLE\n').result).toBe('pass')
+    // Gray Code: every bit string once, neighbours differ in one bit.
+    const gc = cses(true, 'cses-gray-code')
+    expect(verdict(gc, '2\n', '10\n11\n01\n00\n', '00\n01\n11\n10\n').result).toBe('pass')
+    expect(verdict(gc, '2\n', '00\n01\n10\n11\n', '00\n01\n11\n10\n').result).toBe('fail')
+    expect(verdict(gc, '2\n', '00\n01\n00\n10\n', '00\n01\n11\n10\n').result).toBe('fail')
+    expect(verdict(gc, '2\n', '0\n1\n11\n10\n', '00\n01\n11\n10\n').result).toBe('fail')
+    expect(verdict(gc, '2\n', '00\n01\n11\n', '00\n01\n11\n10\n').result).toBe('fail')
   })
 })
 
