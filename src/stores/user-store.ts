@@ -5,6 +5,7 @@ import {
   EMPTY_USER_STATE,
   exportUserState,
   importUserState,
+  sanitizeDsaListViews,
   sanitizeLastLocation,
   sanitizeLearning,
   sanitizeReading,
@@ -23,6 +24,7 @@ import { buildCustomTopicInput } from '@/domain/user-content'
 import type {
   Confidence,
   CustomTopic,
+  DsaListView,
   DsaStatus,
   LastLocation,
   OverlayListField,
@@ -41,6 +43,8 @@ type UserStore = UserState & {
   recordVisit: (topicId: string) => void
   /** Remembers the page and section the reader is on, to reopen it next time. */
   setLastLocation: (location: Omit<LastLocation, 'at'>) => void
+  /** Remembers the DSA list's filters and scroll position for one `?topic=` value. */
+  setDsaListView: (topic: string, view: DsaListView) => void
   toggleCapstoneTask: (key: string) => void
   /** Marks an untouched topic as "learning" without creating a revision schedule. */
   startLearning: (topicId: string) => void
@@ -86,6 +90,7 @@ const ACTION_KEYS = new Set([
   'setLearning',
   'recordVisit',
   'setLastLocation',
+  'setDsaListView',
   'startLearning',
   'toggleCapstoneTask',
   'setInterviewDate',
@@ -161,6 +166,7 @@ export function normalizeUserState(loaded: Partial<UserState> | null | undefined
     customTopics,
     currentFocus: loaded.currentFocus ?? {},
     lastLocation: sanitizeLastLocation(loaded.lastLocation),
+    dsaListViews: sanitizeDsaListViews(loaded.dsaListViews),
   }
 }
 
@@ -284,6 +290,13 @@ export const useUserStore = create<UserStore>((set, get) => ({
     const prev = get().lastLocation
     if (prev && prev.path === path && prev.section === section && prev.scrollTop === scrollTop) return
     set({ lastLocation: { path, section, scrollTop, at: new Date().toISOString() } })
+    schedulePersist(get)
+  },
+
+  setDsaListView: (topic, view) => {
+    const views = get().dsaListViews
+    if (JSON.stringify(views[topic]) === JSON.stringify(view)) return
+    set({ dsaListViews: { ...views, [topic]: view } })
     schedulePersist(get)
   },
 

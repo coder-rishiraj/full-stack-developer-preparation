@@ -331,6 +331,30 @@ export type UserState = {
   }
   /** Where the reader last was; reopened when the site is opened again. */
   lastLocation?: LastLocation
+  /** Where the reader left the DSA list, keyed by its `?topic=` value (`''` for the full list). */
+  dsaListViews: Record<string, DsaListView>
+}
+
+export type DsaListFilters = {
+  grouped: boolean
+  source: '' | DsaProblem['source']
+  roadmapTopic: string
+  level: string
+  status: string
+  query: string
+  coreOnly: boolean
+  unsolved: boolean
+  needsRevision: boolean
+  solvedIndependently: boolean
+  solvedWithHints: boolean
+}
+
+export type DsaListView = {
+  filters: DsaListFilters
+  scrollTop: number
+  /** First problem in view, and its distance in px from the top of the scroll area. */
+  problemId?: string
+  offset?: number
 }
 
 export type LastLocation = {

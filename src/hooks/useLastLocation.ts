@@ -55,6 +55,11 @@ export function useLastLocation(hydrated: boolean) {
     } else if (here !== saved.path) {
       navigate(saved.path, { replace: true })
     }
+    // The DSA list restores its own position (useDsaListView).
+    if (/^\/dsa\/?(\?|$)/.test(saved.path)) {
+      finish()
+      return
+    }
     // Pages that don't handle anchors: scroll ourselves, again as late content settles the layout.
     const timers = [150, 600, 1400].map((ms) =>
       setTimeout(() => {

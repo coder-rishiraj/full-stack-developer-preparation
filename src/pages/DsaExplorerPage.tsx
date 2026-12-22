@@ -16,7 +16,9 @@ import {
 } from '@/content/problems'
 import { DsaStatusBadge, PriorityBadge } from '@/components/ui/Badge'
 import { ProgressBar } from '@/components/ui/Progress'
-import type { DsaProblem, DsaStatus } from '@/domain/types'
+import type { DsaListFilters, DsaProblem, DsaStatus } from '@/domain/types'
+import { useDsaListView } from '@/hooks/useDsaListView'
+import { DEFAULT_DSA_FILTERS } from '@/lib/import-export'
 import { useUserStore } from '@/stores/user-store'
 
 const STATUS_LABEL: Record<DsaStatus, string> = {
@@ -65,21 +67,34 @@ function formatCategory(slug: string) {
 }
 
 export function DsaExplorerPage() {
-  const problemsState = useUserStore((s) => s.problems)
-  const [params, setParams] = useSearchParams()
+  const [params] = useSearchParams()
   const topic = params.get('topic') ?? ''
+  // Each topic list keeps its own filters and scroll position.
+  return <DsaExplorer key={topic} topic={topic} />
+}
+
+function DsaExplorer({ topic }: { topic: string }) {
+  const problemsState = useUserStore((s) => s.problems)
+  const [, setParams] = useSearchParams()
   const topicMeta = topic ? getTopicMeta(topic) : undefined
-  const [grouped, setGrouped] = useState(true)
-  const [source, setSource] = useState<'' | 'cses' | 'neetcode250'>('')
-  const [roadmapTopic, setRoadmapTopic] = useState('')
-  const [level, setLevel] = useState<'' | RoadmapLevel>('')
-  const [coreOnly, setCoreOnly] = useState(false)
-  const [status, setStatus] = useState('')
-  const [query, setQuery] = useState('')
-  const [unsolved, setUnsolved] = useState(false)
-  const [needsRevision, setNeedsRevision] = useState(false)
-  const [solvedIndependently, setSolvedIndependently] = useState(false)
-  const [solvedWithHints, setSolvedWithHints] = useState(false)
+  const [filters, setFilters] = useState<DsaListFilters>(
+    () => useUserStore.getState().dsaListViews[topic]?.filters ?? DEFAULT_DSA_FILTERS,
+  )
+  const update = (patch: Partial<DsaListFilters>) => setFilters((f) => ({ ...f, ...patch }))
+  const {
+    grouped,
+    source,
+    roadmapTopic,
+    level,
+    coreOnly,
+    status,
+    query,
+    unsolved,
+    needsRevision,
+    solvedIndependently,
+    solvedWithHints,
+  } = filters
+  useDsaListView(topic, filters)
 
   const filtered = useMemo(
     () =>
@@ -154,10 +169,10 @@ export function DsaExplorerPage() {
 
       <div className="print-hidden flex flex-wrap gap-2" data-screen-only>
         <div className="inline-flex rounded-md bg-[var(--bg-muted)] p-0.5 text-xs" role="group" aria-label="Layout">
-          <button type="button" aria-pressed={grouped} onClick={() => setGrouped(true)} className={`rounded px-2.5 py-1 ${grouped ? 'bg-[var(--bg-elevated)] font-medium text-[var(--heading)] shadow-sm' : 'text-[var(--text-muted)]'}`}>
+          <button type="button" aria-pressed={grouped} onClick={() => update({ grouped: true })} className={`rounded px-2.5 py-1 ${grouped ? 'bg-[var(--bg-elevated)] font-medium text-[var(--heading)] shadow-sm' : 'text-[var(--text-muted)]'}`}>
             Roadmap
           </button>
-          <button type="button" aria-pressed={!grouped} onClick={() => setGrouped(false)} className={`rounded px-2.5 py-1 ${!grouped ? 'bg-[var(--bg-elevated)] font-medium text-[var(--heading)] shadow-sm' : 'text-[var(--text-muted)]'}`}>
+          <button type="button" aria-pressed={!grouped} onClick={() => update({ grouped: false })} className={`rounded px-2.5 py-1 ${!grouped ? 'bg-[var(--bg-elevated)] font-medium text-[var(--heading)] shadow-sm' : 'text-[var(--text-muted)]'}`}>
             List
           </button>
         </div>
@@ -165,12 +180,12 @@ export function DsaExplorerPage() {
           className="min-w-[12rem] flex-1 rounded border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-1.5 text-sm"
           placeholder="Search problems…"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(e) => update({ query: e.target.value })}
         />
         <select
           className="rounded border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-1.5 text-sm"
           value={source}
-          onChange={(e) => setSource(e.target.value as typeof source)}
+          onChange={(e) => update({ source: e.target.value as typeof source })}
         >
           <option value="">All sources</option>
           <option value="cses">CSES</option>
@@ -179,7 +194,7 @@ export function DsaExplorerPage() {
         <select
           className="max-w-[16rem] rounded border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-1.5 text-sm"
           value={roadmapTopic}
-          onChange={(e) => setRoadmapTopic(e.target.value)}
+          onChange={(e) => update({ roadmapTopic: e.target.value })}
           aria-label="Roadmap topic"
         >
           <option value="">All topics</option>
@@ -192,7 +207,7 @@ export function DsaExplorerPage() {
         <select
           className="rounded border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-1.5 text-sm"
           value={level}
-          onChange={(e) => setLevel(e.target.value as typeof level)}
+          onChange={(e) => update({ level: e.target.value })}
           aria-label="Level"
         >
           <option value="">All levels</option>
@@ -202,7 +217,7 @@ export function DsaExplorerPage() {
             </option>
           ))}
         </select>
-        <select className="rounded border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-1.5 text-sm" value={status} onChange={(e) => setStatus(e.target.value)}>
+        <select className="rounded border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-1.5 text-sm" value={status} onChange={(e) => update({ status: e.target.value })}>
           <option value="">All statuses</option>
           {(
             [
@@ -221,23 +236,23 @@ export function DsaExplorerPage() {
           ))}
         </select>
         <label className="flex items-center gap-1 text-xs">
-          <input type="checkbox" checked={coreOnly} onChange={(e) => setCoreOnly(e.target.checked)} />
+          <input type="checkbox" checked={coreOnly} onChange={(e) => update({ coreOnly: e.target.checked })} />
           Core only
         </label>
         <label className="flex items-center gap-1 text-xs">
-          <input type="checkbox" checked={unsolved} onChange={(e) => setUnsolved(e.target.checked)} />
+          <input type="checkbox" checked={unsolved} onChange={(e) => update({ unsolved: e.target.checked })} />
           Unsolved
         </label>
         <label className="flex items-center gap-1 text-xs">
-          <input type="checkbox" checked={needsRevision} onChange={(e) => setNeedsRevision(e.target.checked)} />
+          <input type="checkbox" checked={needsRevision} onChange={(e) => update({ needsRevision: e.target.checked })} />
           Needs revision
         </label>
         <label className="flex items-center gap-1 text-xs">
-          <input type="checkbox" checked={solvedIndependently} onChange={(e) => setSolvedIndependently(e.target.checked)} />
+          <input type="checkbox" checked={solvedIndependently} onChange={(e) => update({ solvedIndependently: e.target.checked })} />
           Independent
         </label>
         <label className="flex items-center gap-1 text-xs">
-          <input type="checkbox" checked={solvedWithHints} onChange={(e) => setSolvedWithHints(e.target.checked)} />
+          <input type="checkbox" checked={solvedWithHints} onChange={(e) => update({ solvedWithHints: e.target.checked })} />
           With hints
         </label>
       </div>
@@ -263,7 +278,7 @@ export function DsaExplorerPage() {
             {filtered.map((p) => {
               const st = (problemsState[p.id]?.status ?? 'not_attempted') as DsaStatus
               return (
-                <tr key={p.id} className="border-t border-[var(--border)]">
+                <tr key={p.id} data-problem-id={p.id} className="border-t border-[var(--border)]">
                   <td className="px-3 py-2 tabular-nums text-[var(--text-faint)]">{ROADMAP[p.id]?.order ?? '—'}</td>
                   <td className="px-3 py-2">
                     <Link className="font-medium text-[var(--accent)] hover:underline" to={`/dsa/${p.id}`}>
@@ -409,7 +424,7 @@ function GroupedProblems({
                       {group.problems.map((p) => {
                         const st = (problemsState[p.id]?.status ?? 'not_attempted') as DsaStatus
                         return (
-                          <li key={p.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 text-sm">
+                          <li key={p.id} data-problem-id={p.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 text-sm">
                             <Link className="min-w-0 flex-1 font-medium text-[var(--text)] hover:text-[var(--accent)]" to={`/dsa/${p.id}`}>
                               {p.name}
                               {hasProblemPage(p.id) && <WalkthroughMark />}

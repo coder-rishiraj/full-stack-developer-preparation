@@ -1,5 +1,7 @@
 import type {
   CustomTopic,
+  DsaListFilters,
+  DsaListView,
   LastLocation,
   LearningPrefs,
   ReadingPrefs,
@@ -63,6 +65,7 @@ export const EMPTY_USER_STATE: UserState = {
   topicOverlays: {},
   customTopics: {},
   currentFocus: {},
+  dsaListViews: {},
 }
 
 export type ExportPayload = {
@@ -226,6 +229,7 @@ export function importUserState(json: string): UserState {
     customTopics,
     currentFocus: state.currentFocus ?? {},
     lastLocation: sanitizeLastLocation(state.lastLocation),
+    dsaListViews: sanitizeDsaListViews(state.dsaListViews),
   }
 }
 
@@ -238,4 +242,40 @@ export function sanitizeLastLocation(raw: unknown): LastLocation | undefined {
     scrollTop: typeof r.scrollTop === 'number' && r.scrollTop > 0 ? Math.round(r.scrollTop) : undefined,
     at: typeof r.at === 'string' ? r.at : new Date(0).toISOString(),
   }
+}
+
+export const DEFAULT_DSA_FILTERS: DsaListFilters = {
+  grouped: true,
+  source: '',
+  roadmapTopic: '',
+  level: '',
+  status: '',
+  query: '',
+  coreOnly: false,
+  unsolved: false,
+  needsRevision: false,
+  solvedIndependently: false,
+  solvedWithHints: false,
+}
+
+export function sanitizeDsaListViews(raw: unknown): Record<string, DsaListView> {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {}
+  const views: Record<string, DsaListView> = {}
+  for (const [topic, value] of Object.entries(raw)) {
+    const v = value as Partial<DsaListView> | null
+    if (!v || typeof v !== 'object') continue
+    // Keep each saved filter only when it has the same type as its default.
+    const given = (v.filters ?? {}) as Record<string, unknown>
+    const filters = Object.fromEntries(
+      Object.entries(DEFAULT_DSA_FILTERS).map(([k, d]) => [k, typeof given[k] === typeof d ? given[k] : d]),
+    ) as DsaListFilters
+    filters.source = pick(filters.source, ['', 'cses', 'neetcode250'] as const, '')
+    views[topic] = {
+      filters,
+      scrollTop: typeof v.scrollTop === 'number' && v.scrollTop > 0 ? Math.round(v.scrollTop) : 0,
+      problemId: typeof v.problemId === 'string' && v.problemId ? v.problemId : undefined,
+      offset: typeof v.offset === 'number' && Number.isFinite(v.offset) ? Math.round(v.offset) : undefined,
+    }
+  }
+  return views
 }
