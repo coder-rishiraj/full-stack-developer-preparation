@@ -56,7 +56,7 @@ export const EMPTY_USER_STATE: UserState = {
   theme: 'system',
   reading: { ...DEFAULT_READING },
   learning: { ...DEFAULT_LEARNING },
-  menuPinned: true,
+  sidebarHidden: false,
   recentTopics: [],
   capstoneTasks: {},
   topics: {},
@@ -211,7 +211,7 @@ export function importUserState(json: string): UserState {
     theme: sanitizeTheme(state.theme),
     reading: sanitizeReading(state.reading),
     learning: sanitizeLearning(state.learning),
-    menuPinned: state.menuPinned !== false,
+    sidebarHidden: state.sidebarHidden === true,
     recentTopics: Array.isArray(state.recentTopics)
       ? state.recentTopics.filter((x): x is string => typeof x === 'string').slice(0, 20)
       : [],

@@ -47,29 +47,23 @@ function useActiveTrack(): { track?: TrackId; topicId?: string } {
   return {}
 }
 
-function PinButton() {
-  const pinned = useUserStore((s) => s.menuPinned)
-  const setPinned = useUserStore((s) => s.setMenuPinned)
+function HideButton({ onHide }: { onHide: () => void }) {
   return (
     <button
       type="button"
-      aria-pressed={pinned}
-      aria-label="Keep the menu open"
-      title={pinned ? 'Menu stays open on every page. Click to close it after you choose something.' : 'Keep the menu open on every page'}
-      onClick={() => setPinned(!pinned)}
-      className={`mr-2 hidden h-8 w-8 shrink-0 place-items-center rounded-md hover:bg-[var(--bg-muted)] md:grid ${
-        pinned ? 'bg-[var(--accent-soft)] text-[var(--accent)]' : 'text-[var(--text-faint)]'
-      }`}
+      aria-label="Hide the menu"
+      title="Hide the menu"
+      onClick={onHide}
+      className="mr-2 hidden h-8 w-8 shrink-0 place-items-center rounded-md text-[var(--text-faint)] hover:bg-[var(--bg-muted)] hover:text-[var(--text)] md:grid"
     >
-      <svg aria-hidden viewBox="0 0 24 24" width="15" height="15" fill={pinned ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 17v5M8 3h8l-1 7 3 3v4H6v-4l3-3z" />
+      <svg aria-hidden viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M11 17l-5-5 5-5M18 17l-5-5 5-5" />
       </svg>
     </button>
   )
 }
 
-/** `canPin` is off where the panel never stays open (focused study). */
-export function Sidebar({ canPin = true }: { canPin?: boolean }) {
+export function Sidebar({ onHide }: { onHide: () => void }) {
   const state = useUserStore()
   const progress = trackProgress(state)
   const { track, topicId } = useActiveTrack()
@@ -94,7 +88,7 @@ export function Sidebar({ canPin = true }: { canPin?: boolean }) {
           </div>
         </div>
       </Link>
-      {canPin && <PinButton />}
+      <HideButton onHide={onHide} />
       </div>
 
       <nav className="cd-scroll flex-1 overflow-y-auto px-2 pb-4 pt-2" aria-label="Primary">

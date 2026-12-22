@@ -18,7 +18,8 @@ export function AppShell() {
   const hydrated = useUserStore((s) => s.hydrated)
   const hydrate = useUserStore((s) => s.hydrate)
   const location = useLocation()
-  const menuPinned = useUserStore((s) => s.menuPinned)
+  const sidebarHidden = useUserStore((s) => s.sidebarHidden)
+  const setSidebarHidden = useUserStore((s) => s.setSidebarHidden)
   const [menuOpen, setMenuOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
@@ -28,9 +29,17 @@ export function AppShell() {
     location.pathname,
   )
 
-  // On wide screens the panel sits beside the page on Home, where the reader picks what to do,
-  // and everywhere when pinned (the default). Unpinned, it slides over the page and closes after a choice.
-  const docked = !isFocusedStudy && (menuPinned || location.pathname === '/')
+  // On wide screens the panel sits open beside the page until the reader hides it. On phones and
+  // in focused study it slides over the page instead, and closes after a choice.
+  const docked = !isFocusedStudy && !sidebarHidden
+  const openMenu = () => {
+    if (!isFocusedStudy && window.matchMedia('(min-width: 768px)').matches) setSidebarHidden(false)
+    else setMenuOpen(true)
+  }
+  const hideMenu = () => {
+    if (menuOpen) setMenuOpen(false)
+    else setSidebarHidden(true)
+  }
 
   const initAuth = useAuthStore((s) => s.init)
   useLastLocation(hydrated)
@@ -92,7 +101,8 @@ export function AppShell() {
       <div
         ref={menuRef}
         tabIndex={-1}
-        className={`print-hidden fixed inset-y-0 left-0 z-40 transform outline-none ${
+        style={{ outline: 'none' }} // focused only to move the keyboard into the panel
+        className={`print-hidden fixed inset-y-0 left-0 z-40 transform ${
           // Visible at once on opening, so focus can move in; hidden only after it has slid out.
           menuOpen
             ? 'visible translate-x-0 shadow-xl transition-transform'
@@ -103,7 +113,7 @@ export function AppShell() {
           if ((e.target as HTMLElement).closest('a')) setMenuOpen(false)
         }}
       >
-        <Sidebar canPin={!isFocusedStudy} />
+        <Sidebar onHide={hideMenu} />
       </div>
 
       {menuOpen && (
@@ -124,7 +134,7 @@ export function AppShell() {
             type="button"
             ref={menuButtonRef}
             className={`shrink-0 rounded-md border border-[var(--border)] px-2 py-1 text-sm text-[var(--text-muted)] hover:text-[var(--text)] ${docked ? 'md:hidden' : ''}`}
-            onClick={() => setMenuOpen(true)}
+            onClick={openMenu}
             aria-label="Open navigation menu"
             aria-expanded={menuOpen}
           >

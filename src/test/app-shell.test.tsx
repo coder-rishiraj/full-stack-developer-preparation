@@ -1,6 +1,6 @@
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { fireEvent, render, screen } from '@testing-library/react'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { AppShell } from '@/components/layout/AppShell'
 import { EMPTY_USER_STATE } from '@/lib/import-export'
 import { normalizeUserState, useUserStore } from '@/stores/user-store'
@@ -25,8 +25,10 @@ function renderAt(path: string) {
 
 describe('AppShell focused mode', () => {
   beforeEach(() => {
-    useUserStore.setState({ hydrated: true, theme: 'light', menuPinned: false })
+    useUserStore.setState({ hydrated: true, theme: 'light', sidebarHidden: false })
   })
+
+  afterEach(() => vi.unstubAllGlobals())
 
   it('keeps the normal shell on the /revision queue page', () => {
     renderAt('/revision')
@@ -68,17 +70,29 @@ describe('AppShell focused mode', () => {
     expect(screen.getByText('← Exit focused mode')).toBeInTheDocument()
   })
 
-  it('keeps the left panel open by default', () => {
-    expect(EMPTY_USER_STATE.menuPinned).toBe(true)
-    expect(normalizeUserState({}).menuPinned).toBe(true)
-    expect(normalizeUserState({ menuPinned: false }).menuPinned).toBe(false)
+  const screenWidth = (wide: boolean) => vi.stubGlobal('matchMedia', () => ({ matches: wide }))
+  const panel = () => document.querySelector('[data-sidebar]')!.parentElement!
+
+  it('keeps the left panel open beside the page until it is hidden', () => {
+    screenWidth(true)
+    expect(EMPTY_USER_STATE.sidebarHidden).toBe(false)
+    expect(normalizeUserState({}).sidebarHidden).toBe(false)
+    renderAt('/revision')
+    expect(panel()).toHaveClass('md:static')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Hide the menu' }))
+    expect(panel()).not.toHaveClass('md:static')
+
+    // Menu brings it back beside the page, not over it.
+    fireEvent.click(screen.getByRole('button', { name: 'Open navigation menu' }))
+    expect(panel()).toHaveClass('md:static')
+    expect(screen.queryByRole('button', { name: 'Close menu' })).not.toBeInTheDocument()
   })
 
-  it('closes the left panel after a choice when it is not pinned', () => {
+  it('slides over the page on a phone and closes after a choice', () => {
+    screenWidth(false)
     renderAt('/revision')
     const menu = screen.getByRole('button', { name: 'Open navigation menu' })
-    expect(menu).toHaveAttribute('aria-expanded', 'false')
-
     fireEvent.click(menu)
     expect(menu).toHaveAttribute('aria-expanded', 'true')
     fireEvent.click(screen.getByRole('link', { name: 'Revision' }))
@@ -88,10 +102,5 @@ describe('AppShell focused mode', () => {
     fireEvent.keyDown(window, { key: 'Escape' })
     expect(menu).toHaveAttribute('aria-expanded', 'false')
     expect(menu).toHaveFocus()
-
-    const panel = screen.getByRole('navigation', { name: 'Primary' }).closest('.print-hidden.fixed')!
-    expect(panel).not.toHaveClass('md:static')
-    fireEvent.click(screen.getByRole('button', { name: 'Keep the menu open' }))
-    expect(panel).toHaveClass('md:static')
   })
 })
