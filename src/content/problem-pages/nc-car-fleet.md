@@ -119,7 +119,84 @@ Open a hint only after two minutes without progress. After each hint, close it a
 
 > "With many cars, A itself might be slowed by something ahead. Then what matters is A's *actual* arrival time, which is the time of the fleet A ends up in. A pairwise check would be: car i starts its own fleet exactly when no car ahead of it has an own time ≥ its own. That's O(n²), too slow at 10^5, but it gives the idea: go from the front backwards, and remember the time of the fleet directly ahead."
 
-### Approach 1: Sort by position, stack of fleet arrival times
+### Approach 1: Compare every car with all cars ahead (too slow)
+
+#### What I say out loud
+
+> "I use the rule directly. A car starts its own fleet exactly when no car ahead of it needs as much time or more. So for each car I look at all the cars ahead and compare the times."
+
+#### Intuition
+
+If some car ahead arrives at the same time or later, this car catches up with it or with something in between. If every car ahead is faster to the target, nothing holds this car up.
+
+#### Algorithm
+
+1. For each car i, assume it leads a fleet.
+2. For each car j that starts ahead of i: if the own time of j is at least the own time of i, car i does not lead a fleet.
+3. Count the cars that still lead a fleet.
+
+#### Why it is correct
+
+Each fleet has exactly one leader, its front car, so counting leaders counts fleets. The times are fractions, (target − position) / speed, so I compare them by cross-multiplying in `long`, with no rounding.
+
+#### Dry run
+
+`target = 12`, `position = [10, 8, 0, 5, 3]`, `speed = [2, 4, 1, 1, 3]`:
+
+| Position | Own time | Times ahead | Leads a fleet? |
+|---|---|---|---|
+| 10 | 1 | none | yes |
+| 8 | 1 | 1 | no |
+| 5 | 7 | 1, 1 | yes |
+| 3 | 3 | 7, 1, 1 | no |
+| 0 | 12 | 3, 7, 1, 1 | yes |
+
+Returns 3.
+
+#### Java code
+
+```java title="Approach 1: compare every pair of cars (O(n²))"
+class Solution {
+    public int carFleet(int target, int[] position, int[] speed) {
+        int fleets = 0;
+        for (int i = 0; i < position.length; i++) {
+            if (leadsFleet(i, target, position, speed)) {
+                fleets++;
+            }
+        }
+        return fleets;
+    }
+
+    /** True when every car ahead of car i reaches the target strictly earlier on its own. */
+    private boolean leadsFleet(int i, int target, int[] position, int[] speed) {
+        for (int j = 0; j < position.length; j++) {
+            if (position[j] > position[i]) {
+                // time j >= time i, compared without dividing
+                long left = (long) (target - position[j]) * speed[i];
+                long right = (long) (target - position[i]) * speed[j];
+                if (left >= right) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+}
+```
+
+#### Time complexity
+
+**O(n²)**: up to 10^10 pairs at n = 10^5.
+
+#### Space complexity
+
+**O(1)** auxiliary space.
+
+#### The bridge to the next approach
+
+> "For each car I only need one number: the largest time among the cars ahead. If I go through the cars from the front to the back, I can carry that number along. That needs the cars sorted by position."
+
+### Approach 2: Sort by position, stack of fleet arrival times
 
 #### What I say out loud
 
@@ -167,7 +244,7 @@ Returns 3. The car at 3 is the trap from section 3: it is faster than the car at
 
 #### Java code
 
-```java title="Approach 1: sort by position, stack of fleet times"
+```java title="Approach 2: sort by position, stack of fleet times"
 import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.Deque;
@@ -209,7 +286,7 @@ The cast `(double)` applies to `target - car[0]` before the division. Without it
 
 > "And while I'm here, I'd rather not have to give the floating-point argument at all. Comparing d1/s1 > d2/s2 with positive s1 and s2 is the same as comparing d1·s2 > d2·s1, and those products are at most 10^12, which fits in a `long`. That's exact without any argument."
 
-### Approach 2: One "fleet ahead" time, compared exactly (recommended)
+### Approach 3: One "fleet ahead" time, compared exactly (recommended)
 
 #### What I say out loud
 
@@ -217,7 +294,7 @@ The cast `(double)` applies to `target - car[0]` before the division. Without it
 
 #### Intuition
 
-The same rule as Approach 1, with the stack reduced to the only entry that is ever read, and the time stored as an exact fraction instead of a rounded number.
+The same rule as Approach 2, with the stack reduced to the only entry that is ever read, and the time stored as an exact fraction instead of a rounded number.
 
 #### Algorithm
 
@@ -228,7 +305,7 @@ The same rule as Approach 1, with the stack reduced to the only entry that is ev
 
 #### Why it is correct
 
-`(aheadDist, aheadSpeed)` always describes the arrival time of the car directly ahead, by the same argument as Approach 1: a merging car arrives at that time, so nothing changes; a car that starts a fleet arrives at its own time. The test `dist · aheadSpeed > aheadDist · speed` is the same as `dist / speed > aheadDist / aheadSpeed`, because both speeds are positive, so multiplying both sides by `speed · aheadSpeed` keeps the direction of the inequality. Each product is at most 10^6 · 10^6 = 10^12, so `long` holds it exactly. The dummy fleet has time 0, and every car has dist ≥ 1, so the first car always starts a fleet.
+`(aheadDist, aheadSpeed)` always describes the arrival time of the car directly ahead, by the same argument as Approach 2: a merging car arrives at that time, so nothing changes; a car that starts a fleet arrives at its own time. The test `dist · aheadSpeed > aheadDist · speed` is the same as `dist / speed > aheadDist / aheadSpeed`, because both speeds are positive, so multiplying both sides by `speed · aheadSpeed` keeps the direction of the inequality. Each product is at most 10^6 · 10^6 = 10^12, so `long` holds it exactly. The dummy fleet has time 0, and every car has dist ≥ 1, so the first car always starts a fleet.
 
 **The 25-second version to say to the interviewer:**
 
@@ -250,7 +327,7 @@ Returns 3. The catch exactly at the target shows up as an exact tie, 8 against 8
 
 #### Java code
 
-```java title="Approach 2: one fleet-ahead time, exact comparison (recommended)"
+```java title="Approach 3: one fleet-ahead time, exact comparison (recommended)"
 import java.util.Arrays;
 
 class Solution {
@@ -291,7 +368,7 @@ class Solution {
 
 ### Alternative: bucket the cars by position instead of sorting
 
-Positions are distinct integers in `0..target − 1`, so an array indexed by position replaces the sort: store each car's speed at `speedAt[position]` (0 means "no car", which is safe because speeds are positive), then scan positions from `target − 1` down to 0 with the same loop as Approach 2.
+Positions are distinct integers in `0..target − 1`, so an array indexed by position replaces the sort: store each car's speed at `speedAt[position]` (0 means "no car", which is safe because speeds are positive), then scan positions from `target − 1` down to 0 with the same loop as Approach 3.
 
 ```java title="Alternative: bucket by position"
 class Solution {
@@ -327,21 +404,21 @@ n = number of cars, target = the destination mile. Nothing is hashed or randomiz
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Pairwise check (not coded) | O(n²) | O(n²) | O(1) |
-| 1. Sort + stack of times (`double`) | O(n log n) | O(n log n) | O(n) |
-| 2. Sort + one fleet-ahead time (exact) | O(n log n) | O(n log n) | O(n) |
+| 1. Pairwise check | O(n²) | O(n²) | O(1) |
+| 2. Sort + stack of times (`double`) | O(n log n) | O(n log n) | O(n) |
+| 3. Sort + one fleet-ahead time (exact) | O(n log n) | O(n log n) | O(n) |
 | Alt. Bucket by position | O(n + target) | O(n + target) | O(target) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Pairwise check | States the rule directly | About 5 × 10^9 steps at n = 10^5 | Test reference only |
-| 1. Stack | Shows the fleets explicitly; matches how many people first see it | Relies on an argument that `double` is exact here; the stack is unnecessary | When you think in terms of the list of fleets |
-| 2. One variable, exact | Exact with no numerical argument; O(1) beyond the sort | The cross-multiplication must be explained | The answer to give |
+| 1. Pairwise check | States the rule directly | About 5 × 10^9 steps at n = 10^5 | Test reference only |
+| 2. Stack | Shows the fleets explicitly; matches how many people first see it | Relies on an argument that `double` is exact here; the stack is unnecessary | When you think in terms of the list of fleets |
+| 3. One variable, exact | Exact with no numerical argument; O(1) beyond the sort | The cross-multiplication must be explained | The answer to give |
 | Alt. Buckets | No comparison sort | Memory and time scale with target | Small target, or when asked to beat O(n log n) |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** Approach 2. Derive the two-car rule, process cars from the front, and say up front that times are fractions and you will compare them exactly. If you write `double` instead, be ready to give the argument from Approach 1 for why it is exact under these bounds; "it's probably fine" is not an answer.
+**The solution to give:** Approach 3. Derive the two-car rule, process cars from the front, and say up front that times are fractions and you will compare them exactly. If you write `double` instead, be ready to give the argument from Approach 2 for why it is exact under these bounds; "it's probably fine" is not an answer.
 
 **Is it optimal?** The loop is O(n), and there is a worst-case Ω(n) lower bound for reading the input: with all speeds 1 there are n fleets, and raising the speed of any single unread car other than the front one (to its own distance, at most 10^6) makes it catch the car ahead and changes the count. The sort is the expensive part. With bounded integer positions, the bucket alternative gets O(n + target). Whether O(n log n) is necessary for comparison-based algorithms when positions are unbounded I have not proved, so I would not claim it.
 
@@ -381,7 +458,7 @@ n = number of cars, target = the destination mile. Nothing is hashed or randomiz
 | Two-car rule | 4 min | Same fleet exactly when the back car's time ≤ the fleet ahead's |
 | Order and many cars | 3 min | Front to back, compare with the fleet directly ahead |
 | Precision | 2 min | Cross-multiply in `long`; mention why `double` happens to work |
-| Code | 5 min | Approach 2 |
+| Code | 5 min | Approach 3 |
 | Trace and edge cases | 5 min | Example 1, the tie, the "stuck behind" case |
 | Questions | rest | Section 9 |
 
@@ -443,7 +520,7 @@ n = number of cars, target = the destination mile. Nothing is hashed or randomiz
 Keep a counter for the current fleet and increment it when a car merges; push the count when a new fleet starts. O(n log n).
 
 **"Return the time at which each fleet arrives."**
-That is the fleet ahead's time each time a new fleet starts: the stack of Approach 1, or the list of `(aheadDist, aheadSpeed)` fractions. O(n log n).
+That is the fleet ahead's time each time a new fleet starts: the stack of Approach 2, or the list of `(aheadDist, aheadSpeed)` fractions. O(n log n).
 
 **"Return, for each car, the time at which it joins a fleet ahead, or −1."**
 Now the moment of catching up matters, not just the arrival, and the car ahead may itself merge before it is reached. This is Car Fleet II: going from the front with a stack of candidate cars, a car pops every candidate it could only reach after that candidate has already merged further ahead, and its catch-up time is computed against the first remaining one. Each car is pushed and popped once, so O(n) when the cars are given in road order.

@@ -130,15 +130,83 @@ The heart of this problem is not finding triplets; it is finding each one exactl
 
 > "Three nested loops would find everything, so correctness isn't the hard part. The two problems are speed and duplicates. Let me start with the brute force to see how it handles duplicates, then fix the speed."
 
-### Baseline: every triple, deduplicated with a set (described, not coded)
+### Approach 1: Try every triple (too slow)
 
-> "Every triple of positions `i < j < k`; if the sum is zero, sort the three values and put them in a set of lists, so equal value sets collapse into one. Return the set as a list."
+#### What I say out loud
 
-That is correct by inspection: it checks every triple of positions, and the set removes repeated value sets. It costs n(n − 1)(n − 2) / 6 checks, about 4.5 · 10^9 for n = 3000, plus hashing each hit. On `[0, 0, …, 0]` every triple is a hit, so the set receives billions of insertions. I say this baseline and its cost in one breath and do not code it; it is too slow for the stated limits.
+> "I check every triple of positions. If the three values add up to zero, I sort them and put them into a set. The set keeps one copy of each triplet, which takes care of the duplicates."
+
+#### Intuition
+
+Three positions i < j < k describe one triple. Sorting the three values gives equal triplets the same form, so the set can recognise them.
+
+#### Algorithm
+
+1. Loop over all i < j < k.
+2. If `nums[i] + nums[j] + nums[k] == 0`, add the sorted triplet to a set.
+3. Return the set as a list.
+
+#### Why it is correct
+
+Every triple of positions is checked, so none is missed, and only triples with sum zero are added. Two triplets with the same values become the same sorted list, so the set stores them once.
+
+#### Dry run
+
+`nums = [0, -1, 2, -3, 1, -1]`. The triples with sum zero:
+
+| Positions | Values | Sorted | Set after |
+|---|---|---|---|
+| 0, 1, 4 | 0, −1, 1 | `[-1, 0, 1]` | 1 triplet |
+| 0, 4, 5 | 0, 1, −1 | `[-1, 0, 1]` | already there |
+| 1, 2, 5 | −1, 2, −1 | `[-1, -1, 2]` | 2 triplets |
+| 2, 3, 4 | 2, −3, 1 | `[-3, 1, 2]` | 3 triplets |
+
+#### Java code
+
+```java title="Approach 1: every triple, deduplicated with a set (O(n³))"
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+class Solution {
+    public List<List<Integer>> threeSum(int[] nums) {
+        Set<List<Integer>> found = new HashSet<>();
+        for (int i = 0; i < nums.length; i++) {
+            for (int j = i + 1; j < nums.length; j++) {
+                for (int k = j + 1; k < nums.length; k++) {
+                    if (nums[i] + nums[j] + nums[k] == 0) {   // at most 3 * 10^5: fits an int
+                        found.add(sortedTriplet(nums[i], nums[j], nums[k]));
+                    }
+                }
+            }
+        }
+        return new ArrayList<>(found);
+    }
+
+    /** Sorting gives triplets with the same values the same form. */
+    private List<Integer> sortedTriplet(int a, int b, int c) {
+        int[] values = {a, b, c};
+        Arrays.sort(values);
+        return Arrays.asList(values[0], values[1], values[2]);
+    }
+}
+```
+
+#### Time complexity
+
+**O(n³)**: n(n − 1)(n − 2)/6 triples, about 4.5 · 10^9 for n = 3000.
+
+#### Space complexity
+
+**O(number of distinct triplets)** for the set, up to O(n²).
+
+#### The bridge to the next approach
 
 > "The inner two loops are a pair search: once `nums[i]` is fixed, I'm looking for two numbers that sum to `-nums[i]`. That's Two Sum. I know how to do Two Sum in linear time, so fixing one number and solving Two Sum on the rest should give n². The duplicates are the open question."
 
-### Approach 1: Sort, then a Two Sum hash set for each anchor
+### Approach 2: Sort, then a Two Sum hash set for each anchor
 
 #### What I say out loud
 
@@ -192,7 +260,7 @@ Result: `[[-3, 1, 2], [-1, 0, 1], [-1, -1, 2]]`. Skipping anchor 2 is what preve
 
 #### Java code
 
-```java title="Approach 1: sort + hash set per anchor"
+```java title="Approach 2: sort + hash set per anchor"
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -242,7 +310,7 @@ class Solution {
 
 > "The duplicate rules need a small change. With two pointers I find a pair from both ends at once, so after a hit I have to move both pointers past the values I just used. Let me make sure that doesn't lose anything."
 
-### Approach 2: Sort, then two pointers for each anchor (recommended)
+### Approach 3: Sort, then two pointers for each anchor (recommended)
 
 #### What I say out loud
 
@@ -306,7 +374,7 @@ Rule 2 doing real work, `nums = [-2, 0, 0, 2, 2]`: anchor -2 hits with `left = 1
 
 #### Java code
 
-```java title="Approach 2: sort + two pointers (recommended)"
+```java title="Approach 3: sort + two pointers (recommended)"
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -366,19 +434,19 @@ n = `nums.length`. Output space is excluded throughout.
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Baseline: every triple + set | O(n³) | O(n³) | O(number of distinct triplets) for the set, up to O(n²) |
-| 1. Sort + hash set per anchor | O(n²) | O(n³) in general for hash tables; about O(n² log n) with current Java tree buckets (not an API guarantee) | O(n) |
-| 2. Sort + two pointers | O(n²) | O(n²) | O(1) besides the sort (O(log n) stack in current JDKs); O(n) more if the input must not be modified |
+| 1. Every triple + set | O(n³) | O(n³) | O(number of distinct triplets) for the set, up to O(n²) |
+| 2. Sort + hash set per anchor | O(n²) | O(n³) in general for hash tables; about O(n² log n) with current Java tree buckets (not an API guarantee) | O(n) |
+| 3. Sort + two pointers | O(n²) | O(n²) | O(1) besides the sort (O(log n) stack in current JDKs); O(n) more if the input must not be modified |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Baseline | Correct by inspection, since it checks every triple | 4.5 · 10^9 checks at n = 3000; dedupe needs a set | Only as the opening sentence |
-| 1. Hash set per anchor | Direct reuse of Two Sum; easy to derive | Expected rather than guaranteed time; O(n) memory; boxing | If you derive it first, say it, then improve |
-| 2. Two pointers | Guaranteed O(n²), O(1) extra, dedupe without hashing | Duplicate rules must be exact; modifies the input | The default answer |
+| 1. Every triple + set | Correct by inspection, since it checks every triple | 4.5 · 10^9 checks at n = 3000; dedupe needs a set | Only as the opening sentence |
+| 2. Hash set per anchor | Direct reuse of Two Sum; easy to derive | Expected rather than guaranteed time; O(n) memory; boxing | If you derive it first, say it, then improve |
+| 3. Two pointers | Guaranteed O(n²), O(1) extra, dedupe without hashing | Duplicate rules must be exact; modifies the input | The default answer |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** sort plus two pointers (Approach 2).
+**The solution to give:** sort plus two pointers (Approach 3).
 
 **Is it optimal?** For this problem as stated, yes in the worst case: the output alone can contain Θ(n²) triplets (the consecutive-values input above has over a million at n = 3000), so any algorithm that lists them needs Ω(n²) time on such inputs. Even the yes/no version ("does any triplet sum to zero?") has no known O(n^(2 − ε)) algorithm; the widely believed 3SUM conjecture says none exists, and the known theoretical improvements shave only sub-logarithmic or polylogarithmic factors. Do not try to beat n² in an interview.
 
@@ -421,7 +489,7 @@ n = `nums.length`. Output space is excluded throughout.
 | Phase | Time | What to get done |
 |---|---|---|
 | Clarify | 2–3 min | What a duplicate is, sorting in place, the n² target |
-| Brute force and its dedupe | 1–2 min | Say it with the set; do not code it |
+| Brute force and its dedupe | 1–2 min | Say it with the set; code it only if asked |
 | Reduce to Two Sum | 2–3 min | Anchor + pair search; hash version in a sentence or two |
 | Duplicate rules and why they are safe | 3–4 min | Both rules and the one-line reason for each, before coding |
 | Code | 5–7 min | One loop, one scan, two skip loops |
@@ -552,8 +620,8 @@ Sort a copy (O(n) extra). If even that is ruled out, use a hash set per anchor o
 
 **Related problems in this list:**
 
-- [[nc-two-sum|Two Sum]]: the pair problem on unsorted input; Approach 1 here is its complement lookup applied once per anchor.
-- [[nc-two-sum-ii-input-array-is-sorted|Two Sum II - Input Array Is Sorted]]: the inner scan of Approach 2, with its invariant.
+- [[nc-two-sum|Two Sum]]: the pair problem on unsorted input; Approach 2 here is its complement lookup applied once per anchor.
+- [[nc-two-sum-ii-input-array-is-sorted|Two Sum II - Input Array Is Sorted]]: the inner scan of Approach 3, with its invariant.
 - [[nc-4sum|4Sum]]: one more anchor level, an arbitrary target and overflow.
 - [[nc-container-with-most-water|Container With Most Water]]: the same "discard the end that cannot do better" reasoning.
 - [[nc-remove-duplicates-from-sorted-array|Remove Duplicates from Sorted Array]]: skipping equal neighbours in sorted data, the core of the dedupe rules.

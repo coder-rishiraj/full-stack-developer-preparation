@@ -113,9 +113,64 @@ The algorithm here is short; the trap is in one line of arithmetic, and it only 
 
 Throughout, **n** is the upper end of the range, at most 2^31 − 1.
 
-The simplest correct method guesses 1, 2, 3, … until `guess` returns 0. It is correct by inspection, but it ignores the direction in each answer and makes up to n calls: about 2.1 × 10^9 for the largest n. I say it in one sentence and move on.
+### Approach 1: Guess 1, 2, 3, … (too slow)
 
-### Approach 1: Binary search on the number range (recommended)
+#### What I say out loud
+
+> "I guess 1, then 2, then 3, until the answer is 0."
+
+#### Intuition
+
+The number is somewhere between 1 and n, so trying them in order has to reach it.
+
+#### Algorithm
+
+1. For g = 1, 2, 3, …: if `guess(g)` returns 0, return g.
+
+#### Why it is correct
+
+The picked number is in the range 1 to n, so the loop reaches it, and `guess` returns 0 only for that number.
+
+#### Dry run
+
+`n = 10`, `pick = 6`:
+
+| Guess | Answer | Meaning |
+|---|---|---|
+| 1 to 5 | 1 | the pick is higher |
+| 6 | 0 | found, return 6 |
+
+#### Java code
+
+```java title="Approach 1: guess the numbers in order (O(n))"
+public class Solution extends GuessGame {
+    public int guessNumber(int n) {
+        return guessInOrder();
+    }
+
+    private int guessInOrder() {
+        int g = 1;
+        while (guess(g) != 0) {
+            g++;
+        }
+        return g;
+    }
+}
+```
+
+#### Time complexity
+
+**O(n)** calls: about 2.1 × 10^9 when the pick is near the largest n.
+
+#### Space complexity
+
+**O(1)**.
+
+#### The bridge to the next approach
+
+> "Each answer also tells me the direction, and I ignore it. 'Higher' rules out my guess and everything below it. So if I guess in the middle, each answer removes half of the numbers."
+
+### Approach 2: Binary search on the number range (recommended)
 
 #### What I say out loud
 
@@ -161,7 +216,7 @@ This is the closed-range loop from [[nc-binary-search|Binary Search]], except th
 
 #### Java code
 
-```java title="Approach 1: binary search, overflow-safe midpoint (recommended)"
+```java title="Approach 2: binary search, overflow-safe midpoint (recommended)"
 public class Solution extends GuessGame {
     public int guessNumber(int n) {
         int lo = 1;
@@ -197,7 +252,7 @@ public class Solution extends GuessGame {
 
 > "Each call to `guess` has three possible answers, and I'm only using it to split the range in two. Would splitting into three pieces, with two guesses per round, finish in fewer calls? Let me count rather than guess."
 
-### Approach 2: Ternary search (two guesses per round)
+### Approach 3: Ternary search (two guesses per round)
 
 #### What I say out loud
 
@@ -216,7 +271,7 @@ Dividing by 3 per round sounds faster than dividing by 2 per call, but the fair 
 
 #### Why it is correct
 
-The same invariant as Approach 1: the pick is in `[lo, hi]` before each round. `m1 = lo + third` and `m2 = hi − third` lie inside `[lo, hi]` with `m1 ≤ m2`, and neither expression adds two large numbers. Each branch keeps exactly the numbers that the answers have not ruled out: below `m1`, above `m2`, or strictly between them. Each round excludes at least `m1`, so the range shrinks and the loop ends at the pick.
+The same invariant as Approach 2: the pick is in `[lo, hi]` before each round. `m1 = lo + third` and `m2 = hi − third` lie inside `[lo, hi]` with `m1 ≤ m2`, and neither expression adds two large numbers. Each branch keeps exactly the numbers that the answers have not ruled out: below `m1`, above `m2`, or strictly between them. Each round excludes at least `m1`, so the range shrinks and the loop ends at the pick.
 
 #### Dry run
 
@@ -227,11 +282,11 @@ The same invariant as Approach 1: the pick is in `[lo, hi]` before each round. `
 | 1 | 10 | 3 | 4 | 1 | 7 | −1 | middle third: `lo = 5`, `hi = 6` |
 | 5 | 6 | 0 | 5 | 1 | 6 | 0 | return 6 |
 
-Four calls, where Approach 1 needed three.
+Four calls, where Approach 2 needed three.
 
 #### Java code
 
-```java title="Approach 2: ternary search"
+```java title="Approach 3: ternary search"
 public class Solution extends GuessGame {
     public int guessNumber(int n) {
         int lo = 1;
@@ -266,7 +321,7 @@ public class Solution extends GuessGame {
 
 #### Time complexity
 
-**O(log n) calls, but more of them than Approach 1: 39 in the worst case for n = 2^31 − 1, against 31.** Each round keeps at most about a third of the range and costs one or two calls, so the worst case is about 2 log3 n ≈ 1.26 log2 n calls. I computed the exact worst case with a recursion over range sizes (a round on k numbers costs 1 call plus the worst case on the first third, or 2 calls plus the worst case on the middle or last third), checked it against running every pick for small n, and ran n = pick = 2^31 − 1, which takes 39 calls. Smaller sizes show the same gap: for n = 10 it is 5 calls against 4, for n = 1000, 13 against 10.
+**O(log n) calls, but more of them than Approach 2: 39 in the worst case for n = 2^31 − 1, against 31.** Each round keeps at most about a third of the range and costs one or two calls, so the worst case is about 2 log3 n ≈ 1.26 log2 n calls. I computed the exact worst case with a recursion over range sizes (a round on k numbers costs 1 call plus the worst case on the first third, or 2 calls plus the worst case on the middle or last third), checked it against running every pick for small n, and ran n = pick = 2^31 − 1, which takes 39 calls. Smaller sizes show the same gap: for n = 10 it is 5 calls against 4, for n = 1000, 13 against 10.
 
 #### Space complexity
 
@@ -278,19 +333,19 @@ n is the size of the range, at most 2^31 − 1. Nothing is randomized or hashed,
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Linear guessing (not coded) | O(n) | O(n), about 2.1 × 10^9 calls | O(1) |
-| 1. Binary search | O(log n) | ⌊log2 n⌋ + 1 calls, 31 for the largest n | O(1) |
-| 2. Ternary search | O(log n) | about 2 log3 n calls, 39 for the largest n | O(1) |
+| 1. Linear guessing | O(n) | O(n), about 2.1 × 10^9 calls | O(1) |
+| 2. Binary search | O(log n) | ⌊log2 n⌋ + 1 calls, 31 for the largest n | O(1) |
+| 3. Ternary search | O(log n) | about 2 log3 n calls, 39 for the largest n | O(1) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Linear guessing | Correct by inspection | Ignores the direction of each answer | Never; one sentence as the baseline |
-| 1. Binary search | Fewest calls possible in the worst case; short | The midpoint must avoid `lo + hi` | The answer |
-| 2. Ternary search | Same invariant, also logarithmic | About 26% more calls; more branches to get right | Only to show why it loses |
+| 1. Linear guessing | Correct by inspection | Ignores the direction of each answer | Never; one sentence as the baseline |
+| 2. Binary search | Fewest calls possible in the worst case; short | The midpoint must avoid `lo + hi` | The answer |
+| 3. Ternary search | Same invariant, also logarithmic | About 26% more calls; more branches to get right | Only to show why it loses |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-Give Approach 1 and point at the midpoint before the interviewer does. It is optimal in the worst case: a strategy that makes at most k calls can identify at most 2^k − 1 different picks, because the first call either ends the search (one pick) or sends it into one of two branches that each have k − 1 calls left. Identifying any of n picks therefore needs 2^k − 1 ≥ n, that is k ≥ ⌈log2(n + 1)⌉ = ⌊log2 n⌋ + 1 calls, which is 31 for the largest n. Binary search uses exactly that many, so there is nothing left to optimize; mention ternary search only if asked whether more pieces would help.
+Give Approach 2 and point at the midpoint before the interviewer does. It is optimal in the worst case: a strategy that makes at most k calls can identify at most 2^k − 1 different picks, because the first call either ends the search (one pick) or sends it into one of two branches that each have k − 1 calls left. Identifying any of n picks therefore needs 2^k − 1 ≥ n, that is k ≥ ⌈log2(n + 1)⌉ = ⌊log2 n⌋ + 1 calls, which is 31 for the largest n. Binary search uses exactly that many, so there is nothing left to optimize; mention ternary search only if asked whether more pieces would help.
 
 ## 7. Interview script: code it and test it
 
@@ -320,7 +375,7 @@ Give Approach 1 and point at the midpoint before the interviewer does. It is opt
 |---|---|---|
 | Clarify | 1 min | The meaning of −1 and 1, the range of n |
 | Baseline | 15 s | Linear guessing, too many calls |
-| Code | 2 min | Approach 1 with the safe midpoint |
+| Code | 2 min | Approach 2 with the safe midpoint |
 | Trace | 2 min | n = 10, n = 1, n = 2^31 − 1 |
 | Discussion | 1–2 min | Call count, optimality, why not ternary |
 

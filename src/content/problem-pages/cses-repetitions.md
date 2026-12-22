@@ -117,9 +117,85 @@ Posed in an interview, this is a warm-up. The questions worth asking are about t
 
 ## 4. Think out loud: from first idea to best solution
 
-The naive idea is to try every substring and check whether all its characters are equal: O(n^2) substrings, each checked in up to O(n), so O(n^3), or O(n^2) if each start extends until the first mismatch. Even O(n^2) is about 5 × 10^11 steps on a million identical characters, so it is not numbered as an approach; it serves as the reference in the tests. The fix is to stop restarting from every position: a block, once measured, never needs to be looked at again.
+### Approach 1: Extend a run from every position (too slow)
 
-### Approach 1: Measure each block, then jump past it
+#### What I say out loud
+
+> "From every position I count how far the same character continues, and I keep the longest count."
+
+#### Intuition
+
+The longest repetition starts somewhere. If I measure the run from every start, I cannot miss it.
+
+#### Algorithm
+
+1. `best = 0`.
+2. For each start i: move j to the right from i while the character equals s[i].
+3. The run has length j − i; keep the largest.
+
+#### Why it is correct
+
+Every run that is measured is a real run of equal characters. The longest one starts at some i, and from that i the count reaches its full length.
+
+#### Dry run
+
+`ATTCGGGA`
+
+| Start | Run | Length | best |
+|---|---|---|---|
+| 0 | A | 1 | 1 |
+| 1 | TT | 2 | 2 |
+| 2 | T | 1 | 2 |
+| 3 | C | 1 | 2 |
+| 4 | GGG | 3 | 3 |
+| 5 | GG | 2 | 3 |
+| 6 | G | 1 | 3 |
+| 7 | A | 1 | 3 |
+
+Prints `3`.
+
+#### Java code
+
+```java title="Approach 1: extend a run from every position (O(n²))"
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+
+public class Main {
+    public static void main(String[] args) throws IOException {
+        BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
+        String s = in.readLine().trim();
+        int best = 0;
+        for (int i = 0; i < s.length(); i++) {
+            best = Math.max(best, runFrom(s, i));
+        }
+        System.out.println(best);
+    }
+
+    /** Length of the run of equal characters that starts at index start. */
+    static int runFrom(String s, int start) {
+        int end = start;
+        while (end < s.length() && s.charAt(end) == s.charAt(start)) {
+            end++;
+        }
+        return end - start;
+    }
+}
+```
+
+#### Time complexity
+
+**O(n²) in the worst case.** On 10^6 equal characters it does about 5 · 10^11 steps.
+
+#### Space complexity
+
+**O(1)** besides the string.
+
+#### The bridge to the next approach
+
+> "In the table, starts 5 and 6 measured the end of the same G-run again. A block that has been measured never needs a second look, so I should jump past it."
+
+### Approach 2: Measure each block, then jump past it
 
 #### What I say out loud
 
@@ -157,7 +233,7 @@ Input `ATTCGGGA`, n = 8
 
 #### Java code
 
-```java title="Approach 1: measure each block and jump past it"
+```java title="Approach 2: measure each block and jump past it"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -194,7 +270,7 @@ public class Main {
 
 > "That's linear and correct, but there are two loops and two indices to get right. I can carry the same information in one counter: the length of the block that ends at the current character. Then it's a single loop with one comparison per step."
 
-### Approach 2: One pass with a running block length
+### Approach 3: One pass with a running block length
 
 #### What I say out loud
 
@@ -237,7 +313,7 @@ Output `3`.
 
 #### Java code
 
-```java title="Approach 2: one pass with a running length (recommended)"
+```java title="Approach 3: one pass with a running length (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -263,7 +339,7 @@ public class Main {
 
 #### Time complexity
 
-**O(n)**: one comparison and one `max` per character, plus O(n) to read the line. Measured as a fresh `java Main < input` run on 10^6 characters, both approaches took about 70–80 ms in total, most of it JVM start-up (an empty program takes about 60 ms on the same machine).
+**O(n)**: one comparison and one `max` per character, plus O(n) to read the line. Measured as a fresh `java Main < input` run on 10^6 characters, Approaches 2 and 3 both took about 70–80 ms in total, most of it JVM start-up (an empty program takes about 60 ms on the same machine).
 
 #### Space complexity
 
@@ -279,25 +355,25 @@ n = length of the string. No hashing or randomness, so expected and worst case a
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Naive: check every substring (prose only) | O(n^2) to O(n^3) | O(n^2) to O(n^3) | O(1) |
-| 1. Measure each block and jump | O(n) | O(n) | O(1) beyond the input string |
-| 2. Running block length | O(n) | O(n) | O(1) beyond the input string |
+| 1. Run from every position | O(n^2) in the worst case | O(n^2) | O(1) |
+| 2. Measure each block and jump | O(n) | O(n) | O(1) beyond the input string |
+| 3. Running block length | O(n) | O(n) | O(1) beyond the input string |
 | Alt. Byte-by-byte stream | O(n) | O(n) | O(1) including the input |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Naive | Matches the definition word for word | Far too slow at 10^6 | Only as a test reference |
-| 1. Measure each block | Makes the blocks explicit; last block handled by the loop shape | Two loops and two indices; the amortized argument must be explained | When you also need each block's start and end (run-length encoding) |
-| 2. Running length | One loop, one comparison per step | Easy to break by moving the `max` into the `else` branch | The default answer |
+| 1. Run from every position | Matches the definition word for word | Far too slow at 10^6 | Only as a test reference |
+| 2. Measure each block | Makes the blocks explicit; last block handled by the loop shape | Two loops and two indices; the amortized argument must be explained | When you also need each block's start and end (run-length encoding) |
+| 3. Running length | One loop, one comparison per step | Easy to break by moving the `max` into the `else` branch | The default answer |
 | Alt. Stream | Constant memory even for huge inputs | More I/O code | Inputs too large for memory |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** Approach 2, with the `max` taken after every character.
+**The solution to give:** Approach 3, with the `max` taken after every character.
 
-**Is it optimal?** In the worst case a correct algorithm must inspect essentially every character (changing any single unread character could create a longer block), so there is an Ω(n) worst-case lower bound, and Approach 2 is O(n) with O(1) extra space.
+**Is it optimal?** In the worst case a correct algorithm must inspect essentially every character (changing any single unread character could create a longer block), so there is an Ω(n) worst-case lower bound, and Approach 3 is O(n) with O(1) extra space.
 
-**When to stop:** right there. Mention Approach 1 only if the interviewer wants run-length encoding next.
+**When to stop:** right there. Mention Approach 2 only if the interviewer wants run-length encoding next.
 
 ## 7. Interview script: code it and test it
 
@@ -329,7 +405,7 @@ n = length of the string. No hashing or randomness, so expected and worst case a
 |---|---|---|
 | Clarify | about 30 s | "Consecutive", n ≥ 1, one line, limits |
 | Explain | about 30 s | Naive is O(n^2) or worse; one pass with a running length |
-| Code | 1–2 min | Approach 2 |
+| Code | 1–2 min | Approach 3 |
 | Trace | 1 min | `ATTCGGG`, `A`, `GGGG` |
 
 The time should go into the end-of-string trace. If you are stuck, write the run lengths under each character of `ATTCGGGA` by hand; the update rule is visible in that row of numbers.
@@ -338,7 +414,7 @@ The time should go into the end-of-string trace. If you are stuck, write the run
 
 ### About correctness
 
-#### Your inner `while` in Approach 1 is nested in another loop. Isn't that O(n^2)?
+#### Your inner `while` in Approach 2 is nested in another loop. Isn't that O(n^2)?
 
 **What they are testing:** amortized reasoning about nested loops.
 
@@ -376,7 +452,7 @@ The time should go into the end-of-string trace. If you are stuck, write the run
 Record the start index whenever `best` improves: the start is `i − run + 1`. Same O(n) time, O(1) space.
 
 **"Output the run-length encoding instead (`ATTCGGGA` → `A1T2C1G3A1`)."**
-Approach 1 is the natural shape: each block gives one `char` and one length; append them to a `StringBuilder`. O(n) time, O(n) output.
+Approach 2 is the natural shape: each block gives one `char` and one length; append them to a `StringBuilder`. O(n) time, O(n) output.
 
 **"What if you may change at most k characters to make the longest block?"**
 That is a different problem: a sliding window where the window is valid if its length minus its most frequent letter's count is at most k, as in [[nc-longest-repeating-character-replacement|Longest Repeating Character Replacement]]. O(n) time with a count per letter.
@@ -386,7 +462,7 @@ That is a different problem: a sliding window where the window is valid if its l
 ### Reasoning mistakes
 
 - **Counting letters instead of blocks.** The answer for `ATATA` is 1, not 3: occurrences must be consecutive.
-- **Assuming the nested loop in Approach 1 is quadratic.** It is linear because `i` jumps to `j`.
+- **Assuming the nested loop in Approach 2 is quadratic.** It is linear because `i` jumps to `j`.
 
 ### Implementation mistakes
 

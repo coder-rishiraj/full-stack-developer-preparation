@@ -8,6 +8,9 @@ import java.util.Random;
  * large "no answer" inputs; large inputs whose answer is long use hand-computed answers instead.
  */
 class Tests {
+    /** The page's naive approach is recognised by its method `shortestFrom`; it only gets inputs it can finish. */
+    static final boolean SLOW = java.util.Arrays.stream(Solution.class.getDeclaredMethods())
+            .anyMatch(m -> m.getName().equals("shortestFrom"));
     static final int MAX_N = 100_000;
     static int cases = 0;
 
@@ -39,6 +42,7 @@ class Tests {
 
     static void run(int target, int[] nums, int want) {
         int[] input = nums.clone();
+        if (SLOW && nums.length > 5000) return;
         int got = new Solution().minSubArrayLen(target, input);
         if (!Arrays.equals(input, nums)) throw new AssertionError("nums was modified");
         if (got != want) {

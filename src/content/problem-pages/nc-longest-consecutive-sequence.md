@@ -124,11 +124,84 @@ Open a hint only after two minutes without progress. After each hint, close it a
 
 ## 4. Think out loud: from first idea to best solution
 
-### Approach 1: Sort, then scan for runs
+### Approach 1: Count upward from every value (too slow)
 
 #### What I say out loud
 
-> "The brute force would be: for each value, count upward while the next value is in the array, searching the array each time. That's a linear search inside a walk that can be n long, for each of n values, so up to n cubed. Too slow, and I won't code it."
+> "For each value I look for the next one, value + 1, in the array. If it is there, I look for value + 2, and so on. I keep the longest count."
+
+#### Intuition
+
+The longest run starts at one of the values. If I count upward from every value, I also count from that one.
+
+#### Algorithm
+
+1. `best = 0`.
+2. For each value v: `length = 1`; while v + `length` is in the array, add 1 to `length`.
+3. Keep the largest `length`.
+
+#### Why it is correct
+
+Each count is a real run, because every number in it was found in the array. The longest run is counted in full when v is its smallest value.
+
+#### Dry run
+
+`nums = [7, -1, 9, 0, 8, 1, 6]`:
+
+| v | Run found | Length | best |
+|---|---|---|---|
+| 7 | 7 8 9 | 3 | 3 |
+| −1 | −1 0 1 | 3 | 3 |
+| 9 | 9 | 1 | 3 |
+| 0 | 0 1 | 2 | 3 |
+| 8 | 8 9 | 2 | 3 |
+| 1 | 1 | 1 | 3 |
+| 6 | 6 7 8 9 | 4 | 4 |
+
+Returns 4.
+
+#### Java code
+
+```java title="Approach 1: count upward from every value (O(n³))"
+class Solution {
+    public int longestConsecutive(int[] nums) {
+        int best = 0;
+        for (int value : nums) {
+            int length = 1;
+            while (isInArray(nums, value + length)) {   // at most 10^9 + 10^5: fits an int
+                length++;
+            }
+            best = Math.max(best, length);
+        }
+        return best;
+    }
+
+    private boolean isInArray(int[] nums, int wanted) {
+        for (int x : nums) {
+            if (x == wanted) {
+                return true;
+            }
+        }
+        return false;
+    }
+}
+```
+
+#### Time complexity
+
+**O(n³) in the worst case**: n starting values, up to n steps upward, and a scan of n elements for each step.
+
+#### Space complexity
+
+**O(1)** auxiliary space.
+
+#### The bridge to the next approach
+
+> "The slow part is searching the array for the next value. In sorted order the next value would be right beside the current one, with nothing to search."
+
+### Approach 2: Sort, then scan for runs
+
+#### What I say out loud
 
 > "The thing that makes this hard is that consecutive values are scattered. If the values were sorted, a run would be a contiguous stretch, and I could find all runs in one scan. Sorting costs n log n, which breaks the stated O(n) requirement, so it's not my final answer. But it's a correct baseline, and the scan will teach me how to handle duplicates."
 
@@ -165,7 +238,7 @@ Returns 3.
 
 #### Java code
 
-```java title="Approach 1: sort and scan"
+```java title="Approach 2: sort and scan"
 import java.util.Arrays;
 
 class Solution {
@@ -207,7 +280,7 @@ class Solution {
 
 > "But wait, let me count the work. If the input is one long run, 1 to n, then starting from 1 I walk n steps, from 2 I walk n − 1, and so on: about n² / 2 lookups. For n = 10^5 that's 5 × 10^9. The repeated work is that I re-measure the same run from every value inside it. In my hand example I skipped 0 because it was inside the −1 run. How did I know? Because −1 was there. So: only start counting at x if x − 1 is absent, meaning x is the first value of its run."
 
-### Approach 2: Hash set, count only from the start of each run (recommended)
+### Approach 3: Hash set, count only from the start of each run (recommended)
 
 #### What I say out loud
 
@@ -260,7 +333,7 @@ Returns 4. The inner loop advanced 2 + 3 = 5 times in total for 7 distinct value
 
 #### Java code
 
-```java title="Approach 2: hash set, count from run starts (recommended)"
+```java title="Approach 3: hash set, count from run starts (recommended)"
 import java.util.HashSet;
 import java.util.Set;
 
@@ -365,7 +438,7 @@ class Solution {
 }
 ```
 
-It is longer and slightly slower than Approach 2 and wins nothing on a static array. Its advantage is that it is incremental: values can keep arriving and each one costs one or two unions, which is the setting of the streaming follow-up. For that case there is also a lighter structure, a map from each run's endpoints to the run's length (section 10).
+It is longer and slightly slower than Approach 3 and wins nothing on a static array. Its advantage is that it is incremental: values can keep arriving and each one costs one or two unions, which is the setting of the streaming follow-up. For that case there is also a lighter structure, a map from each run's endpoints to the run's length (section 10).
 
 ## 5. Comparison table
 
@@ -373,26 +446,27 @@ n = length of `nums`. "Expected" is over the behaviour of the hash function; sor
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Brute force (described, not coded) | O(n³) | O(n³) | O(1) |
-| 1. Sort and scan | O(n log n) | O(n log n) (current Java implementation) | O(n) for the copy; O(log n) if sorting in place is allowed |
-| 2. Hash set, count from run starts | O(n) | O(n²) for hash tables in general; about O(n log n) with current Java tree buckets and `Integer` keys (not an API guarantee) | O(n) |
-| Alt. Union-find | O(n α(n)) | Same hashing caveat as approach 2 | O(n) |
+| 1. Brute force | O(n³) | O(n³) | O(1) |
+| 2. Sort and scan | O(n log n) | O(n log n) (current Java implementation) | O(n) for the copy; O(log n) if sorting in place is allowed |
+| 3. Hash set, count from run starts | O(n) | O(n²) for hash tables in general; about O(n log n) with current Java tree buckets and `Integer` keys (not an API guarantee) | O(n) |
+| Alt. Union-find | O(n α(n)) | Same hashing caveat as approach 3 | O(n) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| 1. Sort and scan | No hashing; guaranteed bound; simple | Breaks the O(n) requirement | When the requirement is relaxed, memory is tight (sort in place), or the input is already sorted |
-| 2. Hash set from run starts | Linear expected time; short | Expected, not guaranteed; the "only from starts" and "loop over the set" details are easy to miss | The default answer |
+| 1. Count upward from every value | No extra memory; follows the definition | Cubic | Only as the baseline |
+| 2. Sort and scan | No hashing; guaranteed bound; simple | Breaks the O(n) requirement | When the requirement is relaxed, memory is tight (sort in place), or the input is already sorted |
+| 3. Hash set from run starts | Linear expected time; short | Expected, not guaranteed; the "only from starts" and "loop over the set" details are easy to miss | The default answer |
 | Alt. Union-find | Incremental: handles values arriving one by one | More code, larger constant | Streaming inputs, or when the interviewer asks for it |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** the hash set with the run-start check (Approach 2).
+**The solution to give:** the hash set with the run-start check (Approach 3).
 
 **Is it optimal?** Yes, in expectation. In the worst case a correct algorithm must look at essentially every value, since an unexamined value could join two runs into a longer one, so there is an Ω(n) worst-case lower bound, and O(n) expected matches it. Without hashing, the standard tool is sorting, at O(n log n); the value range is too wide for counting tricks. That is why the O(n) requirement points to hashing, and why the bound is expected rather than guaranteed.
 
 **When a different solution is preferable in practice:** if the input is already sorted, the scan alone is O(n) with O(1) extra space. If a worst-case guarantee matters more than the stated requirement, sorting is the safe choice. For values arriving one at a time, union-find or the endpoint map.
 
-**When to stop:** once you have Approach 2, the amortized argument, and the set-not-array detail. Do not micro-optimize boxing or pre-size the set unless asked.
+**When to stop:** once you have Approach 3, the amortized argument, and the set-not-array detail. Do not micro-optimize boxing or pre-size the set unless asked.
 
 ## 7. Interview script: code it and test it
 
@@ -514,7 +588,7 @@ Keep the start of the best run along with its length, and output `start, start +
 Keep a map from each run's endpoints to its length. When x arrives (and is new), look up the run ending at x − 1 (length L) and the run starting at x + 1 (length R). The merged run has length L + R + 1; write it at the new left endpoint x − L and right endpoint x + R. O(1) expected per insertion, and the answer is a running maximum. Union-find does the same with a little more code and also supports asking which run a value belongs to.
 
 **"What if the array is already sorted?"**
-Then the scan from Approach 1 alone is O(n) worst-case time and O(1) extra space, with no hashing.
+Then the scan from Approach 2 alone is O(n) worst-case time and O(1) extra space, with no hashing.
 
 **"What if the data is too large for one machine?"**
 Partition values by range across machines; each finds its local runs and reports the runs touching its range boundaries, and a final step merges runs that cross boundaries. Hashing values to machines instead would split runs arbitrarily, so range partitioning is the right choice here.

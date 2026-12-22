@@ -105,11 +105,174 @@ These are in the original problem statement.
 
 ## 4. Think out loud: from first idea to best solution
 
+### Approach 1: Test every pair of squares (too slow)
+
+#### What I say out loud
+
+> "I follow the statement word for word. For each board size k I look at every pair of squares and count the pairs where the knights do not attack each other."
+
+#### Intuition
+
+Two knights attack each other when the row and column distances are 1 and 2, in either order. Every other pair is safe.
+
+#### Algorithm
+
+1. Number the squares of the k × k board from 0 to k² − 1.
+2. For every pair of squares, compute the row distance and the column distance.
+3. Count the pair unless the two distances are 1 and 2.
+
+#### Why it is correct
+
+Each unordered pair is looked at once, because the second square always has a larger number than the first. The test is the exact definition of a knight move.
+
+#### Dry run
+
+Small boards:
+
+| k | Pairs of squares | Attacking pairs | Safe |
+|---|---|---|---|
+| 1 | 0 | 0 | 0 |
+| 2 | 6 | 0 | 6 |
+| 3 | 36 | 8 | 28 |
+
+#### Java code
+
+```java title="Approach 1: test every pair of squares (only for small n)"
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+
+public class Main {
+    public static void main(String[] args) throws IOException {
+        BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
+        int n = Integer.parseInt(in.readLine().trim());
+        StringBuilder out = new StringBuilder();
+        for (int k = 1; k <= n; k++) {
+            out.append(safePairs(k)).append('\n');
+        }
+        System.out.print(out);
+    }
+
+    /** Looks at every pair of squares of a k x k board. */
+    static long safePairs(int k) {
+        int squares = k * k;
+        long safe = 0;
+        for (int a = 0; a < squares; a++) {
+            for (int b = a + 1; b < squares; b++) {
+                int rows = Math.abs(a / k - b / k);
+                int cols = Math.abs(a % k - b % k);
+                boolean attack = (rows == 1 && cols == 2) || (rows == 2 && cols == 1);
+                if (!attack) {
+                    safe++;
+                }
+            }
+        }
+        return safe;
+    }
+}
+```
+
+#### Time complexity
+
+**O(k⁴)** for one board, so **O(n⁵)** for all boards up to n.
+
+#### Space complexity
+
+**O(1)** besides the output.
+
+#### The bridge to the next approach
+
+> "Almost all pairs are safe, and I test them one by one. The attacking pairs are few: each square attacks at most 8 others. So I count the attacking pairs and subtract."
+
+### Approach 2: Count the knight moves of every square (too slow)
+
+#### What I say out loud
+
+> "All pairs minus attacking pairs gives the safe pairs. For the attacking pairs I stand on every square and count how many of the 8 knight moves stay on the board."
+
+#### Intuition
+
+An attacking pair is a knight move from one square to the other. It is seen twice, once from each end, so I divide the total by 2.
+
+#### Algorithm
+
+1. All pairs: k²(k² − 1) / 2.
+2. For every square, try the 8 knight moves and count those that stay on the board. Call the total `moves`.
+3. Safe pairs = all pairs − moves / 2.
+
+#### Why it is correct
+
+Every pair is either safe or attacking, so subtracting is exact. A knight move can be made in both directions, so each attacking pair is counted exactly twice.
+
+#### Dry run
+
+k = 3:
+
+| Squares | Moves from each | Total |
+|---|---|---|
+| 4 corners | 2 | 8 |
+| 4 edge middles | 2 | 8 |
+| centre | 0 | 0 |
+
+`moves` = 16, so 8 attacking pairs. All pairs: 9 · 8 / 2 = 36. Safe: 36 − 8 = 28.
+
+#### Java code
+
+```java title="Approach 2: count the moves of every square (only for small n)"
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+
+public class Main {
+    public static void main(String[] args) throws IOException {
+        BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
+        int n = Integer.parseInt(in.readLine().trim());
+        StringBuilder out = new StringBuilder();
+        for (int k = 1; k <= n; k++) {
+            long squares = (long) k * k;
+            long pairs = squares * (squares - 1) / 2;
+            out.append(pairs - knightMoves(k) / 2).append('\n');
+        }
+        System.out.print(out);
+    }
+
+    private static final int[] ROW_STEP = {1, 1, -1, -1, 2, 2, -2, -2};
+    private static final int[] COL_STEP = {2, -2, 2, -2, 1, -1, 1, -1};
+
+    /** Number of knight moves that stay on a k x k board, over all starting squares. */
+    static long knightMoves(int k) {
+        long moves = 0;
+        for (int r = 0; r < k; r++) {
+            for (int c = 0; c < k; c++) {
+                for (int d = 0; d < 8; d++) {
+                    int row = r + ROW_STEP[d];
+                    int col = c + COL_STEP[d];
+                    if (row >= 0 && row < k && col >= 0 && col < k) {
+                        moves++;
+                    }
+                }
+            }
+        }
+        return moves;
+    }
+}
+```
+
+#### Time complexity
+
+**O(k²)** for one board, so **O(n³)** for all of them: 8 · n³/3 ≈ 2.7 · 10^12 move tests at n = 10^4.
+
+#### Space complexity
+
+**O(1)** besides the output.
+
+#### The bridge to the next approach
+
+> "I walk over all squares only to learn how often each move fits. For one fixed move, the squares where it fits form a rectangle, and the size of a rectangle is one multiplication."
+
 **Complementary counting.** Every pair of squares is either attacking or safe, so safe = all pairs − attacking pairs. All pairs is C(k², 2) = k²(k² − 1)/2. Everything below is about counting attacking pairs without enumerating them.
 
-**The first idea, and why it is not a numbered approach.** For each square, count the knight moves that stay on the board; the sum over squares counts every attacking pair twice (once from each end). That is O(k²) per board and O(n³) over all boards, about 3.3 · 10^11 steps at n = 10^4: far over a second. Enumerating all pairs is worse, O(k⁴). Both are excellent checks for small boards, and the test file uses them (pairs up to k = 24, squares up to k = 300) to confirm the formulas below.
-
-### Approach 1: Count each knight displacement
+### Approach 3: Count each knight displacement
 
 #### What I say out loud
 
@@ -145,7 +308,7 @@ Swap the order of the double sum. Summing over squares and then over the 8 moves
 
 #### Java code
 
-```java title="Approach 1: count each knight displacement"
+```java title="Approach 3: count each knight displacement"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -186,7 +349,7 @@ public class Main {
 
 > "This is fast and it generalises to any piece that jumps by a fixed vector. But the eight terms are really two different shapes, four times each: (k − 1)(k − 2) and (k − 2)(k − 1). That suggests a closed form. Let me find a picture that gives it directly, so I can say the formula in one line and check it by hand."
 
-### Approach 2: Closed form from 2 × 3 rectangles (recommended)
+### Approach 4: Closed form from 2 × 3 rectangles (recommended)
 
 #### What I say out loud
 
@@ -208,7 +371,7 @@ Assign every attacking pair to the one rectangle it determines: its bounding box
 - **Counting boxes.** A 2-row, 3-column box is fixed by its top-left square, which can be in rows 1..k − 1 and columns 1..k − 2: (k − 1)(k − 2) boxes. The 3 × 2 boxes give the same count. So attacking pairs = 2 · 2 · (k − 1)(k − 2) = 4(k − 1)(k − 2).
 - **Small boards need no special case.** For k = 1 and k = 2 the factor (k − 1) or (k − 2) is 0, so the subtraction is 0, which is right: no box fits.
 
-It agrees with Approach 1, whose eight terms are four copies of (k − 1)(k − 2) and four of (k − 2)(k − 1): 8(k − 1)(k − 2) ordered pairs, halved.
+It agrees with Approach 3, whose eight terms are four copies of (k − 1)(k − 2) and four of (k − 2)(k − 1): 8(k − 1)(k − 2) ordered pairs, halved.
 
 **The 20-second version:** "Safe pairs are all pairs minus attacking pairs. All pairs is k²(k² − 1)/2. An attacking pair sits on opposite corners of a 2 × 3 or 3 × 2 box, each box has exactly two such corner pairs, and there are (k − 1)(k − 2) boxes of each orientation, so 4(k − 1)(k − 2) attacking pairs. Everything in `long`, since the values reach 5 · 10^15."
 
@@ -227,7 +390,7 @@ On 3 × 3 the two 2 × 3 boxes (rows 1–2 and rows 2–3) give 4 pairs, and the
 
 #### Java code
 
-```java title="Approach 2: closed form from 2 x 3 rectangles (recommended)"
+```java title="Approach 4: closed form from 2 x 3 rectangles (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -250,13 +413,13 @@ public class Main {
 
 #### Time complexity
 
-**O(n):** a constant number of multiplications per board. Measured on my machine (JDK 26), n = 10^4 runs in well under 0.1 s including JVM start, and so does Approach 1.
+**O(n):** a constant number of multiplications per board. Measured on my machine (JDK 26), n = 10^4 runs in well under 0.1 s including JVM start, and so does Approach 3.
 
 #### Space complexity
 
 **O(n)** for the output buffer; O(1) besides.
 
-Both programs print the expected output for the official CSES tests stored for this problem (`public/tests/cses/cses-two-knights.json`: n = 1 and n = 2), run on a real JVM, and the test file checks every k up to 10^4 against an exact `BigInteger` evaluation of the formula, after checking that formula against brute-force counts for k ≤ 300.
+All four programs print the expected output for the official CSES tests stored for this problem (`public/tests/cses/cses-two-knights.json`: n = 1 and n = 2), run on a real JVM. The test file checks Approaches 3 and 4 for every k up to 10^4 (Approach 1 up to 40, Approach 2 up to 300) against an exact `BigInteger` evaluation of the formula, after checking that formula against brute-force counts for k ≤ 300.
 
 ## 5. Comparison table
 
@@ -264,20 +427,21 @@ n is the input; the k-th board has k² squares. Nothing is randomized, so expect
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| All pairs, tested one by one (prose only) | O(n⁵) | O(n⁵) | O(1) beyond output |
-| Moves per square (prose only) | O(n³) | O(n³) | O(1) beyond output |
-| 1. Count each displacement | O(n) | O(n) | O(1) beyond the O(n) output |
-| 2. Closed form | O(n) | O(n) | O(1) beyond the O(n) output |
+| 1. All pairs, tested one by one | O(n⁵) | O(n⁵) | O(1) beyond output |
+| 2. Moves per square | O(n³) | O(n³) | O(1) beyond output |
+| 3. Count each displacement | O(n) | O(n) | O(1) beyond the O(n) output |
+| 4. Closed form | O(n) | O(n) | O(1) beyond the O(n) output |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Brute force (either) | Follows the statement word for word | About 3.3 · 10^11 steps at n = 10^4 even for the faster one | Checking the formula on small boards |
-| 1. Displacements | Works for any leaping piece; no picture needed | Eight terms and a halving step to explain | When the piece or the moves may change |
-| 2. Closed form | One line; checkable by hand | Needs the box argument, which must be stated carefully | The answer to give |
+| 1. Every pair of squares | Follows the statement word for word | O(n⁵) steps | Checking a formula on tiny boards |
+| 2. Moves per square | Easy to understand and to get right | About 3.3 · 10^11 squares at n = 10^4 | Checking a formula on small boards |
+| 3. Displacements | Works for any leaping piece; no picture needed | Eight terms and a halving step to explain | When the piece or the moves may change |
+| 4. Closed form | One line; checkable by hand | Needs the box argument, which must be stated carefully | The answer to give |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** Approach 2, introduced through complementary counting. The output alone is n numbers, so O(n) is optimal. Mention Approach 1 as the version that generalises to other pieces. Stop once the box argument is clear; what remains is `long` arithmetic and buffered output.
+**The solution to give:** Approach 4, introduced through complementary counting. The output alone is n numbers, so O(n) is optimal. Mention Approach 3 as the version that generalises to other pieces. Stop once the box argument is clear; what remains is `long` arithmetic and buffered output.
 
 ## 7. Interview script: code it and test it
 
@@ -307,7 +471,7 @@ n is the input; the k-th board has k² squares. Nothing is randomized, so expect
 | Code | 3 min | `long`, one buffer |
 | Trace | 2 min | k = 1, 2, 3, 8 |
 
-If the box picture does not come, count the moves of each displacement (Approach 1); it reaches the same formula with no insight beyond "swap the order of the sums".
+If the box picture does not come, count the moves of each displacement (Approach 3); it reaches the same formula with no insight beyond "swap the order of the sums".
 
 ## 9. Interviewer challenges
 
@@ -357,7 +521,7 @@ Rooks attack along rows and columns: 2 · k · C(k, 2) attacking pairs. Queens a
 Inclusion–exclusion over the three pairs, or a DP over rows; it is no longer one subtraction, because a triple can contain one, two or three attacking pairs. Much harder; I would brute-force small boards first to check any formula.
 
 **"A different board, m × k."**
-The same boxes: (m − 1)(k − 2) boxes of 2 rows by 3 columns and (m − 2)(k − 1) of 3 rows by 2 columns, two attacking pairs each. Answer C(mk, 2) − 2[(m − 1)(k − 2) + (m − 2)(k − 1)], valid when both sides are at least 2. A 1-row board needs care: no box fits, but the formula's subtracted term would be −2(k − 1), not 0, because a negative factor is no longer a count. Clamp each factor at 0, as Approach 1 does.
+The same boxes: (m − 1)(k − 2) boxes of 2 rows by 3 columns and (m − 2)(k − 1) of 3 rows by 2 columns, two attacking pairs each. Answer C(mk, 2) − 2[(m − 1)(k − 2) + (m − 2)(k − 1)], valid when both sides are at least 2. A 1-row board needs care: no box fits, but the formula's subtracted term would be −2(k − 1), not 0, because a negative factor is no longer a count. Clamp each factor at 0, as Approach 3 does.
 
 ## 11. Common mistakes: reasoning and implementation
 

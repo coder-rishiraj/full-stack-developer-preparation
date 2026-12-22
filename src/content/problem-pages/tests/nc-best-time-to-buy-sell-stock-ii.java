@@ -6,6 +6,9 @@ import java.util.Random;
  * (run by `npm run problems:verify`). Each approach is compiled with this file and must pass.
  */
 class Tests {
+    /** The page's naive approach is recognised by its method `bestFrom`; it only gets inputs it can finish. */
+    static final boolean SLOW = java.util.Arrays.stream(Solution.class.getDeclaredMethods())
+            .anyMatch(m -> m.getName().equals("bestFrom"));
     static int cases = 0;
 
     public static void main(String[] args) {
@@ -114,6 +117,7 @@ class Tests {
             }
         }
         int[] before = prices.clone();
+        if (SLOW && prices.length > 16) return;
         int result = new Solution().maxProfit(prices);
         if (result != expected) {
             throw new AssertionError(label + ": expected " + expected + ", got " + result);

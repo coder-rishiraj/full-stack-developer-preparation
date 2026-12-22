@@ -10,6 +10,9 @@ import java.util.Random;
  * Each program reads n and n integers and prints the minimum number of +1 moves.
  */
 class Tests {
+    /** The page's naive approach is recognised by its method `maxUpTo`; it only gets inputs it can finish. */
+    static final boolean SLOW = java.util.Arrays.stream(Main.class.getDeclaredMethods())
+            .anyMatch(m -> m.getName().equals("maxUpTo"));
     static int cases = 0;
 
     public static void main(String[] args) throws Exception {
@@ -56,6 +59,11 @@ class Tests {
             int[] x = new int[len];
             for (int i = 0; i < len; i++) x[i] = 1 + random.nextInt(1_000_000_000);
             check(x, prefixMaxReference(x));
+        }
+
+        if (SLOW) {
+            System.out.println("PASS " + cases + " cases (n up to 5000)");
+            return;
         }
 
         // Timing at the largest size (the limit is 1 s per test)
@@ -108,6 +116,7 @@ class Tests {
     static void check(int[] x, long want) throws Exception {
         if (x.length < 1 || x.length > 200_000) throw new IllegalStateException("bad test case, n = " + x.length);
         for (int v : x) if (v < 1 || v > 1_000_000_000) throw new IllegalStateException("bad test case, value " + v);
+        if (SLOW && x.length > 5000) return;
         String got = run(format(x)).trim();
         if (!got.equals(String.valueOf(want))) {
             throw new AssertionError("n=" + x.length + ": expected " + want + " but got \"" + got + "\"");

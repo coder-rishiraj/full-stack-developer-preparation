@@ -124,9 +124,80 @@ If you have not solved this problem yourself yet, stop here. A counting solution
 
 **At most two answers.** Suppose three different values each occur more than ⌊n/3⌋ times. Each then occurs at least ⌊n/3⌋ + 1 times, which is more than n/3, so together they fill more than n positions. That is impossible, so the answer has at most two values. This fact drives the O(1)-space solution.
 
-The literal solution counts each element's occurrences with an inner loop: O(n²) time, about 2.5 × 10^9 comparisons at n = 5 × 10^4. I state it as the baseline and do not code it.
+### Approach 1: Count every element with a second loop (too slow)
 
-### Approach 1: Sort a copy, measure the runs
+#### What I say out loud
+
+> "For each element I count how often its value appears. If it is more than n/3 times and not yet in the answer, I add it."
+
+#### Intuition
+
+Every answer is one of the elements, so counting all of them finds every answer.
+
+#### Algorithm
+
+1. For each element x: skip it if x is already in the answer.
+2. Count the elements equal to x.
+3. If the count is more than ⌊n / 3⌋, add x to the answer.
+
+#### Why it is correct
+
+Every value is counted exactly, so the right values are added and no others. The check before counting keeps a value from being added twice.
+
+#### Dry run
+
+`nums = [4, 1, 4, 2, 1, 4, 1]`, n = 7, so more than 2 are needed:
+
+| x | Count | Answer after |
+|---|---|---|
+| 4 | 3 | `[4]` |
+| 1 | 3 | `[4, 1]` |
+| 4 | skipped | `[4, 1]` |
+| 2 | 1 | `[4, 1]` |
+| 1, 4, 1 | skipped | `[4, 1]` |
+
+#### Java code
+
+```java title="Approach 1: count each element with a second loop (O(n²))"
+import java.util.ArrayList;
+import java.util.List;
+
+class Solution {
+    public List<Integer> majorityElement(int[] nums) {
+        List<Integer> answer = new ArrayList<>();
+        for (int x : nums) {
+            if (!answer.contains(x) && countOf(nums, x) > nums.length / 3) {
+                answer.add(x);
+            }
+        }
+        return answer;
+    }
+
+    private int countOf(int[] nums, int value) {
+        int count = 0;
+        for (int x : nums) {
+            if (x == value) {
+                count++;
+            }
+        }
+        return count;
+    }
+}
+```
+
+#### Time complexity
+
+**O(n²)**: about 2.5 × 10^9 comparisons at n = 5 × 10^4.
+
+#### Space complexity
+
+**O(1)** auxiliary space, because the answer has at most two values.
+
+#### The bridge to the next approach
+
+> "I count the same value again each time it appears. If equal values stood next to each other, one walk would measure every group."
+
+### Approach 2: Sort a copy, measure the runs
 
 #### What I say out loud
 
@@ -160,7 +231,7 @@ Returns `[1, 4]`.
 
 #### Java code
 
-```java title="Approach 1: sort a copy, measure the runs"
+```java title="Approach 2: sort a copy, measure the runs"
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -199,7 +270,7 @@ class Solution {
 
 > "I don't need the order, only the counts. A hash map gets the counts in one pass and removes the log factor."
 
-### Approach 2: Count with a hash map
+### Approach 3: Count with a hash map
 
 #### What I say out loud
 
@@ -224,7 +295,7 @@ After the first loop, `count[x]` is exactly the number of occurrences of `x`. Th
 
 #### Java code
 
-```java title="Approach 2: hash map counting"
+```java title="Approach 3: hash map counting"
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -262,7 +333,7 @@ class Solution {
 
 > "To find triples I need to keep up to two 'leftover' values with counts. When a third different value arrives and both leftovers are present, those three form a triple and all three go. Then at the end the two survivors are only candidates, because nothing guarantees an answer exists; I'll count them exactly in a second pass."
 
-### Approach 3: Two-candidate Boyer–Moore voting plus verification (recommended)
+### Approach 4: Two-candidate Boyer–Moore voting plus verification (recommended)
 
 #### What I say out loud
 
@@ -320,7 +391,7 @@ Candidates 2 and 4. Second pass: 2 occurs 3 times, 4 occurs 3 times, both more t
 
 #### Java code
 
-```java title="Approach 3: two-candidate voting + verification (recommended)"
+```java title="Approach 4: two-candidate voting + verification (recommended)"
 import java.util.ArrayList;
 import java.util.List;
 
@@ -381,16 +452,17 @@ n = `nums.length`; d = number of distinct values.
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Baseline: count each element with an inner loop | O(n²) | O(n²) | O(1) |
-| 1. Sort a copy, measure runs | O(n log n) | O(n log n) per recent JDK documentation | O(n) for the copy |
-| 2. Hash map counting | O(n) | O(n²) in general; about O(n log n) with current Java tree buckets and `Integer` keys (not an API guarantee) | O(d), up to O(n) |
-| 3. Two-candidate voting + verification | O(n) | O(n) | O(1) |
+| 1. Count each element with an inner loop | O(n²) | O(n²) | O(1) |
+| 2. Sort a copy, measure runs | O(n log n) | O(n log n) per recent JDK documentation | O(n) for the copy |
+| 3. Hash map counting | O(n) | O(n²) in general; about O(n log n) with current Java tree buckets and `Integer` keys (not an API guarantee) | O(d), up to O(n) |
+| 4. Two-candidate voting + verification | O(n) | O(n) | O(1) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| 1. Sort, measure runs | Simple, no hashing | Log factor; a copy | A quick first answer |
-| 2. Hash map | Linear expected; generalizes to any threshold | O(n) memory; expected, not guaranteed | When memory is not a concern, or the threshold changes often |
-| 3. Two-candidate voting | Linear worst case, O(1) space | Two traps (branch order, verification); harder to explain | The answer to the follow-up, and the default here |
+| 1. Count every element with a second loop | No extra memory; follows the definition | Quadratic | Only as the baseline |
+| 2. Sort, measure runs | Simple, no hashing | Log factor; a copy | A quick first answer |
+| 3. Hash map | Linear expected; generalizes to any threshold | O(n) memory; expected, not guaranteed | When memory is not a concern, or the threshold changes often |
+| 4. Two-candidate voting | Linear worst case, O(1) space | Two traps (branch order, verification); harder to explain | The answer to the follow-up, and the default here |
 
 ## 6. Which solution to give, and when to stop optimizing
 

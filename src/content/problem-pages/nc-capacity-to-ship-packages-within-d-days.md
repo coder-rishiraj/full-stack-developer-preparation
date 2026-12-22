@@ -116,15 +116,86 @@ Open a hint only after two minutes without progress.
 
 ## 4. Think out loud: from first idea to best solution
 
-### Approach 1: Try capacities in increasing order, from a tight lower bound
+### Approach 1: Try every capacity from the heaviest package up (too slow)
 
 #### What I say out loud
 
-> "The question asks for the smallest capacity, and I already know how to test a single capacity: walk the belt, fill each day until the next package would overflow it, count the days. So the simplest plan is to try capacity after capacity, starting from the heaviest package, and return the first one that fits in `days` days."
+> "For one capacity I can check in one pass how many days the ship needs: fill each day until the next package does not fit. So I start with the smallest capacity that can carry every package, which is the heaviest one, and go up by 1 until the days are enough."
 
-> "How long would that take? The answer can be as large as the total weight, 2.5 × 10^7, when `days` is 1. Starting from at most 500, that's up to about 2.5 × 10^7 capacities, each checked in O(n) with n = 5 × 10^4: around 10^12 steps. Far too slow as it stands."
+#### Intuition
 
-> "But I'm starting the scan in a silly place. If I have `days` days and a total weight W, some day has to carry at least W / `days`, so the capacity is at least the ceiling of that. Starting there helps when `days` is small. How far above that start can the answer be? That's what decides whether a scan is viable."
+A larger ship never needs more days. So the first capacity that works, going up, is the smallest one.
+
+#### Algorithm
+
+1. `capacity` = the heaviest package.
+2. Count the days needed: start a new day whenever the next package would go over the capacity.
+3. If the days are at most `days`, return `capacity`. Otherwise add 1 and repeat.
+
+#### Why it is correct
+
+A capacity below the heaviest package can never work. Every smaller capacity from there on has been tested and rejected before the returned one. Filling each day as much as possible never uses more days than another way of loading. The loop ends at the total weight at the latest, where one day is enough.
+
+#### Dry run
+
+`weights = [3, 2, 2, 4, 1, 4]`, `days = 3`:
+
+| Capacity | Loads per day | Days |
+|---|---|---|
+| 4 | 3 / 2 2 / 4 / 1 / 4 | 5 |
+| 5 | 3 2 / 2 / 4 1 / 4 | 4 |
+| 6 | 3 2 / 2 4 / 1 4 | 3 |
+
+Returns 6.
+
+#### Java code
+
+```java title="Approach 1: scan the capacities from the heaviest package (O(n · W))"
+class Solution {
+    public int shipWithinDays(int[] weights, int days) {
+        int capacity = 0;
+        for (int w : weights) {
+            capacity = Math.max(capacity, w);
+        }
+        while (daysAt(weights, capacity) > days) {
+            capacity++;
+        }
+        return capacity;
+    }
+
+    /** Days needed when every day is filled as far as possible. */
+    private int daysAt(int[] weights, int capacity) {
+        int days = 1;
+        int load = 0;
+        for (int w : weights) {
+            if (load + w > capacity) {
+                days++;
+                load = 0;
+            }
+            load += w;
+        }
+        return days;
+    }
+}
+```
+
+#### Time complexity
+
+**O(n · W)**, where W is the total weight, because the answer can be as large as W. At the limits that is about 5 · 10^4 · 2.5 · 10^7 ≈ 10^12 steps.
+
+#### Space complexity
+
+**O(1)** auxiliary space.
+
+#### The bridge to the next approach
+
+> "The scan starts far too low when there are few days. In `days` days the ship can carry at most `days` full loads, so the capacity must be at least the total weight divided by `days`. Starting there skips most of the useless tests."
+
+### Approach 2: Try capacities in increasing order, from a tight lower bound
+
+#### What I say out loud
+
+> "I keep the scan but start it in a better place. If I have `days` days and a total weight W, some day has to carry at least W / `days`, so the capacity is at least the ceiling of that. Starting there helps when `days` is small. How far above that start can the answer be? That's what decides whether a scan is viable."
 
 #### Intuition
 
@@ -162,7 +233,7 @@ Five checks instead of the six that a scan from M = 10 would take here; on `days
 
 #### Java code
 
-```java title="Approach 1: scan capacities from a tight lower bound"
+```java title="Approach 2: scan capacities from a tight lower bound"
 class Solution {
     public int shipWithinDays(int[] weights, int days) {
         int heaviest = 0;
@@ -210,7 +281,7 @@ The loop stops below `total` and falls back to `total`, which always works; that
 
 > "This works, but its speed depends on a bound I had to prove, and it's still linear in M. Let me look at what the scan actually relies on: if a capacity works, every larger capacity works too, since the same loading still fits. So 'works' is false for a while and then true forever. I'm scanning for the first true in a sorted sequence of answers, and that's exactly what binary search does in logarithmic steps. I don't even need the clever bound for it: between the heaviest package and the total weight there are at most 2.5 × 10^7 values, about 25 halvings."
 
-### Approach 2: Binary search on the capacity (recommended)
+### Approach 3: Binary search on the capacity (recommended)
 
 #### What I say out loud
 
@@ -262,7 +333,7 @@ Five checks here as well, but the count grows with log₂(W − M), not with M: 
 
 #### Java code
 
-```java title="Approach 2: binary search on the capacity (recommended)"
+```java title="Approach 3: binary search on the capacity (recommended)"
 class Solution {
     public int shipWithinDays(int[] weights, int days) {
         int lo = 0;
@@ -311,19 +382,19 @@ n = number of packages, W = total weight (≤ 2.5 × 10^7), M = heaviest package
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Plain scan from M (prose only) | O(n · W) | O(n · W), about 10^12 at the limits | O(1) |
-| 1. Scan from max(M, ⌈W / D⌉) | O(n · M) | O(n · M), about 2.5 × 10^7 | O(1) |
-| 2. Binary search on capacity | O(n log W) | O(n log W), about 1.25 × 10^6 | O(1) |
+| 1. Plain scan from M | O(n · W) | O(n · W), about 10^12 at the limits | O(1) |
+| 2. Scan from max(M, ⌈W / D⌉) | O(n · M) | O(n · M), about 2.5 × 10^7 | O(1) |
+| 3. Binary search on capacity | O(n log W) | O(n log W), about 1.25 × 10^6 | O(1) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Plain scan from M | Obvious, uses the same check | Far too slow when `days` is small | Only as the spoken baseline |
-| 1. Tight scan | No search boundaries to get wrong | Its speed rests on a non-obvious bound, and it is linear in M | When weights are tiny and you want the simplest loop, or as a stepping stone |
-| 2. Binary search | Fast whatever the weights are; standard template | Off-by-one risk in the search loop | The default answer |
+| 1. Plain scan from M | Obvious, uses the same check | Far too slow when `days` is small | Only as the spoken baseline |
+| 2. Tight scan | No search boundaries to get wrong | Its speed rests on a non-obvious bound, and it is linear in M | When weights are tiny and you want the simplest loop, or as a stepping stone |
+| 3. Binary search | Fast whatever the weights are; standard template | Off-by-one risk in the search loop | The default answer |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** binary search on the capacity with the greedy day count (Approach 2).
+**The solution to give:** binary search on the capacity with the greedy day count (Approach 3).
 
 **Is it optimal?** In the worst case any correct algorithm must look at essentially every weight: a package it never reads could be heavy enough to raise the answer. So there is an Ω(n) worst-case lower bound, and O(n log W) is within a log factor of it. With W < 2^25, that log factor is at most 25, so I would not chase an O(n) algorithm in an interview.
 
@@ -369,7 +440,7 @@ n = number of packages, W = total weight (≤ 2.5 × 10^7), M = heaviest package
 
 **Where the time should go:** on the check and its correctness. Interviewers who ask this problem want to hear why greedy loading is optimal and why feasibility is monotonic; the binary search itself is a template.
 
-**If stuck:** say the check for one capacity out loud and code it first; it is needed by every approach. Then ask: "if capacity c works, what do I know about c + 1?" That question leads to the binary search. Approach 1's tight bound is a nice extra, not a step you need.
+**If stuck:** say the check for one capacity out loud and code it first; it is needed by every approach. Then ask: "if capacity c works, what do I know about c + 1?" That question leads to the binary search. Approach 2's tight bound is a nice extra, not a step you need.
 
 ## 9. Interviewer challenges
 
@@ -415,7 +486,7 @@ n = number of packages, W = total weight (≤ 2.5 × 10^7), M = heaviest package
 
 **What I say:** "At most log₂ of the range, under 25 rounds, each a linear pass, so O(n log W) with W the total weight, about a million steps at the limits. Any algorithm has to read essentially every weight in the worst case, so Ω(n). The gap is a factor of at most 25, which I'd leave."
 
-**Nuance:** you can narrow the range to `[max(M, ⌈W/D⌉), ⌈W/D⌉ + M − 1]` (Approach 1's bound), which makes it O(n log M), at most 9 rounds with M ≤ 500. Worth a sentence, not the code.
+**Nuance:** you can narrow the range to `[max(M, ⌈W/D⌉), ⌈W/D⌉ + M − 1]` (Approach 2's bound), which makes it O(n log M), at most 9 rounds with M ≤ 500. Worth a sentence, not the code.
 
 #### Why `lo + (hi - lo) / 2`? Does `(lo + hi) / 2` overflow here?
 

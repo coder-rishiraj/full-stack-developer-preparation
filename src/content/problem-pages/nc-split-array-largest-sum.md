@@ -115,13 +115,83 @@ Open a hint only after two minutes without progress.
 
 ## 4. Think out loud: from first idea to best solution
 
-### Approach 1: Dynamic programming over prefixes and piece counts
+### Approach 1: Try every way to cut (too slow)
 
 #### What I say out loud
 
-> "The brute force picks k − 1 cut positions out of n − 1 gaps and evaluates each split. That's C(n − 1, k − 1) splits; for n = 1000 and k = 50 that's C(999, 49), about 4.7 × 10^83. Hopeless, so I won't code it, but it tells me what a split is: a sequence of cut points."
+> "I choose where the first piece ends, then split the rest into k − 1 pieces in the same way. I try every choice and keep the smallest value of the largest piece."
 
-> "Lots of those splits share structure. If I fix where the last piece starts, say at index p, the last piece's sum is fixed, and the rest is the same question on the first p elements with k − 1 pieces. And the best way to split those first p elements doesn't depend on what comes after. That's optimal substructure, and the subproblems are just (prefix length, pieces), at most 1000 × 50 of them. So: DP."
+#### Intuition
+
+A split is a list of cut points. A recursive function can try them all, one piece at a time.
+
+#### Algorithm
+
+1. `best(start, pieces)`: the smallest possible largest sum when nums[start..] is cut into `pieces` pieces.
+2. With one piece left, it is the sum of everything that remains.
+3. Otherwise try every end of the first piece that leaves at least one element for each other piece. The cost is the larger of this piece's sum and `best` for the rest. Return the smallest cost.
+
+#### Why it is correct
+
+Every split has some first piece, and all possible first pieces are tried. For a fixed first piece, the best split of the rest is the best choice, because the largest sum can only go down when the rest gets better.
+
+#### Dry run
+
+`nums = [7, 2, 5, 10, 8]`, `k = 2`:
+
+| First piece | Second piece | Larger sum |
+|---|---|---|
+| 7 | 25 | 25 |
+| 9 | 23 | 23 |
+| 14 | 18 | 18 |
+| 24 | 8 | 24 |
+
+Returns 18.
+
+#### Java code
+
+```java title="Approach 1: try every way to cut (exponential)"
+class Solution {
+    public int splitArray(int[] nums, int k) {
+        return bestSplit(nums, 0, k);
+    }
+
+    /** Smallest possible largest sum when nums[start..] is cut into this many pieces. */
+    private int bestSplit(int[] nums, int start, int pieces) {
+        int sum = 0;                                         // at most 10^9: fits an int
+        if (pieces == 1) {
+            for (int i = start; i < nums.length; i++) {
+                sum += nums[i];
+            }
+            return sum;
+        }
+        int best = Integer.MAX_VALUE;
+        for (int end = start; end <= nums.length - pieces; end++) {
+            sum += nums[end];                                // first piece: nums[start..end]
+            best = Math.min(best, Math.max(sum, bestSplit(nums, end + 1, pieces - 1)));
+        }
+        return best;
+    }
+}
+```
+
+#### Time complexity
+
+**O(C(n − 1, k − 1) · n)**. For n = 1000 and k = 50 there are about 4.7 × 10^83 ways to cut.
+
+#### Space complexity
+
+**O(k)** for the recursion.
+
+#### The bridge to the next approach
+
+> "The function has only two inputs, `start` and `pieces`. That is at most n · k different questions, but the recursion answers them again and again. If I store the answers, the work becomes small."
+
+### Approach 2: Dynamic programming over prefixes and piece counts
+
+#### What I say out loud
+
+> "The splits share structure. If I fix where the last piece starts, say at index p, the last piece's sum is fixed, and the rest is the same question on the first p elements with k − 1 pieces. And the best way to split those first p elements doesn't depend on what comes after. That's optimal substructure, and the subproblems are just (prefix length, pieces), at most 1000 × 50 of them. So: DP."
 
 > "With prefix sums, each piece sum is a subtraction. Each state tries every start of its last piece, so about n transitions per state: k times n squared overall, which is 5 × 10^7 at the limits. That runs."
 
@@ -170,7 +240,7 @@ These are the four hand-computed splits from section 3, and the minimum is 18.
 
 #### Java code
 
-```java title="Approach 1: DP over (pieces, prefix length)"
+```java title="Approach 2: DP over (pieces, prefix length)"
 import java.util.Arrays;
 
 class Solution {
@@ -216,7 +286,7 @@ class Solution {
 
 > "And the answers to that question are monotone in X: if every piece fits under X, it fits under X + 1. So the yes/no answers over X look like no, no, …, yes, yes, and the minimum largest sum is the first yes. I can binary search X. The thing I have to be careful about is that my greedy walk counts the *fewest* pieces, and the problem wants *exactly* k."
 
-### Approach 2: Binary search on the answer with a greedy piece count (recommended)
+### Approach 3: Binary search on the answer with a greedy piece count (recommended)
 
 #### What I say out loud
 
@@ -275,7 +345,7 @@ At 17 the greedy split has pieces 14, 10 and 8, three pieces; at 18 the pieces `
 
 #### Java code
 
-```java title="Approach 2: binary search on the largest sum (recommended)"
+```java title="Approach 3: binary search on the largest sum (recommended)"
 class Solution {
     public int splitArray(int[] nums, int k) {
         int lo = 0;
@@ -325,19 +395,19 @@ n = length of `nums` (≤ 1000), k = number of pieces (≤ 50), S = total sum (�
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Brute force over cut sets (prose only) | O(C(n − 1, k − 1) · n) | Same; C(999, 49) ≈ 4.7 × 10^83 splits | O(k) |
-| 1. DP over (pieces, prefix) | O(k · n²) | O(k · n²), about 2.4 × 10^7 steps | O(k · n), or O(n) with two rows |
-| 2. Binary search + greedy count | O(n log S) | O(n log S), about 3 × 10^4 steps | O(1) |
+| 1. Brute force over cut sets | O(C(n − 1, k − 1) · n) | Same; C(999, 49) ≈ 4.7 × 10^83 splits | O(k) |
+| 2. DP over (pieces, prefix) | O(k · n²) | O(k · n²), about 2.4 × 10^7 steps | O(k · n), or O(n) with two rows |
+| 3. Binary search + greedy count | O(n log S) | O(n log S), about 3 × 10^4 steps | O(1) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Brute force | Defines the search space | Exponential | Never coded; say it to set the baseline |
-| 1. DP | Needs no monotonicity or greedy argument; works with negative values and other cost functions; one table gives the answer for every piece count up to k | Slower by three orders of magnitude here; O(k · n) memory unless rolled | Negative numbers, a cost that is not "the largest sum", or answers for every j ≤ k at once |
-| 2. Binary search | Fast, tiny memory, short code; independent of k | Correctness rests on three non-obvious facts (greedy minimal, at most → exactly, monotonic), all of which use non-negative values | The default answer for this problem |
+| 1. Brute force | Defines the search space | Exponential | Only as the baseline |
+| 2. DP | Needs no monotonicity or greedy argument; works with negative values and other cost functions; one table gives the answer for every piece count up to k | Slower by three orders of magnitude here; O(k · n) memory unless rolled | Negative numbers, a cost that is not "the largest sum", or answers for every j ≤ k at once |
+| 3. Binary search | Fast, tiny memory, short code; independent of k | Correctness rests on three non-obvious facts (greedy minimal, at most → exactly, monotonic), all of which use non-negative values | The default answer for this problem |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** binary search on the answer (Approach 2), with the correctness argument spoken. On a hard problem, the argument is what separates a memorized answer from an understood one.
+**The solution to give:** binary search on the answer (Approach 3), with the correctness argument spoken. On a hard problem, the argument is what separates a memorized answer from an understood one.
 
 **Should I mention the DP?** Yes, briefly, and possibly first. Many candidates reach the DP first because "split into k pieces, optimize" sounds like partition DP. It is correct and fits the limits, so if you derive it, say its complexity and offer the binary search as the improvement. If the interviewer asks for code of only one, code the binary search.
 

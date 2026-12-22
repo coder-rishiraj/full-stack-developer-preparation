@@ -120,11 +120,84 @@ Open a hint only after two minutes without progress. After each hint, close it a
 
 ## 4. Think out loud: from first idea to best solution
 
-> "The safe starting point is to try every way of pairing people up and take the best. With n up to 5 · 10^4 the number of pairings is astronomically large, so that's only useful as a checker on tiny inputs. I need a rule that picks pairs directly."
+### Approach 1: Try every pairing (too slow)
+
+#### What I say out loud
+
+> "I take the first person who has no boat yet. Either they go alone, or they share with one of the other waiting people who fits. I try every option and keep the smallest number of boats."
+
+#### Intuition
+
+The first waiting person has to sit in some boat. Trying every possible partner for them, and then solving the rest the same way, covers all plans.
+
+#### Algorithm
+
+1. If everybody is seated, 0 more boats are needed.
+2. Take the first unseated person and seat them.
+3. Option 1: they go alone: 1 + the best for the rest.
+4. Option 2: for each other unseated person who fits with them, seat that person too: 1 + the best for the rest.
+5. Return the smallest result.
+
+#### Why it is correct
+
+In any valid plan the first waiting person is alone or with exactly one other person, and all of these options are tried. By the same reasoning the rest is solved optimally too.
+
+#### Dry run
+
+`people = [1, 2, 2, 3]`, `limit = 3`:
+
+| First person (weight 1) | Rest | Boats |
+|---|---|---|
+| alone | 2, 2 and 3 each need their own boat | 4 |
+| with the first 2 | 2 and 3 each need their own boat | 3 |
+| with the second 2 | 2 and 3 each need their own boat | 3 |
+
+With 3 they would weigh 4, too heavy. Returns 3.
+
+#### Java code
+
+```java title="Approach 1: try every pairing (exponential)"
+class Solution {
+    public int numRescueBoats(int[] people, int limit) {
+        return fewestBoats(people, limit, new boolean[people.length]);
+    }
+
+    private int fewestBoats(int[] people, int limit, boolean[] seated) {
+        int first = 0;
+        while (first < people.length && seated[first]) {
+            first++;
+        }
+        if (first == people.length) {
+            return 0;                                       // everybody has a seat
+        }
+        seated[first] = true;
+        int best = 1 + fewestBoats(people, limit, seated);  // alone
+        for (int other = first + 1; other < people.length; other++) {
+            if (!seated[other] && people[first] + people[other] <= limit) {
+                seated[other] = true;
+                best = Math.min(best, 1 + fewestBoats(people, limit, seated));
+                seated[other] = false;
+            }
+        }
+        seated[first] = false;
+        return best;
+    }
+}
+```
+
+#### Time complexity
+
+**Exponential in n.** When everyone fits with everyone, 10 people already have 9,496 ways to be seated, and the number grows faster than any fixed power of n.
+
+#### Space complexity
+
+**O(n)** for the marks and the recursion.
+
+#### The bridge to the next approach
 
 > "Small cases first. `[1, 2, 3, 4]`, limit 5. If I greedily pair the two lightest, 1 and 2, then 3 and 4 don't fit together: three boats. But `{1, 4}` and `{2, 3}` is two. So the lightest people shouldn't be spent on each other; they're most valuable as partners for heavy people, who are the hard ones to place. That suggests deciding about the heaviest person first."
 
-### Approach 1: Sort, then pair the heaviest with the lightest (recommended)
+### Approach 2: Sort, then pair the heaviest with the lightest (recommended)
 
 #### What I say out loud
 
@@ -189,7 +262,7 @@ Now `i = 2 > j = 1`: answer 2.
 
 #### Java code
 
-```java title="Approach 1: sort, then heaviest with lightest (recommended)"
+```java title="Approach 2: sort, then heaviest with lightest (recommended)"
 import java.util.Arrays;
 
 class Solution {
@@ -222,7 +295,7 @@ class Solution {
 
 > "The loop is linear; the sort is the bottleneck. But the weights aren't arbitrary: they're integers between 1 and `limit`, and `limit` is at most 3 · 10^4. That's exactly the setting for counting sort, which is O(n + limit) and avoids comparisons entirely. The pairing logic stays the same."
 
-### Approach 2: Counting sort, then the same two pointers
+### Approach 3: Counting sort, then the same two pointers
 
 #### What I say out loud
 
@@ -236,11 +309,11 @@ The greedy rule only needs the weights in sorted order. When the keys are small 
 
 1. `count[w]` = number of people of weight w, for w from 1 to `limit`.
 2. Overwrite `people` with each weight w repeated `count[w]` times, for w = 1 … `limit`.
-3. Run the loop of Approach 1 on the now-sorted `people`.
+3. Run the loop of Approach 2 on the now-sorted `people`.
 
 #### Why it is correct
 
-Step 2 writes exactly n values (the counts sum to n), in non-decreasing order, and each weight as many times as it occurred, so `people` becomes the sorted multiset of the original weights. Step 3 is Approach 1's loop, whose correctness argument only needed sorted input.
+Step 2 writes exactly n values (the counts sum to n), in non-decreasing order, and each weight as many times as it occurred, so `people` becomes the sorted multiset of the original weights. Step 3 is Approach 2's loop, whose correctness argument only needed sorted input.
 
 #### Dry run
 
@@ -250,11 +323,11 @@ Step 2 writes exactly n values (the counts sum to n), in non-decreasing order, a
 |---|---|
 | Count | `count[1..5] = [1, 1, 1, 1, 0]` |
 | Write back | `people = [1, 2, 3, 4]` |
-| Two pointers | as in Approach 1: `{1, 4}`, `{2, 3}`, answer 2 |
+| Two pointers | as in Approach 2: `{1, 4}`, `{2, 3}`, answer 2 |
 
 #### Java code
 
-```java title="Approach 2: counting sort, then two pointers"
+```java title="Approach 3: counting sort, then two pointers"
 class Solution {
     public int numRescueBoats(int[] people, int limit) {
         int[] count = new int[limit + 1];    // weights are 1..limit
@@ -300,23 +373,23 @@ n = `people.length`, W = `limit`. Nothing here hashes or uses randomness, so exp
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Exhaustive search over pairings | Exponential in n | Exponential in n | O(n) |
-| 1. Sort + two pointers | O(n log n) | O(n log n) | O(1) besides the sort |
-| 2. Counting sort + two pointers | O(n + W) | O(n + W) | O(W) |
+| 1. Exhaustive search over pairings | Exponential in n | Exponential in n | O(n) |
+| 2. Sort + two pointers | O(n log n) | O(n log n) | O(1) besides the sort |
+| 3. Counting sort + two pointers | O(n + W) | O(n + W) | O(W) |
 | Alt. Best fit with a `TreeMap` | O(n log n) | O(n log n) | O(n) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Exhaustive search | Correct by construction, since it tries every pairing | Unusable beyond about 10 people | Only as a test oracle |
-| 1. Sort + two pointers | Short, standard, works for any weight range | The O(n log n) sort | The answer to give |
-| 2. Counting sort + two pointers | Linear when W is small | Needs integer weights with a known small bound; O(W) memory | When the interviewer asks to beat n log n, or W ≪ n log n |
+| 1. Exhaustive search | Correct by construction, since it tries every pairing | Unusable beyond about 10 people | Only as a test oracle |
+| 2. Sort + two pointers | Short, standard, works for any weight range | The O(n log n) sort | The answer to give |
+| 3. Counting sort + two pointers | Linear when W is small | Needs integer weights with a known small bound; O(W) memory | When the interviewer asks to beat n log n, or W ≪ n log n |
 | Alt. Best fit | Same optimal count | Heavier structure, no advantage here | Rarely; mention only if asked whether "heaviest that fits" also works |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** sort plus two pointers (Approach 1). It is about ten lines, the greedy argument is clean, and it does not depend on the weight bound.
+**The solution to give:** sort plus two pointers (Approach 2). It is about ten lines, the greedy argument is clean, and it does not depend on the weight bound.
 
-**Is it optimal?** In the worst case a correct algorithm must read every weight: for all-1 weights with `limit` = 2 and n = 4, the answer is 2, but changing any single weight to 2 makes it 3. So Ω(n) is a worst-case lower bound. Approach 2 meets it up to the O(W) term, using the stated weight bound. I would not claim an Ω(n log n) lower bound for Approach 1's setting; I have no reduction that proves one.
+**Is it optimal?** In the worst case a correct algorithm must read every weight: for all-1 weights with `limit` = 2 and n = 4, the answer is 2, but changing any single weight to 2 makes it 3. So Ω(n) is a worst-case lower bound. Approach 3 meets it up to the O(W) term, using the stated weight bound. I would not claim an Ω(n log n) lower bound for Approach 2's setting; I have no reduction that proves one.
 
 **When the counting version is better:** if the interviewer asks for linear time, or weights are small integers and n is large. With these bounds both run in well under a second.
 

@@ -167,7 +167,8 @@ The reader may be meeting the technique for the first time. Write so they never 
 - Add each page to `src/content/problem-pages/run-samples.json` (guide §6, "Run panel"), with
   `extraInputs` for boundary cases. The Run-panel build runs every program on the page, slow
   alternatives included, on every sample and extra input, so keep each extra input small enough
-  for the slowest rung to finish in about a second; the largest inputs belong in the tests file.
+  for the slowest rung to finish in about a second. Bigger ones go in `largeInputs`, which skip any
+  program whose code title contains `(only for small …)`; the largest belong in the tests file.
 
 ## 5. Verify before a page counts as done
 

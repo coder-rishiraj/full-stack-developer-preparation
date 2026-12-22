@@ -206,7 +206,9 @@ For a new page, add an entry to `src/content/problem-pages/run-samples.json`:
   first k elements (Remove Element).
 - **method** names the method to call when `class Solution` has several public ones.
 - **extraInputs** (optional): more inputs used only for the JVM comparison, such as the largest
-  input or an overflow boundary.
+  input or an overflow boundary. Every program runs them, slow ones too.
+- **largeInputs** (optional): like `extraInputs`, but skipped for a program whose code title
+  contains `(only for small …)`. Use them for inputs a naive approach could not finish.
 - A problem that needs judge-provided types (`GuessGame`, `MountainArray`, `ListNode` when it
   is not a plain parameter) or a special call gets `run/<id>.java`, with a `class Harness` whose
   `static void run(java.util.List<Object> in)` reads the values with `runner.In` and prints.

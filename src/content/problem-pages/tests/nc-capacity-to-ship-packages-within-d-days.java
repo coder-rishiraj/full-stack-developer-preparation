@@ -8,6 +8,9 @@ import java.util.Random;
  * and a plain scan of capacities from the heaviest package (large n with small answers).
  */
 class Tests {
+    /** The page's naive approach is recognised by its method `daysAt`; it only gets inputs it can finish. */
+    static final boolean SLOW = java.util.Arrays.stream(Solution.class.getDeclaredMethods())
+            .anyMatch(m -> m.getName().equals("daysAt"));
     static final int MAX_N = 50_000;
     static int cases = 0;
 
@@ -76,6 +79,7 @@ class Tests {
     static void run(int[] w, int days, int want) {
         validate(w, days);
         int[] input = w.clone();
+        if (SLOW && (long) w.length * want > 30_000_000L) return;
         int got = new Solution().shipWithinDays(input, days);
         if (!Arrays.equals(input, w)) throw new AssertionError("weights were modified");
         if (got != want) {

@@ -122,9 +122,95 @@ The question hides one guarantee that does most of the work for you. Find it, sa
 
 Throughout: **N** is the number of `set` calls so far, **m** is the number of versions stored for the key being queried (m ≤ N ≤ 2 × 10^5), and **L** is the length of the key (at most 100 characters).
 
-The first idea is a hash map from key to a list of `(timestamp, value)`, where `get` walks the list from the newest entry backwards and returns the first one with time ≤ t. It is correct, because the list is in time order, so the first match from the back is the latest one at or before t. But it costs O(m) per `get` in the worst case. With 10^5 versions of one key and 10^5 queries for early times, that is about 10^10 steps, so I would only describe it.
+### Approach 1: Hash map of lists, searched from the newest (too slow)
 
-### Approach 1: Hash map of TreeMaps, `floorEntry`
+#### What I say out loud
+
+> "For each key I keep a list of (timestamp, value). `set` adds to the end. The timestamps always grow, so the list is in time order. `get` walks back from the newest entry and returns the first one that is not later than the asked time."
+
+#### Intuition
+
+The answer to `get` is the latest version that already existed at that time. Walking backwards meets the later versions first.
+
+#### Algorithm
+
+1. `set`: add (timestamp, value) to the end of the key's list.
+2. `get`: go through the list from the last entry to the first.
+3. Return the value of the first entry with time ≤ `timestamp`. If there is none, or the key is unknown, return "".
+
+#### Why it is correct
+
+The list is in increasing time order. So the first entry from the back with time ≤ `timestamp` is the latest one that qualifies: every entry after it was too late.
+
+#### Dry run
+
+The example's calls:
+
+| Call | List of `foo` | Returns |
+|---|---|---|
+| set(foo, bar, 1) | (1, bar) | |
+| get(foo, 1) | same | bar |
+| get(foo, 3) | same | bar |
+| set(foo, bar2, 4) | (1, bar) (4, bar2) | |
+| get(foo, 4) | same | bar2 |
+| get(foo, 5) | same | bar2 |
+
+#### Java code
+
+```java title="Approach 1: hash map of lists, linear search (O(m) per get)"
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+class TimeMap {
+    private static final class Version {
+        final int time;
+        final String value;
+
+        Version(int time, String value) {
+            this.time = time;
+            this.value = value;
+        }
+    }
+
+    private final Map<String, List<Version>> versions = new HashMap<>();
+
+    public TimeMap() {
+    }
+
+    public void set(String key, String value, int timestamp) {
+        versions.computeIfAbsent(key, unused -> new ArrayList<>()).add(new Version(timestamp, value));
+    }
+
+    public String get(String key, int timestamp) {
+        return newestAtOrBefore(versions.getOrDefault(key, new ArrayList<>()), timestamp);
+    }
+
+    private String newestAtOrBefore(List<Version> list, int timestamp) {
+        for (int i = list.size() - 1; i >= 0; i--) {
+            if (list.get(i).time <= timestamp) {
+                return list.get(i).value;
+            }
+        }
+        return "";
+    }
+}
+```
+
+#### Time complexity
+
+`set` is **O(L)** expected, amortized. `get` is **O(L + m) in the worst case**. With 10^5 versions of one key and 10^5 calls for early times that is about 10^10 steps.
+
+#### Space complexity
+
+**O(N)** entries.
+
+#### The bridge to the next approach
+
+> "`get` looks for the largest time that is not above a given one. The times are sorted, so I should not have to walk past every later version."
+
+### Approach 2: Hash map of TreeMaps, `floorEntry`
 
 #### What I say out loud
 
@@ -158,7 +244,7 @@ The tree for a key contains exactly the `(timestamp, value)` pairs set for that 
 
 #### Java code
 
-```java title="Approach 1: HashMap of TreeMaps"
+```java title="Approach 2: HashMap of TreeMaps"
 import java.util.HashMap;
 import java.util.Map;
 import java.util.TreeMap;
@@ -196,7 +282,7 @@ class TimeMap {
 
 > "The tree keeps the timestamps sorted under arbitrary inserts. But I never have arbitrary inserts: set timestamps strictly increase, so every new version goes at the end. A plain list that I append to is already sorted. On a sorted list, 'the last entry with time ≤ t' is a binary search, specifically an upper bound: find the first time greater than t and step back one. Same logarithmic query, a cheaper append, and much less memory per version."
 
-### Approach 2: Hash map of append-only lists, upper-bound binary search (recommended)
+### Approach 3: Hash map of append-only lists, upper-bound binary search (recommended)
 
 #### What I say out loud
 
@@ -258,7 +344,7 @@ Five versions of one key: `set(k, a, 2)`, `set(k, b, 4)`, `set(k, c, 7)`, `set(k
 
 #### Java code
 
-```java title="Approach 2: HashMap of lists, upper-bound binary search (recommended)"
+```java title="Approach 3: HashMap of lists, upper-bound binary search (recommended)"
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -320,19 +406,19 @@ N = number of `set` calls so far, m = versions of the queried key, L = key lengt
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Linear scan per key (not coded) | `set` O(L), `get` O(L + m) | `get` O(m) beyond the hash lookup | O(N) |
-| 1. HashMap of TreeMaps | `set` and `get` O(L + log m) | O(log m) beyond the hash lookup | O(N), about one tree node and one `Integer` per version |
-| 2. HashMap of lists + upper bound | `set` O(L) (amortized append), `get` O(L + log m) | `get` O(log m) beyond the hash lookup; one `set` can copy the list's array, O(m) | O(N), one small object and one array slot per version |
+| 1. Linear scan per key | `set` O(L), `get` O(L + m) | `get` O(m) beyond the hash lookup | O(N) |
+| 2. HashMap of TreeMaps | `set` and `get` O(L + log m) | O(log m) beyond the hash lookup | O(N), about one tree node and one `Integer` per version |
+| 3. HashMap of lists + upper bound | `set` O(L) (amortized append), `get` O(L + log m) | `get` O(log m) beyond the hash lookup; one `set` can copy the list's array, O(m) | O(N), one small object and one array slot per version |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Linear scan | Simplest; correct by inspection | O(m) per `get`, about 10^10 steps at the limits | As the one-sentence baseline |
-| 1. TreeMaps | Fewest lines; no hand-written search; works even if set times arrive out of order | More memory and slower constants per version; does not use the given order | If set timestamps were not increasing, or as a fast first version |
-| 2. Lists + upper bound | Cheapest append, compact, uses the guarantee | Hand-written search; correct only because set times increase | The answer |
+| 1. Linear scan | Simplest; correct by inspection | O(m) per `get`, about 10^10 steps at the limits | As the one-sentence baseline |
+| 2. TreeMaps | Fewest lines; no hand-written search; works even if set times arrive out of order | More memory and slower constants per version; does not use the given order | If set timestamps were not increasing, or as a fast first version |
+| 3. Lists + upper bound | Cheapest append, compact, uses the guarantee | Hand-written search; correct only because set times increase | The answer |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** Approach 2. Say out loud that the lists are sorted *because* set timestamps strictly increase; that sentence is what the problem is checking. Mention the `TreeMap` version as the alternative that does not need the guarantee.
+**The solution to give:** Approach 3. Say out loud that the lists are sorted *because* set timestamps strictly increase; that sentence is what the problem is checking. Mention the `TreeMap` version as the alternative that does not need the guarantee.
 
 **Is it optimal?** The `get` query is optimal for a comparison-based search: answering "last version ≤ t" among m sorted versions has m + 1 possible outcomes, so a method that only compares timestamps needs about log2(m + 1) comparisons in the worst case. `set` is amortized O(1) beyond hashing the key, which cannot be avoided without reading the key. Stop there.
 
@@ -373,7 +459,7 @@ N = number of `set` calls so far, m = versions of the queried key, L = key lengt
 | Clarify | 2–3 min | Equality counts, empty string, set timestamps increasing across keys, get timestamps arbitrary |
 | Baseline | 1 min | Map to list, scan backwards, O(m) per query |
 | Key observation | 1 min | Lists are sorted for free; the query is an upper bound |
-| Code | 6–8 min | Approach 2 |
+| Code | 6–8 min | Approach 3 |
 | Test | 3 min | On a set time, before the first, unknown key, after the last |
 | Complexity and follow-ups | 2–3 min | Expected hashing, the `TreeMap` alternative, unordered sets |
 

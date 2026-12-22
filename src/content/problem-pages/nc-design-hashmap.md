@@ -116,9 +116,99 @@ If you have not solved this problem yourself yet, stop here. The example above c
 
 Throughout: **k** is the number of pairs currently stored (at most 10^4), **U** = 10^6 + 1 is the number of possible keys, **B** is the number of buckets, and **α = k / B** is the load factor.
 
-The simplest correct idea is a list of (key, value) pairs searched linearly: O(k) per operation. I'd say it in one sentence and move on, because the key range immediately suggests something better.
+### Approach 1: A list of pairs, searched linearly
 
-### Approach 1: Direct addressing with a sentinel
+#### What I say out loud
+
+> "The simplest map is a list of (key, value) pairs. To find a key I walk through the list. `put` changes the pair if the key is there and adds a new one if not. `remove` deletes the pair."
+
+#### Intuition
+
+With one pair per key, a walk through the list answers every question.
+
+#### Algorithm
+
+1. `find(key)`: walk the list and return the index of the pair with this key, or −1.
+2. `put`: if found, replace the value; otherwise add a new pair.
+3. `get`: return the value, or −1 if not found.
+4. `remove`: if found, delete the pair.
+
+#### Why it is correct
+
+**Invariant:** each key appears at most once. `put` adds a pair only when `find` did not find the key. So the first match is the only one, and a removed key is gone completely.
+
+#### Dry run
+
+The example's calls:
+
+| Call | List after | Returns |
+|---|---|---|
+| put(1, 1) | (1, 1) | |
+| put(2, 2) | (1, 1) (2, 2) | |
+| get(1) | same | 1 |
+| get(3) | same | −1 |
+| put(2, 1) | (1, 1) (2, 1) | |
+| get(2) | same | 1 |
+| remove(2) | (1, 1) | |
+| get(2) | same | −1 |
+
+#### Java code
+
+```java title="Approach 1: a list of pairs"
+import java.util.ArrayList;
+import java.util.List;
+
+class MyHashMap {
+    private final List<int[]> pairs = new ArrayList<>();   // each entry is {key, value}
+
+    public MyHashMap() {
+    }
+
+    public void put(int key, int value) {
+        int index = find(key);
+        if (index >= 0) {
+            pairs.get(index)[1] = value;
+        } else {
+            pairs.add(new int[] {key, value});
+        }
+    }
+
+    public int get(int key) {
+        int index = find(key);
+        return index >= 0 ? pairs.get(index)[1] : -1;
+    }
+
+    public void remove(int key) {
+        int index = find(key);
+        if (index >= 0) {
+            pairs.remove(index);
+        }
+    }
+
+    private int find(int key) {
+        for (int i = 0; i < pairs.size(); i++) {
+            if (pairs.get(i)[0] == key) {
+                return i;
+            }
+        }
+        return -1;
+    }
+}
+```
+
+#### Time complexity
+
+**O(k) per operation.** With 10^4 calls that is at most about 10^8 steps in total, so it may pass here, but it is not what a hash map promises.
+
+#### Space complexity
+
+**O(k)** for the pairs.
+
+#### The bridge to the next approach
+
+> "Every call searches, because the list says nothing about where a key is. If the key itself told me the position, there would be nothing to search."
+
+### Approach 2: Direct addressing with a sentinel
 
 #### What I say out loud
 
@@ -153,7 +243,7 @@ Each key owns one slot. A slot holds -1 exactly when no pair with that key is st
 
 #### Java code
 
-```java title="Approach 1: direct addressing"
+```java title="Approach 2: direct addressing"
 import java.util.Arrays;
 
 class MyHashMap {
@@ -191,7 +281,7 @@ class MyHashMap {
 
 > "That is 100 slots per pair I could ever store, and it only works because the keys are small integers. To make memory follow the number of pairs, I fold the keys into B buckets with `key % B`. Different keys can then share a bucket, so each bucket holds a short list of nodes, and each node must carry its key as well as its value, to tell the keys in one bucket apart."
 
-### Approach 2: Hash table with separate chaining (recommended)
+### Approach 3: Hash table with separate chaining (recommended)
 
 #### What I say out loud
 
@@ -243,7 +333,7 @@ This is the chained hash set from [[nc-design-hashset|Design HashSet]] with a va
 
 #### Java code
 
-```java title="Approach 2: separate chaining (recommended)"
+```java title="Approach 3: separate chaining (recommended)"
 class MyHashMap {
     // A prime just above the 10^4 pairs that can ever be stored, so the load factor stays below 1.
     private static final int BUCKETS = 10_007;
@@ -328,15 +418,16 @@ k = pairs stored (≤ 10^4), U = 10^6 + 1 possible keys, B = number of buckets, 
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| List of pairs (baseline, not coded) | O(k) per operation | O(k) per operation | O(k) |
-| 1. Direct addressing | O(1) per operation | O(1) per operation; O(U) to construct | O(U), about 4 MB |
-| 2. Separate chaining | O(1 + α) per operation, O(1) here | O(k) per operation in general; at most 100 nodes per bucket with these limits | O(B + k) |
+| 1. List of pairs | O(k) per operation | O(k) per operation | O(k) |
+| 2. Direct addressing | O(1) per operation | O(1) per operation; O(U) to construct | O(U), about 4 MB |
+| 3. Separate chaining | O(1 + α) per operation, O(1) here | O(k) per operation in general; at most 100 nodes per bucket with these limits | O(B + k) |
 | Alt. Open addressing | O(1) per operation at a low load factor | O(k) per operation | O(B) with B > k |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| 1. Direct addressing | Constant worst case; five lines | 4 MB for 10^4 pairs; needs a sentinel and bounded integer keys | Small dense key range, and the interviewer accepts it |
-| 2. Separate chaining | Memory follows the pairs stored; works for any hashable key | Expected rather than guaranteed time; node overhead | The answer the question is looking for |
+| 1. A list of pairs, searched linearly | Very short; no wasted memory | Every call walks the list | Only as the starting point |
+| 2. Direct addressing | Constant worst case; five lines | 4 MB for 10^4 pairs; needs a sentinel and bounded integer keys | Small dense key range, and the interviewer accepts it |
+| 3. Separate chaining | Memory follows the pairs stored; works for any hashable key | Expected rather than guaranteed time; node overhead | The answer the question is looking for |
 | Alt. Open addressing | No nodes, cache-friendly | Tombstones, must stay sparse | Performance or memory follow-ups |
 
 ## 6. Which solution to give, and when to stop optimizing

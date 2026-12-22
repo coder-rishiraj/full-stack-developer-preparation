@@ -14,6 +14,9 @@ import java.util.Set;
  * an O(n^3) brute force for small inputs and an O(d^2) count-based one (d distinct values) for large ones.
  */
 class Tests {
+    /** The page's naive approach is recognised by its method `sortedTriplet`; it only gets inputs it can finish. */
+    static final boolean SLOW = java.util.Arrays.stream(Solution.class.getDeclaredMethods())
+            .anyMatch(m -> m.getName().equals("sortedTriplet"));
     static int cases = 0;
 
     public static void main(String[] args) {
@@ -149,6 +152,7 @@ class Tests {
             }
         }
 
+        if (SLOW && nums.length > 200) return;
         List<List<Integer>> result = new Solution().threeSum(nums.clone());
         Set<List<Integer>> got = new HashSet<>();
         for (List<Integer> triplet : result) {

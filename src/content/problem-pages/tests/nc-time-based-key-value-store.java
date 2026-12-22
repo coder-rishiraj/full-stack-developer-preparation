@@ -9,6 +9,9 @@ import java.util.Random;
  * same key with the largest timestamp <= the query. Only the public API is called.
  */
 class Tests {
+    /** The page's naive approach is recognised by its method `newestAtOrBefore`; it only gets inputs it can finish. */
+    static final boolean SLOW = java.util.Arrays.stream(TimeMap.class.getDeclaredMethods())
+            .anyMatch(m -> m.getName().equals("newestAtOrBefore"));
     static final int MAX_TIME = 10_000_000;
     static final int MAX_CALLS = 200_000;
     static int cases = 0;
@@ -147,14 +150,14 @@ class Tests {
         // Largest load: 10^5 sets on one key with gaps, then 10^5 gets (2 * 10^5 calls in total).
         // Expected answers are computed from the construction, not from the brute-force reference.
         Run big = new Run("2 * 10^5 calls", false);
-        int sets = 100_000;
+        int sets = SLOW ? 2_000 : 100_000;
         String[] values = new String[sets];
         for (int i = 0; i < sets; i++) {
             values[i] = "v" + i;
             big.set("hot", values[i], 100 * (i + 1));          // timestamps 100, 200, ..., 10^7
         }
-        for (int q = 0; q < 100_000; q++) {
-            int t = 1 + random.nextInt(MAX_TIME);
+        for (int q = 0; q < sets; q++) {
+            int t = 1 + random.nextInt(100 * (sets + 1) - 1);
             String expected = t < 100 ? "" : values[t / 100 - 1];
             big.get("hot", t, expected);
         }

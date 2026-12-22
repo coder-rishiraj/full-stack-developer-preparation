@@ -118,13 +118,82 @@ Open a hint only after two minutes without progress.
 
 ## 4. Think out loud: from first idea to best solution
 
-### Approach 1: Sort each window and compare
+### Approach 1: Generate every permutation (too slow)
 
 #### What I say out loud
 
-> "The most literal brute force would generate every permutation of `s1` and search for each in `s2`. That's up to m! permutations, hopeless for m = 10^4, so I'll drop it right away."
+> "I build every permutation of `s1`, and for each one I check whether it appears in `s2`."
 
-> "A better baseline: two strings are permutations of each other exactly when they're equal after sorting. So I sort `s1` once, then for each of the `n − m + 1` windows of `s2` I copy it, sort it and compare. That's correct, and costs about `(n − m + 1) · m log m`."
+#### Intuition
+
+This is the question word for word. A recursive function adds one unused letter at a time until all letters are placed.
+
+#### Algorithm
+
+1. Build permutations letter by letter, marking which positions of `s1` are used.
+2. When all letters are placed, return whether `s2` contains the result.
+3. Stop as soon as one permutation is found.
+
+#### Why it is correct
+
+Every permutation is generated, so if one of them is in `s2`, it is found. If none is, the function has checked them all and returns false.
+
+#### Dry run
+
+`s1 = "ab"`, `s2 = "cbad"`:
+
+| Permutation | In `cbad`? |
+|---|---|
+| `ab` | no |
+| `ba` | yes, return true |
+
+#### Java code
+
+```java title="Approach 1: generate every permutation (O(m! · n · m))"
+class Solution {
+    public boolean checkInclusion(String s1, String s2) {
+        return anyPermutationIn(s1, s2, new boolean[s1.length()], new StringBuilder());
+    }
+
+    private boolean anyPermutationIn(String s1, String s2, boolean[] used, StringBuilder built) {
+        if (built.length() == s1.length()) {
+            return s2.contains(built);
+        }
+        for (int i = 0; i < s1.length(); i++) {
+            if (used[i]) {
+                continue;
+            }
+            used[i] = true;
+            built.append(s1.charAt(i));
+            boolean found = anyPermutationIn(s1, s2, used, built);
+            built.deleteCharAt(built.length() - 1);
+            used[i] = false;
+            if (found) {
+                return true;
+            }
+        }
+        return false;
+    }
+}
+```
+
+#### Time complexity
+
+**O(m! · n · m)**, where m = `s1.length()` and n = `s2.length()`. For m = 12 there are already 479,001,600 permutations.
+
+#### Space complexity
+
+**O(m)** for the letters built so far and the recursion.
+
+#### The bridge to the next approach
+
+> "All permutations of `s1` have the same letters, so I am checking the same thing m! times. If I sort the letters, all permutations become one single string."
+
+### Approach 2: Sort each window and compare
+
+#### What I say out loud
+
+> "Two strings are permutations of each other exactly when they're equal after sorting. So I sort `s1` once, then for each of the `n − m + 1` windows of `s2` I copy it, sort it and compare. That's correct, and costs about `(n − m + 1) · m log m`."
 
 #### Intuition
 
@@ -153,7 +222,7 @@ Sorting puts the letters of any rearrangement of `s1` into the same order, so "s
 
 #### Java code
 
-```java title="Approach 1: sort every window"
+```java title="Approach 2: sort every window"
 import java.util.Arrays;
 
 class Solution {
@@ -191,7 +260,7 @@ class Solution {
 
 > "Then the check is 'do these two count arrays match?' With 26 letters, comparing them is 26 steps. That's constant, so the whole thing is linear. Let me write that."
 
-### Approach 2: Fixed window, compare count arrays (co-recommended: lowest risk)
+### Approach 3: Fixed window, compare count arrays (co-recommended: lowest risk)
 
 #### What I say out loud
 
@@ -229,7 +298,7 @@ A permutation of `s1` is a window of length `m` with the same letter counts. A f
 
 #### Java code
 
-```java title="Approach 2: fixed window, compare count arrays"
+```java title="Approach 3: fixed window, compare count arrays"
 import java.util.Arrays;
 
 class Solution {
@@ -274,7 +343,7 @@ class Solution {
 
 > "The care is in the update. When a count changes, `matches` goes up if it just became equal, down if it was equal and just stopped being equal, and otherwise stays the same. I'll write those cases out explicitly."
 
-### Approach 3: Fixed window with a match counter (co-recommended: O(n))
+### Approach 4: Fixed window with a match counter (co-recommended: O(n))
 
 #### What I say out loud
 
@@ -287,7 +356,7 @@ Equality of two count arrays is the statement "all 26 slots agree". A slide touc
 #### Algorithm
 
 1. If `m > n`, return `false`.
-2. Build `need` and `window` as in Approach 2, then `matches` = number of `c` with `need[c] == window[c]`.
+2. Build `need` and `window` as in Approach 3, then `matches` = number of `c` with `need[c] == window[c]`.
 3. For `right` from `m` to `n − 1`:
 4. If `matches == 26`, return `true` (the window ending at `right − 1` matches).
 5. Add `in = s2[right]`: `window[in]++`; if it now equals `need[in]`, `matches++`; else if it is now `need[in] + 1` (it was equal before), `matches--`.
@@ -298,7 +367,7 @@ Equality of two count arrays is the statement "all 26 slots agree". A slide touc
 
 **Invariant:** at the top of each loop iteration and at the end, `window` holds the counts of the current window of length `m`, and `matches` is the number of letters `c` with `window[c] == need[c]`.
 
-- The window part is the same as in Approach 2.
+- The window part is the same as in Approach 3.
 - `matches` stays exact because each update looks at one slot before and after a change of ±1. After an increment, the slot is equal now only if it was one short before (so `matches` gains one), and it was equal before only if it is one over now (so `matches` loses one); in any other case it was unequal and stays unequal. The decrement is the mirror image. When `in == out`, the two updates cancel, as they should.
 - `matches == 26` means all 26 slots agree, so the window is a permutation of `s1`. Every window is checked: windows starting at 0 to `n − m − 1` at the top of the loop, and the last one by the final `return`.
 
@@ -320,7 +389,7 @@ The loop ends; the final `return matches == 26` returns `true`. This is the case
 
 #### Java code
 
-```java title="Approach 3: match counter (co-recommended)"
+```java title="Approach 4: match counter (co-recommended)"
 class Solution {
     public boolean checkInclusion(String s1, String s2) {
         int m = s1.length();
@@ -374,7 +443,7 @@ class Solution {
 
 ### Alternative: one difference array
 
-Keep a single array `diff[c] = window[c] − need[c]` and a counter of nonzero slots; the window matches when the counter is 0. It is the same idea as Approach 3 with one array instead of two, and the same two-case update per slot. Pick whichever form you can write without hesitation; the trade-offs are identical.
+Keep a single array `diff[c] = window[c] − need[c]` and a counter of nonzero slots; the window matches when the counter is 0. It is the same idea as Approach 4 with one array instead of two, and the same two-case update per slot. Pick whichever form you can write without hesitation; the trade-offs are identical.
 
 ## 5. Comparison table
 
@@ -382,26 +451,27 @@ n = `s2.length`, m = `s1.length` (m ≤ n after the early return), σ = alphabet
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Generate permutations (described, not coded) | O(m! · n · m) | O(m! · n · m) | O(m) |
-| 1. Sort every window | O((n − m + 1) · m log m) | O(n² log n) | O(m) plus the sort's internals |
-| 2. Count arrays, compare each step | O(m + σ · n) | O(m + σ · n) | O(σ) |
-| 3. Match counter | O(n + σ) | O(n + σ) | O(σ) |
+| 1. Generate permutations | O(m! · n · m) | O(m! · n · m) | O(m) |
+| 2. Sort every window | O((n − m + 1) · m log m) | O(n² log n) | O(m) plus the sort's internals |
+| 3. Count arrays, compare each step | O(m + σ · n) | O(m + σ · n) | O(σ) |
+| 4. Match counter | O(n + σ) | O(n + σ) | O(σ) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| 1. Sort every window | Needs only "permutation = same sorted string"; hard to get wrong | Quadratic-times-log; copies every window | As a stated baseline, or for a one-off check with tiny inputs |
-| 2. Compare count arrays | Linear for a fixed alphabet; very few places for a bug | Each window costs σ to compare | The default code to write with 26 letters |
-| 3. Match counter | Linear regardless of alphabet; constant work per slide | Four-way update logic and a final check that are easy to get wrong | When asked to remove the σ factor, or with a large alphabet (using a map) |
+| 1. Generate every permutation | Follows the question word for word | Factorial | Only as the baseline |
+| 2. Sort every window | Needs only "permutation = same sorted string"; hard to get wrong | Quadratic-times-log; copies every window | As a stated baseline, or for a one-off check with tiny inputs |
+| 3. Compare count arrays | Linear for a fixed alphabet; very few places for a bug | Each window costs σ to compare | The default code to write with 26 letters |
+| 4. Match counter | Linear regardless of alphabet; constant work per slide | Four-way update logic and a final check that are easy to get wrong | When asked to remove the σ factor, or with a large alphabet (using a map) |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** Approaches 2 and 3 are both strong answers, and the choice between them is about implementation risk, not asymptotics. With 26 letters, Approach 2 is O(26·n), already linear, and its slide is two lines plus `Arrays.equals`, so there is very little to get wrong. Approach 3 removes the factor 26, but its update has four branches and needs the extra check after the loop; each of those is a common bug, and both are shown with their wrong outputs in section 11. My default is to code Approach 2, state its complexity, and then say "if you want the per-window cost independent of the alphabet, I'd keep a match counter" and write Approach 3 if asked.
+**The solution to give:** Approaches 3 and 4 are both strong answers, and the choice between them is about implementation risk, not asymptotics. With 26 letters, Approach 3 is O(26·n), already linear, and its slide is two lines plus `Arrays.equals`, so there is very little to get wrong. Approach 4 removes the factor 26, but its update has four branches and needs the extra check after the loop; each of those is a common bug, and both are shown with their wrong outputs in section 11. My default is to code Approach 3, state its complexity, and then say "if you want the per-window cost independent of the alphabet, I'd keep a match counter" and write Approach 4 if asked.
 
-**Is it optimal?** Yes in time. In the worst case a correct algorithm must read essentially all of `s2` (an unread character could complete or spoil a window) and essentially all of `s1` (an unread character changes the counts to match), so there is an Ω(n + m) worst-case lower bound; Approach 3 matches it, and Approach 2 matches it for a fixed alphabet. Space is O(1) for a fixed alphabet.
+**Is it optimal?** Yes in time. In the worst case a correct algorithm must read essentially all of `s2` (an unread character could complete or spoil a window) and essentially all of `s1` (an unread character changes the counts to match), so there is an Ω(n + m) worst-case lower bound; Approach 4 matches it, and Approach 3 matches it for a fixed alphabet. Space is O(1) for a fixed alphabet.
 
-**When another is better in practice:** for a large alphabet such as Unicode, Approach 2's per-window comparison grows with the alphabet, so use Approach 3 with hash maps.
+**When another is better in practice:** for a large alphabet such as Unicode, Approach 3's per-window comparison grows with the alphabet, so use Approach 4 with hash maps.
 
-**When to stop:** once you have Approach 2 or 3 with the `m > n` guard and the last-window check. Constant-factor tweaks (a `char[]` instead of `charAt`) are not worth interview time.
+**When to stop:** once you have Approach 3 or 4 with the `m > n` guard and the last-window check. Constant-factor tweaks (a `char[]` instead of `charAt`) are not worth interview time.
 
 ## 7. Interview script: code it and test it
 
@@ -425,7 +495,7 @@ n = `s2.length`, m = `s1.length` (m ≤ n after the early return), σ = alphabet
 
 **Wrong counts:** `"aab"`, `"abbab"`. Windows `"abb"`, `"bba"`, `"bab"` all have a 1, b 2 against a 2, b 1. Returns `false`.
 
-**Match at the last window:** `"abc"`, `"cbxacb"`, as in the dry run: Approach 2 compares after the last slide, Approach 3 returns `matches == 26` after the loop. Both return `true`.
+**Match at the last window:** `"abc"`, `"cbxacb"`, as in the dry run: Approach 3 compares after the last slide, Approach 4 returns `matches == 26` after the loop. Both return `true`.
 
 **Letters present but apart:** `"zz"`, `"azaz"`. Windows `"az"`, `"za"`, `"az"` each have one `z`. Returns `false`.
 
@@ -436,7 +506,7 @@ n = `s2.length`, m = `s1.length` (m ≤ n after the early return), σ = alphabet
 | Clarify | 1–2 min | Counts matter; `s1` may be longer; boolean only |
 | Baselines | 1–2 min | Permutations (no), sort each window (yes, and its cost) |
 | Derive the window | 2–3 min | Only counts matter; neighbouring windows differ by two characters |
-| Code | 4–5 min | Approach 2, then Approach 3 if asked |
+| Code | 4–5 min | Approach 3, then Approach 4 if asked |
 | Test | 3 min | Last-window match, `m > n`, wrong counts |
 | Challenges | the rest | Why 26 in `matches`; Unicode; returning all positions |
 

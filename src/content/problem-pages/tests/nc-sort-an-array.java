@@ -8,6 +8,9 @@ import java.util.Random;
  * code under test (the solutions themselves never call a library sort).
  */
 class Tests {
+    /** The page's naive approach is recognised by its method `insertIntoSortedPart`; it only gets inputs it can finish. */
+    static final boolean SLOW = java.util.Arrays.stream(Solution.class.getDeclaredMethods())
+            .anyMatch(m -> m.getName().equals("insertIntoSortedPart"));
     static final int MIN = -50_000;
     static final int MAX = 50_000;
     static final int MAX_N = 50_000;
@@ -88,6 +91,7 @@ class Tests {
         int[] expected = nums.clone();
         Arrays.sort(expected);
         int[] input = nums.clone();
+        if (SLOW && nums.length > 3000) return;
         int[] result = new Solution().sortArray(input);
         if (result == null || !Arrays.equals(expected, result)) {
             String shown = nums.length <= 20 ? " for " + Arrays.toString(nums) + " got " + Arrays.toString(result) : "";

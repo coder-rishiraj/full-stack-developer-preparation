@@ -14,6 +14,9 @@ import java.util.Random;
  * against an independent BigInteger reference that uses the closed form for whole blocks.
  */
 class Tests {
+    /** The page's naive approach is recognised by its method `digitByWalking`; it only gets inputs it can finish. */
+    static final boolean SLOW = java.util.Arrays.stream(Main.class.getDeclaredMethods())
+            .anyMatch(m -> m.getName().equals("digitByWalking"));
     static final long MAX_K = 1_000_000_000_000_000_000L;
     static int cases = 0;
     static String prefix;
@@ -83,6 +86,8 @@ class Tests {
     }
 
     static void check(long[] ks) throws Exception {
+        if (SLOW) ks = java.util.Arrays.stream(ks).filter(k -> k <= 20_000).toArray();
+        if (ks.length == 0) return;
         StringBuilder want = new StringBuilder();
         for (long k : ks) want.append(reference(k)).append(' ');
         expect(ks, want.toString().trim());

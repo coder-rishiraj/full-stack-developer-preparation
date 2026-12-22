@@ -122,15 +122,92 @@ Open a hint only after two minutes without progress. After each hint, close it a
 
 ## 4. Think out loud: from first idea to best solution
 
-> "The obvious correct method is to try every substring, check whether its counts cover `t`, and keep the shortest. Let me cost it before I write anything."
+### Approach 1: Extend from every start (too slow)
 
-**The brute force, and why I won't code it as an approach.** There are m(m + 1)/2 substrings, about 5 × 10^9 for m = 10^5. Checking each from scratch costs up to m more, so O(m³) overall. A smarter brute force fixes the start `i`, extends the end one character at a time while updating counts, and stops at the first end where the window covers `t`: that is the shortest valid window starting at `i`, and it costs O(1) per step if I track how many characters are still lacking. That is O(m²) time, which is 10^10 steps at the limits: too slow to run on the largest inputs, so I treat it as the baseline, not as an answer. (It is what the tests on this page use as their reference on small inputs.)
+#### What I say out loud
+
+> "I fix a start and move the end to the right until the substring holds every character of `t`. That is the shortest window with this start. I do it for every start and keep the shortest."
+
+#### Intuition
+
+I do not check the whole window again after each step. I keep how many characters are still missing, and update that number when a needed character arrives.
+
+#### Algorithm
+
+1. Count the characters of `t` in `need`; `missing` = length of `t`.
+2. For each start i, copy `need` and extend the end j: if s[j] is still needed, reduce `missing`; then reduce its count.
+3. When `missing` is 0, `s[i..j]` is the shortest window from i. Keep it if it is the shortest so far, and go to the next start.
+
+#### Why it is correct
+
+For a fixed start, the ends are tried in increasing order, so the first one that covers `t` gives the shortest window. Every start is tried, so the overall shortest window is found.
+
+#### Dry run
+
+`s = "ADOBECODEBANC"`, `t = "ABC"`. Some of the starts:
+
+| Start | First window that covers `t` | Length | Best so far |
+|---|---|---|---|
+| 0 | `ADOBEC` | 6 | `ADOBEC` |
+| 1 | `DOBECODEBA` | 10 | `ADOBEC` |
+| 5 | `CODEBA` | 6 | `ADOBEC` |
+| 8 | `EBANC` | 5 | `EBANC` |
+| 9 | `BANC` | 4 | `BANC` |
+| 10 to 12 | none | | `BANC` |
+
+Returns `"BANC"`.
+
+#### Java code
+
+```java title="Approach 1: extend from every start (O(m²))"
+class Solution {
+    public String minWindow(String s, String t) {
+        int[] need = new int[128];
+        for (char c : t.toCharArray()) {
+            need[c]++;
+        }
+        String best = "";
+        for (int start = 0; start < s.length(); start++) {
+            int end = firstCoveringEnd(s, start, need.clone(), t.length());
+            if (end >= 0 && (best.isEmpty() || end - start + 1 < best.length())) {
+                best = s.substring(start, end + 1);
+            }
+        }
+        return best;
+    }
+
+    /** The first end where s[start..end] covers t, or -1. need is used up on the way. */
+    private int firstCoveringEnd(String s, int start, int[] need, int missing) {
+        for (int end = start; end < s.length(); end++) {
+            char c = s.charAt(end);
+            if (need[c] > 0) {
+                missing--;
+            }
+            need[c]--;
+            if (missing == 0) {
+                return end;
+            }
+        }
+        return -1;
+    }
+}
+```
+
+#### Time complexity
+
+**O(m² + n)**: up to m steps for each of m starts, about 5 × 10^9 at m = 10^5. Too slow.
+
+#### Space complexity
+
+**O(σ)** for the counts, with σ = 128 character codes.
+
+#### The bridge to the next approach
 
 > "Where is the waste? For start `i` I scan forward to some end `e(i)`, the first position where `s[i..e(i)]` covers `t`. Then for start `i + 1` I throw all that away and scan again from `i + 1`. But I already know `s[i + 1..e(i) − 1]` can't be valid: it's inside `s[i..e(i) − 1]`, which wasn't valid, and a piece inside an invalid piece has no more of any character, so it can't be valid either. So `e(i + 1) ≥ e(i)`. The end never has to move back."
 
 > "That's the monotonicity I noticed by hand. Validity is monotone in both directions: growing a valid window keeps it valid, shrinking an invalid one keeps it invalid. That means both ends of the window only ever move right, and the whole search is one sweep. The question is how to test validity cheaply as the window moves."
 
-### Approach 1: Sliding window, checking the whole count table
+### Approach 2: Sliding window, checking the whole count table
 
 #### What I say out loud
 
@@ -184,7 +261,7 @@ Returns `"baa"`. The covering test ran 6 times: once failing for each of the 4 v
 
 #### Java code
 
-```java title="Approach 1: sliding window, checking the whole count table"
+```java title="Approach 2: sliding window, checking the whole count table"
 class Solution {
     public String minWindow(String s, String t) {
         int[] need = new int[128];               // count of each character in t
@@ -236,7 +313,7 @@ The `while` cannot run `left` past `right`: once the window is empty, `have` is 
 
 > "Natural candidate: a single integer `missing`, the number of characters of `t` the window still lacks, counting repeats. Adding a character only helps if the window was still short of that character; removing one only hurts if the window had no spare copy. If I store one signed count per character, `need[c]` = required minus present, then 'short of c' is `need[c] > 0` and 'has a spare' is `need[c] < 0`. Then validity is just `missing == 0`."
 
-### Approach 2: Sliding window with a `missing` counter (recommended)
+### Approach 3: Sliding window with a `missing` counter (recommended)
 
 #### What I say out loud
 
@@ -274,7 +351,7 @@ Validity only changes when a **needed** copy enters or leaves the window. A surp
 
 **Removing `out` keeps it.** `need[out]` rises by 1. If it is now positive, it was ≥ 0 before, so max(0, ·) rose by 1, and the code increments `missing`. If it is still ≤ 0, max(0, ·) stays 0. No other entry changes.
 
-**`missing == 0` exactly when the window is valid.** `missing` is 0 if and only if every `need[c] ≤ 0`, that is, the window has at least as many copies of every character as `t`. So the `while` condition is the same covering test as in Approach 1, and the correctness argument from Approach 1 (only valid windows are recorded; `left` never passes the start of the minimum window before `right` reaches its end; the minimum window is recorded) carries over unchanged.
+**`missing == 0` exactly when the window is valid.** `missing` is 0 if and only if every `need[c] ≤ 0`, that is, the window has at least as many copies of every character as `t`. So the `while` condition is the same covering test as in Approach 2, and the correctness argument from Approach 2 (only valid windows are recorded; `left` never passes the start of the minimum window before `right` reaches its end; the minimum window is recorded) carries over unchanged.
 
 **The early return is correct.** A window has at most m characters, so if n > m it cannot contain all of `t`. The loop would also return `""` in that case; the check only skips the work.
 
@@ -310,7 +387,7 @@ The loop ends and the method returns `s.substring(9, 13)` = `"BANC"`. Two moment
 
 #### Java code
 
-```java title="Approach 2: sliding window with a missing counter (recommended)"
+```java title="Approach 3: sliding window with a missing counter (recommended)"
 class Solution {
     public String minWindow(String s, String t) {
         if (t.length() > s.length()) {
@@ -370,30 +447,30 @@ m = length of `s`, n = length of `t`, σ = 128, the size of the count table. No 
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Brute force per start (not coded) | O(m² + n) | O(m² + n) | O(σ) |
-| 1. Window, full table check | O(σ·m + n) | O(σ·m + n) | O(σ) |
-| 2. Window with `missing` counter | O(m + n) | O(m + n) | O(σ) |
+| 1. Brute force per start | O(m² + n) | O(m² + n) | O(σ) |
+| 2. Window, full table check | O(σ·m + n) | O(σ·m + n) | O(σ) |
+| 3. Window with `missing` counter | O(m + n) | O(m + n) | O(σ) |
 | Alt. Window over filtered positions | O(m + n) | O(m + n) | O(m) for the index list |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Brute force per start | Easiest to trust; useful as a test reference | About 10^10 steps at the limits | Only to state the baseline |
-| 1. Full table check | The window logic on its own, with a validity test you can check by reading it: compare every count | 128 comparisons per test | As a stepping stone, or as a fallback if the counter bookkeeping is not coming together |
-| 2. `missing` counter | O(1) per step; one table | The bookkeeping (when to change `missing`) is the classic place for bugs | The answer to give |
+| 1. Brute force per start | Easiest to trust; useful as a test reference | About 10^10 steps at the limits | Only to state the baseline |
+| 2. Full table check | The window logic on its own, with a validity test you can check by reading it: compare every count | 128 comparisons per test | As a stepping stone, or as a fallback if the counter bookkeeping is not coming together |
+| 3. `missing` counter | O(1) per step; one table | The bookkeeping (when to change `missing`) is the classic place for bugs | The answer to give |
 | Alt. Filtered positions | Skips characters that cannot matter | Extra list; same bound | Very long `s` with few relevant characters, as a practical tweak |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** Approach 2. Get there by saying the brute force and its cost, then the monotonicity argument (both ends only move right), then the incremental validity test. Each of those steps is worth explaining; the interviewer is listening for the monotonicity argument in particular.
+**The solution to give:** Approach 3. Get there by saying the brute force and its cost, then the monotonicity argument (both ends only move right), then the incremental validity test. Each of those steps is worth explaining; the interviewer is listening for the monotonicity argument in particular.
 
 **Is it optimal?** Yes, up to constant factors. There is a worst-case Ω(m + n) lower bound for any algorithm that learns characters by reading them. Take `t` = n copies of `a` and `s` = n copies of `a` (so m = n): the answer is all of `s`. If an algorithm never reads some position of `t`, changing that character to `b` makes the answer `""`. If it never reads some position of `s`, changing it to `b` also makes the answer `""`. So on this input every character must be read. The extra memory is a fixed 128-entry table.
 
 **When another solution is better in practice:**
 
-- If the counter logic is not coming out right under pressure, code Approach 1. Its validity test is trivially correct and it still runs in about 2.6 × 10^7 comparisons at the limits. Then upgrade the test to the counter if time allows.
+- If the counter logic is not coming out right under pressure, code Approach 2. Its validity test is trivially correct and it still runs in about 2.6 × 10^7 comparisons at the limits. Then upgrade the test to the counter if time allows.
 - With a large or unknown alphabet, swap the array for a `HashMap` (expected O(1) per operation); the algorithm does not change.
 
-**When to stop:** Approach 2 with the invariant, the two-pointer argument and the edge cases traced is complete. Do not micro-optimise the filtered-index version unless asked.
+**When to stop:** Approach 3 with the invariant, the two-pointer argument and the edge cases traced is complete. Do not micro-optimise the filtered-index version unless asked.
 
 ## 7. Interview script: code it and test it
 
@@ -435,7 +512,7 @@ m = length of `s`, n = length of `t`, σ = 128, the size of the count table. No 
 | Brute force and its cost | 2 min | Per-start extension, O(m²), 10^10 at the limits |
 | Monotonicity and the window | 4 min | "Valid stays valid when growing, invalid stays invalid when shrinking", so both ends move right |
 | Validity in O(1) | 4 min | Signed `need`, `missing`, when each changes |
-| Code | 6 min | Approach 2 |
+| Code | 6 min | Approach 3 |
 | Trace and edge cases | 6 min | Part of Example 1, `"bbaa"`/`"aba"`, `"a"`/`"aa"` |
 | Questions | rest | Section 9 |
 
@@ -444,7 +521,7 @@ m = length of `s`, n = length of `t`, σ = 128, the size of the count table. No 
 **If you get stuck:**
 
 1. If no idea beyond brute force comes, take the brute force for start `i` and `i + 1` side by side and ask what the second one recomputes.
-2. If the window is there but validity is slow, code Approach 1 and say so. Then ask: between two tests, how many counts changed?
+2. If the window is there but validity is slow, code Approach 2 and say so. Then ask: between two tests, how many counts changed?
 3. If the counter keeps coming out wrong, write the invariant as a comment (`missing` = sum of positive `need`) and derive each `if` from it.
 4. Take hints calmly ([[a14-responding-to-hints|Responding to Interviewer Hints]]).
 

@@ -116,11 +116,72 @@ Open a hint only after two minutes without progress.
 
 ## 4. Think out loud: from first idea to best solution
 
-**The baseline I say out loud and do not code.** Try k = 1, 2, 3, … and return the first speed whose total of hours is at most h. It is correct by inspection: it returns the first speed that works, having rejected every smaller one. But the answer can be as large as 10^9 (one pile of 10^9 with `h = 1`), and each check is an O(n) pass, so in the worst case that is about 10^9 checks of up to 10^4 piles: on the order of 10^13 steps. It also shows why the total needs a `long`: its very first check, at k = 1, sums up to 10^13 hours. With an `int` total, `piles = [10^9, 10^9, 10^9]`, `h = 10^9` wraps the 3 × 10^9 hours of k = 1 to −1,294,967,296, which passes "≤ h", and the scan returns 1 instead of 4 (I ran it).
+### Approach 1: Try every speed from 1 up (too slow)
+
+#### What I say out loud
+
+> "For one speed I can add up the hours for all piles. So I try speed 1, then 2, then 3, and return the first speed that finishes in time."
+
+#### Intuition
+
+A pile of p bananas takes ⌈p / k⌉ hours at speed k. Going up from 1, the first speed that works is the smallest one.
+
+#### Algorithm
+
+1. `k = 1`.
+2. Add up ⌈p / k⌉ over all piles, in a `long`.
+3. If the total is at most h, return k. Otherwise add 1 to k and repeat.
+
+#### Why it is correct
+
+Every smaller speed was tested and rejected, so the returned speed is the smallest that works. The loop always ends: at the speed of the largest pile, every pile takes one hour, and h is at least n. The total must be a `long`: at k = 1 it can be 10^13. With an `int` total, `piles = [10^9, 10^9, 10^9]` and `h = 10^9` wraps to −1,294,967,296 at k = 1, which looks small enough, and the scan returns 1 instead of 4.
+
+#### Dry run
+
+`piles = [4, 9, 5]`, `h = 6`:
+
+| k | Hours per pile | Total | At most 6? |
+|---|---|---|---|
+| 1 | 4 + 9 + 5 | 18 | no |
+| 2 | 2 + 5 + 3 | 10 | no |
+| 3 | 2 + 3 + 2 | 7 | no |
+| 4 | 1 + 3 + 2 | 6 | yes, return 4 |
+
+#### Java code
+
+```java title="Approach 1: try every speed from 1 (O(n · M))"
+class Solution {
+    public int minEatingSpeed(int[] piles, int h) {
+        int speed = 1;
+        while (hoursAt(piles, speed) > h) {
+            speed++;
+        }
+        return speed;
+    }
+
+    private long hoursAt(int[] piles, int speed) {
+        long hours = 0;                            // up to 10^13 at speed 1
+        for (int p : piles) {
+            hours += (p + speed - 1L) / speed;     // p / speed, rounded up
+        }
+        return hours;
+    }
+}
+```
+
+#### Time complexity
+
+**O(n · M)**, where M is the largest pile, because the answer can be M. At the limits that is about 10^13 steps.
+
+#### Space complexity
+
+**O(1)** auxiliary space.
+
+#### The bridge to the next approach
 
 > "The scan is far too slow, but it tells me what I'm doing: walking along the speeds looking for the first one that works. And 'works' is monotonic. If speed k finishes in time, speed k + 1 eats at least as much from every pile each hour, so no pile takes longer. So the answers are 'no, no, …, no, yes, yes, …', and I want the first yes. That's a binary search over the speeds."
 
-### Approach 1: Binary search on the speed over [1, max(piles)] (recommended)
+### Approach 2: Binary search on the speed over [1, max(piles)] (recommended)
 
 #### What I say out loud
 
@@ -171,7 +232,7 @@ Speeds 4 and 5 give the same total; the search still returns 4 because it keeps 
 
 #### Java code
 
-```java title="Approach 1: binary search on the speed (recommended)"
+```java title="Approach 2: binary search on the speed (recommended)"
 class Solution {
     public int minEatingSpeed(int[] piles, int h) {
         int lo = 1;
@@ -212,7 +273,7 @@ class Solution {
 
 > "That's already fast. If you asked me to squeeze it, the place to look is the starting range. The total number of bananas S tells me more than the largest pile does. Every speed that works needs S / k ≤ h, so k ≥ S / h. And ceilings add at most a little under one hour per pile, which gives an upper bound from S as well. When h is much larger than n, those two bounds can be very close."
 
-### Approach 2: Binary search on a range narrowed by the total
+### Approach 3: Binary search on a range narrowed by the total
 
 #### What I say out loud
 
@@ -227,11 +288,11 @@ class Solution {
 1. S = sum of piles (a `long`), M = largest pile.
 2. `lo = ⌈S / h⌉`, computed as `(S + h − 1) / h`.
 3. `hi = M`; if `h > n`, set `hi = min(M, max(lo, ⌈(S − n) / (h − n)⌉))`.
-4. The same loop as Approach 1 on `[lo, hi]`.
+4. The same loop as Approach 2 on `[lo, hi]`.
 
 #### Why it is correct
 
-The loop is Approach 1's, so it is enough to show the answer is in the starting range.
+The loop is Approach 2's, so it is enough to show the answer is in the starting range.
 
 - **`lo` is a lower bound.** For any k, ⌈p / k⌉ ≥ p / k, so `hours(k) ≥ S / k`. If k works, S / k ≤ h, so k ≥ S / h, and since k is an integer, k ≥ ⌈S / h⌉. Also `lo ≥ 1` because S ≥ n ≥ 1, and `lo ≤ M` because S ≤ n · M ≤ h · M.
 - **`hi` works.** M works (n hours). For h > n, let U = ⌈(S − n) / (h − n)⌉ and k ≥ U, k ≥ 1. Then `hours(k) ≤ Σ (p + k − 1) / k = n + (S − n) / k ≤ n + (h − n) = h`. So the smallest of M and U that is at least 1 works. The `max(lo, …)` only matters when S = n (all piles are 1), where U = 0 and every speed works.
@@ -247,11 +308,11 @@ The loop is Approach 1's, so it is enough to show the answer is in the starting 
 | 4 | 5 | 4 | 8 | ≤ 8, `hi = 4` |
 | 4 | 4 | | | return 4 |
 
-Two checks instead of Approach 1's four. With `piles = [30, 11, 23, 4, 20]`, `h = 6` it saves only one (4 instead of 5): S = 88 gives `lo = 15`, and since h − n = 1 the upper bound is 83, clamped to M = 30.
+Two checks instead of Approach 2's four. With `piles = [30, 11, 23, 4, 20]`, `h = 6` it saves only one (4 instead of 5): S = 88 gives `lo = 15`, and since h − n = 1 the upper bound is 83, clamped to M = 30.
 
 #### Java code
 
-```java title="Approach 2: binary search on a range narrowed by the total"
+```java title="Approach 3: binary search on a range narrowed by the total"
 class Solution {
     public int minEatingSpeed(int[] piles, int h) {
         int n = piles.length;
@@ -290,37 +351,37 @@ class Solution {
 
 #### Time complexity
 
-**O(n log W) in the worst case**, where W = `hi − lo + 1` is the width of the narrowed range, and W ≤ M, so this is never worse than Approach 1's O(n log M). When h is close to n the bounds are loose and W can be a large fraction of M (one pile of 10^9 with `h = 2` gives the range [5 × 10^8, 10^9]); when h is many times n the window shrinks toward a handful of speeds.
+**O(n log W) in the worst case**, where W = `hi − lo + 1` is the width of the narrowed range, and W ≤ M, so this is never worse than Approach 2's O(n log M). When h is close to n the bounds are loose and W can be a large fraction of M (one pile of 10^9 with `h = 2` gives the range [5 × 10^8, 10^9]); when h is many times n the window shrinks toward a handful of speeds.
 
 #### Space complexity
 
-**O(1) auxiliary space**, as in Approach 1.
+**O(1) auxiliary space**, as in Approach 2.
 
 ## 5. Comparison table
 
-n = number of piles (≤ 10^4), M = largest pile (≤ 10^9), W = width of Approach 2's narrowed range (W ≤ M). No hashing or randomness, so expected and worst case agree.
+n = number of piles (≤ 10^4), M = largest pile (≤ 10^9), W = width of Approach 3's narrowed range (W ≤ M). No hashing or randomness, so expected and worst case agree.
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Scan speeds from 1 (prose only) | O(n · M) | O(n · M), about 10^13 at the limits | O(1) |
-| 1. Binary search on [1, M] | O(n log M) | O(n log M), at most 30 passes | O(1) |
-| 2. Binary search on a narrowed range | O(n log W) | O(n log M) | O(1) |
+| 1. Scan speeds from 1 | O(n · M) | O(n · M), about 10^13 at the limits | O(1) |
+| 2. Binary search on [1, M] | O(n log M) | O(n log M), at most 30 passes | O(1) |
+| 3. Binary search on a narrowed range | O(n log W) | O(n log M) | O(1) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Scan from 1 | Correct by inspection; same check | Hopeless when the answer is large | Only as the spoken baseline |
-| 1. Binary search on [1, M] | Short, standard template, bounds that need one sentence each | Up to 30 passes even when h is huge | The default answer |
-| 2. Narrowed range | Fewer passes when h ≫ n | Two extra bounds to derive and get right; same worst case | When asked to tighten the search, or when each check is expensive |
+| 1. Scan from 1 | Correct by inspection; same check | Hopeless when the answer is large | Only as the spoken baseline |
+| 2. Binary search on [1, M] | Short, standard template, bounds that need one sentence each | Up to 30 passes even when h is huge | The default answer |
+| 3. Narrowed range | Fewer passes when h ≫ n | Two extra bounds to derive and get right; same worst case | When asked to tighten the search, or when each check is expensive |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** binary search on the speed over `[1, max(piles)]` (Approach 1). Its bounds are easy to defend, and 30 passes over 10^4 piles is nothing.
+**The solution to give:** binary search on the speed over `[1, max(piles)]` (Approach 2). Its bounds are easy to defend, and 30 passes over 10^4 piles is nothing.
 
 **Is it optimal?** In the worst case any correct algorithm must read essentially every pile: one pile it skipped could be large enough to raise the answer. That gives an Ω(n) worst-case lower bound, and O(n log M) is within a factor of at most 30 of it.
 
-**When the other one is preferable:** Approach 2 saves passes when h is much larger than n, which matters only if the check were expensive. Mention it when asked "can you tighten the range?"; do not lead with it.
+**When the other one is preferable:** Approach 3 saves passes when h is much larger than n, which matters only if the check were expensive. Mention it when asked "can you tighten the range?"; do not lead with it.
 
-**When to stop:** once Approach 1 is coded, traced and its overflow reasoning stated. An early exit in the check (stop summing once the total passes h) changes constants, not the bound.
+**When to stop:** once Approach 2 is coded, traced and its overflow reasoning stated. An early exit in the check (stop summing once the total passes h) changes constants, not the bound.
 
 ## 7. Interview script: code it and test it
 
@@ -396,7 +457,7 @@ n = number of piles (≤ 10^4), M = largest pile (≤ 10^9), W = width of Approa
 
 **What I say:** "At most ⌈log₂ M⌉ rounds, 30 for M up to 10^9, each a pass over n piles: O(n log M), about 3 × 10^5 operations. Any algorithm must read essentially every pile in the worst case, so Ω(n). A factor of 30 is not worth a cleverer algorithm. If you want fewer rounds, I can start the search at ⌈S / h⌉, which helps a lot when h is much bigger than n."
 
-**Nuance:** that narrowing (Approach 2) never makes the worst case worse, but it does not change the O(n log M) bound either, since the window can still be close to M when h is close to n.
+**Nuance:** that narrowing (Approach 3) never makes the worst case worse, but it does not change the O(n log M) bound either, since the window can still be close to M when h is close to n.
 
 ## 10. Follow-up questions the interviewer might ask
 

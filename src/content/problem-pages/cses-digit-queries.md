@@ -110,7 +110,82 @@ These are in the original problem statement.
 
 ## 4. Think out loud: from first idea to best solution
 
-**The first idea, and why it is not a numbered approach.** Build the string by appending 1, 2, 3, … until it has k characters, then read character k. For small k it is perfect, and it is the test file's reference for every position below 1.2 million. But at k = 10^18 it needs 10^18 characters of memory and time. Even without storing the string, counting the digits number by number visits about 6 · 10^16 numbers. So it stays a checking tool.
+### Approach 1: Walk through the numbers one by one (too slow)
+
+#### What I say out loud
+
+> "I don't need to build the string. I walk through 1, 2, 3, … and count how many digits each number uses. When position k falls inside the current number, I read the digit there."
+
+#### Intuition
+
+Position k is reached after skipping whole numbers. Subtract each number's length from k until what is left fits inside the next number.
+
+#### Algorithm
+
+1. Start with `number = 1`.
+2. While k is larger than the number of digits of `number`: subtract that length from k and go to the next number.
+3. The answer is the k-th digit (1-based) of `number`.
+
+#### Why it is correct
+
+Before each step, k is the wanted position counted from the start of the current number. Skipping a number of length L moves the start by exactly L characters, so subtracting L keeps that true.
+
+#### Dry run
+
+k = 12:
+
+| Numbers | Digits used | k left |
+|---|---|---|
+| 1 … 9 | 9 | 3 |
+| 10 | 2 | 1 |
+| 11 | k = 1 fits in 2 digits | first digit: `1` |
+
+Prints `1`.
+
+#### Java code
+
+```java title="Approach 1: count digits number by number (only for small k)"
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+
+public class Main {
+    public static void main(String[] args) throws IOException {
+        BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
+        int q = Integer.parseInt(in.readLine().trim());
+        StringBuilder out = new StringBuilder();
+        for (int i = 0; i < q; i++) {
+            long k = Long.parseLong(in.readLine().trim());
+            out.append(digitByWalking(k)).append('\n');
+        }
+        System.out.print(out);
+    }
+
+    /** Skips whole numbers until position k lies inside the current one. */
+    static char digitByWalking(long k) {
+        long number = 1;
+        String text = "1";
+        while (k > text.length()) {
+            k -= text.length();
+            number++;
+            text = Long.toString(number);
+        }
+        return text.charAt((int) k - 1);
+    }
+}
+```
+
+#### Time complexity
+
+**O(k)** per query. At k = 10^18 the walk passes about 6 · 10^16 numbers, so it can never finish.
+
+#### Space complexity
+
+**O(1)** besides the output.
+
+#### The bridge to the next approach
+
+> "I skip numbers one at a time, but all numbers with the same number of digits use the same space. I can skip them as one block."
 
 **What makes skipping possible.** The string is made of runs of equal-length numbers. Let me name the sizes.
 
@@ -130,7 +205,7 @@ So every k ≤ 10^18 is in a block with d ≤ 17, and the largest block size I e
 
 There are two ways to use these sizes: search for the number that holds position k, or walk the blocks.
 
-### Approach 1: Binary search on the number
+### Approach 2: Binary search on the number
 
 #### What I say out loud
 
@@ -166,7 +241,7 @@ For k = 19 the search tests about 57 midpoints (log₂ 10^17 ≈ 56.5) before th
 
 #### Java code
 
-```java title="Approach 1: binary search on the number"
+```java title="Approach 2: binary search on the number"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -216,7 +291,7 @@ Let L = 18, the most digits a number in the search range has. **O(q · L · log 
 
 > "This works, and the 'monotone count, then binary search' idea is a tool I'd reuse. But it recomputes the same block sums about 57 times per query, and it needs two extra facts: a safe upper bound and the n − 1 offset. The blocks already tell me where k lands: if I walk them once, subtracting each block's size, the remainder tells me the number by a single division. No search needed."
 
-### Approach 2: Skip whole blocks, then divide (recommended)
+### Approach 3: Skip whole blocks, then divide (recommended)
 
 #### What I say out loud
 
@@ -270,7 +345,7 @@ The test file checks this against an independent `BigInteger` computation.
 
 #### Java code
 
-```java title="Approach 2: skip whole blocks, then divide (recommended)"
+```java title="Approach 3: skip whole blocks, then divide (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -307,13 +382,13 @@ public class Main {
 
 #### Time complexity
 
-**O(q · L)**, where L ≤ 17 is the number of blocks walked: at most 17 loop iterations per query, plus converting one number of at most 17 digits to a string. Measured on my machine (JDK 26), 1000 queries near 10^18 run in well under 0.1 s including JVM start; so does Approach 1.
+**O(q · L)**, where L ≤ 17 is the number of blocks walked: at most 17 loop iterations per query, plus converting one number of at most 17 digits to a string. Measured on my machine (JDK 26), 1000 queries near 10^18 run in well under 0.1 s including JVM start; so does Approach 2.
 
 #### Space complexity
 
 **O(1)** per query, plus the O(q) output buffer.
 
-Both programs print the expected output for all four official CSES tests stored for this problem (`public/tests/cses/cses-digit-queries.json`, 1000, 1000, 1000 and 99 queries, including positions around 158,888,888,888,888,840 and up to 10^18), run on a real JVM. The test file also checks them against the explicitly built string for every position below about 1.2 million, and against a `BigInteger` reference at every block boundary up to d = 16 and on random positions up to 10^18.
+Approaches 2 and 3 print the expected output for all four official CSES tests stored for this problem (`public/tests/cses/cses-digit-queries.json`, 1000, 1000, 1000 and 99 queries, including positions around 158,888,888,888,888,840 and up to 10^18), run on a real JVM. Approach 1 finishes only the two tests with small positions. The test file also checks Approaches 2 and 3 against the explicitly built string for every position below about 1.2 million, and against a `BigInteger` reference at every block boundary up to d = 16 and on random positions up to 10^18.
 
 ## 5. Comparison table
 
@@ -321,19 +396,19 @@ q is the number of queries, k ≤ 10^18 a position, and L ≤ 18 the digit count
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Build the string (prose only) | O(k) per query | O(k) per query | O(k) |
-| 1. Binary search on the number | O(q · L · log 10^17) | O(q · L · log 10^17) | O(1) beyond the O(q) output |
-| 2. Skip whole blocks | O(q · L) | O(q · L) | O(1) beyond the O(q) output |
+| 1. Walk through the numbers | O(k) per query | O(k) per query | O(1) |
+| 2. Binary search on the number | O(q · L · log 10^17) | O(q · L · log 10^17) | O(1) beyond the O(q) output |
+| 3. Skip whole blocks | O(q · L) | O(q · L) | O(1) beyond the O(q) output |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Build the string | Impossible to get wrong for small k | Hopeless beyond about 10^8 | As the reference in tests |
-| 1. Binary search | Only needs a monotone count D(n); the same idea solves many "k-th element of a sequence" problems | An upper bound, an n − 1 step and ~57 recomputations of D per query | When the count is easy but the inverse is not |
-| 2. Skip blocks | Direct, short, at most 17 steps; the invariant is easy to state | The k − 1 conversion and the overflow argument must be said explicitly | The answer to give |
+| 1. Walk through the numbers | Impossible to get wrong for small k | Hopeless beyond about 10^8 | As the reference in tests |
+| 2. Binary search | Only needs a monotone count D(n); the same idea solves many "k-th element of a sequence" problems | An upper bound, an n − 1 step and ~57 recomputations of D per query | When the count is easy but the inverse is not |
+| 3. Skip blocks | Direct, short, at most 17 steps; the invariant is easy to state | The k − 1 conversion and the overflow argument must be said explicitly | The answer to give |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** Approach 2. It is the shortest correct program, and its cost per query is at most 17 loop steps, so there is nothing left to optimize: reading the input already dominates. Mention Approach 1 if the interviewer asks for another way, because "count up to n, then binary search" is the general tool when the blocks are not this regular.
+**The solution to give:** Approach 3. It is the shortest correct program, and its cost per query is at most 17 loop steps, so there is nothing left to optimize: reading the input already dominates. Mention Approach 2 if the interviewer asks for another way, because "count up to n, then binary search" is the general tool when the blocks are not this regular.
 
 Where to spend the remaining minutes: the boundary positions (9, 10, 189, 190) and the overflow argument. Precomputing the 17 block sizes into an array saves nothing measurable.
 
@@ -414,7 +489,7 @@ If the block idea does not come, write the first 30 characters of the string wit
 ## 10. Follow-up questions the interviewer might ask
 
 **"Return the whole number that contains position k, or the positions where number n starts."**
-The first is `number` from the same code. The second is D(n − 1) + 1, with D from Approach 1. Both O(L).
+The first is `number` from the same code. The second is D(n − 1) + 1, with D from Approach 2. Both O(L).
 
 **"The string is written in base b instead of base 10."**
 Replace 9 · 10^(d−1) by (b − 1) · b^(d−1) and 10^(d−1) by b^(d−1), and extract the digit in base b. The overflow bound must be redone for the base.
@@ -460,7 +535,7 @@ Much harder: find the number containing k as here, then count digit c in 1..n �
 - [[cses-number-spiral|Number Spiral]]: the inverse direction on a grid, value at a position by a formula from the layer it lies in, with `long` arithmetic.
 - [[cses-two-knights|Two Knights]]: counting by blocks of a fixed shape instead of enumerating.
 - [[cses-trailing-zeros|Trailing Zeros]]: a count over a huge range computed by summing a few terms (multiples of 5, 25, 125, …).
-- [[nc-koko-eating-bananas|Koko Eating Bananas]]: binary search on the answer with a monotone check, the idea behind Approach 1.
+- [[nc-koko-eating-bananas|Koko Eating Bananas]]: binary search on the answer with a monotone check, the idea behind Approach 2.
 
 **Takeaway:** for "the k-th thing" with k up to 10^18, find the block sizes, skip whole blocks, and finish with one division; then prove the largest intermediate value fits in 64 bits.
 

@@ -115,13 +115,76 @@ Open a hint only after two minutes without progress. After each hint, close it a
 
 ## 4. Think out loud: from first idea to best solution
 
-> "Simplest thing: for each window, scan its k elements. That's correct by definition, but it costs (n − k + 1)·k. At n = 10^5 that peaks around k = 5 × 10^4, at 50,001 × 50,000 ≈ 2.5 × 10^9 comparisons. That won't run in time, so it's my baseline and test reference, not an answer."
+### Approach 1: Scan every window (too slow)
+
+#### What I say out loud
+
+> "For each window I look at its k elements and take the largest."
+
+#### Intuition
+
+This is the definition: one full scan per window.
+
+#### Algorithm
+
+1. There are n − k + 1 windows.
+2. For the window starting at i, scan nums[i..i + k − 1] and keep the maximum.
+3. Store it as answer i.
+
+#### Why it is correct
+
+Each window is scanned completely, so its maximum is exact.
+
+#### Dry run
+
+`nums = [1, 3, -1, -3, 5, 3, 6, 7]`, `k = 3`:
+
+| Window | Maximum |
+|---|---|
+| 1, 3, −1 | 3 |
+| 3, −1, −3 | 3 |
+| −1, −3, 5 | 5 |
+| −3, 5, 3 | 5 |
+| 5, 3, 6 | 6 |
+| 3, 6, 7 | 7 |
+
+#### Java code
+
+```java title="Approach 1: scan every window (O(n · k))"
+class Solution {
+    public int[] maxSlidingWindow(int[] nums, int k) {
+        int[] answer = new int[nums.length - k + 1];
+        for (int start = 0; start < answer.length; start++) {
+            answer[start] = maxOfWindow(nums, start, k);
+        }
+        return answer;
+    }
+
+    private int maxOfWindow(int[] nums, int start, int k) {
+        int max = nums[start];
+        for (int i = start + 1; i < start + k; i++) {
+            max = Math.max(max, nums[i]);
+        }
+        return max;
+    }
+}
+```
+
+#### Time complexity
+
+**O(n · k)**: (n − k + 1) · k steps, about 2.5 × 10^9 at n = 10^5 and k = 5 × 10^4. Too slow.
+
+#### Space complexity
+
+**O(1)** auxiliary space; the answer array is the output.
+
+#### The bridge to the next approach
 
 > "What's wasted? Consecutive windows share k − 1 elements. The trouble is that maximum is not reversible like a sum: when an element leaves, I can't 'subtract' it. If the element leaving is the maximum, I need the maximum of what remains. So I need a structure that gives me the maximum of a changing set, with insertions on one side and deletions of the oldest element."
 
 > "First structure that comes to mind for 'repeatedly give me the maximum' is a max-heap. The problem is deletion: a heap can't cheaply delete an arbitrary element. But I don't actually need to delete the old element right away. I only care whether the *top* is still in the window. So I can store indices with the values and throw away stale tops lazily."
 
-### Approach 1: Max-heap with lazy deletion
+### Approach 2: Max-heap with lazy deletion
 
 #### What I say out loud
 
@@ -161,7 +224,7 @@ Returns `[9, 8, 2, 3]`. At i = 4 the heap still holds (1, 2), which left the win
 
 #### Java code
 
-```java title="Approach 1: max-heap with lazy deletion"
+```java title="Approach 2: max-heap with lazy deletion"
 import java.util.PriorityQueue;
 
 class Solution {
@@ -200,7 +263,7 @@ class Solution {
 
 > "Generalise that: an element is useless as soon as a later element at least as large arrives. If I throw useless elements away immediately, what's left? Reading from oldest to newest, each survivor must be larger than everything after it, otherwise it would have been thrown away. So the survivors are in **decreasing** order of value. Then the maximum is simply the oldest survivor, and a new element removes the useless ones from the newest end. Removal at both ends: a deque."
 
-### Approach 2: Monotonic deque of indices (recommended)
+### Approach 3: Monotonic deque of indices (recommended)
 
 #### What I say out loud
 
@@ -266,7 +329,7 @@ Returns `[3, 3, 5, 5, 6, 7]`. Step 4 is the crux from section 3: the maximum, 3 
 
 #### Java code
 
-```java title="Approach 2: monotonic deque of indices (recommended)"
+```java title="Approach 3: monotonic deque of indices (recommended)"
 import java.util.ArrayDeque;
 import java.util.Deque;
 
@@ -354,25 +417,25 @@ n = `nums.length`, k = window size. No approach uses hashing or randomness, so e
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Rescan each window (not coded) | O(n·k) | O(n·k) | O(1) |
-| 1. Max-heap with lazy deletion | O(n log n) | O(n log n) | O(n) |
-| 2. Monotonic deque | O(n) | O(n) | O(k) |
+| 1. Rescan each window | O(n·k) | O(n·k) | O(1) |
+| 2. Max-heap with lazy deletion | O(n log n) | O(n log n) | O(n) |
+| 3. Monotonic deque | O(n) | O(n) | O(k) |
 | Alt. Block prefix/suffix maxima | O(n) | O(n) | O(n) |
 
 The output array of n − k + 1 values is not counted.
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Rescan | Trivially correct | About 2.5 × 10^9 steps at k = n/2 | Test reference only |
-| 1. Heap | Uses a standard structure; easy to argue | O(n log n); heap can hold all n entries; allocation per element | When the deque does not come to mind; also generalises to windows that are not contiguous ranges |
-| 2. Deque | Optimal time, O(k) space, works on a stream | The invariant must be explained, and `<=`/expiry details are easy to slip on | The answer to give |
+| 1. Rescan | Trivially correct | About 2.5 × 10^9 steps at k = n/2 | Test reference only |
+| 2. Heap | Uses a standard structure; easy to argue | O(n log n); heap can hold all n entries; allocation per element | When the deque does not come to mind; also generalises to windows that are not contiguous ranges |
+| 3. Deque | Optimal time, O(k) space, works on a stream | The invariant must be explained, and `<=`/expiry details are easy to slip on | The answer to give |
 | Alt. Blocks | O(n) with plain arrays and a short proof | O(n) extra space; needs all input up front | As a fallback or a second O(n) answer when asked for one without a deque |
 
 A balanced search tree of the window (a `TreeMap<Integer, Integer>` from value to count) also works, with exact deletion: O(n log k) time, O(k) space. It sits between the heap and the deque and is worth mentioning only if the interviewer asks for a variant that also needs the minimum or the median.
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** Approach 2, the monotonic deque. Present the rescan cost, mention the heap as the first improvement (or code it if you are not yet sure of the deque), then derive the deque from "an element is useless once a newer, at-least-as-large element arrives". That sentence is the whole insight; the rest follows from it.
+**The solution to give:** Approach 3, the monotonic deque. Present the rescan cost, mention the heap as the first improvement (or code it if you are not yet sure of the deque), then derive the deque from "an element is useless once a newer, at-least-as-large element arrives". That sentence is the whole insight; the rest follows from it.
 
 **Is it optimal?** Yes. It is O(n) time, and there is a worst-case Ω(n) lower bound for any algorithm that learns values by reading them: on an array of all −10^4, raising any single unread element to 10^4 changes the output of every window containing it, so every element must be read. The output itself has n − k + 1 entries. The deque's O(k) extra space keeps nothing it might not need: on a strictly decreasing window, every one of the k elements may still become the maximum of a later window.
 
@@ -424,7 +487,7 @@ A balanced search tree of the window (a `TreeMap<Integer, Integer>` from value t
 | Heap | 3 min | Lazy deletion with indices; O(n log n). Code it only if the deque is not coming |
 | Derive the deque | 5 min | "Useless once a newer, at-least-as-large element arrives", hence decreasing order |
 | Argue correctness and cost | 3 min | Invariant, one expiry per step, each index pushed and popped once |
-| Code | 5 min | Approach 2 |
+| Code | 5 min | Approach 3 |
 | Trace and edge cases | 5 min | Example 1, k = 1, `[3, 3, 1]`, `[5, 1, 1]` |
 | Questions | rest | Section 9 |
 

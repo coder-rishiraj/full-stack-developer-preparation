@@ -116,9 +116,75 @@ If you have not solved this problem yourself yet, stop here. The code is short; 
 
 ## 4. Think out loud: from first idea to best solution
 
-The most literal method tries every plan. On each day you either act (buy if you hold nothing, sell if you hold a share) or you do nothing, so there are 2^n plans, each checked in O(n) or built up recursively. That is exponential: 2^30,000 is far beyond any time limit, and a recursive version would also recurse n levels deep. I say it to show I know the search space, and I do not code it. The useful observation is that the only thing a plan needs to know about the past is **whether I hold a share right now**, and that cuts the search down to two states.
+### Approach 1: Try every plan (too slow)
 
-### Approach 1: Dynamic programming with two states
+#### What I say out loud
+
+> "Every day I have two choices: do nothing, or act. Acting means buying when I hold nothing and selling when I hold a share. I try both choices every day and keep the better result."
+
+#### Intuition
+
+The rest of the game depends only on the day and on whether I hold a share. A recursive function can try both choices and return the best money from that day on.
+
+#### Algorithm
+
+1. `best(day, holding)` is the most money I can still make from `day` on.
+2. After the last day it is 0.
+3. Otherwise it is the better of skipping the day and acting: `prices[day] + best(day + 1, false)` when holding, `−prices[day] + best(day + 1, true)` when not.
+4. The answer is `best(0, false)`.
+
+#### Why it is correct
+
+Each plan is a choice of 'skip' or 'act' for each day, and the recursion tries both every time. Ending with an unsold share only loses money, so it never wins against not buying it.
+
+#### Dry run
+
+`prices = [3, 1, 4, 2, 6]`. A few of the plans it compares:
+
+| Plan | Profit |
+|---|---|
+| do nothing | 0 |
+| buy at 3, sell at 6 | 3 |
+| buy at 1, sell at 6 | 5 |
+| buy at 1, sell at 4, buy at 2, sell at 6 | 3 + 4 = 7 |
+
+Returns 7.
+
+#### Java code
+
+```java title="Approach 1: try every plan (exponential)"
+class Solution {
+    public int maxProfit(int[] prices) {
+        return bestFrom(prices, 0, false);
+    }
+
+    /** The most money that can still be made from this day on. */
+    private int bestFrom(int[] prices, int day, boolean holding) {
+        if (day == prices.length) {
+            return 0;
+        }
+        int skip = bestFrom(prices, day + 1, holding);
+        int act = holding
+                ? prices[day] + bestFrom(prices, day + 1, false)      // sell today
+                : -prices[day] + bestFrom(prices, day + 1, true);     // buy today
+        return Math.max(skip, act);
+    }
+}
+```
+
+#### Time complexity
+
+**O(2^n)**, because every day doubles the number of plans. Already n = 40 is about 10^12 calls.
+
+#### Space complexity
+
+**O(n)** for the recursion stack.
+
+#### The bridge to the next approach
+
+> "The function has only two inputs that change: the day and whether I hold a share. That is 2n different questions, but I answer them again and again. If I keep the answers, one pass is enough."
+
+### Approach 2: Dynamic programming with two states
 
 #### What I say out loud
 
@@ -163,7 +229,7 @@ Returns 7.
 
 #### Java code
 
-```java title="Approach 1: two-state DP"
+```java title="Approach 2: two-state DP"
 class Solution {
     public int maxProfit(int[] prices) {
         int free = 0;            // best cash, no share held at the end of the day
@@ -194,7 +260,7 @@ class Solution {
 
 > "A trade from day b to day s earns `prices[s] - prices[b]`, and that telescopes into the sum of `prices[d] - prices[d - 1]` for d from b + 1 to s. So every trade is a block of consecutive daily changes. The best I can do with a block is keep its positive changes and drop the negative ones, and I can do that by splitting the trade at every fall. With no fees, splitting costs nothing."
 
-### Approach 2: Sum every positive daily rise (recommended)
+### Approach 3: Sum every positive daily rise (recommended)
 
 #### What I say out loud
 
@@ -241,7 +307,7 @@ Returns 7, the same as the DP. The plan behind it: buy day 1, sell day 2; buy da
 
 #### Java code
 
-```java title="Approach 2: sum of positive daily changes (recommended)"
+```java title="Approach 3: sum of positive daily changes (recommended)"
 class Solution {
     public int maxProfit(int[] prices) {
         int profit = 0;   // at most (n - 1) * 10^4 < 3 * 10^8, fits in an int
@@ -265,7 +331,7 @@ class Solution {
 
 ### Alternative: valley-to-peak trades
 
-Walk the array; find the next local minimum (a valley) and buy there, then the next local maximum (a peak) and sell there; repeat. Each valley-to-peak trade earns exactly the sum of the rises in that stretch, so the total equals Approach 2. It is useful if the interviewer asks for the actual trades, because it produces the fewest trades that achieve the maximum. It needs more index care: plateaus need the `<=` and `>=` comparisons below, or the pointers stall.
+Walk the array; find the next local minimum (a valley) and buy there, then the next local maximum (a peak) and sell there; repeat. Each valley-to-peak trade earns exactly the sum of the rises in that stretch, so the total equals Approach 3. It is useful if the interviewer asks for the actual trades, because it produces the fewest trades that achieve the maximum. It needs more index care: plateaus need the `<=` and `>=` comparisons below, or the pointers stall.
 
 ```java title="Alternative: valley-to-peak trades"
 class Solution {
@@ -296,22 +362,23 @@ n = `prices.length`.
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Baseline: try every plan | O(2^n) | O(2^n) | O(n) recursion stack |
-| 1. Two-state DP | O(n) | O(n) | O(1) after rolling; O(n) with the full table |
-| 2. Sum of positive changes | O(n) | O(n) | O(1) |
+| 1. Try every plan | O(2^n) | O(2^n) | O(n) recursion stack |
+| 2. Two-state DP | O(n) | O(n) | O(1) after rolling; O(n) with the full table |
+| 3. Sum of positive changes | O(n) | O(n) | O(1) |
 | Alt. Valley-to-peak | O(n) | O(n) | O(1) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| 1. Two-state DP | Derivable without insight; extends to fees, cooldowns and k-transaction limits | Slightly more to explain than the greedy | When a variant adds a fee, a cooldown or a cap on trades, or if you do not see the greedy |
-| 2. Sum of positive changes | Shortest code; easy to prove once the telescoping is seen | Only works because trades are free and unlimited | The default answer to this exact problem |
+| 1. Try every plan | Shows the whole search space | Exponential | Only as the starting point |
+| 2. Two-state DP | Derivable without insight; extends to fees, cooldowns and k-transaction limits | Slightly more to explain than the greedy | When a variant adds a fee, a cooldown or a cap on trades, or if you do not see the greedy |
+| 3. Sum of positive changes | Shortest code; easy to prove once the telescoping is seen | Only works because trades are free and unlimited | The default answer to this exact problem |
 | Alt. Valley-to-peak | Produces the actual trades, fewest of them | More index handling; plateau bugs | When asked to output the transactions |
 
 ## 6. Which solution to give, and when to stop optimizing
 
 **The solution to give:** the sum of positive daily changes, with its two-part correctness argument (upper bound, then achievability). Mention the two-state DP as the systematic way you would derive it, or present the DP first if the greedy has not occurred to you yet: it is a complete, optimal answer on its own.
 
-**Is it optimal?** Yes. In the worst case a correct algorithm must inspect essentially every price: changing any single unread price can turn a fall into a rise and change the answer. That gives an Ω(n) worst-case lower bound, and both approaches are O(n) with O(1) space.
+**Is it optimal?** Yes. In the worst case a correct algorithm must inspect essentially every price: changing any single unread price can turn a fall into a rise and change the answer. That gives an Ω(n) worst-case lower bound, and Approaches 2 and 3 are O(n) with O(1) space.
 
 **When something else is better in practice:** if the interviewer is likely to add a fee, a cooldown or a cap on transactions, the DP is the version that survives the change, and it is worth presenting it alongside the greedy.
 

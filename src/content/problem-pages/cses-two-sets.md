@@ -116,9 +116,100 @@ These are in the original problem statement.
 
 **Which n give an even total?** n(n+1)/2 is even exactly when 4 divides n(n+1). Of n and n + 1, one is odd, so the factor 4 must come entirely from the even one: either 4 divides n (n ≡ 0 mod 4) or 4 divides n + 1 (n ≡ 3 mod 4). For n ≡ 1 or 2 mod 4 the even factor is 2 times an odd number, so the total is odd and the answer is NO.
 
-A brute force that tries all 2^n subsets would also decide this, and is a good way to check the rule for n ≤ 20 on paper or in a scratch file, but it is far too slow for n = 10^6, so it is not a numbered approach. (The test file checks the rule against a subset-sum table for n ≤ 60.)
+### Approach 1: Try every subset (too slow)
 
-### Approach 1: Pair up numbers by n mod 4
+#### What I say out loud
+
+> "Each number goes into the first set or the second. I try every way to choose the first set and stop when its sum is exactly half of the total."
+
+#### Intuition
+
+A subset of n numbers can be written as n bits: bit i says whether the number i + 1 is in the first set. Counting from 0 to 2^n − 1 lists every subset.
+
+#### Algorithm
+
+1. `total` = n(n + 1)/2.
+2. For every mask from 0 to 2^n − 1: add up the chosen numbers.
+3. If twice that sum equals `total`, print YES and both sets.
+4. If no mask works, print NO.
+
+#### Why it is correct
+
+All 2^n choices for the first set are tried, so a valid split cannot be missed. A printed split is valid because both sides have been checked to be half of the total.
+
+#### Dry run
+
+n = 3, total 6, so each side needs 3:
+
+| Mask | First set | Sum | Half of 6? |
+|---|---|---|---|
+| 000 | empty | 0 | no |
+| 001 | 1 | 1 | no |
+| 010 | 2 | 2 | no |
+| 011 | 1 2 | 3 | yes |
+
+First set `1 2`, second set `3`.
+
+#### Java code
+
+```java title="Approach 1: try every subset (only for small n)"
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+
+public class Main {
+    public static void main(String[] args) throws IOException {
+        BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
+        int n = Integer.parseInt(in.readLine().trim());
+        long mask = findHalf(n);
+        if (mask < 0) {
+            System.out.println("NO");
+            return;
+        }
+        StringBuilder first = new StringBuilder();
+        StringBuilder second = new StringBuilder();
+        for (int i = 0; i < n; i++) {
+            (((mask >> i) & 1) == 1 ? first : second).append(i + 1).append(' ');
+        }
+        System.out.println("YES");
+        System.out.println(Long.bitCount(mask));
+        System.out.println(first.toString().trim());
+        System.out.println(n - Long.bitCount(mask));
+        System.out.println(second.toString().trim());
+    }
+
+    /** Bit i of the result: number i + 1 is in the first set. Returns -1 if no split exists. */
+    static long findHalf(int n) {
+        long total = (long) n * (n + 1) / 2;
+        for (long mask = 0; mask < 1L << n; mask++) {      // meant for n up to about 25
+            long sum = 0;
+            for (int i = 0; i < n; i++) {
+                if (((mask >> i) & 1) == 1) {
+                    sum += i + 1;
+                }
+            }
+            if (2 * sum == total) {
+                return mask;
+            }
+        }
+        return -1;
+    }
+}
+```
+
+#### Time complexity
+
+**O(2^n · n)**. When the answer is NO, all 2^n masks are tried, so it is hopeless beyond n ≈ 25.
+
+#### Space complexity
+
+**O(n)** for the output.
+
+#### The bridge to the next approach
+
+> "The search ignores that the numbers are 1, 2, …, n, which is a very regular list. I already know from the parity rule when a split exists. Now I want to write one down directly."
+
+### Approach 2: Pair up numbers by n mod 4
 
 #### What I say out loud
 
@@ -156,7 +247,7 @@ Sums 14 and 14, exactly the example's output. For n = 8 (block 1..8, two pairs e
 
 #### Java code
 
-```java title="Approach 1: pairing by n mod 4"
+```java title="Approach 2: pairing by n mod 4"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -218,7 +309,7 @@ public class Main {
 
 > "This works and never computes the total, so it cannot overflow. But it has two cases and an index formula for each, and the n ≡ 3 case is easy to get subtly wrong. Is there a single rule that doesn't care about n mod 4? I know the target exactly: half the total. If I take big numbers while they fit, the leftover shrinks fast, and the small numbers at the end can fill whatever gap is left."
 
-### Approach 2: Greedy from n downwards (recommended)
+### Approach 3: Greedy from n downwards (recommended)
 
 #### What I say out loud
 
@@ -267,7 +358,7 @@ The program prints `YES`, `3`, `1 6 7`, `4`, `2 3 4 5`: a different split from t
 
 #### Java code
 
-```java title="Approach 2: greedy from n downwards (recommended)"
+```java title="Approach 3: greedy from n downwards (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -316,7 +407,7 @@ public class Main {
 
 #### Time complexity
 
-**O(n):** one downward pass and one printing pass. Measured on my machine (JDK 26, output to `/dev/null`), the whole program at n = 10^6, JVM start included, takes about 0.08 s; Approach 1 takes the same.
+**O(n):** one downward pass and one printing pass. Measured on my machine (JDK 26, output to `/dev/null`), the whole program at n = 10^6, JVM start included, takes about 0.08 s; Approach 2 takes the same.
 
 #### Space complexity
 
@@ -328,19 +419,19 @@ n is the input number. Nothing is randomized, so expected and worst case agree.
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Try all subsets (prose only) | O(2^n · n) | O(2^n · n) | O(n) |
-| 1. Pairing by n mod 4 | O(n) | O(n) | O(n) marks and output |
-| 2. Greedy from n downwards | O(n) | O(n) | O(n) marks and output |
+| 1. Try all subsets | O(2^n · n) | O(2^n · n) | O(n) |
+| 2. Pairing by n mod 4 | O(n) | O(n) | O(n) marks and output |
+| 3. Greedy from n downwards | O(n) | O(n) | O(n) marks and output |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Try all subsets | Decides small cases with no insight | Hopeless beyond n ≈ 25 | Checking the parity rule on paper |
-| 1. Pairing by n mod 4 | Never computes the total, so no overflow risk; very visual | Two cases with their own index formulas | When you see the pairs first, or must avoid 64-bit arithmetic |
-| 2. Greedy downwards | One rule for every n; works for any target, not only half | Needs `long`, and a proof that it never gets stuck | The answer to give |
+| 1. Try all subsets | Decides small cases with no insight | Hopeless beyond n ≈ 25 | Checking the parity rule on paper |
+| 2. Pairing by n mod 4 | Never computes the total, so no overflow risk; very visual | Two cases with their own index formulas | When you see the pairs first, or must avoid 64-bit arithmetic |
+| 3. Greedy downwards | One rule for every n; works for any target, not only half | Needs `long`, and a proof that it never gets stuck | The answer to give |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** Approach 2, with the parity argument first. It is O(n), and the output alone has n numbers, so no algorithm can do asymptotically better. Mention Approach 1 as the alternative if the interviewer asks for one or if you found the pairs first; both are fully acceptable.
+**The solution to give:** Approach 3, with the parity argument first. It is O(n), and the output alone has n numbers, so no algorithm can do asymptotically better. Mention Approach 2 as the alternative if the interviewer asks for one or if you found the pairs first; both are fully acceptable.
 
 Stop once the proof is clear. The remaining risk is not speed but the `long` and the exact output format.
 
@@ -362,7 +453,7 @@ Stop once the proof is clear. The remaining risk is not speed but the `long` and
 
 **n = 1 and n = 2:** totals 1 and 3, `NO`.
 
-**n = 3:** total 6, target 3: x = 3 fits, `remaining` = 0, 2 and 1 skipped. First set `3`, second `1 2`. Correct, and the reverse of Approach 1's {1, 2} / {3}.
+**n = 3:** total 6, target 3: x = 3 fits, `remaining` = 0, 2 and 1 skipped. First set `3`, second `1 2`. Correct, and the reverse of Approach 2's {1, 2} / {3}.
 
 **n = 4:** target 5: takes 4, skips 3 and 2, takes 1. {1, 4} and {2, 3}.
 

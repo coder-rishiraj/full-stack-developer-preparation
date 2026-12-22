@@ -8,6 +8,9 @@ import java.util.Random;
  * or idea with the deque, heap or block solutions.
  */
 class Tests {
+    /** The page's naive approach is recognised by its method `maxOfWindow`; it only gets inputs it can finish. */
+    static final boolean SLOW = java.util.Arrays.stream(Solution.class.getDeclaredMethods())
+            .anyMatch(m -> m.getName().equals("maxOfWindow"));
     static int cases = 0;
     static final int N = 100_000;
     static final int V = 10_000;
@@ -142,6 +145,7 @@ class Tests {
             throw new IllegalStateException(label + ": bad test case, expected has the wrong length");
         }
         int[] given = nums.clone();
+        if (SLOW && (long) (nums.length - k + 1) * k > 5_000_000L) return;
         int[] got = new Solution().maxSlidingWindow(given, k);
         if (!Arrays.equals(got, expected)) {
             throw new AssertionError(label + ": expected " + abbreviate(expected) + ", got " + abbreviate(got));

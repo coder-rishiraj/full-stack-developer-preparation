@@ -81,7 +81,7 @@ Open a hint only after two minutes without progress. After each hint, close it a
 | Constraint | How it shapes the solution |
 |---|---|
 | 1 ≤ n ≤ 10^5 | A scan forward from every day is up to n(n − 1)/2 ≈ 5 × 10^9 comparisons on a non-increasing input. I want O(n) or close to it. |
-| 30 ≤ temperatures[i] ≤ 100 | Only 71 distinct values, which allows a per-temperature table (Approach 1). |
+| 30 ≤ temperatures[i] ≤ 100 | Only 71 distinct values, which allows a per-temperature table (Approach 2). |
 | Strictly warmer | Equal temperatures must not settle a waiting day: the comparison is `<`, not `<=`. |
 
 ### Clarifications confirmed by the interviewer
@@ -107,11 +107,77 @@ Open a hint only after two minutes without progress. After each hint, close it a
 
 ## 4. Think out loud: from first idea to best solution
 
-> "Simplest thing: for each day, walk forward until I find a warmer one. It's correct by definition, since it checks every later day in order and stops at the first warmer one. On a non-increasing array it never stops early, so it does n(n − 1)/2 comparisons, about 5 × 10^9 at n = 10^5. That's my baseline and test reference, not an answer, so I won't code it as a solution."
+### Approach 1: Scan forward from every day (too slow)
+
+#### What I say out loud
+
+> "For each day I walk forward until I find a warmer day, and I write down how many days that took. If I reach the end, the answer is 0."
+
+#### Intuition
+
+This is the question itself, turned into a loop.
+
+#### Algorithm
+
+1. For each day i, look at days i + 1, i + 2, … in order.
+2. At the first day j that is warmer, the answer is j − i, and I stop.
+3. If there is none, the answer stays 0.
+
+#### Why it is correct
+
+The days are checked in order, so the first warmer one found is the nearest one. If the loop reaches the end, every later day has been checked and none is warmer.
+
+#### Dry run
+
+`temperatures = [73, 74, 75, 71, 69, 72, 76, 73]`:
+
+| Day | Temperature | First warmer day | Answer |
+|---|---|---|---|
+| 0 | 73 | 1 (74) | 1 |
+| 1 | 74 | 2 (75) | 1 |
+| 2 | 75 | 6 (76) | 4 |
+| 3 | 71 | 5 (72) | 2 |
+| 4 | 69 | 5 (72) | 1 |
+| 5 | 72 | 6 (76) | 1 |
+| 6 | 76 | none | 0 |
+| 7 | 73 | none | 0 |
+
+#### Java code
+
+```java title="Approach 1: scan forward from every day (O(n²))"
+class Solution {
+    public int[] dailyTemperatures(int[] temperatures) {
+        int[] answer = new int[temperatures.length];
+        for (int day = 0; day < temperatures.length; day++) {
+            answer[day] = daysUntilWarmer(temperatures, day);
+        }
+        return answer;
+    }
+
+    private int daysUntilWarmer(int[] temperatures, int day) {
+        for (int later = day + 1; later < temperatures.length; later++) {
+            if (temperatures[later] > temperatures[day]) {
+                return later - day;
+            }
+        }
+        return 0;                                  // no warmer day follows
+    }
+}
+```
+
+#### Time complexity
+
+**O(n²) in the worst case.** If the temperatures never rise, every scan runs to the end: about 5 × 10^9 steps at n = 10^5.
+
+#### Space complexity
+
+**O(1)** auxiliary space; the answer array is the output.
+
+#### The bridge to the next approach
 
 > "Two ideas to cut the repeated scanning. One uses the small value range: from day i, I only need the nearest later day for each warmer *temperature*, and there are at most 70 of them. The other is more general: I should look at which days are still waiting for an answer and what a new day does to them."
 
-### Approach 1: Nearest later day for each temperature
+### Approach 2: Nearest later day for each temperature
 
 #### What I say out loud
 
@@ -153,7 +219,7 @@ Returns `[1, 1, 4, 2, 1, 1, 0, 0]`. At i = 0, `next[73]` changes from 7 to 0, wh
 
 #### Java code
 
-```java title="Approach 1: nearest later day for each temperature"
+```java title="Approach 2: nearest later day for each temperature"
 import java.util.Arrays;
 
 class Solution {
@@ -193,7 +259,7 @@ class Solution {
 
 > "If days a < b are both still waiting at some point, then b isn't warmer than a, otherwise a would have been settled by b. So the waiting days, from oldest to newest, never get warmer. When a new day arrives, the waiting days it can settle are the coldest ones, and those are the newest. So I settle from the newest end and stop at the first one that's at least as warm. Add and remove at one end: a stack."
 
-### Approach 2: Monotonic stack of waiting days (recommended)
+### Approach 3: Monotonic stack of waiting days (recommended)
 
 #### What I say out loud
 
@@ -243,7 +309,7 @@ Days 6 and 7 stay on the stack and keep 0. Returns `[1, 1, 4, 2, 1, 1, 0, 0]`. D
 
 #### Java code
 
-```java title="Approach 2: monotonic stack of waiting days (recommended)"
+```java title="Approach 3: monotonic stack of waiting days (recommended)"
 import java.util.ArrayDeque;
 import java.util.Deque;
 
@@ -308,23 +374,23 @@ n = `temperatures.length`, W = 71 possible temperatures. Nothing is hashed or ra
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Scan forward from every day (not coded) | O(n²) | O(n²) | O(1) |
-| 1. Nearest day per temperature | O(n·W) | O(n·W) | O(W) |
-| 2. Monotonic stack | O(n) | O(n) | O(n) |
+| 1. Scan forward from every day | O(n²) | O(n²) | O(1) |
+| 2. Nearest day per temperature | O(n·W) | O(n·W) | O(W) |
+| 3. Monotonic stack | O(n) | O(n) | O(n) |
 | Alt. Backward jumps | O(n) | O(n) | O(1) |
 
 The output array of n values is not counted.
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Forward scan | Correct by definition | About 5 × 10^9 steps on a non-increasing input | Test reference only |
-| 1. Per-temperature table | Easy to argue; no amortization | Depends on the tiny value range | When the range is small and the stack idea is not coming |
-| 2. Stack | O(n) for any values, simple invariant, works on a stream | O(n) stack in the worst case | The answer to give |
+| 1. Forward scan | Correct by definition | About 5 × 10^9 steps on a non-increasing input | Test reference only |
+| 2. Per-temperature table | Easy to argue; no amortization | Depends on the tiny value range | When the range is small and the stack idea is not coming |
+| 3. Stack | O(n) for any values, simple invariant, works on a stream | O(n) stack in the worst case | The answer to give |
 | Alt. Backward jumps | O(1) extra space | Harder amortized argument; needs the whole array | When asked to remove the extra space |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** Approach 2. State the forward-scan cost, mention that the 30–100 range allows Approach 1, then derive the stack from "the waiting days never get warmer from oldest to newest".
+**The solution to give:** Approach 3. State the forward-scan cost, mention that the 30–100 range allows Approach 2, then derive the stack from "the waiting days never get warmer from oldest to newest".
 
 **Is it optimal?** In time, yes: it is O(n), and there is a worst-case Ω(n) lower bound for any algorithm that learns temperatures by reading them. On an all-50 array every answer is 0, but raising any unread day j ≥ 1 to 51 changes `answer[j − 1]` to 1, so an algorithm that skips a day can be wrong. If the interviewer asks for less memory, the backward-jump alternative removes the stack.
 
@@ -361,11 +427,11 @@ The output array of n values is not counted.
 | Understand and clarify | 2 min | Strictly warmer, 0 when none, the 30–100 range |
 | Forward scan and its cost | 1 min | O(n²) on a non-increasing input |
 | Derive the stack | 4 min | Waiting days never get warmer from oldest to newest |
-| Code | 4 min | Approach 2 |
+| Code | 4 min | Approach 3 |
 | Trace and edge cases | 4 min | Example 1, `[70, 70, 71]`, n = 1 |
 | Questions | rest | Section 9 |
 
-**If you get stuck:** list the waiting days at each step of Example 1 on paper and look at their temperatures; the order gives the structure away. If it still does not come, code Approach 1, which is fast enough for these constraints, and say that it depends on the value range.
+**If you get stuck:** list the waiting days at each step of Example 1 on paper and look at their temperatures; the order gives the structure away. If it still does not come, code Approach 2, which is fast enough for these constraints, and say that it depends on the value range.
 
 ## 9. Interviewer challenges
 
@@ -416,7 +482,7 @@ The output array of n values is not counted.
 ## 10. Follow-up questions the interviewer might ask
 
 **"Temperatures can be any `int`."**
-Approach 2 is unchanged: it only compares values. Approach 1 no longer works. O(n).
+Approach 3 is unchanged: it only compares values. Approach 2 no longer works. O(n).
 
 **"Days arrive one at a time; report each day's answer as soon as it is known."**
 The stack already processes days left to right: when day i pops day j, report `answer[j] = i − j` immediately. The days still on the stack are the ones whose answers are pending. O(1) amortized per day, O(n) memory in the worst case.

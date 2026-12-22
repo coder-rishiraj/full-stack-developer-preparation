@@ -118,9 +118,70 @@ The tools here are all standard. The difficulty is in combining them under a har
 
 Throughout: **n** is `length()`, **p** is the peak index, the **rising slope** is indices 0..p and the **falling slope** is p + 1..n − 1. Cost is counted in calls to `get`. The running example is `[1, 3, 6, 9, 12, 10, 7, 3]` (n = 8, p = 4).
 
-The baseline is a left-to-right scan that returns the first index holding the target. It is correct by inspection, since the first match it sees has the smallest index, but it makes up to n = 10^4 calls against a budget of 100. It is not an approach here; it is the reference the tests check against. With a budget about seven times log₂ n, the question is how few binary searches the problem can be split into.
+### Approach 1: Scan from left to right (too many calls)
 
-### Approach 1: Find the peak, then search the rising slope, then the falling slope (recommended)
+#### What I say out loud
+
+> "I read the array from the left and return the first index that holds the target. The first match has the smallest index, which is what the question asks for."
+
+#### Intuition
+
+No use of the mountain shape at all: look at every element in order.
+
+#### Algorithm
+
+1. For i from 0 to n − 1: if `get(i) == target`, return i.
+2. If the loop ends, return −1.
+
+#### Why it is correct
+
+The indices are visited in increasing order, so the first match is the smallest index. If the loop ends, every element was read and none matched.
+
+#### Dry run
+
+`array = [1, 2, 3, 4, 5, 3, 1]`, `target = 3`:
+
+| i | `get(i)` | Match? |
+|---|---|---|
+| 0 | 1 | no |
+| 1 | 2 | no |
+| 2 | 3 | yes, return 2 |
+
+The 3 at index 5 is never reached.
+
+#### Java code
+
+```java title="Approach 1: scan from left to right (breaks the 100-call limit)"
+class Solution {
+    public int findInMountainArray(int target, MountainArray mountainArr) {
+        return firstIndexOf(target, mountainArr);
+    }
+
+    private int firstIndexOf(int target, MountainArray mountainArr) {
+        int n = mountainArr.length();
+        for (int i = 0; i < n; i++) {
+            if (mountainArr.get(i) == target) {
+                return i;
+            }
+        }
+        return -1;
+    }
+}
+```
+
+#### Time complexity
+
+**O(n)**: up to n = 10^4 calls to `get`. The judge allows 100, so this is rejected for long arrays.
+
+#### Space complexity
+
+**O(1)**.
+
+#### The bridge to the next approach
+
+> "I have 100 calls, about seven times log₂ n. That is a hint: binary search. A mountain is not sorted, but it is two sorted parts, one going up and one going down. So how few binary searches do I need?"
+
+### Approach 2: Find the peak, then search the rising slope, then the falling slope (recommended)
 
 #### What I say out loud
 
@@ -189,7 +250,7 @@ Peak search (the same for every target):
 
 #### Java code
 
-```java title="Approach 1: peak, then rising slope, then falling slope (recommended)"
+```java title="Approach 2: peak, then rising slope, then falling slope (recommended)"
 class Solution {
     public int findInMountainArray(int target, MountainArray mountainArr) {
         int n = mountainArr.length();
@@ -231,7 +292,7 @@ class Solution {
 
 - **Peak search.** The range starts with n elements. A round keeps `[mid + 1, hi]` (⌊size/2⌋ elements) or `[lo, mid]` (⌈size/2⌉), so after r rounds at most ⌈n / 2^r⌉ remain, and the loop stops at one element: at most ⌈log₂ n⌉ rounds, 2 calls each. For n = 10^4 that is 14 rounds and **28 calls**. (Depending on where the peak is, it is 13 or 14 rounds.)
 - **Each slope search.** A `lo <= hi` binary search over s elements probes at most ⌊log₂ s⌋ + 1 times. The two slopes have p + 1 and n − 1 − p elements, which add up to n, so each is below 2^14 and needs at most **13 calls**.
-- **Total.** At most 28 + 13 + 13 = **54**. I checked this by computing, for every peak position at n = 10^4, the peak rounds plus the longest possible path in each slope search: the maximum is exactly 54, for example with the peak at index 4102 and a target missing from both slopes. The test file builds that input, and the harness reports 54 as the most calls Approach 1 makes in any test case. The budget of 100 is not close.
+- **Total.** At most 28 + 13 + 13 = **54**. I checked this by computing, for every peak position at n = 10^4, the peak rounds plus the longest possible path in each slope search: the maximum is exactly 54, for example with the peak at index 4102 and a target missing from both slopes. The test file builds that input, and the harness reports 54 as the most calls Approach 2 makes in any test case. The budget of 100 is not close.
 
 Each call is O(1) work besides the call itself.
 
@@ -243,7 +304,7 @@ Each call is O(1) work besides the call itself.
 
 > "54 is comfortable. But the searches read some indices twice: the peak search reads both `mid` and `mid + 1`, its later rounds revisit values it already read, and the slope searches start at midpoints the peak search may have touched. If `get` were expensive, say a network call, I'd remember every value I read."
 
-### Approach 2: The same three searches, with a cache of values already read
+### Approach 3: The same three searches, with a cache of values already read
 
 #### What I say out loud
 
@@ -255,11 +316,11 @@ The calls are what is scarce, not memory or time. The three searches together to
 
 #### Algorithm
 
-As in Approach 1, with every `get(k)` replaced by: if k is in the cache, return its value; otherwise call `get(k)`, store the value and return it.
+As in Approach 2, with every `get(k)` replaced by: if k is in the cache, return its value; otherwise call `get(k)`, store the value and return it.
 
 #### Why it is correct
 
-The array never changes, so a cached value equals what a fresh call would return. The algorithm sees exactly the same values in the same order as Approach 1 and makes the same decisions, so it returns the same index. Only the number of real calls changes, and it can only go down.
+The array never changes, so a cached value equals what a fresh call would return. The algorithm sees exactly the same values in the same order as Approach 2 and makes the same decisions, so it returns the same index. Only the number of real calls changes, and it can only go down.
 
 #### Dry run
 
@@ -267,7 +328,7 @@ The array never changes, so a cached value equals what a fresh call would return
 
 #### Java code
 
-```java title="Approach 2: the same searches with a cache"
+```java title="Approach 3: the same searches with a cache"
 import java.util.HashMap;
 import java.util.Map;
 
@@ -328,28 +389,28 @@ n is the array length. Costs are calls to `get`; the worst cases are for n = 10^
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Linear scan (baseline, not valid here) | O(n) | O(n) | O(1) |
-| 1. Peak, then two slope searches | O(log n) | O(log n) | O(1) |
-| 2. Same, with a cache | O(log n) | O(log n) calls; each map operation is O(1) only on average | O(log n) |
+| 1. Linear scan | O(n) | O(n) | O(1) |
+| 2. Peak, then two slope searches | O(log n) | O(log n) | O(1) |
+| 3. Same, with a cache | O(log n) | O(log n) calls; each map operation is O(1) only on average | O(log n) |
 | Alt. Ternary search for the peak | O(log n) | O(log n) | O(1) |
 
 | Approach | Worst-case `get` calls at n = 10^4 |
 |---|---|
-| Linear scan | 10^4 |
-| 1. Peak, then two slope searches | 54 |
-| 2. Same, with a cache | 51 |
+| 1. Linear scan | 10^4 |
+| 2. Peak, then two slope searches | 54 |
+| 3. Same, with a cache | 51 |
 | Alt. Ternary search for the peak | about 45 for the peak alone, before the slope searches |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Linear scan | Correct by inspection | 100 times over the budget | As the test reference only |
-| 1. Three binary searches | Simple, O(1) space, 54 calls is far under 100 | Rereads a few indices | The answer to give |
-| 2. With a cache | Fewest calls | A map and a helper for a saving of 3 calls in the worst case | When `get` is expensive or the budget is tighter |
+| 1. Linear scan | Correct by inspection | 100 times over the budget | As the test reference only |
+| 2. Three binary searches | Simple, O(1) space, 54 calls is far under 100 | Rereads a few indices | The answer to give |
+| 3. With a cache | Fewest calls | A map and a helper for a saving of 3 calls in the worst case | When `get` is expensive or the budget is tighter |
 | Alt. Ternary search | Works on any unimodal function | More reads, more boundary cases | Continuous unimodal functions, where there is no "next element" |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-Give Approach 1, and say the call count out loud with the computation: 28 for the peak, 13 per slope, 54 in total. Interviewers ask for it, and having the number ready shows you respect the budget rather than hoping you are under it. Spend your words on the peak search's invariant (`lo < hi` with `hi = mid`, and why `mid + 1` is always in range) and on why the rising slope is searched first.
+Give Approach 2, and say the call count out loud with the computation: 28 for the peak, 13 per slope, 54 in total. Interviewers ask for it, and having the number ready shows you respect the budget rather than hoping you are under it. Spend your words on the peak search's invariant (`lo < hi` with `hi = mid`, and why `mid + 1` is always in range) and on why the rising slope is searched first.
 
 Mention the cache as an optimization if calls are expensive; do not code it unless asked. Stop there. In the worst case, any algorithm that only reads elements needs Ω(log n) reads just to decide whether the target is on a slope (it contains a sorted search), so you are within a constant factor of optimal, and the constant only matters against the budget, which you already beat by almost half.
 

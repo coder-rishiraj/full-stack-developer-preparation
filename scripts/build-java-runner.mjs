@@ -413,8 +413,10 @@ try {
       mkdirSync(dir)
       writeFileSync(path.join(dir, 'Main.java'), p.source)
       execFileSync(path.join(jdkHome, 'bin/javac'), ['-nowarn', '-cp', jvmRuntime, '-d', dir, path.join(dir, 'Main.java')], { stdio: 'inherit' })
-      const { samples = [], extraInputs = [] } = config[p.pageId]
-      for (const input of [...samples.map((s) => s.input), ...extraInputs]) {
+      const { samples = [], extraInputs = [], largeInputs = [] } = config[p.pageId]
+      // A naive program titled "… (only for small …)" could not finish the large inputs.
+      const large = /\(only for small /.test(p.title) ? [] : largeInputs
+      for (const input of [...samples.map((s) => s.input), ...extraInputs, ...large]) {
         const jvm = spawnSync(path.join(jdkHome, 'bin/java'), ['-cp', `${dir}${path.delimiter}${jvmRuntime}`, 'Main'], { input, maxBuffer: 1 << 28 })
         const { status, stdout } = parseRun(run(p.key, input))
         checked++

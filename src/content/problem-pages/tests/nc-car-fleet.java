@@ -15,6 +15,9 @@ import java.util.Random;
  *    BigInteger fractions over cars bucketed by position.
  */
 class Tests {
+    /** The page's naive approach is recognised by its method `leadsFleet`; it only gets inputs it can finish. */
+    static final boolean SLOW = java.util.Arrays.stream(Solution.class.getDeclaredMethods())
+            .anyMatch(m -> m.getName().equals("leadsFleet"));
     static int cases = 0;
     static final int N = 100_000;
     static final int MAX_TARGET = 1_000_000;
@@ -324,6 +327,7 @@ class Tests {
         }
         int[] givenPosition = position.clone();
         int[] givenSpeed = speed.clone();
+        if (SLOW && position.length > 3000) return;
         int got = new Solution().carFleet(target, givenPosition, givenSpeed);
         if (got != expected) {
             throw new AssertionError(label + ": expected " + expected + ", got " + got);

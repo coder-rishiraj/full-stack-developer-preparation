@@ -10,6 +10,9 @@ import java.util.Random;
  * results are compared as sorted lists; duplicates in the result are a failure.
  */
 class Tests {
+    /** The page's naive approach is recognised by its method `countOf`; it only gets inputs it can finish. */
+    static final boolean SLOW = java.util.Arrays.stream(Solution.class.getDeclaredMethods())
+            .anyMatch(m -> m.getName().equals("countOf"));
     static int cases = 0;
 
     public static void main(String[] args) {
@@ -138,6 +141,7 @@ class Tests {
             }
         }
         int[] before = nums.clone();
+        if (SLOW && nums.length > 3000) return;
         List<Integer> result = new ArrayList<>(new Solution().majorityElement(nums));
         Collections.sort(result);
         if (!result.equals(want)) {

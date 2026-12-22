@@ -83,7 +83,7 @@ Open a hint only after two minutes without progress. After each hint, close it a
 
 **Me:** That matters for the space question: a new output array would already be O(n). Sizes: up to 5 × 10^4 elements, values between −5 × 10^4 and 5 × 10^4. So the values fit easily in an `int`, and any difference of two values is at most 10^5 in size, so even a subtraction comparator could not overflow. I'll still compare with `<` and `>` rather than subtracting.
 
-**Me:** Let me make sure I have the scale right. An O(n²) sort like insertion sort does about n² / 4 shifts on random input and n² / 2 on reversed input: for n = 5 × 10^4 that is around 10^9 operations. That fails the requirement on paper and is likely too slow in practice, so I won't code it. n log₂ n is about 5 × 10^4 × 16 = 8 × 10^5. That's the target.
+**Me:** Let me make sure I have the scale right. An O(n²) sort like insertion sort does about n² / 4 shifts on random input and n² / 2 on reversed input: for n = 5 × 10^4 that is around 10^9 operations. That fails the requirement on paper and is likely too slow in practice. n log₂ n is about 5 × 10^4 × 16 = 8 × 10^5. That's the target.
 
 **Me:** One example by hand: `[0, -3, 0, 7, -3]`. Smallest is −3, twice, then 0 twice, then 7. So `[-3, -3, 0, 0, 7]`.
 
@@ -122,9 +122,74 @@ Open a hint only after two minutes without progress. After each hint, close it a
 
 ## 4. Think out loud: from first idea to best solution
 
-> "The simplest sort I can write is insertion sort, but it is O(n²), about 10^9 steps at this size, so it fails the requirement. I'll go straight to the n log n family. Merge sort is the one I can make correct most reliably and it is n log n on every input, so I'll start there, then work on its memory."
+### Approach 1: Insertion sort (too slow)
 
-### Approach 1: Merge sort
+#### What I say out loud
+
+> "I sort the way people sort playing cards. The left part is always in order. I take the next number and slide it left until it stands in the right place."
+
+#### Intuition
+
+Inserting one number into a sorted part keeps it sorted. After n insertions the whole array is sorted.
+
+#### Algorithm
+
+1. For i from 1 to n − 1: take `value = nums[i]`.
+2. Move every larger element of the sorted part one place right.
+3. Put `value` into the gap.
+
+#### Why it is correct
+
+**Invariant:** before step i, nums[0..i − 1] holds its original elements in sorted order. The step moves the larger ones right and puts the new value right after the ones that are not larger, so nums[0..i] is sorted as well.
+
+#### Dry run
+
+`nums = [2, 5, 1, 4, 3]`:
+
+| i | value | Array after the step |
+|---|---|---|
+| 1 | 5 | `[2, 5, 1, 4, 3]` |
+| 2 | 1 | `[1, 2, 5, 4, 3]` |
+| 3 | 4 | `[1, 2, 4, 5, 3]` |
+| 4 | 3 | `[1, 2, 3, 4, 5]` |
+
+#### Java code
+
+```java title="Approach 1: insertion sort (O(n²))"
+class Solution {
+    public int[] sortArray(int[] nums) {
+        for (int i = 1; i < nums.length; i++) {
+            insertIntoSortedPart(nums, i);
+        }
+        return nums;
+    }
+
+    /** nums[0..i-1] is sorted; slides nums[i] left to its place. */
+    private void insertIntoSortedPart(int[] nums, int i) {
+        int value = nums[i];
+        int j = i - 1;
+        while (j >= 0 && nums[j] > value) {
+            nums[j + 1] = nums[j];
+            j--;
+        }
+        nums[j + 1] = value;
+    }
+}
+```
+
+#### Time complexity
+
+**O(n²) in the worst case**, about 1.25 × 10^9 moves for a reversed array of 5 × 10^4 numbers. The statement asks for O(n log n). On an array that is almost sorted it is close to O(n).
+
+#### Space complexity
+
+**O(1)** auxiliary space.
+
+#### The bridge to the next approach
+
+> "Each number moves only one place per step, so a number far from its place needs many steps. I want bigger jumps. Two sorted halves can be merged in linear time, and that gives n log n. Merge sort is also the n log n sort I can write most reliably, so I start there and then work on its memory."
+
+### Approach 2: Merge sort
 
 #### What I say out loud
 
@@ -160,7 +225,7 @@ By induction on the length of the range. A range of 0 or 1 elements is sorted. F
 
 #### Java code
 
-```java title="Approach 1: merge sort"
+```java title="Approach 2: merge sort"
 class Solution {
     public int[] sortArray(int[] nums) {
         int[] buffer = new int[nums.length]; // allocated once, reused by every merge
@@ -211,7 +276,7 @@ class Solution {
 
 > "That meets the time requirement on every input, but the buffer is O(n), and you asked for the smallest space possible. The buffer exists because merging needs somewhere to put elements. What if I did the work before the recursion instead of after? If I first rearrange the range so that small values are on the left and large values on the right, the two halves need no merging at all. That's partitioning, and partitioning can be done with swaps inside the array. That's quicksort. The question is what it costs in the worst case."
 
-### Approach 2: Randomized quicksort with a three-way partition
+### Approach 3: Randomized quicksort with a three-way partition
 
 #### What I say out loud
 
@@ -257,7 +322,7 @@ Step 4 shows why `i` does not advance after a swap with `gt`: the −3 that came
 
 #### Java code
 
-```java title="Approach 2: randomized quicksort, three-way partition"
+```java title="Approach 3: randomized quicksort, three-way partition"
 import java.util.concurrent.ThreadLocalRandom;
 
 class Solution {
@@ -319,7 +384,7 @@ class Solution {
 
 > "Let me think about selection sort, which is in place and iterative: find the largest of the unsorted part, swap it to the end, repeat. Its only problem is that finding the largest is a linear scan, so it's n². A max-heap gives me the largest in O(log n) per removal. And a heap is just an array with an index rule, so I can build it inside the unsorted prefix of `nums` itself. That's heap sort."
 
-### Approach 3: Heap sort (recommended)
+### Approach 4: Heap sort (recommended)
 
 #### What I say out loud
 
@@ -376,7 +441,7 @@ Result `[1, 2, 3, 4, 5]`.
 
 #### Java code
 
-```java title="Approach 3: heap sort (recommended)"
+```java title="Approach 4: heap sort (recommended)"
 class Solution {
     public int[] sortArray(int[] nums) {
         int n = nums.length;
@@ -452,7 +517,7 @@ class Solution {
 }
 ```
 
-**Cost:** O(n + R) time in the worst case, with R = 100,001, and O(R) auxiliary space for the counters. Here n ≤ 5 × 10^4, so it is roughly 1.5 × 10^5 steps: faster than any of the three approaches above, and guaranteed.
+**Cost:** O(n + R) time in the worst case, with R = 100,001, and O(R) auxiliary space for the counters. Here n ≤ 5 × 10^4, so it is roughly 1.5 × 10^5 steps: faster than any of the n log n approaches above, and guaranteed.
 
 **Why this does not contradict the n log n lower bound:** the Ω(n log n) bound applies to algorithms that learn about the input only by comparing pairs of elements. Counting sort uses a value as an array index, which is a different operation, so the bound does not apply to it. What it pays instead is a dependence on the value range.
 
@@ -468,23 +533,25 @@ n = length of `nums`; R = 100,001, the number of possible values. No approach ha
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| 1. Merge sort | O(n log n) | O(n log n) | O(n) buffer + O(log n) stack |
-| 2. Randomized quicksort, three-way partition | O(n log n), over the random pivots, for every input | O(n²) | O(log n) stack in the worst case (recurse on the smaller part) |
-| 3. Heap sort | O(n log n) | O(n log n) | O(1) |
+| 1. Insertion sort | O(n²) | O(n²) | O(1) |
+| 2. Merge sort | O(n log n) | O(n log n) | O(n) buffer + O(log n) stack |
+| 3. Randomized quicksort, three-way partition | O(n log n), over the random pivots, for every input | O(n²) | O(log n) stack in the worst case (recurse on the smaller part) |
+| 4. Heap sort | O(n log n) | O(n log n) | O(1) |
 | Alt. Counting sort | O(n + R) | O(n + R) | O(R) |
 | Alt. Bottom-up merge sort | O(n log n) | O(n log n) | O(n) buffer, no stack |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| 1. Merge sort | Guaranteed n log n; stable; simplest to get right; the merge step is reusable (linked lists, external sorting) | O(n) extra memory | When O(n) memory is acceptable, or stability matters |
-| 2. Randomized quicksort | In place; typically the fastest comparison sort in practice thanks to sequential memory access | Only expected n log n; O(log n) stack; two classic traps (fixed pivot, two-way partition) | When average speed matters and a rare slow run is acceptable |
-| 3. Heap sort | Guaranteed n log n and O(1) extra memory, both at once | Not stable; jumps around the array, so typically slower than quicksort or merge sort in practice | When worst-case time and minimum memory are both required, as here |
+| 1. Insertion sort | Very short; good on almost sorted or tiny arrays | Quadratic; fails the requirement | Tiny arrays, or as the baseline |
+| 2. Merge sort | Guaranteed n log n; stable; simplest to get right; the merge step is reusable (linked lists, external sorting) | O(n) extra memory | When O(n) memory is acceptable, or stability matters |
+| 3. Randomized quicksort | In place; typically the fastest comparison sort in practice thanks to sequential memory access | Only expected n log n; O(log n) stack; two classic traps (fixed pivot, two-way partition) | When average speed matters and a rare slow run is acceptable |
+| 4. Heap sort | Guaranteed n log n and O(1) extra memory, both at once | Not stable; jumps around the array, so typically slower than quicksort or merge sort in practice | When worst-case time and minimum memory are both required, as here |
 | Alt. Counting sort | Linear in n + R; trivial code | Memory and time grow with the value range; only for integer keys in a small range | Small known value ranges, when the interviewer allows a non-comparison sort |
 | Alt. Bottom-up merge sort | No recursion | Still O(n) buffer; index arithmetic is easier to get wrong | When recursion depth is a concern but memory is not |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** heap sort (Approach 3). It is the only one of the three comparison sorts here that meets both stated requirements at once: O(n log n) in the worst case and O(1) auxiliary space.
+**The solution to give:** heap sort (Approach 4). It is the only one of the four comparison sorts here that meets both stated requirements at once: O(n log n) in the worst case and O(1) auxiliary space.
 
 **Is it optimal?** For comparison sorts, yes, in both measures. Any algorithm that learns about the input only by comparing elements must, in the worst case, make at least log₂(n!) comparisons, because there are n! possible orderings and each comparison has two outcomes, so it can at best halve the remaining possibilities. log₂(n!) is about n log₂ n − 1.44 n, so Ω(n log n) in the worst case. O(1) auxiliary space cannot be beaten. Outside the comparison model the time bound does not hold, which is why counting sort is faster here.
 

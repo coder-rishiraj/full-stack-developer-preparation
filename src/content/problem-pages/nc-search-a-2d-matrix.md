@@ -112,9 +112,67 @@ Open a hint only after two minutes without progress.
 
 ## 4. Think out loud: from first idea to best solution
 
-The certainly-correct baseline is to check every cell: O(m · n), up to 10^4 comparisons. It ignores both ordering rules, so I only mention it.
+### Approach 1: Look at every cell (breaks the required time)
 
-### Approach 1: Staircase walk from the top-right corner
+#### What I say out loud
+
+> "I look at every cell and return true when I see the target."
+
+#### Intuition
+
+It ignores that the matrix is sorted.
+
+#### Algorithm
+
+1. For each row, for each value: if it equals the target, return true.
+2. Return false at the end.
+
+#### Why it is correct
+
+Every cell is compared, so the target cannot be missed.
+
+#### Dry run
+
+`target = 13` in `[[2, 5, 8, 11], [14, 17, 19, 23], [30, 34, 40, 45]]`:
+
+| Row | Values compared | Found? |
+|---|---|---|
+| 0 | 2, 5, 8, 11 | no |
+| 1 | 14, 17, 19, 23 | no |
+| 2 | 30, 34, 40, 45 | no |
+
+12 comparisons, returns false.
+
+#### Java code
+
+```java title="Approach 1: look at every cell (O(m · n))"
+class Solution {
+    public boolean searchMatrix(int[][] matrix, int target) {
+        for (int[] row : matrix) {
+            for (int value : row) {
+                if (value == target) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+}
+```
+
+#### Time complexity
+
+**O(m · n)**, at most 10^4 comparisons. That is fast enough to run, but the statement asks for O(log(m · n)).
+
+#### Space complexity
+
+**O(1)**.
+
+#### The bridge to the next approach
+
+> "One comparison removes only one cell. The rows and columns are sorted, so a comparison at the right place should remove a whole row or a whole column."
+
+### Approach 2: Staircase walk from the top-right corner
 
 #### What I say out loud
 
@@ -156,7 +214,7 @@ Five steps on a 3 × 4 grid. For 19 it takes three: 11, 23, 19.
 
 #### Java code
 
-```java title="Approach 1: staircase walk (O(m + n), fails the stated requirement)"
+```java title="Approach 2: staircase walk (O(m + n), fails the stated requirement)"
 class Solution {
     public boolean searchMatrix(int[][] matrix, int target) {
         int r = 0;
@@ -189,7 +247,7 @@ class Solution {
 
 > "The walk ignores the strongest fact I have. Because each row starts above the previous row's end, the first column alone tells me which row the target must be in: the last row whose first value is at most the target, or more simply the row whose first and last values bracket it. The first column is sorted, so I can binary search for that row, and then binary search inside it."
 
-### Approach 2: Binary search for the row, then within the row
+### Approach 3: Binary search for the row, then within the row
 
 #### What I say out loud
 
@@ -228,7 +286,7 @@ Example 1's matrix, `target = 19`:
 
 #### Java code
 
-```java title="Approach 2: binary search the rows, then the row"
+```java title="Approach 3: binary search the rows, then the row"
 class Solution {
     public boolean searchMatrix(int[][] matrix, int target) {
         int n = matrix[0].length;
@@ -278,7 +336,7 @@ class Solution {
 
 > "This works, but it's two loops with two different decisions, which is two chances for an off-by-one. Since the grid read row by row is one sorted list of m · n values, I could run a single binary search over positions 0 to m · n − 1. I don't need to build the list: position p is row p / n, column p % n."
 
-### Approach 3: One binary search over the flattened index (recommended)
+### Approach 4: One binary search over the flattened index (recommended)
 
 #### What I say out loud
 
@@ -333,7 +391,7 @@ The search ends with `lo = 4`, the position just after row 0, which is where 13 
 
 #### Java code
 
-```java title="Approach 3: one binary search over the flattened index (recommended)"
+```java title="Approach 4: one binary search over the flattened index (recommended)"
 class Solution {
     public boolean searchMatrix(int[][] matrix, int target) {
         int n = matrix[0].length;              // columns: each row holds n consecutive positions
@@ -370,25 +428,25 @@ m = rows, n = columns. No hashing or randomness, so expected and worst case agre
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Scan every cell (prose only) | O(m · n) | O(m · n) | O(1) |
-| 1. Staircase walk | O(m + n) | O(m + n) | O(1) |
-| 2. Row search, then row | O(log m + log n) | O(log m + log n) | O(1) |
-| 3. Flattened index | O(log(m · n)) | O(log(m · n)) | O(1) |
+| 1. Scan every cell | O(m · n) | O(m · n) | O(1) |
+| 2. Staircase walk | O(m + n) | O(m + n) | O(1) |
+| 3. Row search, then row | O(log m + log n) | O(log m + log n) | O(1) |
+| 4. Flattened index | O(log(m · n)) | O(log(m · n)) | O(1) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Scan every cell | Needs no ordering | Ignores both rules; fails the requirement | Never here |
-| 1. Staircase | Short; needs only sorted rows and sorted columns | O(m + n) fails the stated requirement | "Search a 2D Matrix II", where rows do not continue each other |
-| 2. Two searches | No multiplication, so no risk of m · n overflowing; adapts to rows of different lengths by reading each row's own last cell | Two loops and two sets of boundaries | Very large grids or ragged rows |
-| 3. Flattened index | One standard loop; the shortest correct code | Needs equal row lengths, and m · n must fit in the index type | The default answer |
+| 1. Scan every cell | Needs no ordering | Ignores both rules; fails the requirement | Never here |
+| 2. Staircase | Short; needs only sorted rows and sorted columns | O(m + n) fails the stated requirement | "Search a 2D Matrix II", where rows do not continue each other |
+| 3. Two searches | No multiplication, so no risk of m · n overflowing; adapts to rows of different lengths by reading each row's own last cell | Two loops and two sets of boundaries | Very large grids or ragged rows |
+| 4. Flattened index | One standard loop; the shortest correct code | Needs equal row lengths, and m · n must fit in the index type | The default answer |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** the single binary search over the flattened index (Approach 3). It meets the requirement with the least code and reuses a template the interviewer already trusts.
+**The solution to give:** the single binary search over the flattened index (Approach 4). It meets the requirement with the least code and reuses a template the interviewer already trusts.
 
-**Is it optimal?** For algorithms that only compare the target with cells, yes up to a constant factor: the standard decision-tree argument for searching a sorted list of N values gives an Ω(log N) worst-case lower bound, and here N = m · n. Approach 2 and Approach 3 do the same number of probes up to a constant, so the choice between them is about simplicity, not speed.
+**Is it optimal?** For algorithms that only compare the target with cells, yes up to a constant factor: the standard decision-tree argument for searching a sorted list of N values gives an Ω(log N) worst-case lower bound, and here N = m · n. Approach 3 and Approach 4 do the same number of probes up to a constant, so the choice between them is about simplicity, not speed.
 
-**When another is better:** Approach 2 if the grid could be huge (m · n beyond `Integer.MAX_VALUE` would need a `long` index in Approach 3) or if rows had different lengths. The staircase only if the interviewer drops the second ordering rule.
+**When another is better:** Approach 3 if the grid could be huge (m · n beyond `Integer.MAX_VALUE` would need a `long` index in Approach 4) or if rows had different lengths. The staircase only if the interviewer drops the second ordering rule.
 
 **When to stop:** once the flat search is coded and traced on a hit, a miss in a row gap and a target outside the range. There is nothing further to optimize.
 
@@ -428,7 +486,7 @@ m = rows, n = columns. No hashing or randomness, so expected and worst case agre
 | Notice the flattened order | 1–2 min | Read Example 1 row by row; mention the staircase and why it is not enough |
 | Code | 3–4 min | The flat-index binary search |
 | Trace and edge cases | 3 min | Hit, row-gap miss, below and above the range, 1 × 1, single column |
-| Complexity and follow-ups | the rest | O(log(m · n)), Approach 2, Matrix II |
+| Complexity and follow-ups | the rest | O(log(m · n)), Approach 3, Matrix II |
 
 **Where the time should go:** on the observation that the two rules make one sorted list, and on the index conversion. The search itself is the template from [[nc-binary-search|Binary Search]].
 
@@ -468,18 +526,18 @@ m = rows, n = columns. No hashing or randomness, so expected and worst case agre
 
 **What I say:** "No. log m + log n equals log(m · n), so both are O(log(m · n)). At 100 × 100 the row-then-column search takes at most 7 + 7 probes, and the flat search at most 14. I prefer the flat one only because it's one loop."
 
-**Nuance:** Approach 2 has a real advantage when m · n would overflow an `int` index, or when rows have different lengths, where the flat mapping no longer exists.
+**Nuance:** Approach 3 has a real advantage when m · n would overflow an `int` index, or when rows have different lengths, where the flat mapping no longer exists.
 
 ## 10. Follow-up questions the interviewer might ask
 
 **"What if rows are sorted and columns are sorted, but a row does not have to start above the previous row's end?"**
-That is Search a 2D Matrix II. The grid is no longer one sorted list, so use the staircase walk (Approach 1): O(m + n) time, O(1) space.
+That is Search a 2D Matrix II. The grid is no longer one sorted list, so use the staircase walk (Approach 2): O(m + n) time, O(1) space.
 
 **"What if you need the position, or the first occurrence when rows contain duplicates?"**
 Return `(mid / n, mid % n)` on a match. For the first occurrence, use the lower-bound form of the search: start with `hi = m · n`, loop while `lo < hi`, on `v >= target` set `hi = mid`, else `lo = mid + 1`; then the answer is `lo` if `lo < m · n` and that cell equals the target. Still O(log(m · n)).
 
 **"What if the grid were 10^5 × 10^5?"**
-m · n = 10^10 overflows an `int`. Use a `long` for `lo`, `hi` and `mid`, casting the row and column back to `int`, or use Approach 2, which never multiplies. O(log(m · n)) either way.
+m · n = 10^10 overflows an `int`. Use a `long` for `lo`, `hi` and `mid`, casting the row and column back to `int`, or use Approach 3, which never multiplies. O(log(m · n)) either way.
 
 **"What if you must count how many values are at most the target?"**
 Find the first position whose value exceeds the target with the same flat search (upper bound); that position is the count. O(log(m · n)).
@@ -490,7 +548,7 @@ Find the first position whose value exceeds the target with the same flat search
 
 - **Treating the rows as independent.** Binary searching every row is O(m log n) and misses that the first column already identifies the only candidate row.
 - **Offering the staircase as the final answer.** It is correct, but O(m + n) breaks the stated O(log(m · n)) requirement.
-- **Forgetting the gaps between rows.** In Approach 2, a target can lie after one row's end and before the next row's start. If the row search does not handle that, it searches a wrong row or reads outside the grid.
+- **Forgetting the gaps between rows.** In Approach 3, a target can lie after one row's end and before the next row's start. If the row search does not handle that, it searches a wrong row or reads outside the grid.
 
 ### Implementation mistakes
 

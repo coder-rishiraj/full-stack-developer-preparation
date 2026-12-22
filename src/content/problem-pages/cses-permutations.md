@@ -111,9 +111,98 @@ These are in the original problem statement.
 
 ## 4. Think out loud: from first idea to best solution
 
-The search space is the n! orders. For small n, a backtracking search (place numbers left to right, skip any number that differs by 1 from the last one placed, undo when stuck) answers the question exactly. Running it for n = 1 to 9 says that only n = 2 and n = 3 have no solution; the test file for this page does exactly that. It is the right tool for *discovering* the pattern, but it is exponential in the worst case and has no place in the final program, so it is not a numbered approach. Everything below is a direct construction.
+### Approach 1: Try orders with backtracking (too slow)
 
-### Approach 1: Odd numbers first, then even numbers, with n = 4 patched
+#### What I say out loud
+
+> "I place numbers from left to right. At each place I try every unused number that does not differ by 1 from the previous one. If I get stuck, I undo the last choice and try the next number."
+
+#### Intuition
+
+This searches all orders, but gives up on an order as soon as two neighbours differ by 1.
+
+#### Algorithm
+
+1. Keep the order built so far and which numbers are used.
+2. If n numbers are placed, print them.
+3. Otherwise try each unused number v from 1 to n with |v − last| ≠ 1; place it, continue, and undo it if that fails.
+4. If every choice fails, print `NO SOLUTION`.
+
+#### Why it is correct
+
+The search skips only orders that already contain a forbidden pair. So it finds a beautiful order if one exists, and says `NO SOLUTION` only after ruling out all of them.
+
+#### Dry run
+
+n = 3:
+
+| Order so far | Numbers that may follow | Result |
+|---|---|---|
+| 1 | 3 | go on |
+| 1 3 | 2 differs from 3 by 1 | stuck, undo |
+| 2 | 1 and 3 both differ by 1 | stuck, undo |
+| 3 | 1 | go on |
+| 3 1 | 2 differs from 1 by 1 | stuck, undo |
+
+Nothing left to try: `NO SOLUTION`.
+
+#### Java code
+
+```java title="Approach 1: backtracking over orders (only for small n)"
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+
+public class Main {
+    public static void main(String[] args) throws IOException {
+        BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
+        int n = Integer.parseInt(in.readLine().trim());
+        int[] order = new int[n];
+        if (!placeFrom(0, order, new boolean[n + 1])) {
+            System.out.println("NO SOLUTION");
+            return;
+        }
+        StringBuilder out = new StringBuilder();
+        for (int v : order) {
+            out.append(v).append(' ');
+        }
+        System.out.println(out.toString().trim());
+    }
+
+    /** Fills order[index..]; returns false when no choice works. */
+    static boolean placeFrom(int index, int[] order, boolean[] used) {
+        if (index == order.length) {
+            return true;
+        }
+        for (int v = 1; v <= order.length; v++) {
+            if (used[v] || (index > 0 && Math.abs(v - order[index - 1]) == 1)) {
+                continue;
+            }
+            used[v] = true;
+            order[index] = v;
+            if (placeFrom(index + 1, order, used)) {
+                return true;
+            }
+            used[v] = false;                     // undo and try the next number
+        }
+        return false;
+    }
+}
+```
+
+#### Time complexity
+
+**Exponential in the worst case**, because the search may have to undo many choices. Even without any undoing it scans up to n numbers at each of n places, which is O(n²): 10^12 steps at n = 10^6.
+
+#### Space complexity
+
+**O(n)** for the order and the recursion. The recursion is n levels deep, which would also overflow the stack for large n.
+
+#### The bridge to the next approach
+
+> "Running this for small n tells me something useful: only n = 2 and n = 3 have no answer. So for every other n there may be a fixed pattern I can write down directly, with no search."
+
+### Approach 2: Odd numbers first, then even numbers, with n = 4 patched
 
 #### What I say out loud
 
@@ -151,7 +240,7 @@ The join is 7 → 2, a difference of 5. All other neighbours differ by 2. For n 
 
 #### Java code
 
-```java title="Approach 1: odds then evens, n = 4 patched"
+```java title="Approach 2: odds then evens, n = 4 patched"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -189,7 +278,7 @@ public class Main {
 
 > "It works, but a special case for n = 4 is a smell: it means the rule is fragile at its join. The join is fragile because 2, the smallest even number, sits next to the largest odd number, and for n = 4 those are 2 and 3. What if I swap the groups? Then the join is the largest even number followed by 1."
 
-### Approach 2: Even numbers first, then odd numbers (recommended)
+### Approach 3: Even numbers first, then odd numbers (recommended)
 
 #### What I say out loud
 
@@ -225,7 +314,7 @@ Differences: 2, 2, 5, 2, 2. For n = 4 the same code prints `2 4 1 3` (join 4 →
 
 #### Java code
 
-```java title="Approach 2: evens then odds (recommended)"
+```java title="Approach 3: evens then odds (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -249,7 +338,7 @@ public class Main {
 
 #### Time complexity
 
-**O(n),** for the same reason as Approach 1: n appends in total, and the buffer's growth copies add up to O(n). Measured on my machine (JDK 26, output to `/dev/null`), the whole program at n = 10^6, JVM start included, takes about 0.06 s.
+**O(n),** for the same reason as Approach 2: n appends in total, and the buffer's growth copies add up to O(n). Measured on my machine (JDK 26, output to `/dev/null`), the whole program at n = 10^6, JVM start included, takes about 0.06 s.
 
 #### Space complexity
 
@@ -261,19 +350,19 @@ n is the input number. Nothing here is randomized, so expected and worst case ag
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Backtracking over orders (prose only, small n) | exponential | exponential | O(n) recursion |
-| 1. Odds then evens, n = 4 patched | O(n) | O(n) | O(n) output buffer |
-| 2. Evens then odds | O(n) | O(n) | O(n) output buffer |
+| 1. Backtracking over orders | exponential | exponential | O(n) recursion |
+| 2. Odds then evens, n = 4 patched | O(n) | O(n) | O(n) output buffer |
+| 3. Evens then odds | O(n) | O(n) | O(n) output buffer |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Backtracking over orders | Decides existence exactly, finds the pattern | Useless beyond n ≈ 10 | On paper or in a scratch file, to discover which n fail |
-| 1. Odds then evens | Same speed | Needs a special case at n = 4 that is easy to forget | Only if you have already written it and the case is handled |
-| 2. Evens then odds | No special case beyond the impossible n; short proof | None worth noting | The answer to give |
+| 1. Backtracking over orders | Decides existence exactly, finds the pattern | Useless beyond n ≈ 10 | On paper or in a scratch file, to discover which n fail |
+| 2. Odds then evens | Same speed | Needs a special case at n = 4 that is easy to forget | Only if you have already written it and the case is handled |
+| 3. Evens then odds | No special case beyond the impossible n; short proof | None worth noting | The answer to give |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** Approach 2. It is O(n), and any correct program must print n numbers, so nothing faster exists in the sense that matters. The only real optimization left is constant-factor output speed, and one `StringBuilder` printed once already brings the whole run to about 0.06 s on my machine.
+**The solution to give:** Approach 3. It is O(n), and any correct program must print n numbers, so nothing faster exists in the sense that matters. The only real optimization left is constant-factor output speed, and one `StringBuilder` printed once already brings the whole run to about 0.06 s on my machine.
 
 Stop once the proof is clean. The time should go into the two things that actually fail on submission: n = 1 and the join at n = 4.
 
@@ -305,7 +394,7 @@ Stop once the proof is clean. The time should go into the two things that actual
 |---|---|---|
 | Clarify, small cases by hand | 3 min | Output format, `NO SOLUTION` text; answers for n = 1 to 5 |
 | Find and prove the construction | 4–5 min | Parity grouping, the join, why n = 2 and 3 fail |
-| Code | 3 min | Approach 2 with fast output |
+| Code | 3 min | Approach 3 with fast output |
 | Trace | 2 min | n = 1, 3, 4, 5 |
 
 Most of the time belongs to small cases and the join. If no rule comes to mind, write out the answers you found for n = 4, 5, 6 and look at the parity of each position.

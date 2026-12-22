@@ -16,6 +16,8 @@ Every done page has a Run panel: its samples are in `run-samples.json` and its p
 
 Headings: the ladder is `### Approach 1, 2, 3, …` from naive to most efficient, with `(too slow)` on the rungs that miss the limits. `### Alternative` is only for side options after the last approach. (Changed on 2026-12-22 for every page; older notes below that call a slow rung an `Alternative` predate this.)
 
+On 2026-12-22, 31 older pages that only described their brute force got it as a coded, tested Approach 1 (Two Knights got two slow rungs). Inputs those programs cannot finish are in `largeInputs` (guide §6).
+
 ## Next batch (not started)
 
 Roadmap section 16 "Monotonic Deque" (the user now asks for batches by roadmap section; see `src/content/problems/dsa-roadmap.ts`). Skip problems that already have a page.

@@ -89,7 +89,7 @@ If you have not solved this problem yourself yet, stop here. The first solution 
 
 | Constraint | How it shapes the solution |
 |---|---|
-| A majority element always exists | No "not found" case. The cancellation method in Approach 3 is correct only because of this; without it, a second verification pass is needed. |
+| A majority element always exists | No "not found" case. The cancellation method in Approach 4 is correct only because of this; without it, a second verification pass is needed. |
 | Majority means more than ⌊n/2⌋ occurrences | It is a strict majority, which is what forces it onto the middle of a sorted array and what lets it survive pairwise cancellation. |
 | 1 ≤ n ≤ 5 × 10^4 | Never empty. n² is about 2.5 × 10^9 comparisons, too slow; O(n log n) and O(n) are both fine. |
 | −10^9 ≤ `nums[i]` ≤ 10^9 | Negatives occur, and the range is too wide for a counting array, which points to hashing if I count. |
@@ -119,9 +119,71 @@ If you have not solved this problem yourself yet, stop here. The first solution 
 
 ## 4. Think out loud: from first idea to best solution
 
-The most literal solution counts each element's occurrences with an inner loop: O(n²) time, O(1) space. At n = 5 × 10^4 that is about 2.5 × 10^9 comparisons in the worst case, so I state it as the baseline and do not code it.
+### Approach 1: Count every element with a second loop (too slow)
 
-### Approach 1: Sort a copy, take the middle
+#### What I say out loud
+
+> "For each element I count how often its value appears in the whole array. The first value that appears more than n/2 times is the answer."
+
+#### Intuition
+
+The majority element is one of the elements, so counting every element must find it.
+
+#### Algorithm
+
+1. For each element x: count the elements equal to x.
+2. If the count is more than n / 2, return x.
+
+#### Why it is correct
+
+The count is exact, so a returned value really is the majority. The statement guarantees that a majority exists, so the loop always returns.
+
+#### Dry run
+
+`nums = [6, 1, 6, 6, 2]`, n = 5, so more than 2 are needed:
+
+| x | Count | More than 2? |
+|---|---|---|
+| 6 | 3 | yes, return 6 |
+
+#### Java code
+
+```java title="Approach 1: count each element with a second loop (O(n²))"
+class Solution {
+    public int majorityElement(int[] nums) {
+        for (int x : nums) {
+            if (countOf(nums, x) > nums.length / 2) {
+                return x;
+            }
+        }
+        throw new IllegalArgumentException("no majority element");   // excluded by the statement
+    }
+
+    private int countOf(int[] nums, int value) {
+        int count = 0;
+        for (int x : nums) {
+            if (x == value) {
+                count++;
+            }
+        }
+        return count;
+    }
+}
+```
+
+#### Time complexity
+
+**O(n²) in the worst case**, about 1.25 × 10^9 comparisons at n = 5 × 10^4, when the majority starts in the second half.
+
+#### Space complexity
+
+**O(1)** auxiliary space.
+
+#### The bridge to the next approach
+
+> "I count the same value again each time it appears. If equal values stood next to each other, I would not need to count at all."
+
+### Approach 2: Sort a copy, take the middle
 
 #### What I say out loud
 
@@ -161,7 +223,7 @@ Returns 6.
 
 #### Java code
 
-```java title="Approach 1: sort a copy, take the middle"
+```java title="Approach 2: sort a copy, take the middle"
 import java.util.Arrays;
 
 class Solution {
@@ -185,7 +247,7 @@ class Solution {
 
 > "The sort does far more than I need. I don't care about the order of anything; I only need to know which value has the biggest count. Counting is something a hash map does in one pass, which takes the log factor away. And I can stop early: as soon as some count passes n/2, that's the answer."
 
-### Approach 2: Count with a hash map
+### Approach 3: Count with a hash map
 
 #### What I say out loud
 
@@ -220,7 +282,7 @@ The last element is never read.
 
 #### Java code
 
-```java title="Approach 2: hash map counting"
+```java title="Approach 3: hash map counting"
 import java.util.HashMap;
 import java.util.Map;
 
@@ -253,7 +315,7 @@ class Solution {
 
 > "Here's a thought. Suppose I take two elements with different values and throw both away. At most one of them was the majority. So the majority loses at most one copy while the array loses two, and it's still more than half of what's left. If I keep throwing away pairs of different values until I can't, whatever is left must be all one value, and it has to be the majority. I don't need to store the pairs. I only need to remember the value of the unpaired leftovers and how many there are."
 
-### Approach 3: Boyer–Moore voting (recommended)
+### Approach 4: Boyer–Moore voting (recommended)
 
 #### What I say out loud
 
@@ -312,7 +374,7 @@ Returns 7. The pairs were (1, 7), (7, 2), (7, 3), all of different values, and o
 
 #### Java code
 
-```java title="Approach 3: Boyer-Moore voting (recommended)"
+```java title="Approach 4: Boyer-Moore voting (recommended)"
 class Solution {
     public int majorityElement(int[] nums) {
         int candidate = 0;
@@ -372,19 +434,20 @@ n = `nums.length`. "Expected" refers to the hash function's behaviour (or, for r
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Baseline: count each element with an inner loop | O(n²) | O(n²) | O(1) |
-| 1. Sort a copy, take the middle | O(n log n) | O(n log n) per recent JDK documentation | O(n) for the copy; O(log n) stack if sorting in place is allowed |
-| 2. Hash map counting | O(n) | O(n²) in general; about O(n log n) with current Java tree buckets and `Integer` keys (not an API guarantee) | O(n) |
-| 3. Boyer–Moore voting | O(n) | O(n) | O(1) |
+| 1. Count each element with an inner loop | O(n²) | O(n²) | O(1) |
+| 2. Sort a copy, take the middle | O(n log n) | O(n log n) per recent JDK documentation | O(n) for the copy; O(log n) stack if sorting in place is allowed |
+| 3. Hash map counting | O(n) | O(n²) in general; about O(n log n) with current Java tree buckets and `Integer` keys (not an API guarantee) | O(n) |
+| 4. Boyer–Moore voting | O(n) | O(n) | O(1) |
 | Alt. Bit-by-bit | O(n) (32 passes) | O(n) | O(1) |
 | Alt. Random sampling | O(n) | Unbounded | O(1) |
 | Alt. Divide and conquer | O(n log n) | O(n log n) | O(log n) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| 1. Sort, take middle | Two lines; easy to justify | Log factor; copy or mutation | A first correct answer in an interview, said quickly |
-| 2. Hash map | Linear expected; generalizes to any frequency question | O(n) memory; expected, not guaranteed | When there is no majority guarantee and you need counts, or the mode |
-| 3. Boyer–Moore | Linear worst case, O(1) space, one pass, works on a stream | Correct only with the guarantee; the proof is the hard part | The answer to the follow-up, and the default here |
+| 1. Count every element with a second loop | No extra memory; follows the definition | Quadratic | Only as the baseline |
+| 2. Sort, take middle | Two lines; easy to justify | Log factor; copy or mutation | A first correct answer in an interview, said quickly |
+| 3. Hash map | Linear expected; generalizes to any frequency question | O(n) memory; expected, not guaranteed | When there is no majority guarantee and you need counts, or the mode |
+| 4. Boyer–Moore | Linear worst case, O(1) space, one pass, works on a stream | Correct only with the guarantee; the proof is the hard part | The answer to the follow-up, and the default here |
 | Alt. Bit-by-bit | O(1) space with an easy proof | 32 passes | If you cannot recall Boyer–Moore |
 | Alt. Random sampling | Simple | No worst-case bound | Rarely |
 | Alt. Divide and conquer | Shows recursion skills | Slower and longer than the others | Only if asked |

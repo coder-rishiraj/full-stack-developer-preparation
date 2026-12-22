@@ -124,9 +124,73 @@ If you have not solved this problem yourself yet, stop here. Two easy solutions 
 
 **Why the answer is between 1 and n + 1.** The values 1, 2, …, n + 1 are n + 1 different numbers, and the array has only n elements, so at least one of them is missing. The answer is the smallest missing positive, so it is at most that missing one, which is at most n + 1. It is at least 1 by definition. Consequence: values ≤ 0 and values > n can never be the answer and never affect which of 1..n are present, so every method below can ignore them.
 
-The most literal method tries k = 1, 2, … and scans the whole array for each k. By the bound, it stops by k = n + 1, so it is O(n²) time and O(1) space: about 10^10 steps at n = 10^5. I state it as the baseline and do not code it.
+### Approach 1: Look for 1, then 2, then 3 (too slow)
 
-### Approach 1: Sort, then walk up from 1
+#### What I say out loud
+
+> "I search the whole array for 1. If it is there, I search for 2, then 3, and so on. The first number I cannot find is the answer."
+
+#### Intuition
+
+This follows the question word for word: go through the positive numbers in order until one is missing.
+
+#### Algorithm
+
+1. `k = 1`.
+2. Scan the array for k.
+3. If k is found, add 1 to k and scan again. Otherwise return k.
+
+#### Why it is correct
+
+Every number below the returned k was found, and k itself was not, so k is the smallest missing positive. By the bound above, the loop stops at n + 1 at the latest.
+
+#### Dry run
+
+`nums = [5, 3, -2, 1, 2]`:
+
+| k | In the array? |
+|---|---|
+| 1 | yes, index 3 |
+| 2 | yes, index 4 |
+| 3 | yes, index 1 |
+| 4 | no, return 4 |
+
+#### Java code
+
+```java title="Approach 1: scan the array for 1, 2, 3, … (O(n²))"
+class Solution {
+    public int firstMissingPositive(int[] nums) {
+        int k = 1;
+        while (contains(nums, k)) {
+            k++;
+        }
+        return k;
+    }
+
+    private boolean contains(int[] nums, int value) {
+        for (int x : nums) {
+            if (x == value) {
+                return true;
+            }
+        }
+        return false;
+    }
+}
+```
+
+#### Time complexity
+
+**O(n²)**: up to n + 1 scans of n elements, about 10^10 steps at n = 10^5.
+
+#### Space complexity
+
+**O(1)** auxiliary space.
+
+#### The bridge to the next approach
+
+> "Every scan starts from zero and searches for one single number. If the array were in order, one walk could answer all the questions 'is 1 there, is 2 there, …' in a row."
+
+### Approach 2: Sort, then walk up from 1
 
 #### What I say out loud
 
@@ -164,7 +228,7 @@ Returns 4.
 
 #### Java code
 
-```java title="Approach 1: sort, then walk up from 1"
+```java title="Approach 2: sort, then walk up from 1"
 import java.util.Arrays;
 
 class Solution {
@@ -197,7 +261,7 @@ class Solution {
 
 > "Sorting does more than I need: I don't care about order, only about membership, 'is k present?'. A hash set answers that in expected constant time, and I only ever ask about k from 1 to n + 1."
 
-### Approach 2: Hash set of the values
+### Approach 3: Hash set of the values
 
 #### What I say out loud
 
@@ -223,7 +287,7 @@ The loop stops at the first k that is not in the set, and every smaller positive
 
 #### Java code
 
-```java title="Approach 2: hash set"
+```java title="Approach 3: hash set"
 import java.util.HashSet;
 import java.util.Set;
 
@@ -254,7 +318,7 @@ class Solution {
 
 > "The set stores every value, including negatives and huge ones, that can never matter. I only care about 1 to n. So I could replace the set with a boolean array of size n: `seen[k - 1]` says whether k is present. That gets rid of hashing and makes the time a worst-case O(n), but it's still O(n) space."
 
-### Approach 3: Boolean presence array
+### Approach 4: Boolean presence array
 
 #### What I say out loud
 
@@ -280,7 +344,7 @@ The bound turns an unbounded membership question into one about a fixed range 1.
 
 #### Java code
 
-```java title="Approach 3: boolean presence array"
+```java title="Approach 4: boolean presence array"
 class Solution {
     public int firstMissingPositive(int[] nums) {
         int n = nums.length;
@@ -314,7 +378,7 @@ class Solution {
 
 > "Two things to check before I trust it. Duplicates: if two 3s exist, the second one's home already holds a 3, so I must not swap, or I'd swap 3 with 3 forever. That's why the stop condition is 'slot v − 1 already holds v'. And cost: a while loop inside a for loop looks quadratic. But each swap puts a value into its home slot permanently, and there are only n slots, so at most n swaps in total."
 
-### Approach 4: Cyclic placement in place (recommended)
+### Approach 5: Cyclic placement in place (recommended)
 
 #### What I say out loud
 
@@ -375,7 +439,7 @@ Four swaps for n = 5; the index-0 loop did three of them, which is why only the 
 
 #### Java code
 
-```java title="Approach 4: cyclic placement (recommended)"
+```java title="Approach 5: cyclic placement (recommended)"
 class Solution {
     public int firstMissingPositive(int[] nums) {
         int n = nums.length;
@@ -443,7 +507,7 @@ class Solution {
 }
 ```
 
-O(n) time in every case (three passes) and O(1) space, like Approach 4. It has no swap loop to argue about, but it overwrites values, while cyclic placement only permutes them. The cleanup step is essential: skip it and `[-2]` returns 2 instead of 1, because the original −2 looks like a mark; and `Math.abs(Integer.MIN_VALUE)` is still negative, since +2^31 does not fit in an `int`.
+O(n) time in every case (three passes) and O(1) space, like Approach 5. It has no swap loop to argue about, but it overwrites values, while cyclic placement only permutes them. The cleanup step is essential: skip it and `[-2]` returns 2 instead of 1, because the original −2 looks like a mark; and `Math.abs(Integer.MIN_VALUE)` is still negative, since +2^31 does not fit in an `int`.
 
 ## 5. Comparison table
 
@@ -451,30 +515,31 @@ n = `nums.length`.
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Baseline: scan for k = 1, 2, … | O(n²) | O(n²) | O(1) |
-| 1. Sort, walk up from 1 | O(n log n) | O(n log n) per recent JDK documentation | O(log n) sort stack |
-| 2. Hash set | O(n) | O(n²) in general; about O(n log n) with current Java tree buckets and `Integer` keys (not an API guarantee) | O(n) |
-| 3. Boolean presence array | O(n) | O(n) | O(n) |
-| 4. Cyclic placement | O(n) | O(n) | O(1) |
+| 1. Scan for k = 1, 2, … | O(n²) | O(n²) | O(1) |
+| 2. Sort, walk up from 1 | O(n log n) | O(n log n) per recent JDK documentation | O(log n) sort stack |
+| 3. Hash set | O(n) | O(n²) in general; about O(n log n) with current Java tree buckets and `Integer` keys (not an API guarantee) | O(n) |
+| 4. Boolean presence array | O(n) | O(n) | O(n) |
+| 5. Cyclic placement | O(n) | O(n) | O(1) |
 | Alt. Sign marking | O(n) | O(n) | O(1) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| 1. Sort | Short, easy to justify | Breaks O(n) time; mutates or copies | A first correct answer, said in a sentence |
-| 2. Hash set | Simple; input untouched | Breaks O(1) space; expected time only | When the input must not change and memory is fine |
-| 3. Boolean array | Deterministic O(n); input untouched | Breaks O(1) space | The best answer if mutation is not allowed |
-| 4. Cyclic placement | Meets both requirements; values only permuted | Needs the amortized argument and careful loop condition | The default answer here |
+| 1. Look for 1, then 2, then 3 | Uses no extra memory; follows the definition | Quadratic | Only as the baseline |
+| 2. Sort | Short, easy to justify | Breaks O(n) time; mutates or copies | A first correct answer, said in a sentence |
+| 3. Hash set | Simple; input untouched | Breaks O(1) space; expected time only | When the input must not change and memory is fine |
+| 4. Boolean array | Deterministic O(n); input untouched | Breaks O(1) space | The best answer if mutation is not allowed |
+| 5. Cyclic placement | Meets both requirements; values only permuted | Needs the amortized argument and careful loop condition | The default answer here |
 | Alt. Sign marking | Meets both; no swap loop | Overwrites values; cleanup step and sign tricks are easy to get wrong | If you find the flag idea more natural than swapping |
 
 ## 6. Which solution to give, and when to stop optimizing
 
 **The solution to give:** derive the [1, n + 1] bound first, mention sorting and the hash set with the requirement each one breaks, step through the boolean array, then present cyclic placement as "the same table, stored in `nums`". Code it with the range check first and the `nums[v - 1] != v` condition, and give the amortized swap count.
 
-**Is it optimal?** Yes. In the worst case a correct algorithm must inspect essentially every element: for a permutation of 1..n the answer is n + 1, but if any unread element were changed to a value outside 1..n the answer would drop. That gives an Ω(n) worst-case lower bound, and Approach 4 meets it with O(1) auxiliary space.
+**Is it optimal?** Yes. In the worst case a correct algorithm must inspect essentially every element: for a permutation of 1..n the answer is n + 1, but if any unread element were changed to a value outside 1..n the answer would drop. That gives an Ω(n) worst-case lower bound, and Approach 5 meets it with O(1) auxiliary space.
 
-**When something else is better in practice:** if the caller needs `nums` unchanged, the boolean array (O(n) time, O(n) space) is the honest answer; both in-place methods use the input as scratch space. Copying the array first and running Approach 4 on the copy costs the same O(n) space.
+**When something else is better in practice:** if the caller needs `nums` unchanged, the boolean array (O(n) time, O(n) space) is the honest answer; both in-place methods use the input as scratch space. Copying the array first and running Approach 5 on the copy costs the same O(n) space.
 
-**When to stop:** once you have Approach 4, its proof, the swap bound and the overflow argument. Mention sign marking as an alternative; do not code it unless asked.
+**When to stop:** once you have Approach 5, its proof, the swap bound and the overflow argument. Mention sign marking as an alternative; do not code it unless asked.
 
 ## 7. Interview script: code it and test it
 

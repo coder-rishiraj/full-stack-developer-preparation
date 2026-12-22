@@ -107,11 +107,87 @@ These are in the original problem statement.
 
 ## 4. Think out loud: from first idea to best solution
 
-**The first idea, and why it is not a numbered approach.** A search over states (a, b) with the two moves as edges, or a table `can[a][b]` filled from smaller piles, answers every small case and is the right way to *find* the rule: I fill it for a, b ≤ 10 and look at the pattern. But the table has (10^9 + 1)^2 entries, and even a greedy simulation that always takes two from the larger pile needs up to about 6.7 · 10^8 moves for one test, times 10^5 tests. So it stays a checking tool (the test file builds that table for a, b ≤ 90 and compares every pair with the programs).
+### Approach 1: Fill a table of reachable piles (too slow)
+
+#### What I say out loud
+
+> "I ask the question for small piles first. Two empty piles are fine. Any other pair (a, b) can be emptied exactly when one of the two moves leads to a pair that can be emptied. So I fill a table from small piles to large ones."
+
+#### Intuition
+
+Each move makes both piles smaller, so the answer for (a, b) depends only on two smaller pairs: (a − 1, b − 2) and (a − 2, b − 1).
+
+#### Algorithm
+
+1. `can[0][0]` is true.
+2. For every i from 0 to a and j from 0 to b: `can[i][j]` is true if `can[i − 1][j − 2]` or `can[i − 2][j − 1]` exists and is true.
+3. Print YES if `can[a][b]` is true, otherwise NO.
+
+#### Why it is correct
+
+The first move from (i, j) must be one of the two allowed ones, and the table already holds the right answer for the pair it leads to. Trying both moves covers every possible plan.
+
+#### Dry run
+
+The example's three tests:
+
+| (a, b) | After taking (1, 2) | After taking (2, 1) | Answer |
+|---|---|---|---|
+| (2, 1) | not possible | (0, 0): yes | YES |
+| (2, 2) | (1, 0): no | (0, 1): no | NO |
+| (3, 3) | (2, 1): yes | (1, 2): yes | YES |
+
+#### Java code
+
+```java title="Approach 1: table of reachable piles (only for small piles)"
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.StringTokenizer;
+
+public class Main {
+    public static void main(String[] args) throws IOException {
+        BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
+        int t = Integer.parseInt(in.readLine().trim());
+        StringBuilder out = new StringBuilder();
+        for (int i = 0; i < t; i++) {
+            StringTokenizer st = new StringTokenizer(in.readLine());
+            int a = Integer.parseInt(st.nextToken());
+            int b = Integer.parseInt(st.nextToken());
+            out.append(canEmptyByTable(a, b) ? "YES" : "NO").append('\n');
+        }
+        System.out.print(out);
+    }
+
+    /** can[i][j]: piles of i and j coins can both be emptied. */
+    static boolean canEmptyByTable(int a, int b) {
+        boolean[][] can = new boolean[a + 1][b + 1];
+        can[0][0] = true;
+        for (int i = 1; i <= a; i++) {
+            for (int j = 1; j <= b; j++) {
+                can[i][j] = (j >= 2 && can[i - 1][j - 2]) || (i >= 2 && can[i - 2][j - 1]);
+            }
+        }
+        return can[a][b];
+    }
+}
+```
+
+#### Time complexity
+
+**O(a · b)** per test. With piles of 10^9 that is 10^18 cells, so it only works for small piles.
+
+#### Space complexity
+
+**O(a · b)** for the table.
+
+#### The bridge to the next approach
+
+> "The table is far too big for the limits, but a small one shows me the pattern. Let me look at which cells say YES."
 
 **What the table shows.** For a, b ≤ 6 the YES cells are (0, 0), (1, 2), (2, 1), (2, 4), (3, 3), (4, 2), (3, 6), (4, 5), (5, 4), (6, 3), (6, 6): pairs whose sum is a multiple of 3 and that are not too lopsided. Now I want to say exactly what "not too lopsided" means, and prove it.
 
-### Approach 1: Solve for the number of moves
+### Approach 2: Solve for the number of moves
 
 #### What I say out loud
 
@@ -147,7 +223,7 @@ The example, plus one larger pair of each kind.
 
 #### Java code
 
-```java title="Approach 1: solve for the move counts"
+```java title="Approach 2: solve for the move counts"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -185,7 +261,7 @@ public class Main {
 
 > "This is already optimal and correct. But the condition reads as four checks with no story, and an interviewer will ask 'what does that mean?'. If I translate it into statements about a and b, I get something I can explain in one sentence and can check by eye on any example."
 
-### Approach 2: Two conditions on the piles (recommended)
+### Approach 3: Two conditions on the piles (recommended)
 
 #### What I say out loud
 
@@ -202,10 +278,10 @@ The first condition is about the total; the second is about balance. If the left
 
 #### Why it is correct
 
-The proof links these two conditions to Approach 1's, which are already proved exact.
+The proof links these two conditions to Approach 2's, which are already proved exact.
 
 - **Necessity of each condition, directly.** Every move removes 3 coins, so after m moves a + b − 3m coins remain; reaching 0 needs 3 to divide a + b. Each move removes at most 2 from the larger pile and at least 1 from the smaller one, so in the m moves needed to empty the smaller pile (m ≤ min), the larger pile loses at most 2m ≤ 2 · min coins; to empty it, max ≤ 2 · min.
-- **Sufficiency.** Suppose 3 divides a + b and 2 · min ≥ max. Then 2a ≥ b and 2b ≥ a (if a is the minimum, 2a ≥ b is the condition and 2b ≥ 2a ≥ a holds; symmetrically otherwise). So `threeX` = 2b − a ≥ 0 and `threeY` = 2a − b ≥ 0. Divisibility: 2b − a = 2(a + b) − 3a, a multiple of 3 when a + b is; likewise 2a − b = 2(a + b) − 3b. So x and y are non-negative whole numbers, and Approach 1 showed that such counts empty both piles.
+- **Sufficiency.** Suppose 3 divides a + b and 2 · min ≥ max. Then 2a ≥ b and 2b ≥ a (if a is the minimum, 2a ≥ b is the condition and 2b ≥ 2a ≥ a holds; symmetrically otherwise). So `threeX` = 2b − a ≥ 0 and `threeY` = 2a − b ≥ 0. Divisibility: 2b − a = 2(a + b) − 3a, a multiple of 3 when a + b is; likewise 2a − b = 2(a + b) − 3b. So x and y are non-negative whole numbers, and Approach 2 showed that such counts empty both piles.
 - **Neither condition alone is enough.** (0, 3) passes the sum test and fails the balance test; (1, 1) passes the balance test and fails the sum test. Both are NO.
 
 **The 20-second version:** "x moves of one kind and y of the other give x + 2y = a and 2x + y = b, so 3x = 2b − a and 3y = 2a − b. Non-negative means 2 · min ≥ max. Whole numbers means 3 divides a + b, since 2b − a = 2(a + b) − 3a. Both conditions together are exactly the existence of the move counts, and any order of those moves works."
@@ -222,7 +298,7 @@ The proof links these two conditions to Approach 1's, which are already proved e
 
 #### Java code
 
-```java title="Approach 2: sum divisible by 3 and 2 * min >= max (recommended)"
+```java title="Approach 3: sum divisible by 3 and 2 * min >= max (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -250,13 +326,13 @@ public class Main {
 
 #### Time complexity
 
-**O(t)**, constant work per test. Measured on my machine (JDK 26) on 10^5 random tests, the whole program, JVM start included, ran in under 0.1 s; Approach 1 the same.
+**O(t)**, constant work per test. Measured on my machine (JDK 26) on 10^5 random tests, the whole program, JVM start included, ran in under 0.1 s; Approach 2 the same.
 
 #### Space complexity
 
 **O(t)** for the output buffer; O(1) besides.
 
-Both programs print the expected answer on the official CSES test stored for this problem (`public/tests/cses/cses-coin-piles.json`, one test), run on a real JVM, and on the 378,000-odd pairs in the test file, including every pair with a, b ≤ 90 checked against a move-by-move reachability table.
+All three programs print the expected answer on the official CSES test stored for this problem (`public/tests/cses/cses-coin-piles.json`, one test), run on a real JVM. Approaches 2 and 3 also pass the 378,000-odd pairs in the test file, including every pair with a, b ≤ 90 checked against a move-by-move reachability table. The table of Approach 1 is tested on piles up to 100.
 
 ## 5. Comparison table
 
@@ -264,19 +340,19 @@ t is the number of tests. Nothing is randomized, so expected and worst case agre
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Reachability table (prose only) | O(A · B) for piles up to A and B | O(A · B) | O(A · B) |
-| 1. Solve for the move counts | O(t) | O(t) | O(1) beyond the O(t) output |
-| 2. Two conditions | O(t) | O(t) | O(1) beyond the O(t) output |
+| 1. Reachability table | O(A · B) for piles up to A and B | O(A · B) | O(A · B) |
+| 2. Solve for the move counts | O(t) | O(t) | O(1) beyond the O(t) output |
+| 3. Two conditions | O(t) | O(t) | O(1) beyond the O(t) output |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Reachability table | Needs no insight; finds the pattern | Hopeless at 10^9 | On paper, to discover and check the rule |
-| 1. Move counts | Falls straight out of the equations; nothing to guess | Four checks that are hard to explain at a glance | When you think in equations first |
-| 2. Two conditions | One sentence to explain; easy to verify on any example | Needs the short proof that the two conditions are enough | The answer to give |
+| 1. Reachability table | Needs no insight; finds the pattern | Hopeless at 10^9 | On paper, to discover and check the rule |
+| 2. Move counts | Falls straight out of the equations; nothing to guess | Four checks that are hard to explain at a glance | When you think in equations first |
+| 3. Two conditions | One sentence to explain; easy to verify on any example | Needs the short proof that the two conditions are enough | The answer to give |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** Approach 2, derived through Approach 1's equations, since that derivation is also the sufficiency proof. It is O(1) per test, and reading the input is already Θ(t), so nothing better exists. Stop once both directions are argued; the remaining risk is the boundary `>=` and the fast I/O.
+**The solution to give:** Approach 3, derived through Approach 2's equations, since that derivation is also the sufficiency proof. It is O(1) per test, and reading the input is already Θ(t), so nothing better exists. Stop once both directions are argued; the remaining risk is the boundary `>=` and the fast I/O.
 
 ## 7. Interview script: code it and test it
 
@@ -344,7 +420,7 @@ If the rule does not come, fill the small grid and name the moves' counts x and 
 
 **How to reason:** find the largest intermediate value.
 
-**What I say:** "The largest values are a + b and 2 · min, both at most 2 · 10^9, below 2^31 − 1 ≈ 2.147 · 10^9. So `int` works for Approach 2. In Approach 1, 2b − a is at most 2 · 10^9 as well. I still use `long`, because a later change such as 3 · max would overflow silently."
+**What I say:** "The largest values are a + b and 2 · min, both at most 2 · 10^9, below 2^31 − 1 ≈ 2.147 · 10^9. So `int` works for Approach 3. In Approach 2, 3b − a is at most 2 · 10^9 as well. I still use `long`, because a later change such as 3 · max would overflow silently."
 
 **Nuance:** "it fits with 7% to spare" is a fact worth saying out loud; the interviewer wants to see that you checked rather than guessed.
 

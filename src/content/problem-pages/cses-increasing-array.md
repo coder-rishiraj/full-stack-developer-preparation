@@ -118,9 +118,90 @@ Read aloud by an interviewer, this sounds like an array puzzle. The clarificatio
 
 ## 4. Think out loud: from first idea to best solution
 
-The first correct idea: element i must end up at least as large as every element before it, so it needs `max(x[0..i]) − x[i]` moves. Computing that maximum from scratch for every i is O(n^2), about 2 · 10^10 steps at n = 2 · 10^5, far too slow for one second; it appears in the tests as a reference, not as an approach. The repeated work is visible: the prefix maximum for i + 1 is the prefix maximum for i with one more element. The two approaches below both avoid it.
+### Approach 1: Find the largest earlier value from scratch (too slow)
 
-### Approach 1: Raise elements in place, left to right
+#### What I say out loud
+
+> "Values can only go up. So element i has to end at least as high as the largest value before it. For every element I look back over everything before it, find that largest value, and add the difference."
+
+#### Intuition
+
+The cheapest final value for position i is the maximum of x[0..i]. The number of moves is that maximum minus x[i].
+
+#### Algorithm
+
+1. `moves = 0`.
+2. For each i: scan x[0..i] for the maximum, then add `max − x[i]` to `moves`.
+3. Print `moves`.
+
+#### Why it is correct
+
+**No plan does better:** the final array never decreases, so position i ends at or above every earlier original value. **The plan is legal:** raising each position to its prefix maximum gives a non-decreasing array.
+
+#### Dry run
+
+`3 2 5 1 7`
+
+| i | x[i] | max of x[0..i] | Moves added | moves |
+|---|---|---|---|---|
+| 0 | 3 | 3 | 0 | 0 |
+| 1 | 2 | 3 | 1 | 1 |
+| 2 | 5 | 5 | 0 | 1 |
+| 3 | 1 | 5 | 4 | 5 |
+| 4 | 7 | 7 | 0 | 5 |
+
+Prints `5`.
+
+#### Java code
+
+```java title="Approach 1: prefix maximum from scratch (O(n²))"
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.StringTokenizer;
+
+public class Main {
+    public static void main(String[] args) throws IOException {
+        BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
+        int n = Integer.parseInt(in.readLine().trim());
+        int[] x = new int[n];
+        StringTokenizer st = new StringTokenizer("");
+        for (int i = 0; i < n; i++) {
+            while (!st.hasMoreTokens()) {
+                st = new StringTokenizer(in.readLine());
+            }
+            x[i] = Integer.parseInt(st.nextToken());
+        }
+        long moves = 0;                          // up to about 2 * 10^14
+        for (int i = 0; i < n; i++) {
+            moves += maxUpTo(x, i) - x[i];
+        }
+        System.out.println(moves);
+    }
+
+    static int maxUpTo(int[] x, int last) {
+        int max = x[0];
+        for (int i = 1; i <= last; i++) {
+            max = Math.max(max, x[i]);
+        }
+        return max;
+    }
+}
+```
+
+#### Time complexity
+
+**O(n²)**: about n²/2 = 2 · 10^10 steps at n = 2 · 10^5. Too slow for one second.
+
+#### Space complexity
+
+**O(n)** for the array.
+
+#### The bridge to the next approach
+
+> "I search for the maximum again for every element. But the maximum up to i + 1 is the maximum up to i with one more element. I should carry it forward."
+
+### Approach 2: Raise elements in place, left to right
 
 #### What I say out loud
 
@@ -161,7 +242,7 @@ Output `5`.
 
 #### Java code
 
-```java title="Approach 1: raise in place"
+```java title="Approach 2: raise in place"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -203,7 +284,7 @@ public class Main {
 
 > "The only thing each step reads from the past is the previous element's final value, which is the running maximum. So I don't need the array at all: I can read each number, compare it with one variable, and throw it away."
 
-### Approach 2: One pass with a running maximum
+### Approach 3: One pass with a running maximum
 
 #### What I say out loud
 
@@ -211,7 +292,7 @@ public class Main {
 
 #### Intuition
 
-Raising element i to the prefix maximum, as in Approach 1, means the "current previous element" is always the prefix maximum. Keeping just that number is enough, so the elements can be processed as they are read.
+Raising element i to the prefix maximum, as in Approach 2, means the "current previous element" is always the prefix maximum. Keeping just that number is enough, so the elements can be processed as they are read.
 
 #### Algorithm
 
@@ -221,7 +302,7 @@ Raising element i to the prefix maximum, as in Approach 1, means the "current pr
 
 #### Why it is correct
 
-Same argument as Approach 1. Element i must end at least at the maximum of the original values before and including it, which costs at least `max − x` moves; this total is reachable by raising each element to exactly that maximum, which makes the array non-decreasing. Starting `max` at 0 is safe because every value is at least 1, so the first number always becomes the maximum and costs nothing.
+Same argument as Approach 2. Element i must end at least at the maximum of the original values before and including it, which costs at least `max − x` moves; this total is reachable by raising each element to exactly that maximum, which makes the array non-decreasing. Starting `max` at 0 is safe because every value is at least 1, so the first number always becomes the maximum and costs nothing.
 
 The spoken version: "Each element has to reach the largest value before it, since it can't go below anything earlier and nothing ever decreases. That costs `max − x`. Raising it exactly that far is enough to keep the array sorted and doesn't make later elements' targets any higher, so the sum of those gaps is the minimum."
 
@@ -241,7 +322,7 @@ Output `10`.
 
 #### Java code
 
-```java title="Approach 2: running maximum, no array (recommended)"
+```java title="Approach 3: running maximum, no array (recommended)"
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -288,23 +369,23 @@ n = array length.
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Naive: prefix maximum from scratch (prose only) | O(n^2) | O(n^2) | O(n) |
-| 1. Raise in place | O(n) | O(n) | O(n) for the array |
-| 2. Running maximum | O(n) | O(n) | O(1) besides the input buffer |
+| 1. Prefix maximum from scratch | O(n^2) | O(n^2) | O(n) |
+| 2. Raise in place | O(n) | O(n) | O(n) for the array |
+| 3. Running maximum | O(n) | O(n) | O(1) besides the input buffer |
 | Alt. Byte-level reader | O(n) | O(n) | O(1) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Naive | Matches the "reach the largest value before you" argument literally | 2 · 10^10 steps at the limit | Only as a test reference |
-| 1. Raise in place | The final array is available (useful to print it); easy to trace | Stores the array; modifies the input | If the follow-up asks for the resulting array |
-| 2. Running maximum | Least code and memory; works on a stream | None for this problem | The default answer |
+| 1. Prefix maximum from scratch | Matches the "reach the largest value before you" argument literally | 2 · 10^10 steps at the limit | Only as a test reference |
+| 2. Raise in place | The final array is available (useful to print it); easy to trace | Stores the array; modifies the input | If the follow-up asks for the resulting array |
+| 3. Running maximum | Least code and memory; works on a stream | None for this problem | The default answer |
 | Alt. Byte-level reader | Fastest Java input | More code to type and get right | Inputs of 10^6+ numbers |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** Approach 2, with a `long` total and buffered input, plus the two-sentence correctness argument.
+**The solution to give:** Approach 3, with a `long` total and buffered input, plus the two-sentence correctness argument.
 
-**Is it optimal?** Yes. In the worst case a correct algorithm must read essentially every number (any unread value could be a deep dip that changes the answer), so Ω(n) is a worst-case lower bound, and Approach 2 is O(n) with O(1) extra memory.
+**Is it optimal?** Yes. In the worst case a correct algorithm must read essentially every number (any unread value could be a deep dip that changes the answer), so Ω(n) is a worst-case lower bound, and Approach 3 is O(n) with O(1) extra memory.
 
 **When to stop:** once the type is `long` and the input is buffered. A faster reader buys nothing at this input size.
 
@@ -338,7 +419,7 @@ n = array length.
 |---|---|---|
 | Clarify | about 1 min | Non-decreasing, only increases, format, limits; compute the 2 · 10^14 bound |
 | Explain and argue | 1–2 min | Each element must reach the prefix maximum; reaching exactly that is enough |
-| Code | 2 min | Approach 2 |
+| Code | 2 min | Approach 3 |
 | Test | 1–2 min | Example, `5 4 3 2 1`, n = 1, the overflow input |
 
 The time should go into the correctness argument and the `long`. If you are stuck, solve `5 4 3 2 1` by hand and write the final array: every element ends at 5, the largest value before it.

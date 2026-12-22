@@ -8,6 +8,9 @@ import java.util.Random;
  * a binary search, which shares no idea with the stack, the table or the backward jumps.
  */
 class Tests {
+    /** The page's naive approach is recognised by its method `daysUntilWarmer`; it only gets inputs it can finish. */
+    static final boolean SLOW = java.util.Arrays.stream(Solution.class.getDeclaredMethods())
+            .anyMatch(m -> m.getName().equals("daysUntilWarmer"));
     static int cases = 0;
     static final int N = 100_000;
     static final int LO = 30;
@@ -169,6 +172,7 @@ class Tests {
             throw new IllegalStateException(label + ": bad test case, expected has the wrong length");
         }
         int[] given = t.clone();
+        if (SLOW && t.length > 5000) return;
         int[] got = new Solution().dailyTemperatures(given);
         if (!Arrays.equals(got, expected)) {
             throw new AssertionError(label + ": expected " + abbreviate(expected) + ", got " + abbreviate(got));

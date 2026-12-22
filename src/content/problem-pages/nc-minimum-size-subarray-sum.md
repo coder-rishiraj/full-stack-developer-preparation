@@ -101,7 +101,7 @@ If you have not solved this problem yourself yet, stop here. The word "positive"
 
 | Assumption | Why I state it |
 |---|---|
-| `nums` may not be modified | Nothing says I may; both solutions below only read it (the binary-search one builds its own prefix array). |
+| `nums` may not be modified | Nothing says I may; all solutions below only read it (the binary-search one builds its own prefix array). |
 
 ### Edge cases I will keep in mind
 
@@ -116,9 +116,81 @@ If you have not solved this problem yourself yet, stop here. The word "positive"
 
 Throughout: **n** is the length of `nums`, and **P(j)** is the sum of the first j elements, with P(0) = 0. The sum of `nums[i..j-1]` is P(j) − P(i).
 
-**The baseline, said but not coded.** For every start i, extend the end to the right with a running sum and stop at the first end where the sum reaches the target; that end gives the shortest subarray starting at i. It is correct and the early stop is valid because values are positive, but when the answer is long or does not exist it still does about n² / 2 steps: 5 × 10^9 for n = 10^5. I say it in two sentences and look for what it wastes.
+### Approach 1: Extend from every start (too slow)
 
-### Approach 1: Prefix sums and binary search
+#### What I say out loud
+
+> "I fix a start and add elements to the right until the sum reaches the target. That is the shortest subarray with this start. I do this for every start and keep the shortest."
+
+#### Intuition
+
+All values are positive, so the sum only grows. The first end that reaches the target is the best end for this start.
+
+#### Algorithm
+
+1. For each start i: `sum = 0`.
+2. Add nums[j] for j = i, i + 1, … until `sum ≥ target`.
+3. When that happens, keep the smaller of the best length and j − i + 1, and go to the next start.
+4. If no start ever reached the target, return 0.
+
+#### Why it is correct
+
+The best subarray has some start i. For that i, the scan stops at the first end that works, and any later end gives a longer subarray.
+
+#### Dry run
+
+`target = 7`, `nums = [2, 3, 1, 2, 4, 3]`:
+
+| Start | Running sums | Length | best |
+|---|---|---|---|
+| 0 | 2, 5, 6, 8 | 4 | 4 |
+| 1 | 3, 4, 6, 10 | 4 | 4 |
+| 2 | 1, 3, 7 | 3 | 3 |
+| 3 | 2, 6, 9 | 3 | 3 |
+| 4 | 4, 7 | 2 | 2 |
+| 5 | 3 | not reached | 2 |
+
+Returns 2.
+
+#### Java code
+
+```java title="Approach 1: extend from every start (O(n²))"
+class Solution {
+    public int minSubArrayLen(int target, int[] nums) {
+        int best = Integer.MAX_VALUE;
+        for (int start = 0; start < nums.length; start++) {
+            best = Math.min(best, shortestFrom(start, target, nums));
+        }
+        return best == Integer.MAX_VALUE ? 0 : best;
+    }
+
+    /** Length of the shortest subarray from start that reaches the target, or MAX_VALUE. */
+    private int shortestFrom(int start, int target, int[] nums) {
+        int sum = 0;                                   // at most 10^9: fits an int
+        for (int end = start; end < nums.length; end++) {
+            sum += nums[end];
+            if (sum >= target) {
+                return end - start + 1;
+            }
+        }
+        return Integer.MAX_VALUE;
+    }
+}
+```
+
+#### Time complexity
+
+**O(n²)**: about 5 × 10^9 steps for n = 10^5 when the target is hard to reach.
+
+#### Space complexity
+
+**O(1)** auxiliary space.
+
+#### The bridge to the next approach
+
+> "For every start I add up the same elements again. The running totals from the beginning of the array hold all these sums already: any subarray sum is the difference of two of them."
+
+### Approach 2: Prefix sums and binary search
 
 #### What I say out loud
 
@@ -162,7 +234,7 @@ Returns 2: the subarray from index 4 to 5, `[4, 3]`.
 
 #### Java code
 
-```java title="Approach 1: prefix sums + binary search"
+```java title="Approach 2: prefix sums + binary search"
 class Solution {
     public int minSubArrayLen(int target, int[] nums) {
         int n = nums.length;
@@ -205,7 +277,7 @@ class Solution {
 
 > "Look at the dry run: the start I found went 0, 2, 4. It never moved backwards. That isn't luck. If the latest valid start for end j is i, then for a later end the sum from i is even bigger, so the latest valid start can only be the same or later. A pointer that only moves forward doesn't need a binary search, and it doesn't need the prefix array either: I can keep the sum of the window between the two pointers."
 
-### Approach 2: Variable-size sliding window (recommended)
+### Approach 3: Variable-size sliding window (recommended)
 
 #### What I say out loud
 
@@ -263,7 +335,7 @@ Returns 2. At right = 4 and right = 5 the loop shrinks twice in a row, which is 
 
 #### Java code
 
-```java title="Approach 2: sliding window (recommended)"
+```java title="Approach 3: sliding window (recommended)"
 class Solution {
     public int minSubArrayLen(int target, int[] nums) {
         int left = 0;
@@ -296,15 +368,15 @@ n = length of `nums`. No approach here uses hashing or randomness, so expected a
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Every start, extend until the target (not coded) | O(n²) | O(n²) | O(1) |
-| 1. Prefix sums + binary search | O(n log n) | O(n log n) | O(n) |
-| 2. Sliding window | O(n) | O(n) | O(1) |
+| 1. Every start, extend until the target | O(n²) | O(n²) | O(1) |
+| 2. Prefix sums + binary search | O(n log n) | O(n log n) | O(n) |
+| 3. Sliding window | O(n) | O(n) | O(1) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Brute force | Obvious, easy to argue | 5 × 10^9 steps at the limits | Say it, don't code it |
-| 1. Prefix sums + binary search | Answers the stated O(n log n) follow-up; the prefix array can be reused for many targets | Extra memory, an off-by-one-prone search, slower | When asked for the follow-up, or when there are many queries on the same array |
-| 2. Sliding window | Linear, constant memory, short code | Relies entirely on positive values | The answer to give |
+| 1. Brute force | Obvious, easy to argue | 5 × 10^9 steps at the limits | Only as the baseline |
+| 2. Prefix sums + binary search | Answers the stated O(n log n) follow-up; the prefix array can be reused for many targets | Extra memory, an off-by-one-prone search, slower | When asked for the follow-up, or when there are many queries on the same array |
+| 3. Sliding window | Linear, constant memory, short code | Relies entirely on positive values | The answer to give |
 
 ## 6. Which solution to give, and when to stop optimizing
 
@@ -351,7 +423,7 @@ When the interviewer asks for the follow-up ("also an O(n log n) one"), present 
 | Test | 3 min | Example 1, no answer, `[1, 1, 1, 1, 7]` |
 | Follow-up | rest | Prefix sums + binary search; negatives |
 
-If the window doesn't come to you, write out the prefix sums of an example: they are increasing, which leads to Approach 1, and from there the observation that the found starts only move forward.
+If the window doesn't come to you, write out the prefix sums of an example: they are increasing, which leads to Approach 2, and from there the observation that the found starts only move forward.
 
 ## 9. Interviewer challenges
 
@@ -402,7 +474,7 @@ If the window doesn't come to you, write out the prefix sums of an example: they
 ## 10. Follow-up questions the interviewer might ask
 
 **"Give an O(n log n) solution."**
-Prefix sums plus binary search (Approach 1): positivity makes the prefix sums strictly increasing, and for each end the latest valid start is a binary search. O(n log n) time, O(n) space. An equivalent form binary searches the answer length: "does some window of length L reach the target?" is monotone in L and checkable in O(n) with a fixed window, giving O(n log n) as well.
+Prefix sums plus binary search (Approach 2): positivity makes the prefix sums strictly increasing, and for each end the latest valid start is a binary search. O(n log n) time, O(n) space. An equivalent form binary searches the answer length: "does some window of length L reach the target?" is monotone in L and checkable in O(n) with a fixed window, giving O(n log n) as well.
 
 **"What if values can be negative?"**
 The window is wrong (see `[3, -2, 4]`, target 4). Use prefix sums and a monotonic deque of candidate starts with increasing prefix sums: for each end, pop starts from the front while they qualify (recording lengths), and pop from the back any start whose prefix sum is ≥ the new one. O(n) time, O(n) space. See [[a5-monotonic-queue|Monotonic Queue]].
@@ -411,7 +483,7 @@ The window is wrong (see `[3, -2, 4]`, target 4). Use prefix sums and a monotoni
 The mirror-image window: grow on the right, and while the sum exceeds the target, shrink from the left; record the length after shrinking. Still O(n), still requires non-negative values.
 
 **"Many queries with different targets on the same array."**
-Build the prefix array once, then answer each target with Approach 1 in O(n log n), or with the window in O(n) per query.
+Build the prefix array once, then answer each target with Approach 2 in O(n log n), or with the window in O(n) per query.
 
 **"Count the subarrays with sum at least the target."**
 With the same window, for each right edge the valid starts are 0 through L(r), so add L(r) + 1 (the left pointer after shrinking) to the count. O(n).

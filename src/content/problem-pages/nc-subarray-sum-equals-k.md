@@ -122,9 +122,76 @@ If you have not solved this problem yourself yet, stop here. The values can be n
 
 Throughout: **n** is the length of `nums`, and **S(j)** is the sum of the first j elements, with S(0) = 0. The sum of `nums[i..j-1]` is S(j) − S(i).
 
-The most literal solution tries every start and every end and sums the elements between them: O(n³), about 10^12 operations here. I say it in one sentence and immediately notice that it re-adds the same elements for each end, so I start from the version that does not.
+### Approach 1: Add up every subarray from scratch (too slow)
 
-### Approach 1: Every start, with a running sum
+#### What I say out loud
+
+> "I try every start and every end, add up the elements between them, and count the sums that equal k."
+
+#### Intuition
+
+This is the definition of the question.
+
+#### Algorithm
+
+1. For every start i and every end j ≥ i: add up nums[i..j].
+2. If the sum equals k, add 1 to the count.
+
+#### Why it is correct
+
+Every subarray is one pair (i, j) with i ≤ j, and each pair is looked at once with its exact sum.
+
+#### Dry run
+
+`nums = [1, 2, 3]`, `k = 3`:
+
+| Start | Sums for each end | Equal to 3 | count |
+|---|---|---|---|
+| 0 | 1, 3, 6 | one | 1 |
+| 1 | 2, 5 | none | 1 |
+| 2 | 3 | one | 2 |
+
+Returns 2.
+
+#### Java code
+
+```java title="Approach 1: add up every subarray from scratch (O(n³))"
+class Solution {
+    public int subarraySum(int[] nums, int k) {
+        int count = 0;
+        for (int start = 0; start < nums.length; start++) {
+            for (int end = start; end < nums.length; end++) {
+                if (sumBetween(nums, start, end) == k) {
+                    count++;
+                }
+            }
+        }
+        return count;
+    }
+
+    private int sumBetween(int[] nums, int start, int end) {
+        int sum = 0;                                   // at most 2 * 10^7 in size: fits an int
+        for (int i = start; i <= end; i++) {
+            sum += nums[i];
+        }
+        return sum;
+    }
+}
+```
+
+#### Time complexity
+
+**O(n³)**: about n³/6 additions, more than 10^12 for n = 2 × 10^4.
+
+#### Space complexity
+
+**O(1)**.
+
+#### The bridge to the next approach
+
+> "When the end moves one step, the sum changes by one element, but I add everything up again. If I keep the sum while the end moves, the inner loop is not needed."
+
+### Approach 2: Every start, with a running sum
 
 #### What I say out loud
 
@@ -161,7 +228,7 @@ Returns 2.
 
 #### Java code
 
-```java title="Approach 1: every start, running sum"
+```java title="Approach 2: every start, running sum"
 class Solution {
     public int subarraySum(int[] nums, int k) {
         int count = 0;
@@ -193,7 +260,7 @@ class Solution {
 
 > "Different angle. Every subarray sum is a difference of two prefix sums: sum of `nums[i..j-1]` is S(j) − S(i). So a subarray ending just before j has sum k exactly when S(i) = S(j) − k. For a fixed j, I'm asking: how many earlier prefix sums equal one specific value? That's the Two Sum question again, a lookup of a known value among things I've already seen, except now I need a count rather than a position. A hash map from prefix-sum value to how many times it has occurred answers it in constant expected time."
 
-### Approach 2: Prefix sums with a hash map of counts (recommended)
+### Approach 3: Prefix sums with a hash map of counts (recommended)
 
 #### What I say out loud
 
@@ -249,7 +316,7 @@ Returns 5. The five subarrays: `[1, 2]` (0–1), `[2, 1]` (1–2), `[1, 2, 1, -1
 
 #### Java code
 
-```java title="Approach 2: prefix sums + hash map (recommended)"
+```java title="Approach 3: prefix sums + hash map (recommended)"
 import java.util.HashMap;
 import java.util.Map;
 
@@ -292,15 +359,16 @@ n = length of `nums`. "Expected" averages over hashing behaviour.
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Every start and end, re-summing (not coded) | O(n³) | O(n³) | O(1) |
-| 1. Every start, running sum | O(n²) | O(n²) | O(1) |
-| 2. Prefix sums + hash map | O(n) | O(n²) in general; about O(n log n) with current Java tree buckets (not an API guarantee) | O(n) |
+| 1. Every start and end, re-summing | O(n³) | O(n³) | O(1) |
+| 2. Every start, running sum | O(n²) | O(n²) | O(1) |
+| 3. Prefix sums + hash map | O(n) | O(n²) in general; about O(n log n) with current Java tree buckets (not an API guarantee) | O(n) |
 | Alt. Sliding window | O(n) | O(n) | O(1), but wrong with negative values or zeros |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| 1. Every start, running sum | Simple, no memory, guaranteed bound | 2 × 10^8 steps at the limits | Baseline; tiny inputs |
-| 2. Prefix sums + hash map | Linear expected time, handles negatives and k = 0 | O(n) memory; expected rather than guaranteed time | The answer to give |
+| 1. Add up every subarray from scratch | The definition; nothing to get wrong | Cubic | Only as the baseline |
+| 2. Every start, running sum | Simple, no memory, guaranteed bound | 2 × 10^8 steps at the limits | Baseline; tiny inputs |
+| 3. Prefix sums + hash map | Linear expected time, handles negatives and k = 0 | O(n) memory; expected rather than guaranteed time | The answer to give |
 | Alt. Sliding window | O(1) space | Incorrect unless all values are positive | The positive-only variant |
 
 ## 6. Which solution to give, and when to stop optimizing

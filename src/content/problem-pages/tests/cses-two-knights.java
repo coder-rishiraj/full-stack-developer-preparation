@@ -13,6 +13,12 @@ import java.util.List;
  * is then evaluated in BigInteger for every k up to 10^4.
  */
 class Tests {
+    /** The page's naive approach is recognised by its method `safePairs`; it only gets inputs it can finish. */
+    static final boolean SLOW = java.util.Arrays.stream(Main.class.getDeclaredMethods())
+            .anyMatch(m -> m.getName().equals("safePairs"));
+    /** The page's naive approach is recognised by its method `knightMoves`; it only gets inputs it can finish. */
+    static final boolean SLOW_SQUARES = java.util.Arrays.stream(Main.class.getDeclaredMethods())
+            .anyMatch(m -> m.getName().equals("knightMoves"));
     static int cases = 0;
 
     public static void main(String[] args) throws Exception {
@@ -51,6 +57,7 @@ class Tests {
 
     static void check(int n) throws Exception {
         if (n < 1 || n > 10_000) throw new IllegalArgumentException("invalid test: n must be in 1..10^4, got " + n);
+        if ((SLOW && n > 40) || (SLOW_SQUARES && n > 300)) return;
         List<String> got = tokens(run(n + "\n"));
         if (got.size() != n) throw new AssertionError("n=" + n + ": expected " + n + " lines, got " + got.size());
         for (int k = 1; k <= n; k++) {

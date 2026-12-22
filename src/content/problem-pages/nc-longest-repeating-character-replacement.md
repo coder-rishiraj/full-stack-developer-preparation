@@ -122,11 +122,86 @@ Open a hint only after two minutes without progress.
 
 ## 4. Think out loud: from first idea to best solution
 
-### Approach 1: One window per target letter
+### Approach 1: Test every substring (too slow)
 
 #### What I say out loud
 
-> "The brute force is every substring: for each start, extend the end one character at a time, keep 26 counts and the running maximum count, and record the length whenever `length − maxCount ≤ k`. Extending by one character updates the counts in constant time, so that's O(n²), about 5 × 10^9 steps for 10^5 characters. Too slow, and I won't code it, but it gives me the test for one substring."
+> "A substring can be made all one letter by keeping its most common letter and replacing the rest. So it works when its length minus the count of the most common letter is at most k. I test this for every substring."
+
+#### Intuition
+
+From each start I add one letter at a time and keep the 26 counts and the largest count. That makes each test a single subtraction.
+
+#### Algorithm
+
+1. For each start i: clear the counts.
+2. For each end j from i on: add s[j] to its count and update the largest count.
+3. If (j − i + 1) − largest count ≤ k, the substring works; keep the longest length.
+
+#### Why it is correct
+
+All substrings are tested. For a fixed substring, keeping the most common letter needs the fewest replacements, so the test is exact.
+
+#### Dry run
+
+`s = "ABBAB"`, `k = 1`:
+
+| Start | Longest substring that works | Letters to replace | Length |
+|---|---|---|---|
+| 0 | ABB | 1 | 3 |
+| 1 | BBAB | 1 | 4 |
+| 2 | BAB | 1 | 3 |
+| 3 | AB | 1 | 2 |
+| 4 | B | 0 | 1 |
+
+Returns 4.
+
+#### Java code
+
+```java title="Approach 1: test every substring (O(n²))"
+class Solution {
+    public int characterReplacement(String s, int k) {
+        int best = 0;
+        for (int start = 0; start < s.length(); start++) {
+            best = Math.max(best, longestFrom(s, start, k));
+        }
+        return best;
+    }
+
+    /** Longest substring starting here that needs at most k replacements. */
+    private int longestFrom(String s, int start, int k) {
+        int[] count = new int[26];
+        int mostCommon = 0;
+        int longest = 0;
+        for (int end = start; end < s.length(); end++) {
+            int c = s.charAt(end) - 'A';
+            count[c]++;
+            mostCommon = Math.max(mostCommon, count[c]);
+            int length = end - start + 1;
+            if (length - mostCommon <= k) {
+                longest = length;
+            }
+        }
+        return longest;
+    }
+}
+```
+
+#### Time complexity
+
+**O(n²)**: about 5 × 10^9 steps for n = 10^5. Too slow.
+
+#### Space complexity
+
+**O(σ)** for the counts, with σ = 26 letters.
+
+#### The bridge to the next approach
+
+> "When I move the start by one, I throw all the counts away and begin again. A sliding window could keep them. The difficulty is that the most common letter changes while the window moves."
+
+### Approach 2: One window per target letter
+
+#### What I say out loud
 
 > "What makes it awkward is that the target letter depends on the substring. So let me fix it. Suppose I decide in advance that the block will be all `B`s. Then the question is: what's the longest substring with at most `k` characters that aren't `B`? That's a plain window problem with one counter: grow the right end, and while the window has more than `k` non-`B`s, move the left end. I can do that for each of the 26 letters and take the best."
 
@@ -165,7 +240,7 @@ The pass for `A` peaks at 2 (for example `"BA"`), and every other letter's pass 
 
 #### Java code
 
-```java title="Approach 1: one window per target letter"
+```java title="Approach 2: one window per target letter"
 class Solution {
     public int characterReplacement(String s, int k) {
         int n = s.length();
@@ -205,13 +280,13 @@ class Solution {
 
 > "I need to check that the window idea still holds without a fixed letter: if a window needs at most `k` changes, does every window inside it as well? Removing one character lowers the length by 1 and the max count by at most 1, so `length − maxCount` can't go up. Yes. Then one window, one pass."
 
-### Approach 2: One window, recompute the most frequent count
+### Approach 3: One window, recompute the most frequent count
 
 #### What I say out loud
 
 > "One pass. I keep `count[26]` for the window. After adding `s[right]` I compute the window's max count by scanning the 26 slots, and while `length − max > k` I drop `s[left]` and recompute. After the loop the window is the longest valid window ending at `right`, and I record its length."
 
-> "The 26-slot scan per check makes this O(26·n), the same order as Approach 1. Its value is that it's a single pass and the correctness argument is short. I'd code this one if I had any doubt about the next refinement."
+> "The 26-slot scan per check makes this O(26·n), the same order as Approach 2. Its value is that it's a single pass and the correctness argument is short. I'd code this one if I had any doubt about the next refinement."
 
 #### Intuition
 
@@ -247,7 +322,7 @@ Returns 4.
 
 #### Java code
 
-```java title="Approach 2: one window, recompute the max count"
+```java title="Approach 3: one window, recompute the max count"
 class Solution {
     public int characterReplacement(String s, int k) {
         int[] count = new int[26];
@@ -289,7 +364,7 @@ class Solution {
 
 > "But do I care when the max goes down? I'm looking for the *longest* window. A window longer than my current best needs `length − maxCount ≤ k` with a bigger length, which needs a bigger `maxCount` than any window has had so far. So a max that drops is never going to produce a new record. Let me try keeping `maxFreq` as the largest count I've ever seen, never decreasing it, and see what that does to the window. I have to be careful here, because then the window can hold an invalid substring, and I need to argue the reported length is still right."
 
-### Approach 3: One window, `maxFreq` never decreases (recommended)
+### Approach 4: One window, `maxFreq` never decreases (recommended)
 
 #### What I say out loud
 
@@ -330,22 +405,22 @@ Now the two directions:
 
 #### Dry run
 
-`s = "AABC"`, `k = 1` (answer 3), next to Approach 2 to show where they differ.
+`s = "AABC"`, `k = 1` (answer 3), next to Approach 3 to show where they differ.
 
-| right | add | counts (A, B, C) | maxFreq | L before | L − maxFreq | Approach 3 action | Window | best |
+| right | add | counts (A, B, C) | maxFreq | L before | L − maxFreq | Approach 4 action | Window | best |
 |---|---|---|---|---|---|---|---|---|
 | 0 | A | 1, 0, 0 | 1 | 1 | 0 | keep | `[0, 0]` "A" | 1 |
 | 1 | A | 2, 0, 0 | 2 | 2 | 0 | keep | `[0, 1]` "AA" | 2 |
 | 2 | B | 2, 1, 0 | 2 | 3 | 1 | keep | `[0, 2]` "AAB" | 3 |
 | 3 | C | 2, 1, 1 | 2 | 4 | 2 | drop `A` at 0, counts 1, 1, 1 | `[1, 3]` "ABC" | 3 |
 
-At the last step the window is `"ABC"`, whose true max count is 1: it needs 2 changes, more than `k`. Approach 3 does not notice, because `maxFreq` is still 2. It returns 3, which is right: `"AAB"` is a valid substring of that length. Approach 2 at the same step recomputes the max after dropping the first `A` (1, so `3 − 1 = 2 > 1`), drops the second `A` too, and ends with `[2, 3]` = `"BC"`; its `best` is also 3.
+At the last step the window is `"ABC"`, whose true max count is 1: it needs 2 changes, more than `k`. Approach 4 does not notice, because `maxFreq` is still 2. It returns 3, which is right: `"AAB"` is a valid substring of that length. Approach 3 at the same step recomputes the max after dropping the first `A` (1, so `3 − 1 = 2 > 1`), drops the second `A` too, and ends with `[2, 3]` = `"BC"`; its `best` is also 3.
 
-On `"ABBAB"` with `k = 1` both approaches go through exactly the steps of the Approach 2 table, because `maxFreq` never gets stale there; both return 4.
+On `"ABBAB"` with `k = 1` Approaches 2 and 3 go through exactly the steps of the Approach 3 table, because `maxFreq` never gets stale there; both return 4.
 
 #### Java code
 
-```java title="Approach 3: maxFreq never decreases (recommended)"
+```java title="Approach 4: maxFreq never decreases (recommended)"
 class Solution {
     public int characterReplacement(String s, int k) {
         int[] count = new int[26];
@@ -385,27 +460,27 @@ n = length of `s`; σ = alphabet size (26 here). No approach uses hashing, so ex
 
 | Approach | Expected time | Worst-case time | Auxiliary space |
 |---|---|---|---|
-| Brute force over substrings (described, not coded) | O(n²) | O(n²) | O(σ) |
-| 1. One window per target letter | O(σ · n) | O(σ · n) | O(1) |
-| 2. One window, recompute max count | O(σ · n) | O(σ · n) | O(σ) |
-| 3. One window, `maxFreq` never decreases | O(n) | O(n) | O(σ) |
+| 1. Brute force over substrings | O(n²) | O(n²) | O(σ) |
+| 2. One window per target letter | O(σ · n) | O(σ · n) | O(1) |
+| 3. One window, recompute max count | O(σ · n) | O(σ · n) | O(σ) |
+| 4. One window, `maxFreq` never decreases | O(n) | O(n) | O(σ) |
 
 | Approach | Pros | Cons | When to pick it |
 |---|---|---|---|
-| Brute force | Correct by inspection, since it tests every substring | About 5 × 10^9 steps at the limit | Only as the stated baseline |
-| 1. Per target letter | Simplest invariant (one counter); easy to prove | 26 passes over the string; needs the alphabet listed up front | When the fixed-target idea comes first, or the alphabet is tiny |
-| 2. Recompute max | One pass, short and fully rigorous argument | 26-slot scan per check | When you cannot yet argue the stale `maxFreq` version, or the window itself must be valid (for example, to report the substring) |
-| 3. Stale `maxFreq` | O(n) regardless of alphabet; least code | The current window may be invalid; the correctness argument is subtle | The default answer, if you can explain why it works |
+| 1. Brute force | Correct by inspection, since it tests every substring | About 5 × 10^9 steps at the limit | Only as the stated baseline |
+| 2. Per target letter | Simplest invariant (one counter); easy to prove | 26 passes over the string; needs the alphabet listed up front | When the fixed-target idea comes first, or the alphabet is tiny |
+| 3. Recompute max | One pass, short and fully rigorous argument | 26-slot scan per check | When you cannot yet argue the stale `maxFreq` version, or the window itself must be valid (for example, to report the substring) |
+| 4. Stale `maxFreq` | O(n) regardless of alphabet; least code | The current window may be invalid; the correctness argument is subtle | The default answer, if you can explain why it works |
 
 ## 6. Which solution to give, and when to stop optimizing
 
-**The solution to give:** Approach 3, with its argument. If you cannot reconstruct why the stale `maxFreq` is safe, give Approach 2 instead; for 26 letters it is the same O(n) order, and an interviewer would much rather hear a correct, fully argued O(26·n) than an O(n) you cannot defend.
+**The solution to give:** Approach 4, with its argument. If you cannot reconstruct why the stale `maxFreq` is safe, give Approach 3 instead; for 26 letters it is the same O(n) order, and an interviewer would much rather hear a correct, fully argued O(26·n) than an O(n) you cannot defend.
 
-**Is it optimal?** Yes in time. A correct algorithm must in the worst case look at essentially every character: change any unread character and the answer can change (for instance, in a string of all `A`s with `k = 0`, any unread position might be a `B` that splits the run). So there is an Ω(n) worst-case lower bound, and Approach 3 matches it. Space is a constant 26 counts.
+**Is it optimal?** Yes in time. A correct algorithm must in the worst case look at essentially every character: change any unread character and the answer can change (for instance, in a string of all `A`s with `k = 0`, any unread position might be a `B` that splits the run). So there is an Ω(n) worst-case lower bound, and Approach 4 matches it. Space is a constant 26 counts.
 
-**When another is better in practice:** if you need the substring itself (its start index, or the target letter), Approach 3's final window is not reliable; record the best window in Approach 2, or note the right end where Approach 3's `best` last grew and rebuild from there. With a huge alphabet (Unicode), Approach 1 is unusable and Approach 2's max scan grows with the alphabet; Approach 3 with a hash map of counts stays O(n) expected.
+**When another is better in practice:** if you need the substring itself (its start index, or the target letter), Approach 4's final window is not reliable; record the best window in Approach 3, or note the right end where Approach 4's `best` last grew and rebuild from there. With a huge alphabet (Unicode), Approach 2 is unusable and Approach 3's max scan grows with the alphabet; Approach 4 with a hash map of counts stays O(n) expected.
 
-**When to stop:** once you have Approach 3 (or 2) and its argument, stop. The only remaining wins are constant factors, such as reading `s.toCharArray()` once instead of calling `charAt`.
+**When to stop:** once you have Approach 4 (or 2) and its argument, stop. The only remaining wins are constant factors, such as reading `s.toCharArray()` once instead of calling `charAt`.
 
 ## 7. Interview script: code it and test it
 
@@ -440,13 +515,13 @@ n = length of `s`; σ = alphabet size (26 here). No approach uses hashing, so ex
 | Clarify and solve one example by hand | 2–3 min | Substring, at most `k`, the cost formula `length − maxCount` |
 | Brute force | about 1 min | Say it, O(n²), too slow at 10^5 |
 | Derive the window | 3–4 min | Monotone validity; per-letter version or the recompute version |
-| Code | 4–5 min | Approach 2 or 3 |
+| Code | 4–5 min | Approach 3 or 4 |
 | Argue and test | 4–5 min | Why one shrink step is enough; `"AABC"`; `k = 0` |
 | Challenges | the rest | The stale `maxFreq` question will come |
 
-**Where the time should go:** the correctness argument. Many candidates have memorised the stale `maxFreq` code; what distinguishes you is explaining it. If you cannot, say so plainly and present Approach 2 as your answer, mentioning that the max scan could be avoided.
+**Where the time should go:** the correctness argument. Many candidates have memorised the stale `maxFreq` code; what distinguishes you is explaining it. If you cannot, say so plainly and present Approach 3 as your answer, mentioning that the max scan could be avoided.
 
-**If you are stuck:** fix the target letter (Approach 1). It turns the problem into "longest window with at most `k` bad characters", which is a standard window, and leads to the general version once it works.
+**If you are stuck:** fix the target letter (Approach 2). It turns the problem into "longest window with at most `k` bad characters", which is a standard window, and leads to the general version once it works.
 
 ## 9. Interviewer challenges
 
@@ -460,7 +535,7 @@ n = length of `s`; σ = alphabet size (26 here). No approach uses hashing, so ex
 
 **What I say:** "I only care about windows longer than the best so far. A longer window with at most `k` changes needs some letter to appear more often than any letter has in any window so far, so when that happens, `maxFreq` goes up on the step that adds that letter. A stale value never causes a wrong record, because the reported length never exceeds `maxFreq + k`, and some real substring of that length is valid: the window that set `maxFreq`, padded with up to `k` neighbours."
 
-**Nuance:** keeping the max exact is not wrong either; it is Approach 2, which costs a 26-slot scan, or O(1) with a bucket-of-counts structure, which is not worth it for 26 letters.
+**Nuance:** keeping the max exact is not wrong either; it is Approach 3, which costs a 26-slot scan, or O(1) with a bucket-of-counts structure, which is not worth it for 26 letters.
 
 #### Is the window always valid at the end of each step?
 
@@ -480,7 +555,7 @@ n = length of `s`; σ = alphabet size (26 here). No approach uses hashing, so ex
 
 **What I say:** "After adding one character the window can exceed the limit by at most one, so one step restores it. `while` would run its body at most once, so it's identical; I use `if` because it states what happens."
 
-**Nuance:** in Approach 2, with an exact max, a `while` is the natural form and it can run several times in one step (as on `"AABC"`).
+**Nuance:** in Approach 3, with an exact max, a `while` is the natural form and it can run several times in one step (as on `"AABC"`).
 
 ### About complexity and alternatives
 
@@ -490,7 +565,7 @@ n = length of `s`; σ = alphabet size (26 here). No approach uses hashing, so ex
 
 **How to reason:** 26 is a constant fixed by the problem.
 
-**What I say:** "For this alphabet, yes, both are O(n), and Approach 2 is a perfectly good answer. The trick matters if the alphabet is large, like Unicode, where scanning all counts per step is expensive. It also gets rid of a helper method."
+**What I say:** "For this alphabet, yes, both are O(n), and Approach 3 is a perfectly good answer. The trick matters if the alphabet is large, like Unicode, where scanning all counts per step is expensive. It also gets rid of a helper method."
 
 **Nuance:** with a large alphabet you would also switch the count array to a hash map, which makes the bound O(n) expected rather than guaranteed.
 
@@ -507,16 +582,16 @@ n = length of `s`; σ = alphabet size (26 here). No approach uses hashing, so ex
 ## 10. Follow-up questions the interviewer might ask
 
 **"Return the substring, not just its length."**
-Use Approach 2 (exact max), where every recorded window is valid, and store `left` whenever `best` improves; return `s.substring(bestLeft, bestLeft + best)`. O(26·n) time, O(1) auxiliary space apart from the returned string. Approach 3 is the wrong base here, because its current window can be invalid, as on `"AABC"`.
+Use Approach 3 (exact max), where every recorded window is valid, and store `left` whenever `best` improves; return `s.substring(bestLeft, bestLeft + best)`. O(26·n) time, O(1) auxiliary space apart from the returned string. Approach 4 is the wrong base here, because its current window can be invalid, as on `"AABC"`.
 
 **"The string can contain any Unicode characters."**
-Replace the array with a `HashMap<Integer, Integer>` of code-point counts and use Approach 3: the stale `maxFreq` avoids scanning the map. O(n) expected time, O(d) space for d distinct characters in a window. Approach 1 would need one pass per distinct character, O(d · n).
+Replace the array with a `HashMap<Integer, Integer>` of code-point counts and use Approach 4: the stale `maxFreq` avoids scanning the map. O(n) expected time, O(d) space for d distinct characters in a window. Approach 2 would need one pass per distinct character, O(d · n).
 
 **"Binary string only, and you may flip at most k zeros to ones."**
-This is the same window with a fixed target letter (Approach 1 with one pass): longest window with at most `k` zeros. O(n) time, O(1) space.
+This is the same window with a fixed target letter (Approach 2 with one pass): longest window with at most `k` zeros. O(n) time, O(1) space.
 
 **"Each replacement has a cost, with a total budget."**
-With a fixed target letter, the window's cost is the sum of the costs of the non-target characters in it, and it still only grows when the window grows, so Approach 1's window works: one pass per target letter, O(σ · n). Approach 3's stale-max trick no longer applies, because the cost is no longer a function of the max count alone.
+With a fixed target letter, the window's cost is the sum of the costs of the non-target characters in it, and it still only grows when the window grows, so Approach 2's window works: one pass per target letter, O(σ · n). Approach 4's stale-max trick no longer applies, because the cost is no longer a function of the max count alone.
 
 ## 11. Common mistakes: reasoning and implementation
 
@@ -560,7 +635,7 @@ With a fixed target letter, the window's cost is the sum of the costs of the non
 
 **Key insight:** a substring needs `length − maxCount` changes. The window is valid if that is at most `k`, and validity is preserved when it shrinks.
 
-**Invariant (Approach 3):** `maxFreq` is the largest count seen so far, an upper bound on the window's true max; the window length equals the best answer so far, and the window never drops the left end of a best block before reaching its right end.
+**Invariant (Approach 4):** `maxFreq` is the largest count seen so far, an upper bound on the window's true max; the window length equals the best answer so far, and the window never drops the left end of a best block before reaching its right end.
 
 **Complexity:** O(n) time, O(1) auxiliary space (26 counts). Exact-max version: O(26·n).
 

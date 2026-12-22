@@ -2,19 +2,19 @@
   "chunks": {
     "additional-1": "e1c04798a2f7060a",
     "additional-2": "5ba62735be3f3e6a",
-    "arrays-hashing": "aca8d95abdf692f0",
-    "binary-search": "66395616ccddb5fe",
+    "arrays-hashing": "3015921a60fe04a9",
+    "binary-search": "8782821db2c11d5c",
     "bit-manipulation": "8ca37aabab270341",
     "graphs": "c598890b81ece350",
     "interactive": "b405f36dc73c9027",
-    "introductory": "68bc6cc0ac107b46",
+    "introductory": "8676fb8dd1d351aa",
     "linked-list": "5f7ea2df28f69ae8",
     "math-geometry": "708ba3957a6fa7e9",
     "range-queries": "f1359f006c69da67",
-    "sliding-window": "24bc0ed4879f082c",
+    "sliding-window": "f5413e753120130b",
     "sorting-searching": "6e827966667b0da9",
-    "stack": "05f64d081954c9c5",
-    "two-pointers": "d036265fa2f992de"
+    "stack": "2bf3c43310976496",
+    "two-pointers": "8e0ace82f8508a4a"
   },
   "pages": {
     "cses-advertisement": {
@@ -216,16 +216,21 @@
       "programs": [
         {
           "key": "cses-coin-piles#1",
-          "title": "Approach 1: solve for the move counts",
-          "hash": "61f629ed"
+          "title": "Approach 1: table of reachable piles (only for small piles)",
+          "hash": "4b4b5042"
         },
         {
           "key": "cses-coin-piles#2",
-          "title": "Approach 2: sum divisible by 3 and 2 * min >= max (recommended)",
-          "hash": "f842d142"
+          "title": "Approach 2: solve for the move counts",
+          "hash": "61f629ed"
         },
         {
           "key": "cses-coin-piles#3",
+          "title": "Approach 3: sum divisible by 3 and 2 * min >= max (recommended)",
+          "hash": "f842d142"
+        },
+        {
+          "key": "cses-coin-piles#4",
           "title": "Coin Piles",
           "hash": "c48f8eb3"
         }
@@ -292,16 +297,21 @@
       "programs": [
         {
           "key": "cses-digit-queries#1",
-          "title": "Approach 1: binary search on the number",
-          "hash": "8fd4f731"
+          "title": "Approach 1: count digits number by number (only for small k)",
+          "hash": "97ea8d3a"
         },
         {
           "key": "cses-digit-queries#2",
-          "title": "Approach 2: skip whole blocks, then divide (recommended)",
-          "hash": "bd8f4995"
+          "title": "Approach 2: binary search on the number",
+          "hash": "8fd4f731"
         },
         {
           "key": "cses-digit-queries#3",
+          "title": "Approach 3: skip whole blocks, then divide (recommended)",
+          "hash": "bd8f4995"
+        },
+        {
+          "key": "cses-digit-queries#4",
           "title": "Digit Queries",
           "hash": "b7a82d41"
         }
@@ -565,16 +575,21 @@
       "programs": [
         {
           "key": "cses-increasing-array#1",
-          "title": "Approach 1: raise in place",
-          "hash": "80017b4f"
+          "title": "Approach 1: prefix maximum from scratch (O(n²))",
+          "hash": "c1e5052c"
         },
         {
           "key": "cses-increasing-array#2",
-          "title": "Approach 2: running maximum, no array (recommended)",
-          "hash": "2b1f0f39"
+          "title": "Approach 2: raise in place",
+          "hash": "80017b4f"
         },
         {
           "key": "cses-increasing-array#3",
+          "title": "Approach 3: running maximum, no array (recommended)",
+          "hash": "2b1f0f39"
+        },
+        {
+          "key": "cses-increasing-array#4",
           "title": "Increasing Array in a dozen lines",
           "hash": "43b5abee"
         }
@@ -821,16 +836,21 @@
       "programs": [
         {
           "key": "cses-permutations#1",
-          "title": "Approach 1: odds then evens, n = 4 patched",
-          "hash": "794797c2"
+          "title": "Approach 1: backtracking over orders (only for small n)",
+          "hash": "61576720"
         },
         {
           "key": "cses-permutations#2",
-          "title": "Approach 2: evens then odds (recommended)",
-          "hash": "54395b90"
+          "title": "Approach 2: odds then evens, n = 4 patched",
+          "hash": "794797c2"
         },
         {
           "key": "cses-permutations#3",
+          "title": "Approach 3: evens then odds (recommended)",
+          "hash": "54395b90"
+        },
+        {
+          "key": "cses-permutations#4",
           "title": "Permutations in a few lines",
           "hash": "c8cdaab7"
         }
@@ -907,16 +927,21 @@
       "programs": [
         {
           "key": "cses-repetitions#1",
-          "title": "Approach 1: measure each block and jump past it",
-          "hash": "c0615ac1"
+          "title": "Approach 1: extend a run from every position (O(n²))",
+          "hash": "845f07d8"
         },
         {
           "key": "cses-repetitions#2",
-          "title": "Approach 2: one pass with a running length (recommended)",
-          "hash": "fb869520"
+          "title": "Approach 2: measure each block and jump past it",
+          "hash": "c0615ac1"
         },
         {
           "key": "cses-repetitions#3",
+          "title": "Approach 3: one pass with a running length (recommended)",
+          "hash": "fb869520"
+        },
+        {
+          "key": "cses-repetitions#4",
           "title": "Repetitions in a few lines",
           "hash": "8e31e742"
         }
@@ -1492,16 +1517,26 @@
       "programs": [
         {
           "key": "cses-two-knights#1",
-          "title": "Approach 1: count each knight displacement",
-          "hash": "58e41142"
+          "title": "Approach 1: test every pair of squares (only for small n)",
+          "hash": "06ea65c7"
         },
         {
           "key": "cses-two-knights#2",
-          "title": "Approach 2: closed form from 2 x 3 rectangles (recommended)",
-          "hash": "c9f87e78"
+          "title": "Approach 2: count the moves of every square (only for small n)",
+          "hash": "b23c6200"
         },
         {
           "key": "cses-two-knights#3",
+          "title": "Approach 3: count each knight displacement",
+          "hash": "58e41142"
+        },
+        {
+          "key": "cses-two-knights#4",
+          "title": "Approach 4: closed form from 2 x 3 rectangles (recommended)",
+          "hash": "c9f87e78"
+        },
+        {
+          "key": "cses-two-knights#5",
           "title": "Two Knights",
           "hash": "285e8889"
         }
@@ -1514,16 +1549,21 @@
       "programs": [
         {
           "key": "cses-two-sets#1",
-          "title": "Approach 1: pairing by n mod 4",
-          "hash": "6f892a27"
+          "title": "Approach 1: try every subset (only for small n)",
+          "hash": "07688d80"
         },
         {
           "key": "cses-two-sets#2",
-          "title": "Approach 2: greedy from n downwards (recommended)",
-          "hash": "fb23ba3b"
+          "title": "Approach 2: pairing by n mod 4",
+          "hash": "6f892a27"
         },
         {
           "key": "cses-two-sets#3",
+          "title": "Approach 3: greedy from n downwards (recommended)",
+          "hash": "fb23ba3b"
+        },
+        {
+          "key": "cses-two-sets#4",
           "title": "Two Sets, greedy",
           "hash": "a0780c57"
         }
@@ -1590,12 +1630,17 @@
       "programs": [
         {
           "key": "nc-3sum#1",
-          "title": "Approach 1: sort + hash set per anchor",
-          "hash": "3b9fc22e"
+          "title": "Approach 1: every triple, deduplicated with a set (O(n³))",
+          "hash": "85ad88d9"
         },
         {
           "key": "nc-3sum#2",
-          "title": "Approach 2: sort + two pointers (recommended)",
+          "title": "Approach 2: sort + hash set per anchor",
+          "hash": "3b9fc22e"
+        },
+        {
+          "key": "nc-3sum#3",
+          "title": "Approach 3: sort + two pointers (recommended)",
           "hash": "6662369b"
         }
       ]
@@ -1695,16 +1740,21 @@
       "programs": [
         {
           "key": "nc-best-time-to-buy-sell-stock-ii#1",
-          "title": "Approach 1: two-state DP",
-          "hash": "1588ef91"
+          "title": "Approach 1: try every plan (exponential)",
+          "hash": "8134668c"
         },
         {
           "key": "nc-best-time-to-buy-sell-stock-ii#2",
-          "title": "Approach 2: sum of positive daily changes (recommended)",
-          "hash": "b184c239"
+          "title": "Approach 2: two-state DP",
+          "hash": "1588ef91"
         },
         {
           "key": "nc-best-time-to-buy-sell-stock-ii#3",
+          "title": "Approach 3: sum of positive daily changes (recommended)",
+          "hash": "b184c239"
+        },
+        {
+          "key": "nc-best-time-to-buy-sell-stock-ii#4",
           "title": "Alternative: valley-to-peak trades",
           "hash": "8f1e734e"
         }
@@ -1739,16 +1789,21 @@
       "programs": [
         {
           "key": "nc-boats-to-save-people#1",
-          "title": "Approach 1: sort, then heaviest with lightest (recommended)",
-          "hash": "239847ac"
+          "title": "Approach 1: try every pairing (exponential)",
+          "hash": "349ac492"
         },
         {
           "key": "nc-boats-to-save-people#2",
-          "title": "Approach 2: counting sort, then two pointers",
-          "hash": "fafa57fb"
+          "title": "Approach 2: sort, then heaviest with lightest (recommended)",
+          "hash": "239847ac"
         },
         {
           "key": "nc-boats-to-save-people#3",
+          "title": "Approach 3: counting sort, then two pointers",
+          "hash": "fafa57fb"
+        },
+        {
+          "key": "nc-boats-to-save-people#4",
           "title": "Heaviest with lightest",
           "hash": "4714c211"
         }
@@ -1761,12 +1816,17 @@
       "programs": [
         {
           "key": "nc-capacity-to-ship-packages-within-d-days#1",
-          "title": "Approach 1: scan capacities from a tight lower bound",
-          "hash": "fbfd2927"
+          "title": "Approach 1: scan the capacities from the heaviest package (O(n · W))",
+          "hash": "4ce516fe"
         },
         {
           "key": "nc-capacity-to-ship-packages-within-d-days#2",
-          "title": "Approach 2: binary search on the capacity (recommended)",
+          "title": "Approach 2: scan capacities from a tight lower bound",
+          "hash": "fbfd2927"
+        },
+        {
+          "key": "nc-capacity-to-ship-packages-within-d-days#3",
+          "title": "Approach 3: binary search on the capacity (recommended)",
           "hash": "11604c5f"
         }
       ]
@@ -1778,16 +1838,21 @@
       "programs": [
         {
           "key": "nc-car-fleet#1",
-          "title": "Approach 1: sort by position, stack of fleet times",
-          "hash": "6121013e"
+          "title": "Approach 1: compare every pair of cars (O(n²))",
+          "hash": "75fef98d"
         },
         {
           "key": "nc-car-fleet#2",
-          "title": "Approach 2: one fleet-ahead time, exact comparison (recommended)",
-          "hash": "0213e9c9"
+          "title": "Approach 2: sort by position, stack of fleet times",
+          "hash": "6121013e"
         },
         {
           "key": "nc-car-fleet#3",
+          "title": "Approach 3: one fleet-ahead time, exact comparison (recommended)",
+          "hash": "0213e9c9"
+        },
+        {
+          "key": "nc-car-fleet#4",
           "title": "Alternative: bucket by position",
           "hash": "31f11a28"
         }
@@ -1893,16 +1958,21 @@
       "programs": [
         {
           "key": "nc-daily-temperatures#1",
-          "title": "Approach 1: nearest later day for each temperature",
-          "hash": "92fc196d"
+          "title": "Approach 1: scan forward from every day (O(n²))",
+          "hash": "fba05b9b"
         },
         {
           "key": "nc-daily-temperatures#2",
-          "title": "Approach 2: monotonic stack of waiting days (recommended)",
-          "hash": "7af81205"
+          "title": "Approach 2: nearest later day for each temperature",
+          "hash": "92fc196d"
         },
         {
           "key": "nc-daily-temperatures#3",
+          "title": "Approach 3: monotonic stack of waiting days (recommended)",
+          "hash": "7af81205"
+        },
+        {
+          "key": "nc-daily-temperatures#4",
           "title": "Alternative: backward jumps",
           "hash": "ea241930"
         }
@@ -1974,16 +2044,21 @@
       "programs": [
         {
           "key": "nc-design-hashmap#1",
-          "title": "Approach 1: direct addressing",
-          "hash": "55915c98"
+          "title": "Approach 1: a list of pairs",
+          "hash": "bcc3b4de"
         },
         {
           "key": "nc-design-hashmap#2",
-          "title": "Approach 2: separate chaining (recommended)",
-          "hash": "3e3d1b2b"
+          "title": "Approach 2: direct addressing",
+          "hash": "55915c98"
         },
         {
           "key": "nc-design-hashmap#3",
+          "title": "Approach 3: separate chaining (recommended)",
+          "hash": "3e3d1b2b"
+        },
+        {
+          "key": "nc-design-hashmap#4",
           "title": "Chained hash map, core",
           "hash": "df8152ab"
         }
@@ -2136,12 +2211,17 @@
       "programs": [
         {
           "key": "nc-find-in-mountain-array#1",
-          "title": "Approach 1: peak, then rising slope, then falling slope (recommended)",
-          "hash": "48893d55"
+          "title": "Approach 1: scan from left to right (breaks the 100-call limit)",
+          "hash": "0751f050"
         },
         {
           "key": "nc-find-in-mountain-array#2",
-          "title": "Approach 2: the same searches with a cache",
+          "title": "Approach 2: peak, then rising slope, then falling slope (recommended)",
+          "hash": "48893d55"
+        },
+        {
+          "key": "nc-find-in-mountain-array#3",
+          "title": "Approach 3: the same searches with a cache",
           "hash": "61b95422"
         }
       ]
@@ -2192,26 +2272,31 @@
       "programs": [
         {
           "key": "nc-first-missing-positive#1",
-          "title": "Approach 1: sort, then walk up from 1",
-          "hash": "6d557257"
+          "title": "Approach 1: scan the array for 1, 2, 3, … (O(n²))",
+          "hash": "1616bade"
         },
         {
           "key": "nc-first-missing-positive#2",
-          "title": "Approach 2: hash set",
-          "hash": "1b15f909"
+          "title": "Approach 2: sort, then walk up from 1",
+          "hash": "6d557257"
         },
         {
           "key": "nc-first-missing-positive#3",
-          "title": "Approach 3: boolean presence array",
-          "hash": "2c6619a4"
+          "title": "Approach 3: hash set",
+          "hash": "1b15f909"
         },
         {
           "key": "nc-first-missing-positive#4",
-          "title": "Approach 4: cyclic placement (recommended)",
-          "hash": "b181d82a"
+          "title": "Approach 4: boolean presence array",
+          "hash": "2c6619a4"
         },
         {
           "key": "nc-first-missing-positive#5",
+          "title": "Approach 5: cyclic placement (recommended)",
+          "hash": "b181d82a"
+        },
+        {
+          "key": "nc-first-missing-positive#6",
           "title": "Alternative: sign marking",
           "hash": "ac3b530c"
         }
@@ -2278,16 +2363,21 @@
       "programs": [
         {
           "key": "nc-guess-number-higher-or-lower#1",
-          "title": "Approach 1: binary search, overflow-safe midpoint (recommended)",
-          "hash": "a76b67b1"
+          "title": "Approach 1: guess the numbers in order (O(n))",
+          "hash": "00bef9b2"
         },
         {
           "key": "nc-guess-number-higher-or-lower#2",
-          "title": "Approach 2: ternary search",
-          "hash": "29d1ed3b"
+          "title": "Approach 2: binary search, overflow-safe midpoint (recommended)",
+          "hash": "a76b67b1"
         },
         {
           "key": "nc-guess-number-higher-or-lower#3",
+          "title": "Approach 3: ternary search",
+          "hash": "29d1ed3b"
+        },
+        {
+          "key": "nc-guess-number-higher-or-lower#4",
           "title": "Guess the number, closed range",
           "hash": "a95ed7e4"
         }
@@ -2371,12 +2461,17 @@
       "programs": [
         {
           "key": "nc-koko-eating-bananas#1",
-          "title": "Approach 1: binary search on the speed (recommended)",
-          "hash": "a3ac482f"
+          "title": "Approach 1: try every speed from 1 (O(n · M))",
+          "hash": "158e884b"
         },
         {
           "key": "nc-koko-eating-bananas#2",
-          "title": "Approach 2: binary search on a range narrowed by the total",
+          "title": "Approach 2: binary search on the speed (recommended)",
+          "hash": "a3ac482f"
+        },
+        {
+          "key": "nc-koko-eating-bananas#3",
+          "title": "Approach 3: binary search on a range narrowed by the total",
           "hash": "f1ada9e1"
         }
       ]
@@ -2437,16 +2532,21 @@
       "programs": [
         {
           "key": "nc-longest-consecutive-sequence#1",
-          "title": "Approach 1: sort and scan",
-          "hash": "dff95f1b"
+          "title": "Approach 1: count upward from every value (O(n³))",
+          "hash": "1a39106d"
         },
         {
           "key": "nc-longest-consecutive-sequence#2",
-          "title": "Approach 2: hash set, count from run starts (recommended)",
-          "hash": "49b4f838"
+          "title": "Approach 2: sort and scan",
+          "hash": "dff95f1b"
         },
         {
           "key": "nc-longest-consecutive-sequence#3",
+          "title": "Approach 3: hash set, count from run starts (recommended)",
+          "hash": "49b4f838"
+        },
+        {
+          "key": "nc-longest-consecutive-sequence#4",
           "title": "Alternative: union-find",
           "hash": "d9899819"
         }
@@ -2459,17 +2559,22 @@
       "programs": [
         {
           "key": "nc-longest-repeating-character-replacement#1",
-          "title": "Approach 1: one window per target letter",
-          "hash": "38e8d35a"
+          "title": "Approach 1: test every substring (O(n²))",
+          "hash": "51060e20"
         },
         {
           "key": "nc-longest-repeating-character-replacement#2",
-          "title": "Approach 2: one window, recompute the max count",
-          "hash": "dfb6d3cb"
+          "title": "Approach 2: one window per target letter",
+          "hash": "38e8d35a"
         },
         {
           "key": "nc-longest-repeating-character-replacement#3",
-          "title": "Approach 3: maxFreq never decreases (recommended)",
+          "title": "Approach 3: one window, recompute the max count",
+          "hash": "dfb6d3cb"
+        },
+        {
+          "key": "nc-longest-repeating-character-replacement#4",
+          "title": "Approach 4: maxFreq never decreases (recommended)",
           "hash": "3c218bd3"
         }
       ]
@@ -2513,26 +2618,31 @@
       "programs": [
         {
           "key": "nc-majority-element#1",
-          "title": "Approach 1: sort a copy, take the middle",
-          "hash": "8024deb8"
+          "title": "Approach 1: count each element with a second loop (O(n²))",
+          "hash": "16c31898"
         },
         {
           "key": "nc-majority-element#2",
-          "title": "Approach 2: hash map counting",
-          "hash": "bdf63d9f"
+          "title": "Approach 2: sort a copy, take the middle",
+          "hash": "8024deb8"
         },
         {
           "key": "nc-majority-element#3",
-          "title": "Approach 3: Boyer-Moore voting (recommended)",
-          "hash": "f3598f6f"
+          "title": "Approach 3: hash map counting",
+          "hash": "bdf63d9f"
         },
         {
           "key": "nc-majority-element#4",
+          "title": "Approach 4: Boyer-Moore voting (recommended)",
+          "hash": "f3598f6f"
+        },
+        {
+          "key": "nc-majority-element#5",
           "title": "Alternative: bit-by-bit majority",
           "hash": "96a12c89"
         },
         {
-          "key": "nc-majority-element#5",
+          "key": "nc-majority-element#6",
           "title": "Boyer-Moore in five lines",
           "hash": "9e6c0c3a"
         }
@@ -2545,17 +2655,22 @@
       "programs": [
         {
           "key": "nc-majority-element-ii#1",
-          "title": "Approach 1: sort a copy, measure the runs",
-          "hash": "2b8156e5"
+          "title": "Approach 1: count each element with a second loop (O(n²))",
+          "hash": "d6bc307a"
         },
         {
           "key": "nc-majority-element-ii#2",
-          "title": "Approach 2: hash map counting",
-          "hash": "12f497cd"
+          "title": "Approach 2: sort a copy, measure the runs",
+          "hash": "2b8156e5"
         },
         {
           "key": "nc-majority-element-ii#3",
-          "title": "Approach 3: two-candidate voting + verification (recommended)",
+          "title": "Approach 3: hash map counting",
+          "hash": "12f497cd"
+        },
+        {
+          "key": "nc-majority-element-ii#4",
+          "title": "Approach 4: two-candidate voting + verification (recommended)",
           "hash": "4857cb5d"
         }
       ]
@@ -2702,12 +2817,17 @@
       "programs": [
         {
           "key": "nc-minimum-size-subarray-sum#1",
-          "title": "Approach 1: prefix sums + binary search",
-          "hash": "dda6c9b4"
+          "title": "Approach 1: extend from every start (O(n²))",
+          "hash": "536114c6"
         },
         {
           "key": "nc-minimum-size-subarray-sum#2",
-          "title": "Approach 2: sliding window (recommended)",
+          "title": "Approach 2: prefix sums + binary search",
+          "hash": "dda6c9b4"
+        },
+        {
+          "key": "nc-minimum-size-subarray-sum#3",
+          "title": "Approach 3: sliding window (recommended)",
           "hash": "6c2c107e"
         }
       ]
@@ -2719,12 +2839,17 @@
       "programs": [
         {
           "key": "nc-minimum-window-substring#1",
-          "title": "Approach 1: sliding window, checking the whole count table",
-          "hash": "fe3ea09c"
+          "title": "Approach 1: extend from every start (O(m²))",
+          "hash": "68f2d0e2"
         },
         {
           "key": "nc-minimum-window-substring#2",
-          "title": "Approach 2: sliding window with a missing counter (recommended)",
+          "title": "Approach 2: sliding window, checking the whole count table",
+          "hash": "fe3ea09c"
+        },
+        {
+          "key": "nc-minimum-window-substring#3",
+          "title": "Approach 3: sliding window with a missing counter (recommended)",
           "hash": "c7afcb4d"
         }
       ]
@@ -2822,17 +2947,22 @@
       "programs": [
         {
           "key": "nc-permutation-in-string#1",
-          "title": "Approach 1: sort every window",
-          "hash": "0e1f65e0"
+          "title": "Approach 1: generate every permutation (O(m! · n · m))",
+          "hash": "00ad22d0"
         },
         {
           "key": "nc-permutation-in-string#2",
-          "title": "Approach 2: fixed window, compare count arrays",
-          "hash": "f72e3a57"
+          "title": "Approach 2: sort every window",
+          "hash": "0e1f65e0"
         },
         {
           "key": "nc-permutation-in-string#3",
-          "title": "Approach 3: match counter (co-recommended)",
+          "title": "Approach 3: fixed window, compare count arrays",
+          "hash": "f72e3a57"
+        },
+        {
+          "key": "nc-permutation-in-string#4",
+          "title": "Approach 4: match counter (co-recommended)",
           "hash": "a151cdec"
         }
       ]
@@ -3084,17 +3214,22 @@
       "programs": [
         {
           "key": "nc-search-a-2d-matrix#1",
-          "title": "Approach 1: staircase walk (O(m + n), fails the stated requirement)",
-          "hash": "c487158a"
+          "title": "Approach 1: look at every cell (O(m · n))",
+          "hash": "eaec9140"
         },
         {
           "key": "nc-search-a-2d-matrix#2",
-          "title": "Approach 2: binary search the rows, then the row",
-          "hash": "b994dcc8"
+          "title": "Approach 2: staircase walk (O(m + n), fails the stated requirement)",
+          "hash": "c487158a"
         },
         {
           "key": "nc-search-a-2d-matrix#3",
-          "title": "Approach 3: one binary search over the flattened index (recommended)",
+          "title": "Approach 3: binary search the rows, then the row",
+          "hash": "b994dcc8"
+        },
+        {
+          "key": "nc-search-a-2d-matrix#4",
+          "title": "Approach 4: one binary search over the flattened index (recommended)",
           "hash": "0c22f3de"
         }
       ]
@@ -3221,16 +3356,21 @@
       "programs": [
         {
           "key": "nc-sliding-window-maximum#1",
-          "title": "Approach 1: max-heap with lazy deletion",
-          "hash": "86246625"
+          "title": "Approach 1: scan every window (O(n · k))",
+          "hash": "1401735b"
         },
         {
           "key": "nc-sliding-window-maximum#2",
-          "title": "Approach 2: monotonic deque of indices (recommended)",
-          "hash": "d7c51770"
+          "title": "Approach 2: max-heap with lazy deletion",
+          "hash": "86246625"
         },
         {
           "key": "nc-sliding-window-maximum#3",
+          "title": "Approach 3: monotonic deque of indices (recommended)",
+          "hash": "d7c51770"
+        },
+        {
+          "key": "nc-sliding-window-maximum#4",
           "title": "Alternative: block prefix and suffix maxima",
           "hash": "8b8a3c6f"
         }
@@ -3243,26 +3383,31 @@
       "programs": [
         {
           "key": "nc-sort-an-array#1",
-          "title": "Approach 1: merge sort",
-          "hash": "be5df21b"
+          "title": "Approach 1: insertion sort (O(n²))",
+          "hash": "9c7a6678"
         },
         {
           "key": "nc-sort-an-array#2",
-          "title": "Approach 2: randomized quicksort, three-way partition",
-          "hash": "b4830735"
+          "title": "Approach 2: merge sort",
+          "hash": "be5df21b"
         },
         {
           "key": "nc-sort-an-array#3",
-          "title": "Approach 3: heap sort (recommended)",
-          "hash": "48978ba8"
+          "title": "Approach 3: randomized quicksort, three-way partition",
+          "hash": "b4830735"
         },
         {
           "key": "nc-sort-an-array#4",
+          "title": "Approach 4: heap sort (recommended)",
+          "hash": "48978ba8"
+        },
+        {
+          "key": "nc-sort-an-array#5",
           "title": "Alternative: counting sort (bounded values)",
           "hash": "e63a5caa"
         },
         {
-          "key": "nc-sort-an-array#5",
+          "key": "nc-sort-an-array#6",
           "title": "Heap sort in two loops",
           "hash": "c35e08d5"
         }
@@ -3329,12 +3474,17 @@
       "programs": [
         {
           "key": "nc-split-array-largest-sum#1",
-          "title": "Approach 1: DP over (pieces, prefix length)",
-          "hash": "1f48095d"
+          "title": "Approach 1: try every way to cut (exponential)",
+          "hash": "337edc8a"
         },
         {
           "key": "nc-split-array-largest-sum#2",
-          "title": "Approach 2: binary search on the largest sum (recommended)",
+          "title": "Approach 2: DP over (pieces, prefix length)",
+          "hash": "1f48095d"
+        },
+        {
+          "key": "nc-split-array-largest-sum#3",
+          "title": "Approach 3: binary search on the largest sum (recommended)",
           "hash": "7c091ddc"
         }
       ]
@@ -3368,12 +3518,17 @@
       "programs": [
         {
           "key": "nc-subarray-sum-equals-k#1",
-          "title": "Approach 1: every start, running sum",
-          "hash": "2a699f74"
+          "title": "Approach 1: add up every subarray from scratch (O(n³))",
+          "hash": "f23f8f23"
         },
         {
           "key": "nc-subarray-sum-equals-k#2",
-          "title": "Approach 2: prefix sums + hash map (recommended)",
+          "title": "Approach 2: every start, running sum",
+          "hash": "2a699f74"
+        },
+        {
+          "key": "nc-subarray-sum-equals-k#3",
+          "title": "Approach 3: prefix sums + hash map (recommended)",
           "hash": "6da71997"
         }
       ]
@@ -3385,16 +3540,21 @@
       "programs": [
         {
           "key": "nc-time-based-key-value-store#1",
-          "title": "Approach 1: HashMap of TreeMaps",
-          "hash": "2d5bda80"
+          "title": "Approach 1: hash map of lists, linear search (O(m) per get)",
+          "hash": "b9e72133"
         },
         {
           "key": "nc-time-based-key-value-store#2",
-          "title": "Approach 2: HashMap of lists, upper-bound binary search (recommended)",
-          "hash": "b233b908"
+          "title": "Approach 2: HashMap of TreeMaps",
+          "hash": "2d5bda80"
         },
         {
           "key": "nc-time-based-key-value-store#3",
+          "title": "Approach 3: HashMap of lists, upper-bound binary search (recommended)",
+          "hash": "b233b908"
+        },
+        {
+          "key": "nc-time-based-key-value-store#4",
           "title": "TimeMap, lists plus upper bound",
           "hash": "af283ff5"
         }
