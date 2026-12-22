@@ -149,6 +149,66 @@ function checkSwapRounds(input: string, output: string): Verdict {
   return { ok: true, message: `Valid: ${k} round${k === 1 ? '' : 's'}, the minimum, and the array ends sorted.` }
 }
 
+/** Largest n for which an IMPOSSIBLE on Two Stacks Sorting is checked (the check compares all pairs). */
+const TWO_STACKS_LIMIT = 3000
+
+/**
+ * CSES Two Stacks Sorting: a stack (1 or 2) per number such that playing the moves, with every
+ * number leaving as soon as it can, outputs 1..n; or IMPOSSIBLE. Solvability is decided by
+ * 2-colouring the pairs "smaller first, larger later, and something below both even later".
+ */
+function checkTwoStacks(input: string, output: string): Verdict {
+  const t = tokens(input).map(Number)
+  const n = t[0]
+  const p = t.slice(1, 1 + n)
+  if (!Number.isInteger(n) || n < 1 || p.length !== n) return null
+  const seen = new Uint8Array(n + 1)
+  for (const v of p) {
+    if (!Number.isInteger(v) || v < 1 || v > n || seen[v]) return null
+    seen[v] = 1
+  }
+  const out = tokens(output)
+  if (out.join(' ') === 'IMPOSSIBLE') {
+    if (n > TWO_STACKS_LIMIT) return null
+    const laterMin = new Array<number>(n + 1).fill(n + 1)
+    for (let i = n - 1; i >= 0; i--) laterMin[i] = Math.min(p[i], laterMin[i + 1])
+    const colour = new Uint8Array(n)
+    for (let s = 0; s < n; s++) {
+      if (colour[s]) continue
+      colour[s] = 1
+      const todo = [s]
+      while (todo.length > 0) {
+        const a = todo.pop()!
+        for (let b = 0; b < n; b++) {
+          const i = Math.min(a, b)
+          const j = Math.max(a, b)
+          if (i === j || p[i] > p[j] || laterMin[j + 1] > p[i]) continue
+          if (colour[b] === colour[a]) return { ok: true, message: 'No assignment to two stacks works.' }
+          if (!colour[b]) {
+            colour[b] = 3 - colour[a]
+            todo.push(b)
+          }
+        }
+      }
+    }
+    return { ok: false, message: 'A valid assignment exists, so IMPOSSIBLE is wrong.' }
+  }
+  if (out.length !== n) return { ok: false, message: `Expected ${n} stack numbers or IMPOSSIBLE, got ${out.length} values.` }
+  const stacks: number[][] = [[], []]
+  let next = 1
+  for (let i = 0; i < n; i++) {
+    if (out[i] !== '1' && out[i] !== '2') return { ok: false, message: `"${out[i]}" is not a stack; use 1 or 2.` }
+    stacks[Number(out[i]) - 1].push(p[i])
+    for (let s = stacks.find((x) => x.at(-1) === next); s; s = stacks.find((x) => x.at(-1) === next)) {
+      s.pop()
+      next++
+    }
+  }
+  return next === n + 1
+    ? { ok: true, message: 'Valid: with these stacks the numbers leave in sorted order.' }
+    : { ok: false, message: `With these stacks ${next} cannot leave: a larger number lies on it.` }
+}
+
 /**
  * CSES Subarray Sum Constraints: YES with any array (elements within ±10^15) meeting every
  * constraint sum, or NO exactly when the constraints contradict each other. Solvability is
@@ -385,6 +445,7 @@ export function check(runnable: Pick<Runnable, 'check' | 'format'>, input: strin
   if (kind === 'palindrome') return checkPalindrome(input, output)
   if (kind === 'swap-rounds') return checkSwapRounds(input, output)
   if (kind === 'subarray-constraints') return checkSubarrayConstraints(input, output)
+  if (kind === 'two-stacks') return checkTwoStacks(input, output)
   if (kind === 'sum-of-2' || kind === 'sum-of-3' || kind === 'sum-of-4') return checkKSum(input, output, Number(kind.slice(-1)))
   if (expected === undefined) return null
   const same = runnable.format === 'stdin' ? sameTokens(output, expected) : sameValues(output, expected, kind)

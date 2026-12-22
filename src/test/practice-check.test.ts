@@ -56,6 +56,14 @@ describe('Check verdicts', () => {
     expect(verdict(sr, '2\n2 1', '1\n1\n1 2\n', '').result).toBe('pass')
     expect(verdict(sr, '3\n1 2 3', '0\n', '').result).toBe('pass')
     expect(verdict(sr, '3\n2 3 1', '2\n1\n1 2\n1\n2 3\n', '').result).toBe('fail')
+    // Two Stacks Sorting: any assignment that lets the numbers leave in order.
+    const ts = cses(true, 'cses-two-stacks-sorting')
+    expect(verdict(ts, '5\n2 3 1 5 4\n', '2 1 1 1 1\n', '1 2 1 1 2\n').result).toBe('pass')
+    expect(verdict(ts, '5\n2 3 1 5 4\n', '1 1 1 1 1\n', '1 2 1 1 2\n').result).toBe('fail')
+    expect(verdict(ts, '5\n2 3 1 5 4\n', 'IMPOSSIBLE\n', '1 2 1 1 2\n').result).toBe('fail')
+    expect(verdict(ts, '5\n2 3 1 5 4\n', '1 2 1 1\n', '1 2 1 1 2\n').result).toBe('fail')
+    expect(verdict(ts, '4\n2 3 4 1\n', '1 2 1 1\n', 'IMPOSSIBLE\n').result).toBe('fail')
+    expect(verdict(ts, '4\n2 3 4 1\n', 'IMPOSSIBLE\n', 'IMPOSSIBLE\n').result).toBe('pass')
   })
 })
 

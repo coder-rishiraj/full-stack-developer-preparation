@@ -1,13 +1,14 @@
 {
   "chunks": {
-    "additional-1": "6a1bd7fbff44bbf1",
-    "additional-2": "49392d201522fbb2",
+    "additional-1": "41e4f8820c703cb5",
+    "additional-2": "51c050807be7f51a",
     "arrays-hashing": "aca8d95abdf692f0",
     "binary-search": "66395616ccddb5fe",
     "bit-manipulation": "8ca37aabab270341",
     "graphs": "c598890b81ece350",
     "interactive": "b405f36dc73c9027",
     "introductory": "5334ecfdefa14d96",
+    "linked-list": "5f7ea2df28f69ae8",
     "math-geometry": "708ba3957a6fa7e9",
     "range-queries": "f1359f006c69da67",
     "sliding-window": "37332c1e6567553a",
@@ -997,6 +998,38 @@
         }
       ]
     },
+    "cses-stack-weights": {
+      "chunk": "additional-1",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-stack-weights#1",
+          "title": "Alternative: recompute all suffix sums (too slow for n = 200,000)",
+          "hash": "8aefdce5"
+        },
+        {
+          "key": "cses-stack-weights#2",
+          "title": "Approach 1: blocks of about √n",
+          "hash": "abd97ab9"
+        },
+        {
+          "key": "cses-stack-weights#3",
+          "title": "Approach 2: segment tree with range add",
+          "hash": "c8a4db7d"
+        },
+        {
+          "key": "cses-stack-weights#4",
+          "title": "Approach 3: segment tree over the coins (recommended)",
+          "hash": "e2a1cfee"
+        },
+        {
+          "key": "cses-stack-weights#5",
+          "title": "Stack Weights, compact version",
+          "hash": "7074041c"
+        }
+      ]
+    },
     "cses-static-range-sum-queries": {
       "chunk": "range-queries",
       "format": "stdin",
@@ -1323,6 +1356,38 @@
           "key": "cses-two-sets#3",
           "title": "Two Sets, greedy",
           "hash": "a0780c57"
+        }
+      ]
+    },
+    "cses-two-stacks-sorting": {
+      "chunk": "additional-2",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-two-stacks-sorting#1",
+          "title": "Alternative: try every assignment (only for small n)",
+          "hash": "04ea1843"
+        },
+        {
+          "key": "cses-two-stacks-sorting#2",
+          "title": "Alternative: conflict graph, all pairs (too slow for n = 200,000)",
+          "hash": "33def59c"
+        },
+        {
+          "key": "cses-two-stacks-sorting#3",
+          "title": "Approach 1: BFS with segment trees",
+          "hash": "ed370fd5"
+        },
+        {
+          "key": "cses-two-stacks-sorting#4",
+          "title": "Approach 2: groups of waiting numbers (recommended)",
+          "hash": "c91de71c"
+        },
+        {
+          "key": "cses-two-stacks-sorting#5",
+          "title": "Two Stacks Sorting, compact version",
+          "hash": "c8556564"
         }
       ]
     },
@@ -1692,6 +1757,43 @@
           "key": "nc-decode-string#3",
           "title": "Approach 3: two stacks (recommended)",
           "hash": "be5192be"
+        }
+      ]
+    },
+    "nc-design-circular-queue": {
+      "chunk": "linked-list",
+      "format": "leetcode",
+      "hint": "Line 1: the MyCircularQueue operations to call. Line 2: their arguments, LeetCode style.",
+      "programs": [
+        {
+          "key": "nc-design-circular-queue#1",
+          "title": "Approach 1: array with shifting",
+          "hash": "4c99e330"
+        },
+        {
+          "key": "nc-design-circular-queue#2",
+          "title": "Approach 2: moving front, no reuse",
+          "hash": "8a9a4bea"
+        },
+        {
+          "key": "nc-design-circular-queue#3",
+          "title": "Approach 3: singly linked list",
+          "hash": "80f951ef"
+        },
+        {
+          "key": "nc-design-circular-queue#4",
+          "title": "Approach 4: circular array with head and size (recommended)",
+          "hash": "cf72c8ca"
+        },
+        {
+          "key": "nc-design-circular-queue#5",
+          "title": "Approach 5: circular array with one spare box",
+          "hash": "ba55cf9f"
+        },
+        {
+          "key": "nc-design-circular-queue#6",
+          "title": "Circular queue, compact version",
+          "hash": "23428b72"
         }
       ]
     },

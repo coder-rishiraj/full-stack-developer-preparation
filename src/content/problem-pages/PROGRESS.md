@@ -10,13 +10,13 @@ One interview walkthrough per problem: `src/content/problem-pages/<problem-id>.m
 
 ## Status
 
-**Done: 132 / 650.** NeetCode `arrays-hashing` (`listOrder` 1–22), `two-pointers` (23–35), `sliding-window` (36–44), `stack` (45–58) and `binary-search` (59–72) are complete. By roadmap: sections 1–13 are complete (Programming Fundamentals & Simulation; Math & Number Manipulation Basics; Arrays: Traversal & In-place Updates; Hashing: Maps & Sets; Frequency Counting & Anagrams; String Basics; Sorting & Ordering; Prefix Sums & Prefix States; Two Pointers; Sliding Window; Matrix Traversal & Manipulation; Binary Search on Sorted Data; Binary Search on the Answer).
+**Done: 135 / 650.** NeetCode `arrays-hashing` (`listOrder` 1–22), `two-pointers` (23–35), `sliding-window` (36–44), `stack` (45–58) and `binary-search` (59–72) are complete. By roadmap: sections 1–14 are complete (Programming Fundamentals & Simulation; Math & Number Manipulation Basics; Arrays: Traversal & In-place Updates; Hashing: Maps & Sets; Frequency Counting & Anagrams; String Basics; Sorting & Ordering; Prefix Sums & Prefix States; Two Pointers; Sliding Window; Matrix Traversal & Manipulation; Binary Search on Sorted Data; Binary Search on the Answer; Stacks & Queues).
 
 Every done page has a Run panel: its samples are in `run-samples.json` and its programs are built in `src/runner/generated/`.
 
 ## Next batch (not started)
 
-Roadmap section 14 "Stacks & Queues" (the user now asks for batches by roadmap section; see `src/content/problems/dsa-roadmap.ts`). Skip problems that already have a page.
+Roadmap section 15 "Monotonic Stack" (the user now asks for batches by roadmap section; see `src/content/problems/dsa-roadmap.ts`). Skip problems that already have a page.
 
 ## Done
 
@@ -38,3 +38,4 @@ Roadmap section 14 "Stacks & Queues" (the user now asks for batches by roadmap s
 | 13 | Roadmap section 11: Matrix Traversal & Manipulation | `nc-transpose-matrix`, `nc-spiral-matrix`, `nc-rotate-image`, `nc-set-matrix-zeroes` (the whole section; none were done earlier) | Constraints checked against LeetCode; full naive-to-efficient ladders (4–5 rungs each); every approach compiled and tested. Rotate Image's copy rung is an `Alternative` because the statement forbids a second matrix. Timings on Transpose and Set Matrix Zeroes come from one laptop |
 | 14 | Roadmap section 12: Binary Search on Sorted Data | `cses-hidden-integer` (the section's other pages were done earlier) | First interactive CSES page: full naive-to-efficient ladder (5 rungs), three of them `Alternative` because they break the 30-question limit; tests play a judge that checks flushing, legal questions and the limit, on the 10 official values (the one-by-one rung only up to x = 3,000); the Run panel plays the judge too (guide §6) |
 | 15 | Roadmap section 13: Binary Search on the Answer | `cses-factory-machines`, `cses-array-division`, `cses-multiplication-table` (the section's other 3 pages were done in batch 6) | Constraints checked against cses.fi; full naive-to-efficient ladders (4–6 rungs each); the numbered approaches pass every official CSES test stored on the site, the slow rungs only those they can finish. The stored Array Division tests stop at n = 100, so large n is covered by the page's own tests. Timings come from one laptop; the heap rung of Factory Machines at t = 10^9 is extrapolated. The border walk on Multiplication Table has counted, not proven, search costs |
+| 16 | Roadmap section 14: Stacks & Queues | `nc-design-circular-queue`, `cses-stack-weights`, `cses-two-stacks-sorting` (the section's other 10 pages were done earlier) | Constraints checked against LeetCode and cses.fi; full naive-to-efficient ladders (4–5 rungs each). Stack Weights has no stored official tests (all are above the size cap), so its tests use independent brute forces. Two Stacks Sorting is checked on every permutation up to n = 7 and has a new `two-stacks` checker for the Run and Check panels. Timings come from one laptop; those of the slow rungs at full size are extrapolated |
