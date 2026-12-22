@@ -13,9 +13,10 @@
     "introductory": "77d3583796c01f51",
     "linked-list": "27aee1d9a6e7a75a",
     "math-geometry": "8bcbc79f279d5990",
+    "mathematics": "8fd798b0f0ce7080",
     "range-queries": "f1359f006c69da67",
-    "sliding-window": "e1337954a5be64e4",
-    "sorting-searching": "0cd86aa1c8035dfb",
+    "sliding-window": "a5faaf2b6a4c8bfb",
+    "sorting-searching": "923b82a8dd56355f",
     "stack": "2bf3c43310976496",
     "trees": "8879c74a921544ce",
     "two-pointers": "8e0ace82f8508a4a"
@@ -360,6 +361,38 @@
           "key": "cses-collecting-numbers-ii#4",
           "title": "Collecting Numbers II, refresh the touched flags",
           "hash": "83a00224"
+        }
+      ]
+    },
+    "cses-concert-tickets": {
+      "chunk": "sorting-searching",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-concert-tickets#1",
+          "title": "Approach 1: look at every ticket (only for small n and m)",
+          "hash": "307a0a82"
+        },
+        {
+          "key": "cses-concert-tickets#2",
+          "title": "Approach 2: sorted array, binary search, close the gap (only for small n and m)",
+          "hash": "e81d18fb"
+        },
+        {
+          "key": "cses-concert-tickets#3",
+          "title": "Approach 3: TreeMap from price to count (recommended)",
+          "hash": "f90fbc6b"
+        },
+        {
+          "key": "cses-concert-tickets#4",
+          "title": "Alternative: sorted array with links to the next unsold ticket",
+          "hash": "828b1d90"
+        },
+        {
+          "key": "cses-concert-tickets#5",
+          "title": "Concert Tickets, TreeMap as a multiset",
+          "hash": "b37fd531"
         }
       ]
     },
@@ -761,6 +794,107 @@
           "key": "cses-increasing-array#4",
           "title": "Increasing Array in a dozen lines",
           "hash": "43b5abee"
+        }
+      ]
+    },
+    "cses-josephus-problem-i": {
+      "chunk": "sorting-searching",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-josephus-problem-i#1",
+          "title": "Approach 1: remove from a list (O(n²), only for small n)",
+          "hash": "6f6707b9"
+        },
+        {
+          "key": "cses-josephus-problem-i#2",
+          "title": "Approach 2: mark the children who left, and keep walking",
+          "hash": "0976f6d0"
+        },
+        {
+          "key": "cses-josephus-problem-i#3",
+          "title": "Approach 3: a queue (recommended)",
+          "hash": "e35f3d3a"
+        },
+        {
+          "key": "cses-josephus-problem-i#4",
+          "title": "Approach 4: link each child to its neighbour",
+          "hash": "0c599329"
+        },
+        {
+          "key": "cses-josephus-problem-i#5",
+          "title": "Alternative: lap by lap in one array",
+          "hash": "21684ea0"
+        },
+        {
+          "key": "cses-josephus-problem-i#6",
+          "title": "Josephus Problem I, queue",
+          "hash": "c114070d"
+        }
+      ]
+    },
+    "cses-josephus-problem-ii": {
+      "chunk": "sorting-searching",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-josephus-problem-ii#1",
+          "title": "Approach 1: skip one by one in a queue (only for small n · k)",
+          "hash": "531a99d1"
+        },
+        {
+          "key": "cses-josephus-problem-ii#2",
+          "title": "Approach 2: remove by index from a list (O(n²), only for small n)",
+          "hash": "fefaa7a3"
+        },
+        {
+          "key": "cses-josephus-problem-ii#3",
+          "title": "Approach 3: blocks of about √n children",
+          "hash": "4dee04ee"
+        },
+        {
+          "key": "cses-josephus-problem-ii#4",
+          "title": "Approach 4: find the child by counts in a Fenwick tree (recommended)",
+          "hash": "d163e5c1"
+        },
+        {
+          "key": "cses-josephus-problem-ii#5",
+          "title": "Josephus Problem II, Fenwick tree",
+          "hash": "44741bfe"
+        }
+      ]
+    },
+    "cses-josephus-queries": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-josephus-queries#1",
+          "title": "Approach 1: play the game for every question (only for small n)",
+          "hash": "22cb96f9"
+        },
+        {
+          "key": "cses-josephus-queries#2",
+          "title": "Approach 2: go back one removal at a time (only for small k)",
+          "hash": "93c5c13b"
+        },
+        {
+          "key": "cses-josephus-queries#3",
+          "title": "Approach 3: halve the circle with every step (recommended)",
+          "hash": "a6e8771e"
+        },
+        {
+          "key": "cses-josephus-queries#4",
+          "title": "Approach 4: keep the start and the gap of the circle",
+          "hash": "8b9ff777"
+        },
+        {
+          "key": "cses-josephus-queries#5",
+          "title": "Josephus Queries, halving",
+          "hash": "10ab37e9"
         }
       ]
     },
@@ -1281,6 +1415,43 @@
         }
       ]
     },
+    "cses-sliding-window-cost": {
+      "chunk": "sliding-window",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-sliding-window-cost#1",
+          "title": "Approach 1: try every element as the target (only for small n)",
+          "hash": "da8014b8"
+        },
+        {
+          "key": "cses-sliding-window-cost#2",
+          "title": "Approach 2: sort every window, target = median (only for small windows)",
+          "hash": "017f641a"
+        },
+        {
+          "key": "cses-sliding-window-cost#3",
+          "title": "Approach 3: sorted window, difference of two sums (O(n · k))",
+          "hash": "a8668cb1"
+        },
+        {
+          "key": "cses-sliding-window-cost#4",
+          "title": "Approach 4: two ordered sets with running sums",
+          "hash": "08ee91f0"
+        },
+        {
+          "key": "cses-sliding-window-cost#5",
+          "title": "Alternative: Fenwick trees for counts and sums",
+          "hash": "1d96d588"
+        },
+        {
+          "key": "cses-sliding-window-cost#6",
+          "title": "Sliding Window Cost, two sets and two sums",
+          "hash": "01ab19b5"
+        }
+      ]
+    },
     "cses-sliding-window-distinct-values": {
       "chunk": "sliding-window",
       "format": "stdin",
@@ -1305,6 +1476,43 @@
           "key": "cses-sliding-window-distinct-values#4",
           "title": "Approach 4: coordinate compression and a count array (recommended)",
           "hash": "a707d33d"
+        }
+      ]
+    },
+    "cses-sliding-window-median": {
+      "chunk": "sliding-window",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-sliding-window-median#1",
+          "title": "Approach 1: sort every window (only for small windows)",
+          "hash": "4913a99f"
+        },
+        {
+          "key": "cses-sliding-window-median#2",
+          "title": "Approach 2: one sorted array, repaired by shifting (O(n · k))",
+          "hash": "65133a4b"
+        },
+        {
+          "key": "cses-sliding-window-median#3",
+          "title": "Approach 3: two heaps with lazy deletion",
+          "hash": "16aaf636"
+        },
+        {
+          "key": "cses-sliding-window-median#4",
+          "title": "Approach 4: two ordered sets of positions",
+          "hash": "f015ff7c"
+        },
+        {
+          "key": "cses-sliding-window-median#5",
+          "title": "Alternative: ranks and a Fenwick tree",
+          "hash": "20a3f1f9"
+        },
+        {
+          "key": "cses-sliding-window-median#6",
+          "title": "Sliding Window Median, two ordered sets",
+          "hash": "8fd08587"
         }
       ]
     },
@@ -1856,6 +2064,70 @@
           "key": "cses-tower-of-hanoi#5",
           "title": "Tower of Hanoi: aside, largest, on top",
           "hash": "ddd02f61"
+        }
+      ]
+    },
+    "cses-towers": {
+      "chunk": "sorting-searching",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-towers#1",
+          "title": "Approach 1: try every placement (only for small n)",
+          "hash": "886ff2b1"
+        },
+        {
+          "key": "cses-towers#2",
+          "title": "Approach 2: scan all tops for the best one (only for small n)",
+          "hash": "2643043a"
+        },
+        {
+          "key": "cses-towers#3",
+          "title": "Approach 3: TreeMap from top size to number of towers",
+          "hash": "0656bf28"
+        },
+        {
+          "key": "cses-towers#4",
+          "title": "Approach 4: sorted array of tops with binary search (recommended)",
+          "hash": "e741f9ae"
+        },
+        {
+          "key": "cses-towers#5",
+          "title": "Towers, sorted array of tops",
+          "hash": "adba5498"
+        }
+      ]
+    },
+    "cses-traffic-lights": {
+      "chunk": "sorting-searching",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-traffic-lights#1",
+          "title": "Approach 1: walk along the whole street (only for small x)",
+          "hash": "b89f0eae"
+        },
+        {
+          "key": "cses-traffic-lights#2",
+          "title": "Approach 2: sorted array of stops, scan all gaps (only for small n)",
+          "hash": "11a3d9d6"
+        },
+        {
+          "key": "cses-traffic-lights#3",
+          "title": "Approach 3: TreeSet of stops, TreeMap of lengths (recommended)",
+          "hash": "6a253bae"
+        },
+        {
+          "key": "cses-traffic-lights#4",
+          "title": "Approach 4: remove the lights in reverse with a linked list",
+          "hash": "30783cce"
+        },
+        {
+          "key": "cses-traffic-lights#5",
+          "title": "Traffic Lights, sorted set of stops and multiset of lengths",
+          "hash": "9dbc767e"
         }
       ]
     },
