@@ -8,8 +8,8 @@
     "graphs": "c598890b81ece350",
     "interactive": "b405f36dc73c9027",
     "introductory": "8676fb8dd1d351aa",
-    "linked-list": "5f7ea2df28f69ae8",
-    "math-geometry": "708ba3957a6fa7e9",
+    "linked-list": "27aee1d9a6e7a75a",
+    "math-geometry": "8d95f8485ba50b00",
     "range-queries": "f1359f006c69da67",
     "sliding-window": "e1337954a5be64e4",
     "sorting-searching": "0cd86aa1c8035dfb",
@@ -1736,6 +1736,33 @@
         }
       ]
     },
+    "nc-add-two-numbers": {
+      "chunk": "linked-list",
+      "format": "leetcode",
+      "hint": "One value per line, for example l1 = [2, 4, 3], l2 = [5, 6, 4].",
+      "programs": [
+        {
+          "key": "nc-add-two-numbers#1",
+          "title": "Approach 1: convert to long (only for small numbers, up to 18 digits)",
+          "hash": "1da20ec8"
+        },
+        {
+          "key": "nc-add-two-numbers#2",
+          "title": "Approach 2: BigInteger",
+          "hash": "2c3745b6"
+        },
+        {
+          "key": "nc-add-two-numbers#3",
+          "title": "Approach 3: digit by digit with a carry (recommended)",
+          "hash": "ed803c5c"
+        },
+        {
+          "key": "nc-add-two-numbers#4",
+          "title": "Alternative: write the sum into l1 (changes the inputs)",
+          "hash": "f3e14bcd"
+        }
+      ]
+    },
     "nc-asteroid-collision": {
       "chunk": "stack",
       "format": "leetcode",
@@ -2017,6 +2044,28 @@
           "key": "nc-contains-duplicate-ii#4",
           "title": "Window set",
           "hash": "58002e2c"
+        }
+      ]
+    },
+    "nc-copy-list-with-random-pointer": {
+      "chunk": "linked-list",
+      "format": "leetcode",
+      "hint": "One value per line, for example head = [[7, null], [13, 0], [11, 4], [10, 2], [1, 0]].",
+      "programs": [
+        {
+          "key": "nc-copy-list-with-random-pointer#1",
+          "title": "Approach 1: find the partner by position (quadratic)",
+          "hash": "93273491"
+        },
+        {
+          "key": "nc-copy-list-with-random-pointer#2",
+          "title": "Approach 2: hash map from original to copy (recommended)",
+          "hash": "14e1ac07"
+        },
+        {
+          "key": "nc-copy-list-with-random-pointer#3",
+          "title": "Approach 3: interleaved copies (O(1) extra space)",
+          "hash": "917cfc47"
         }
       ]
     },
@@ -2334,6 +2383,48 @@
         }
       ]
     },
+    "nc-find-the-duplicate-number": {
+      "chunk": "linked-list",
+      "format": "leetcode",
+      "hint": "One value per parameter of findDuplicate(int[] nums), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-find-the-duplicate-number#1",
+          "title": "Approach 1: compare all pairs (too slow)",
+          "hash": "ca966f77"
+        },
+        {
+          "key": "nc-find-the-duplicate-number#2",
+          "title": "Approach 2: sort a copy (breaks the space rule)",
+          "hash": "423552a9"
+        },
+        {
+          "key": "nc-find-the-duplicate-number#3",
+          "title": "Approach 3: seen array (breaks the space rule)",
+          "hash": "f0528a48"
+        },
+        {
+          "key": "nc-find-the-duplicate-number#4",
+          "title": "Approach 4: mark by sign (breaks the no-modification rule)",
+          "hash": "9244f617"
+        },
+        {
+          "key": "nc-find-the-duplicate-number#5",
+          "title": "Approach 5: binary search on the value",
+          "hash": "b73768e6"
+        },
+        {
+          "key": "nc-find-the-duplicate-number#6",
+          "title": "Approach 6: Floyd's cycle entry (recommended)",
+          "hash": "b546678e"
+        },
+        {
+          "key": "nc-find-the-duplicate-number#7",
+          "title": "Alternative: count the bits",
+          "hash": "57ffe3f9"
+        }
+      ]
+    },
     "nc-first-missing-positive": {
       "chunk": "arrays-hashing",
       "format": "leetcode",
@@ -2523,6 +2614,28 @@
         }
       ]
     },
+    "nc-insert-greatest-common-divisors-in-linked-list": {
+      "chunk": "math-geometry",
+      "format": "leetcode",
+      "hint": "One value per line, for example head = [18, 6, 10, 3].",
+      "programs": [
+        {
+          "key": "nc-insert-greatest-common-divisors-in-linked-list#1",
+          "title": "Approach 1: new list, try every candidate",
+          "hash": "e7a50017"
+        },
+        {
+          "key": "nc-insert-greatest-common-divisors-in-linked-list#2",
+          "title": "Approach 2: insert in place, try every candidate",
+          "hash": "ead099e7"
+        },
+        {
+          "key": "nc-insert-greatest-common-divisors-in-linked-list#3",
+          "title": "Approach 3: insert in place, Euclid's algorithm (recommended)",
+          "hash": "e46505d4"
+        }
+      ]
+    },
     "nc-koko-eating-bananas": {
       "chunk": "binary-search",
       "format": "leetcode",
@@ -2564,6 +2677,75 @@
           "key": "nc-largest-rectangle-in-histogram#3",
           "title": "Approach 3: one pass with a sentinel (recommended)",
           "hash": "063e8eeb"
+        }
+      ]
+    },
+    "nc-lfu-cache": {
+      "chunk": "linked-list",
+      "format": "leetcode",
+      "hint": "Line 1: the LFUCache operations to call. Line 2: their arguments, LeetCode style.",
+      "programs": [
+        {
+          "key": "nc-lfu-cache#1",
+          "title": "Approach 1: count and time per entry, scan to evict (O(c) per eviction)",
+          "hash": "60084a3f"
+        },
+        {
+          "key": "nc-lfu-cache#2",
+          "title": "Approach 2: entries in a tree ordered by (count, time) (O(log c) per call)",
+          "hash": "9a000667"
+        },
+        {
+          "key": "nc-lfu-cache#3",
+          "title": "Approach 3: one recency list per count, plus minCount (recommended)",
+          "hash": "5ad4068a"
+        },
+        {
+          "key": "nc-lfu-cache#4",
+          "title": "Alternative: LinkedHashSet per count",
+          "hash": "ea8b851c"
+        },
+        {
+          "key": "nc-lfu-cache#5",
+          "title": "Alternative: a linked list of count buckets",
+          "hash": "207a4c33"
+        },
+        {
+          "key": "nc-lfu-cache#6",
+          "title": "LFU cache, core",
+          "hash": "90f04fc3"
+        }
+      ]
+    },
+    "nc-linked-list-cycle": {
+      "chunk": "linked-list",
+      "format": "leetcode",
+      "hint": "One value per line, for example head = [3, 2, 0, -4], pos = 1.",
+      "programs": [
+        {
+          "key": "nc-linked-list-cycle#1",
+          "title": "Approach 1: walk with a step limit (relies on the size limit)",
+          "hash": "4e414feb"
+        },
+        {
+          "key": "nc-linked-list-cycle#2",
+          "title": "Approach 2: compare with every earlier node",
+          "hash": "929a1ef6"
+        },
+        {
+          "key": "nc-linked-list-cycle#3",
+          "title": "Approach 3: hash set of visited nodes",
+          "hash": "f86f9d33"
+        },
+        {
+          "key": "nc-linked-list-cycle#4",
+          "title": "Approach 4: mark visited nodes (writes to the list)",
+          "hash": "eafae570"
+        },
+        {
+          "key": "nc-linked-list-cycle#5",
+          "title": "Approach 5: fast and slow pointers (recommended)",
+          "hash": "f1d2022d"
         }
       ]
     },
@@ -2677,6 +2859,43 @@
           "key": "nc-longest-substring-without-repeating-characters#5",
           "title": "Last-seen jump",
           "hash": "9d23d954"
+        }
+      ]
+    },
+    "nc-lru-cache": {
+      "chunk": "linked-list",
+      "format": "leetcode",
+      "hint": "Line 1: the LRUCache operations to call. Line 2: their arguments, LeetCode style.",
+      "programs": [
+        {
+          "key": "nc-lru-cache#1",
+          "title": "Approach 1: one list in order of use (O(c) per call)",
+          "hash": "ce698247"
+        },
+        {
+          "key": "nc-lru-cache#2",
+          "title": "Approach 2: hash map with timestamps, scan to evict (O(c) per eviction)",
+          "hash": "1d87a045"
+        },
+        {
+          "key": "nc-lru-cache#3",
+          "title": "Approach 3: hash map plus a tree ordered by time (O(log c) per call)",
+          "hash": "b107ee0e"
+        },
+        {
+          "key": "nc-lru-cache#4",
+          "title": "Approach 4: hash map plus doubly linked list (recommended)",
+          "hash": "2a7d9495"
+        },
+        {
+          "key": "nc-lru-cache#5",
+          "title": "Alternative: LinkedHashMap in access order",
+          "hash": "8b8895c7"
+        },
+        {
+          "key": "nc-lru-cache#6",
+          "title": "LRU cache, core",
+          "hash": "eb4bcb2b"
         }
       ]
     },
@@ -2844,6 +3063,28 @@
           "key": "nc-merge-strings-alternately#4",
           "title": "Merge Strings Alternately in one loop",
           "hash": "daca19af"
+        }
+      ]
+    },
+    "nc-merge-two-sorted-lists": {
+      "chunk": "linked-list",
+      "format": "leetcode",
+      "hint": "One value per line, for example list1 = [1, 2, 4], list2 = [1, 3, 4].",
+      "programs": [
+        {
+          "key": "nc-merge-two-sorted-lists#1",
+          "title": "Approach 1: collect all nodes, sort, relink",
+          "hash": "afbc9c14"
+        },
+        {
+          "key": "nc-merge-two-sorted-lists#2",
+          "title": "Approach 2: recursion",
+          "hash": "7bafbd78"
+        },
+        {
+          "key": "nc-merge-two-sorted-lists#3",
+          "title": "Approach 3: loop with a dummy head (recommended)",
+          "hash": "957f3c8c"
         }
       ]
     },
@@ -3156,6 +3397,55 @@
         }
       ]
     },
+    "nc-remove-nth-node-from-end": {
+      "chunk": "linked-list",
+      "format": "leetcode",
+      "hint": "One value per line, for example head = [1, 2, 3, 4, 5], n = 2.",
+      "programs": [
+        {
+          "key": "nc-remove-nth-node-from-end#1",
+          "title": "Approach 1: nodes in an array",
+          "hash": "b1ad5b00"
+        },
+        {
+          "key": "nc-remove-nth-node-from-end#2",
+          "title": "Approach 2: count, then walk to the predecessor",
+          "hash": "2326493a"
+        },
+        {
+          "key": "nc-remove-nth-node-from-end#3",
+          "title": "Approach 3: two references with a fixed gap (recommended)",
+          "hash": "451f14d4"
+        },
+        {
+          "key": "nc-remove-nth-node-from-end#4",
+          "title": "Alternative: recursion, counting on the way back",
+          "hash": "ecc00ec7"
+        }
+      ]
+    },
+    "nc-reorder-list": {
+      "chunk": "linked-list",
+      "format": "leetcode",
+      "hint": "One value per line, for example head = [1, 2, 3, 4].",
+      "programs": [
+        {
+          "key": "nc-reorder-list#1",
+          "title": "Approach 1: walk to the last node each time",
+          "hash": "b3cbd7c4"
+        },
+        {
+          "key": "nc-reorder-list#2",
+          "title": "Approach 2: array of nodes, two pointers",
+          "hash": "8e86dade"
+        },
+        {
+          "key": "nc-reorder-list#3",
+          "title": "Approach 3: middle, reverse, weave (recommended)",
+          "hash": "e2a121f7"
+        }
+      ]
+    },
     "nc-reverse-integer": {
       "chunk": "bit-manipulation",
       "format": "leetcode",
@@ -3175,6 +3465,97 @@
           "key": "nc-reverse-integer#3",
           "title": "Alternative: undo the step and compare",
           "hash": "c330c9e0"
+        }
+      ]
+    },
+    "nc-reverse-linked-list": {
+      "chunk": "linked-list",
+      "format": "leetcode",
+      "hint": "One value per line, for example head = [1, 2, 3, 4, 5].",
+      "programs": [
+        {
+          "key": "nc-reverse-linked-list#1",
+          "title": "Approach 1: copy the values and write them back",
+          "hash": "41b58aae"
+        },
+        {
+          "key": "nc-reverse-linked-list#2",
+          "title": "Approach 2: a stack of nodes",
+          "hash": "7bc3156d"
+        },
+        {
+          "key": "nc-reverse-linked-list#3",
+          "title": "Approach 3: recursion",
+          "hash": "a663c46b"
+        },
+        {
+          "key": "nc-reverse-linked-list#4",
+          "title": "Approach 4: turn the links while walking (recommended)",
+          "hash": "7fdbfd43"
+        }
+      ]
+    },
+    "nc-reverse-linked-list-ii": {
+      "chunk": "linked-list",
+      "format": "leetcode",
+      "hint": "One value per line, for example head = [1, 2, 3, 4, 5], left = 2, right = 4.",
+      "programs": [
+        {
+          "key": "nc-reverse-linked-list-ii#1",
+          "title": "Approach 1: reverse the values in an array",
+          "hash": "76efc690"
+        },
+        {
+          "key": "nc-reverse-linked-list-ii#2",
+          "title": "Approach 2: collect the nodes and link them again",
+          "hash": "f8231c96"
+        },
+        {
+          "key": "nc-reverse-linked-list-ii#3",
+          "title": "Approach 3: cut out, reverse, connect again",
+          "hash": "e49f06db"
+        },
+        {
+          "key": "nc-reverse-linked-list-ii#4",
+          "title": "Approach 4: head insertion in one pass (recommended)",
+          "hash": "6073b110"
+        },
+        {
+          "key": "nc-reverse-linked-list-ii#5",
+          "title": "Alternative: turn the links in place, then connect both ends",
+          "hash": "591e5955"
+        }
+      ]
+    },
+    "nc-reverse-nodes-in-k-group": {
+      "chunk": "linked-list",
+      "format": "leetcode",
+      "hint": "One value per line, for example head = [1, 2, 3, 4, 5], k = 2.",
+      "programs": [
+        {
+          "key": "nc-reverse-nodes-in-k-group#1",
+          "title": "Approach 1: reverse the values group by group (breaks the rules)",
+          "hash": "08996d77"
+        },
+        {
+          "key": "nc-reverse-nodes-in-k-group#2",
+          "title": "Approach 2: collect all nodes and link them again",
+          "hash": "afba0aeb"
+        },
+        {
+          "key": "nc-reverse-nodes-in-k-group#3",
+          "title": "Approach 3: a stack for one group at a time",
+          "hash": "b37c27e4"
+        },
+        {
+          "key": "nc-reverse-nodes-in-k-group#4",
+          "title": "Approach 4: recursion, one call per group",
+          "hash": "94d0899f"
+        },
+        {
+          "key": "nc-reverse-nodes-in-k-group#5",
+          "title": "Approach 5: loop over the groups with O(1) memory (recommended)",
+          "hash": "8adeacc9"
         }
       ]
     },
