@@ -39,6 +39,7 @@ type UserStore = UserState & {
   setTheme: (theme: UserState['theme']) => void
   setReading: (patch: Partial<UserState['reading']>) => void
   setLearning: (patch: Partial<UserState['learning']>) => void
+  setMenuPinned: (pinned: boolean) => void
   /** Records a lesson visit for "Continue learning" and recently visited lists. */
   recordVisit: (topicId: string) => void
   /** Remembers the page and section the reader is on, to reopen it next time. */
@@ -88,6 +89,7 @@ const ACTION_KEYS = new Set([
   'setTheme',
   'setReading',
   'setLearning',
+  'setMenuPinned',
   'recordVisit',
   'setLastLocation',
   'setDsaListView',
@@ -156,6 +158,7 @@ export function normalizeUserState(loaded: Partial<UserState> | null | undefined
     theme: sanitizeTheme(loaded.theme),
     reading: sanitizeReading(loaded.reading),
     learning: sanitizeLearning(loaded.learning),
+    menuPinned: loaded.menuPinned !== false,
     recentTopics: Array.isArray(loaded.recentTopics) ? loaded.recentTopics : [],
     capstoneTasks: loaded.capstoneTasks ?? {},
     topics: loaded.topics ?? {},
@@ -254,6 +257,11 @@ export const useUserStore = create<UserStore>((set, get) => ({
 
   setLearning: (patch) => {
     set({ learning: { ...get().learning, ...patch } })
+    schedulePersist(get)
+  },
+
+  setMenuPinned: (menuPinned) => {
+    set({ menuPinned })
     schedulePersist(get)
   },
 

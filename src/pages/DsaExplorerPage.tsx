@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { getTopicMeta } from '@/content/taxonomy'
 import { hasLesson } from '@/content/lessons'
@@ -14,6 +14,7 @@ import {
   type RoadmapLevel,
   type RoadmapTier,
 } from '@/content/problems'
+import { RoadmapTopicNav, roadmapTopicAnchor } from '@/components/dsa/RoadmapTopicNav'
 import { DsaStatusBadge, PriorityBadge } from '@/components/ui/Badge'
 import { ProgressBar } from '@/components/ui/Progress'
 import type { DsaListFilters, DsaProblem, DsaStatus } from '@/domain/types'
@@ -134,6 +135,18 @@ function DsaExplorer({ topic }: { topic: string }) {
     ],
   )
 
+  // Problems are in roadmap order, so a topic starts at its first problem.
+  const topicStarts = useMemo(() => {
+    const starts = new Map<string, string>()
+    for (const p of filtered) {
+      const id = ROADMAP[p.id]?.topicId
+      if (id && !starts.has(id)) starts.set(id, p.id)
+    }
+    return starts
+  }, [filtered])
+  const shownTopics = useMemo(() => ROADMAP_TOPICS.filter((t) => topicStarts.has(t.id)), [topicStarts])
+  const topicMenu = useRef<HTMLDetailsElement>(null)
+
   const solved = PROBLEMS.filter((p) => {
     const s = problemsState[p.id]?.status
     return s === 'solved_independently' || s === 'solved_with_hint' || s === 'mastered'
@@ -143,10 +156,11 @@ function DsaExplorer({ topic }: { topic: string }) {
   const csesTotal = PROBLEMS.filter((p) => p.source === 'cses').length
 
   return (
-    <div className="mx-auto max-w-6xl space-y-4 px-4 py-6 md:px-6">
+    <div className="mx-auto flex max-w-[82rem] gap-10 px-4 py-6 md:px-6">
+    <div className="min-w-0 flex-1 space-y-4">
       <div>
         <h1 className="text-[1.9rem] font-semibold tracking-tight text-[var(--heading)]">DSA Problems</h1>
-        <p className="mt-1 max-w-3xl text-[15px] text-[var(--text-muted)]">
+        <p className="mt-1 text-[15px] text-[var(--text-muted)]">
           NeetCode 250 ({ncTotal}) and CSES ({csesTotal}) in one roadmap of {ROADMAP_TOPICS.length} topics. Each
           topic starts with its Core problems and ends with a Challenge tier; problems that use the same technique are
           grouped, easiest first. Each problem links to its official statement.
@@ -257,6 +271,15 @@ function DsaExplorer({ topic }: { topic: string }) {
         </label>
       </div>
 
+      {shownTopics.length > 1 && (
+        <details ref={topicMenu} className="print-hidden rounded-md border border-[var(--border)] px-3 py-2 xl:hidden" data-screen-only>
+          <summary className="cursor-pointer text-sm font-medium text-[var(--text-muted)]">Jump to a topic</summary>
+          <div className="cd-scroll mt-2 max-h-72 overflow-y-auto">
+            <RoadmapTopicNav topics={shownTopics} onJump={() => topicMenu.current?.removeAttribute('open')} />
+          </div>
+        </details>
+      )}
+
       {grouped ? (
         <GroupedProblems problems={filtered} problemsState={problemsState} />
       ) : (
@@ -278,7 +301,11 @@ function DsaExplorer({ topic }: { topic: string }) {
             {filtered.map((p) => {
               const st = (problemsState[p.id]?.status ?? 'not_attempted') as DsaStatus
               return (
-                <tr key={p.id} data-problem-id={p.id} className="border-t border-[var(--border)]">
+                <tr
+                  key={p.id}
+                  id={topicStarts.get(ROADMAP[p.id]?.topicId ?? '') === p.id ? roadmapTopicAnchor(ROADMAP[p.id].topicId) : undefined}
+                  data-problem-id={p.id}
+                  className="border-t border-[var(--border)]">
                   <td className="px-3 py-2 tabular-nums text-[var(--text-faint)]">{ROADMAP[p.id]?.order ?? '—'}</td>
                   <td className="px-3 py-2">
                     <Link className="font-medium text-[var(--accent)] hover:underline" to={`/dsa/${p.id}`}>
@@ -315,6 +342,14 @@ function DsaExplorer({ topic }: { topic: string }) {
       </div>
       )}
       <p className="text-xs text-[var(--text-faint)]">{filtered.length} problems shown</p>
+    </div>
+      {shownTopics.length > 1 && (
+        <aside className="print-hidden hidden w-[var(--rail-width)] shrink-0 xl:block" data-screen-only aria-label="Topic navigation">
+          <div className="cd-scroll sticky top-6 max-h-[calc(100vh-6rem)] overflow-y-auto pb-8 pr-1">
+            <RoadmapTopicNav topics={shownTopics} title="Topics" />
+          </div>
+        </aside>
+      )}
     </div>
   )
 }
@@ -394,7 +429,7 @@ function GroupedProblems({
         const lesson = mainLesson(block.problems)
         const solved = block.problems.filter((p) => SOLVED.has(problemsState[p.id]?.status ?? 'not_attempted')).length
         return (
-          <section key={block.topicId} className="rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)]">
+          <section key={block.topicId} id={roadmapTopicAnchor(block.topicId)} className="scroll-mt-3 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)]">
             <header className="border-b border-[var(--border)] px-4 py-2.5">
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 <h2 className="text-sm font-semibold text-[var(--heading)]">

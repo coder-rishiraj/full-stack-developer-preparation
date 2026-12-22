@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { GlobalSearch } from './GlobalSearch'
 import { Sidebar } from './Sidebar'
@@ -18,12 +18,19 @@ export function AppShell() {
   const hydrated = useUserStore((s) => s.hydrated)
   const hydrate = useUserStore((s) => s.hydrate)
   const location = useLocation()
-  const [mobileOpen, setMobileOpen] = useState(false)
+  const menuPinned = useUserStore((s) => s.menuPinned)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const menuRef = useRef<HTMLDivElement>(null)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
   const isPrintRoute = location.pathname.startsWith('/print/')
   // Topic study/revision views only — not the app's /revision queue page.
   const isFocusedStudy = /\/topics\/[^/]+\/(study|revision)\/?$/.test(
     location.pathname,
   )
+
+  // On wide screens the panel sits beside the page on Home, where the reader picks what to do,
+  // and everywhere when pinned (the default). Unpinned, it slides over the page and closes after a choice.
+  const docked = !isFocusedStudy && (menuPinned || location.pathname === '/')
 
   const initAuth = useAuthStore((s) => s.init)
   useLastLocation(hydrated)
@@ -43,8 +50,20 @@ export function AppShell() {
   }, [theme, reading])
 
   useEffect(() => {
-    setMobileOpen(false)
-  }, [location.pathname])
+    setMenuOpen(false)
+  }, [location.pathname, docked])
+
+  useEffect(() => {
+    if (!menuOpen) return
+    menuRef.current?.focus()
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setMenuOpen(false)
+      menuButtonRef.current?.focus()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [menuOpen])
 
   if (!hydrated) {
     return (
@@ -71,19 +90,28 @@ export function AppShell() {
         Skip to content
       </a>
       <div
-        className={`print-hidden fixed inset-y-0 left-0 z-40 transform transition-transform ${
-          mobileOpen ? 'translate-x-0' : '-translate-x-full'
-        } ${isFocusedStudy ? '' : 'md:static md:translate-x-0'}`}
+        ref={menuRef}
+        tabIndex={-1}
+        className={`print-hidden fixed inset-y-0 left-0 z-40 transform outline-none ${
+          // Visible at once on opening, so focus can move in; hidden only after it has slid out.
+          menuOpen
+            ? 'visible translate-x-0 shadow-xl transition-transform'
+            : 'invisible -translate-x-full transition-[transform,visibility]'
+        } ${docked ? 'md:visible md:static md:translate-x-0 md:shadow-none md:transition-none' : ''}`}
+        onClick={(e) => {
+          // Any link closes the panel, also the one to the page already open.
+          if ((e.target as HTMLElement).closest('a')) setMenuOpen(false)
+        }}
       >
-        <Sidebar />
+        <Sidebar canPin={!isFocusedStudy} />
       </div>
 
-      {mobileOpen && (
+      {menuOpen && (
         <button
           type="button"
-          className={`print-hidden fixed inset-0 z-30 bg-black/40 ${isFocusedStudy ? '' : 'md:hidden'}`}
+          className={`print-hidden fixed inset-0 z-30 bg-black/40 ${docked ? 'md:hidden' : ''}`}
           aria-label="Close menu"
-          onClick={() => setMobileOpen(false)}
+          onClick={() => setMenuOpen(false)}
         />
       )}
 
@@ -94,12 +122,24 @@ export function AppShell() {
         >
           <button
             type="button"
-            className={`shrink-0 rounded-md border border-[var(--border)] px-2 py-1 text-sm text-[var(--text-muted)] ${isFocusedStudy ? '' : 'md:hidden'}`}
-            onClick={() => setMobileOpen(true)}
-            aria-label="Open navigation"
+            ref={menuButtonRef}
+            className={`shrink-0 rounded-md border border-[var(--border)] px-2 py-1 text-sm text-[var(--text-muted)] hover:text-[var(--text)] ${docked ? 'md:hidden' : ''}`}
+            onClick={() => setMenuOpen(true)}
+            aria-label="Open navigation menu"
+            aria-expanded={menuOpen}
           >
-            ☰
+            ☰<span className="ml-1.5 hidden md:inline">Menu</span>
           </button>
+          {!docked && !isFocusedStudy && (
+            <Link
+              to="/"
+              aria-label="Career Duo home"
+              title="Home"
+              className="hidden h-7 w-7 shrink-0 place-items-center rounded-md bg-[var(--accent)] font-[family-name:var(--font-serif)] text-[15px] font-bold text-[var(--accent-contrast)] md:grid"
+            >
+              C
+            </Link>
+          )}
           {isFocusedStudy && (
             <Link
               to="/"

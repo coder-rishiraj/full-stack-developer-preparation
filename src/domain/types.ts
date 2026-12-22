@@ -311,6 +311,8 @@ export type UserState = {
   theme: ThemeName
   reading: ReadingPrefs
   learning: LearningPrefs
+  /** Keep the left panel open on every page (wide screens) (the default) instead of closing it after a choice. */
+  menuPinned: boolean
   /** Most recent first; capped. */
   recentTopics: string[]
   /** Completed capstone checklist items, keyed `<project>:<task text>`. */

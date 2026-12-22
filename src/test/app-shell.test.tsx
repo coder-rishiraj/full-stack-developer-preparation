@@ -1,8 +1,9 @@
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { AppShell } from '@/components/layout/AppShell'
-import { useUserStore } from '@/stores/user-store'
+import { EMPTY_USER_STATE } from '@/lib/import-export'
+import { normalizeUserState, useUserStore } from '@/stores/user-store'
 
 function renderAt(path: string) {
   return render(
@@ -24,7 +25,7 @@ function renderAt(path: string) {
 
 describe('AppShell focused mode', () => {
   beforeEach(() => {
-    useUserStore.setState({ hydrated: true, theme: 'light' })
+    useUserStore.setState({ hydrated: true, theme: 'light', menuPinned: false })
   })
 
   it('keeps the normal shell on the /revision queue page', () => {
@@ -65,5 +66,32 @@ describe('AppShell focused mode', () => {
 
     renderAt('/topics/a2-sliding-window/revision')
     expect(screen.getByText('← Exit focused mode')).toBeInTheDocument()
+  })
+
+  it('keeps the left panel open by default', () => {
+    expect(EMPTY_USER_STATE.menuPinned).toBe(true)
+    expect(normalizeUserState({}).menuPinned).toBe(true)
+    expect(normalizeUserState({ menuPinned: false }).menuPinned).toBe(false)
+  })
+
+  it('closes the left panel after a choice when it is not pinned', () => {
+    renderAt('/revision')
+    const menu = screen.getByRole('button', { name: 'Open navigation menu' })
+    expect(menu).toHaveAttribute('aria-expanded', 'false')
+
+    fireEvent.click(menu)
+    expect(menu).toHaveAttribute('aria-expanded', 'true')
+    fireEvent.click(screen.getByRole('link', { name: 'Revision' }))
+    expect(menu).toHaveAttribute('aria-expanded', 'false')
+
+    fireEvent.click(menu)
+    fireEvent.keyDown(window, { key: 'Escape' })
+    expect(menu).toHaveAttribute('aria-expanded', 'false')
+    expect(menu).toHaveFocus()
+
+    const panel = screen.getByRole('navigation', { name: 'Primary' }).closest('.print-hidden.fixed')!
+    expect(panel).not.toHaveClass('md:static')
+    fireEvent.click(screen.getByRole('button', { name: 'Keep the menu open' }))
+    expect(panel).toHaveClass('md:static')
   })
 })

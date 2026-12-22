@@ -1,6 +1,7 @@
 import { MemoryRouter, Route, Routes, useNavigate } from 'react-router-dom'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { ROADMAP_TOPICS } from '@/content/problems'
 import { DsaExplorerPage } from '@/pages/DsaExplorerPage'
 import { EMPTY_USER_STATE, exportUserState, importUserState, sanitizeDsaListViews } from '@/lib/import-export'
 import { useUserStore } from '@/stores/user-store'
@@ -45,6 +46,16 @@ describe('DSA list view', () => {
 
     expect(root.scrollTop).toBe(420)
     expect(screen.getByPlaceholderText('Search problems…')).toHaveValue('sliding window')
+  })
+
+  it('lists only the topics that are on the page', () => {
+    renderList()
+    const links = () => within(screen.getAllByRole('navigation', { name: 'Roadmap topics', hidden: true })[0]).getAllByRole('link', { hidden: true })
+    expect(links()).toHaveLength(ROADMAP_TOPICS.length)
+    for (const link of links()) expect(document.getElementById(link.getAttribute('href')!.slice(1))).not.toBeNull()
+
+    fireEvent.change(screen.getByLabelText('Level'), { target: { value: 'beginner' } })
+    expect(links().length).toBeLessThan(ROADMAP_TOPICS.length)
   })
 
   it('is part of the saved preferences and drops malformed values', () => {
