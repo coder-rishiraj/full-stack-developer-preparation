@@ -1,8 +1,8 @@
 {
   "chunks": {
     "additional-1": "98d7869e4e74c279",
-    "additional-2": "e218a5805693acf8",
-    "advanced-graphs": "1575dba00420dd0b",
+    "additional-2": "6baa1df3c9524096",
+    "advanced-graphs": "9cfddb6b3e048ba1",
     "advanced-techniques": "5f77fb6e840298f9",
     "arrays-hashing": "3015921a60fe04a9",
     "backtracking": "17c45c90e2a8f036",
@@ -10,8 +10,8 @@
     "bit-manipulation": "a637fe6bdfd4768f",
     "bitwise": "5f34389aa96d0d9f",
     "dynamic-programming": "f69aeaae1727ed45",
-    "graph-algorithms": "93508122dd478fbe",
-    "graphs": "351016b15c607fe2",
+    "graph-algorithms": "4d6256135a7367b5",
+    "graphs": "f3df7d715f0545e8",
     "greedy": "4e86a9773c970bac",
     "heap": "42a8b74d650ab1dc",
     "interactive": "b405f36dc73c9027",
@@ -895,6 +895,33 @@
           "key": "cses-fixed-length-walk-queries#4",
           "title": "BFS on (node, parity), one row per start",
           "hash": "dcf78bf7"
+        }
+      ]
+    },
+    "cses-flight-route-requests": {
+      "chunk": "advanced-graphs",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-flight-route-requests#1",
+          "title": "Approach 1: try every set of flights (only for small inputs)",
+          "hash": "9536e350"
+        },
+        {
+          "key": "cses-flight-route-requests#2",
+          "title": "Approach 2: k - 1 or k per group, one search per city (only for small inputs)",
+          "hash": "24ba3052"
+        },
+        {
+          "key": "cses-flight-route-requests#3",
+          "title": "Approach 3: one topological sort and union-find (recommended)",
+          "hash": "a780472c"
+        },
+        {
+          "key": "cses-flight-route-requests#4",
+          "title": "Flight Route Requests",
+          "hash": "249bf72d"
         }
       ]
     },
@@ -1971,6 +1998,33 @@
         }
       ]
     },
+    "cses-network-breakdown": {
+      "chunk": "advanced-graphs",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-network-breakdown#1",
+          "title": "Approach 1: count again after each breakdown (only for small inputs)",
+          "hash": "1f118cc7"
+        },
+        {
+          "key": "cses-network-breakdown#2",
+          "title": "Approach 2: ask only whether the ends still reach each other (only for small inputs)",
+          "hash": "076f0ead"
+        },
+        {
+          "key": "cses-network-breakdown#3",
+          "title": "Approach 3: go backwards in time and merge (recommended)",
+          "hash": "56c021f1"
+        },
+        {
+          "key": "cses-network-breakdown#4",
+          "title": "Network Breakdown, backwards",
+          "hash": "b08bb43a"
+        }
+      ]
+    },
     "cses-number-spiral": {
       "chunk": "introductory",
       "format": "stdin",
@@ -2357,6 +2411,38 @@
         }
       ]
     },
+    "cses-road-construction": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-road-construction#1",
+          "title": "Approach 1: walk through the whole map every day (only for small maps)",
+          "hash": "da6300b1"
+        },
+        {
+          "key": "cses-road-construction#2",
+          "title": "Approach 2: give every component a name (only for small maps)",
+          "hash": "69ee2e2a"
+        },
+        {
+          "key": "cses-road-construction#3",
+          "title": "Approach 3: rename only the smaller component",
+          "hash": "306a9d69"
+        },
+        {
+          "key": "cses-road-construction#4",
+          "title": "Approach 4: union-find (recommended)",
+          "hash": "7a59ffb3"
+        },
+        {
+          "key": "cses-road-construction#5",
+          "title": "Road Construction: the core",
+          "hash": "30b98fae"
+        }
+      ]
+    },
     "cses-room-allocation": {
       "chunk": "sorting-searching",
       "format": "stdin",
@@ -2440,6 +2526,38 @@
           "key": "cses-round-trip-ii#4",
           "title": "Round Trip II with three states and an own stack",
           "hash": "ca512b68"
+        }
+      ]
+    },
+    "cses-school-excursion": {
+      "chunk": "additional-2",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-school-excursion#1",
+          "title": "Approach 1: try every choice of groups (only for small inputs)",
+          "hash": "a45b764a"
+        },
+        {
+          "key": "cses-school-excursion#2",
+          "title": "Approach 2: a table of possible sums (only for small inputs)",
+          "hash": "17fe2ce5"
+        },
+        {
+          "key": "cses-school-excursion#3",
+          "title": "Approach 3: bundle equal groups in pairs (recommended)",
+          "hash": "6a4d89c9"
+        },
+        {
+          "key": "cses-school-excursion#4",
+          "title": "Approach 4: move 64 sums at once",
+          "hash": "f22bd771"
+        },
+        {
+          "key": "cses-school-excursion#5",
+          "title": "School Excursion with bundles",
+          "hash": "83026ba0"
         }
       ]
     },
@@ -3400,6 +3518,33 @@
         }
       ]
     },
+    "cses-transfer-speeds-sum": {
+      "chunk": "advanced-graphs",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-transfer-speeds-sum#1",
+          "title": "Approach 1: search from every computer (only for small inputs)",
+          "hash": "766b0154"
+        },
+        {
+          "key": "cses-transfer-speeds-sum#2",
+          "title": "Approach 2: cut the slowest connection first (only for small inputs)",
+          "hash": "b7962d3b"
+        },
+        {
+          "key": "cses-transfer-speeds-sum#3",
+          "title": "Approach 3: join groups from fast to slow (recommended)",
+          "hash": "feefd5c3"
+        },
+        {
+          "key": "cses-transfer-speeds-sum#4",
+          "title": "Transfer Speeds Sum",
+          "hash": "ce1e1681"
+        }
+      ]
+    },
     "cses-tree-isomorphism-i": {
       "chunk": "advanced-graphs",
       "format": "stdin",
@@ -3687,6 +3832,33 @@
           "key": "nc-4sum#3",
           "title": "Alternative: recursive k-Sum",
           "hash": "86b858f1"
+        }
+      ]
+    },
+    "nc-accounts-merge": {
+      "chunk": "graphs",
+      "format": "leetcode",
+      "hint": "One value per parameter of accountsMerge(List<List<String>> accounts), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-accounts-merge#1",
+          "title": "Approach 1: compare the accounts in pairs",
+          "hash": "b7564372"
+        },
+        {
+          "key": "nc-accounts-merge#2",
+          "title": "Approach 2: a graph of emails, and a search",
+          "hash": "cfac92aa"
+        },
+        {
+          "key": "nc-accounts-merge#3",
+          "title": "Approach 3: union-find over the accounts (recommended)",
+          "hash": "685f7351"
+        },
+        {
+          "key": "nc-accounts-merge#4",
+          "title": "Accounts Merge: the core",
+          "hash": "da576dc8"
         }
       ]
     },
@@ -5398,6 +5570,38 @@
           "key": "nc-gas-station#4",
           "title": "Alternative: start behind the lowest point",
           "hash": "dacdba59"
+        }
+      ]
+    },
+    "nc-gcd-traversal": {
+      "chunk": "advanced-graphs",
+      "format": "leetcode",
+      "hint": "One value per parameter of canTraverseAllPairs(int[] nums), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-gcd-traversal#1",
+          "title": "Approach 1: search with a gcd for every pair (only for small arrays)",
+          "hash": "39bf9963"
+        },
+        {
+          "key": "nc-gcd-traversal#2",
+          "title": "Approach 2: primes as meeting points, found by trial division",
+          "hash": "9454f8f8"
+        },
+        {
+          "key": "nc-gcd-traversal#3",
+          "title": "Approach 3: a table of smallest prime factors (recommended)",
+          "hash": "a61e9cfa"
+        },
+        {
+          "key": "nc-gcd-traversal#4",
+          "title": "Alternative: join each divisor with its multiples",
+          "hash": "bd209dc3"
+        },
+        {
+          "key": "nc-gcd-traversal#5",
+          "title": "GCD Traversal: the core",
+          "hash": "f843bbb7"
         }
       ]
     },
@@ -7608,6 +7812,33 @@
           "key": "nc-range-sum-query-2d-immutable#4",
           "title": "2D prefix sums, padded",
           "hash": "f0f1dc33"
+        }
+      ]
+    },
+    "nc-redundant-connection": {
+      "chunk": "graphs",
+      "format": "leetcode",
+      "hint": "One value per parameter of findRedundantConnection(int[][] edges), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-redundant-connection#1",
+          "title": "Approach 1: remove each edge, starting with the last",
+          "hash": "4fe7452c"
+        },
+        {
+          "key": "nc-redundant-connection#2",
+          "title": "Approach 2: search before adding each edge",
+          "hash": "edb4b62a"
+        },
+        {
+          "key": "nc-redundant-connection#3",
+          "title": "Approach 3: union-find (recommended)",
+          "hash": "10f347e1"
+        },
+        {
+          "key": "nc-redundant-connection#4",
+          "title": "Alternative: cut off the leaves until only the cycle is left",
+          "hash": "a21c639f"
         }
       ]
     },
