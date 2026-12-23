@@ -1,17 +1,17 @@
 {
   "chunks": {
-    "1d-dp": "ed62a748c84fd516",
-    "2d-dp": "30586cc188796a60",
+    "1d-dp": "27190a903561e54f",
+    "2d-dp": "6eec1df56730b412",
     "additional-1": "20b5a4ae7a4f19db",
     "additional-2": "b069e771780794ee",
     "advanced-graphs": "b56aaa365038b9d9",
     "advanced-techniques": "5f77fb6e840298f9",
     "arrays-hashing": "3015921a60fe04a9",
-    "backtracking": "17c45c90e2a8f036",
+    "backtracking": "6666d2018ea648e4",
     "binary-search": "8782821db2c11d5c",
     "bit-manipulation": "a637fe6bdfd4768f",
     "bitwise": "5f34389aa96d0d9f",
-    "dynamic-programming": "863945c2996b6c9f",
+    "dynamic-programming": "a8f4ce527787d317",
     "graph-algorithms": "89241fa19d2b03ee",
     "graphs": "f3df7d715f0545e8",
     "greedy": "04a39972a307abe1",
@@ -26,7 +26,7 @@
     "sliding-window": "a5faaf2b6a4c8bfb",
     "sorting-searching": "c86a13dfe7bd9c3c",
     "stack": "2bf3c43310976496",
-    "string-algorithms": "114a46e109de9606",
+    "string-algorithms": "0192be19a41cef6d",
     "trees": "8879c74a921544ce",
     "trie": "a7af00069ac08033",
     "two-pointers": "8e0ace82f8508a4a"
@@ -1060,6 +1060,43 @@
         }
       ]
     },
+    "cses-distinct-subsequences": {
+      "chunk": "string-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-distinct-subsequences#1",
+          "title": "Approach 1: make every string and put it into a set (only for small n)",
+          "hash": "04e6e481"
+        },
+        {
+          "key": "cses-distinct-subsequences#2",
+          "title": "Approach 2: make each string once, with the earliest letters (only for small answers)",
+          "hash": "31b5a2c6"
+        },
+        {
+          "key": "cses-distinct-subsequences#3",
+          "title": "Approach 3: one number for each place, from right to left",
+          "hash": "bab8b645"
+        },
+        {
+          "key": "cses-distinct-subsequences#4",
+          "title": "Approach 4: double the count, and subtract what was there before",
+          "hash": "c8131c75"
+        },
+        {
+          "key": "cses-distinct-subsequences#5",
+          "title": "Approach 5: one number for each letter (recommended)",
+          "hash": "cfd3db7a"
+        },
+        {
+          "key": "cses-distinct-subsequences#6",
+          "title": "Distinct Subsequences with one number per letter",
+          "hash": "8beff03f"
+        }
+      ]
+    },
     "cses-distinct-values-subarrays": {
       "chunk": "sorting-searching",
       "format": "stdin",
@@ -1153,6 +1190,43 @@
           "key": "cses-distinct-values-subsequences#4",
           "title": "Distinct Values Subsequences, sort and multiply",
           "hash": "e72877b4"
+        }
+      ]
+    },
+    "cses-edit-distance": {
+      "chunk": "dynamic-programming",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-edit-distance#1",
+          "title": "Approach 1: try all three operations (only for small inputs)",
+          "hash": "87392a5d"
+        },
+        {
+          "key": "cses-edit-distance#2",
+          "title": "Approach 2: store the answer for each pair (only for small inputs in the browser)",
+          "hash": "184796f2"
+        },
+        {
+          "key": "cses-edit-distance#3",
+          "title": "Approach 3: fill the table row by row (only for small tables)",
+          "hash": "e17e86a6"
+        },
+        {
+          "key": "cses-edit-distance#4",
+          "title": "Approach 4: keep two rows (recommended)",
+          "hash": "e1a88264"
+        },
+        {
+          "key": "cses-edit-distance#5",
+          "title": "Alternative: only the entries near the diagonal",
+          "hash": "153323bc"
+        },
+        {
+          "key": "cses-edit-distance#6",
+          "title": "Edit distance with two rows",
+          "hash": "aa9ef54e"
         }
       ]
     },
@@ -2041,6 +2115,43 @@
           "key": "cses-labyrinth#4",
           "title": "Labyrinth, compact",
           "hash": "f5a40b73"
+        }
+      ]
+    },
+    "cses-longest-common-subsequence": {
+      "chunk": "dynamic-programming",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-longest-common-subsequence#1",
+          "title": "Approach 1: try every subsequence of a (only for small n)",
+          "hash": "09365dfd"
+        },
+        {
+          "key": "cses-longest-common-subsequence#2",
+          "title": "Approach 2: compare the last elements (only for small arrays)",
+          "hash": "14fdc37e"
+        },
+        {
+          "key": "cses-longest-common-subsequence#3",
+          "title": "Approach 3: store the answer for each pair (only for small inputs in the browser)",
+          "hash": "5fab61ff"
+        },
+        {
+          "key": "cses-longest-common-subsequence#4",
+          "title": "Approach 4: fill the table and walk back (recommended)",
+          "hash": "62ce885b"
+        },
+        {
+          "key": "cses-longest-common-subsequence#5",
+          "title": "Alternative: split a in the middle, with little memory",
+          "hash": "9bd374b4"
+        },
+        {
+          "key": "cses-longest-common-subsequence#6",
+          "title": "Longest common subsequence with the walk back",
+          "hash": "a65a2f86"
         }
       ]
     },
@@ -3291,6 +3402,43 @@
           "key": "cses-repetitions#4",
           "title": "Repetitions in a few lines",
           "hash": "8e31e742"
+        }
+      ]
+    },
+    "cses-required-substring": {
+      "chunk": "string-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-required-substring#1",
+          "title": "Approach 1: write every string and look for the pattern (only for small n)",
+          "hash": "d1688056"
+        },
+        {
+          "key": "cses-required-substring#2",
+          "title": "Approach 2: remember only the matched length (only for small inputs)",
+          "hash": "3c80b08f"
+        },
+        {
+          "key": "cses-required-substring#3",
+          "title": "Approach 3: work out all steps once, then count with a loop",
+          "hash": "62211d38"
+        },
+        {
+          "key": "cses-required-substring#4",
+          "title": "Approach 4: build the steps from the shorter match (recommended)",
+          "hash": "66882297"
+        },
+        {
+          "key": "cses-required-substring#5",
+          "title": "Alternative: count each string at its first match",
+          "hash": "15c5c24b"
+        },
+        {
+          "key": "cses-required-substring#6",
+          "title": "Required Substring, compact",
+          "hash": "79ed7bef"
         }
       ]
     },
@@ -6208,6 +6356,33 @@
         }
       ]
     },
+    "nc-decode-ways": {
+      "chunk": "1d-dp",
+      "format": "leetcode",
+      "hint": "One value per parameter of numDecodings(String s), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-decode-ways#1",
+          "title": "Approach 1: try one digit and two digits (only for small inputs)",
+          "hash": "40a42535"
+        },
+        {
+          "key": "nc-decode-ways#2",
+          "title": "Approach 2: store the result for each start index",
+          "hash": "42696477"
+        },
+        {
+          "key": "nc-decode-ways#3",
+          "title": "Approach 3: fill a table from left to right",
+          "hash": "7e718e08"
+        },
+        {
+          "key": "nc-decode-ways#4",
+          "title": "Approach 4: keep only two numbers (recommended)",
+          "hash": "b06eac81"
+        }
+      ]
+    },
     "nc-delete-leaves-with-given-value": {
       "chunk": "trees",
       "format": "leetcode",
@@ -6481,6 +6656,38 @@
         }
       ]
     },
+    "nc-distinct-subsequences": {
+      "chunk": "2d-dp",
+      "format": "leetcode",
+      "hint": "One value per parameter of numDistinct(String s, String t), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-distinct-subsequences#1",
+          "title": "Approach 1: cross out or use, for every letter (only for small inputs)",
+          "hash": "9c2bdf1c"
+        },
+        {
+          "key": "nc-distinct-subsequences#2",
+          "title": "Approach 2: store the count for each pair (only for small inputs in the browser)",
+          "hash": "80e999fd"
+        },
+        {
+          "key": "nc-distinct-subsequences#3",
+          "title": "Approach 3: fill the table, letter by letter of s",
+          "hash": "c744d517"
+        },
+        {
+          "key": "nc-distinct-subsequences#4",
+          "title": "Approach 4: one row, from right to left (recommended)",
+          "hash": "f6528e38"
+        },
+        {
+          "key": "nc-distinct-subsequences#5",
+          "title": "Alternative: visit only the matching places of t",
+          "hash": "5f2d24de"
+        }
+      ]
+    },
     "nc-dota2-senate": {
       "chunk": "greedy",
       "format": "leetcode",
@@ -6505,6 +6712,38 @@
           "key": "nc-dota2-senate#4",
           "title": "Alternative: one queue and spoken bans",
           "hash": "57607518"
+        }
+      ]
+    },
+    "nc-edit-distance": {
+      "chunk": "2d-dp",
+      "format": "leetcode",
+      "hint": "One value per parameter of minDistance(String word1, String word2), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-edit-distance#1",
+          "title": "Approach 1: try all three operations (only for small inputs)",
+          "hash": "e7504f42"
+        },
+        {
+          "key": "nc-edit-distance#2",
+          "title": "Approach 2: store the result for each pair of positions",
+          "hash": "f962f62f"
+        },
+        {
+          "key": "nc-edit-distance#3",
+          "title": "Approach 3: fill the table from the end (recommended)",
+          "hash": "324d05a7"
+        },
+        {
+          "key": "nc-edit-distance#4",
+          "title": "Approach 4: keep one row",
+          "hash": "6137ee51"
+        },
+        {
+          "key": "nc-edit-distance#5",
+          "title": "Alternative: list the operations",
+          "hash": "7ff16aa4"
         }
       ]
     },
@@ -7372,6 +7611,33 @@
         }
       ]
     },
+    "nc-interleaving-string": {
+      "chunk": "2d-dp",
+      "format": "leetcode",
+      "hint": "One value per parameter of isInterleave(String s1, String s2, String s3), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-interleaving-string#1",
+          "title": "Approach 1: try both strings (only for small inputs)",
+          "hash": "6852267a"
+        },
+        {
+          "key": "nc-interleaving-string#2",
+          "title": "Approach 2: remember the dead ends",
+          "hash": "1b51b264"
+        },
+        {
+          "key": "nc-interleaving-string#3",
+          "title": "Approach 3: fill a table of beginnings",
+          "hash": "e800f12f"
+        },
+        {
+          "key": "nc-interleaving-string#4",
+          "title": "Approach 4: one row (recommended)",
+          "hash": "903cb813"
+        }
+      ]
+    },
     "nc-invert-binary-tree": {
       "chunk": "trees",
       "format": "leetcode",
@@ -7927,6 +8193,43 @@
         }
       ]
     },
+    "nc-longest-common-subsequence": {
+      "chunk": "2d-dp",
+      "format": "leetcode",
+      "hint": "One value per parameter of longestCommonSubsequence(String text1, String text2), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-longest-common-subsequence#1",
+          "title": "Approach 1: recursion over the last letters (only for small inputs)",
+          "hash": "7dfee05a"
+        },
+        {
+          "key": "nc-longest-common-subsequence#2",
+          "title": "Approach 2: store every result (only for small inputs in the browser)",
+          "hash": "b1de8b15"
+        },
+        {
+          "key": "nc-longest-common-subsequence#3",
+          "title": "Approach 3: fill the whole table",
+          "hash": "ac2a1a4a"
+        },
+        {
+          "key": "nc-longest-common-subsequence#4",
+          "title": "Approach 4: keep two rows",
+          "hash": "6530c0eb"
+        },
+        {
+          "key": "nc-longest-common-subsequence#5",
+          "title": "Approach 5: one row and one saved value (recommended)",
+          "hash": "26d0bed2"
+        },
+        {
+          "key": "nc-longest-common-subsequence#6",
+          "title": "Alternative: a row as bits",
+          "hash": "6891108b"
+        }
+      ]
+    },
     "nc-longest-consecutive-sequence": {
       "chunk": "arrays-hashing",
       "format": "leetcode",
@@ -8032,6 +8335,33 @@
           "key": "nc-longest-increasing-subsequence#4",
           "title": "Approach 4: one number for each length (the O(n log n) follow-up)",
           "hash": "64cf2e29"
+        }
+      ]
+    },
+    "nc-longest-palindromic-substring": {
+      "chunk": "1d-dp",
+      "format": "leetcode",
+      "hint": "One value per parameter of longestPalindrome(String s), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-longest-palindromic-substring#1",
+          "title": "Approach 1: check every piece",
+          "hash": "894f6d92"
+        },
+        {
+          "key": "nc-longest-palindromic-substring#2",
+          "title": "Approach 2: a table, filled by length",
+          "hash": "e08ab887"
+        },
+        {
+          "key": "nc-longest-palindromic-substring#3",
+          "title": "Approach 3: walk outwards from every middle (recommended)",
+          "hash": "4f260e3f"
+        },
+        {
+          "key": "nc-longest-palindromic-substring#4",
+          "title": "Approach 4: use the mirror inside a known palindrome (Manacher)",
+          "hash": "67a712ed"
         }
       ]
     },
@@ -9332,6 +9662,38 @@
         }
       ]
     },
+    "nc-palindromic-substrings": {
+      "chunk": "1d-dp",
+      "format": "leetcode",
+      "hint": "One value per parameter of countSubstrings(String s), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-palindromic-substrings#1",
+          "title": "Approach 1: check every piece",
+          "hash": "ff70f5f0"
+        },
+        {
+          "key": "nc-palindromic-substrings#2",
+          "title": "Approach 2: a table of all pieces",
+          "hash": "9f598a87"
+        },
+        {
+          "key": "nc-palindromic-substrings#3",
+          "title": "Approach 3: grow from every middle (recommended)",
+          "hash": "2bd30aa4"
+        },
+        {
+          "key": "nc-palindromic-substrings#4",
+          "title": "Approach 4: reuse the mirror image (Manacher)",
+          "hash": "92eab2f3"
+        },
+        {
+          "key": "nc-palindromic-substrings#5",
+          "title": "Palindromic Substrings",
+          "hash": "bc51e36d"
+        }
+      ]
+    },
     "nc-partition-equal-subset-sum": {
       "chunk": "1d-dp",
       "format": "leetcode",
@@ -9680,6 +10042,38 @@
           "key": "nc-redundant-connection#4",
           "title": "Alternative: cut off the leaves until only the cycle is left",
           "hash": "a21c639f"
+        }
+      ]
+    },
+    "nc-regular-expression-matching": {
+      "chunk": "2d-dp",
+      "format": "leetcode",
+      "hint": "One value per parameter of isMatch(String s, String p), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-regular-expression-matching#1",
+          "title": "Approach 1: finished, or one more letter",
+          "hash": "f9841dcd"
+        },
+        {
+          "key": "nc-regular-expression-matching#2",
+          "title": "Approach 2: store the result for each pair of positions",
+          "hash": "fc7fbe28"
+        },
+        {
+          "key": "nc-regular-expression-matching#3",
+          "title": "Approach 3: fill a table from the ends (recommended)",
+          "hash": "f68b6e87"
+        },
+        {
+          "key": "nc-regular-expression-matching#4",
+          "title": "Approach 4: one row and one saved value",
+          "hash": "1d8501d2"
+        },
+        {
+          "key": "nc-regular-expression-matching#5",
+          "title": "Alternative: walk forward with a set of places",
+          "hash": "dbac550e"
         }
       ]
     },
@@ -11221,6 +11615,75 @@
           "key": "nc-walls-and-gates#3",
           "title": "Approach 3: one breadth-first search from all treasures (recommended)",
           "hash": "b672d915"
+        }
+      ]
+    },
+    "nc-word-break": {
+      "chunk": "1d-dp",
+      "format": "leetcode",
+      "hint": "One value per parameter of wordBreak(String s, List<String> wordDict), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-word-break#1",
+          "title": "Approach 1: try every first word (only for small inputs)",
+          "hash": "581a48f8"
+        },
+        {
+          "key": "nc-word-break#2",
+          "title": "Approach 2: remember the places that failed",
+          "hash": "b92598da"
+        },
+        {
+          "key": "nc-word-break#3",
+          "title": "Approach 3: fill in the reachable places from left to right",
+          "hash": "6f65d5cf"
+        },
+        {
+          "key": "nc-word-break#4",
+          "title": "Approach 4: look back only as far as the longest word (recommended)",
+          "hash": "98f214ea"
+        },
+        {
+          "key": "nc-word-break#5",
+          "title": "Approach 5: walk through a trie from each reachable place",
+          "hash": "e6e3740b"
+        },
+        {
+          "key": "nc-word-break#6",
+          "title": "Alternative: try every word at every reachable place",
+          "hash": "33d97d2c"
+        }
+      ]
+    },
+    "nc-word-break-ii": {
+      "chunk": "backtracking",
+      "format": "leetcode",
+      "hint": "One value per parameter of wordBreak(String s, List<String> wordDict), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-word-break-ii#1",
+          "title": "Approach 1: try every set of cuts",
+          "hash": "f283e3db"
+        },
+        {
+          "key": "nc-word-break-ii#2",
+          "title": "Approach 2: choose word by word (backtracking)",
+          "hash": "f4da6dfe"
+        },
+        {
+          "key": "nc-word-break-ii#3",
+          "title": "Approach 3: remember the sentence endings of each place",
+          "hash": "61d0e904"
+        },
+        {
+          "key": "nc-word-break-ii#4",
+          "title": "Approach 4: mark the places that can finish, then backtrack (recommended)",
+          "hash": "dc9a7137"
+        },
+        {
+          "key": "nc-word-break-ii#5",
+          "title": "Word Break II, compact",
+          "hash": "1846077d"
         }
       ]
     },

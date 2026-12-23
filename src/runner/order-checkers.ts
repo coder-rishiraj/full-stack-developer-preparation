@@ -340,6 +340,58 @@ function checkSameSumSubsets(input: string, output: string): Verdict {
   return good(`Valid: two disjoint subsets with the sum ${sums[0]}.`)
 }
 
+/** CSES Longest Common Subsequence: the length and any common subsequence of that length (values may repeat). */
+function checkAnyCommonSubsequence(input: string, output: string): Verdict {
+  const t = tokens(input).map(Number)
+  const [n, m] = t
+  if (!Number.isInteger(n) || !Number.isInteger(m) || n < 1 || m < 1 || n > 5000 || m > 5000 || t.length !== 2 + n + m) return null
+  if (!t.every((v) => Number.isSafeInteger(v))) return null
+  const a = t.slice(2, 2 + n)
+  const b = t.slice(2 + n)
+  const row = new Array<number>(m + 1).fill(0)
+  for (const v of a) {
+    let diagonal = 0
+    for (let j = 1; j <= m; j++) {
+      const above = row[j]
+      row[j] = v === b[j - 1] ? diagonal + 1 : Math.max(above, row[j - 1])
+      diagonal = above
+    }
+  }
+  const best = row[m]
+  const [length, ...got] = tokens(output).map(Number)
+  if (length === undefined || ![length, ...got].every((v) => Number.isSafeInteger(v))) return bad('Print the length, then the subsequence, as whole numbers.')
+  if (length !== best) return bad(`The length is ${length}, but the longest common subsequence has length ${best}.`)
+  if (got.length !== length) return bad(`The length is ${length}, but ${got.length} values follow.`)
+  for (const [name, list] of [['first', a], ['second', b]] as const) {
+    let at = 0
+    for (const v of list) if (at < got.length && v === got[at]) at++
+    if (at < got.length) return bad(`The values are not a subsequence of the ${name} array: value number ${at + 1} (${got[at]}) finds no place.`)
+  }
+  return good(`Valid: a common subsequence with the best length ${best}.`)
+}
+
+/** LeetCode Longest Palindromic Substring: any palindrome in s with the best length. */
+function checkLongestPalindrome(input: string, output: string): Verdict {
+  const s = namedValue(input, 's')
+  if (typeof s !== 'string' || !s || s.length > 5000) return null
+  const got = parseValue(lastLine(output))
+  if (typeof got !== 'string') return bad('The answer is not a string in quotes.')
+  if (!s.includes(got)) return bad(`"${got}" is not a substring of s.`)
+  if (got !== [...got].reverse().join('')) return bad(`"${got}" is not a palindrome.`)
+  let best = 0
+  for (let centre = 0; centre < 2 * s.length - 1; centre++) {
+    let left = centre >> 1
+    let right = left + (centre & 1)
+    while (left >= 0 && right < s.length && s[left] === s[right]) {
+      left--
+      right++
+    }
+    best = Math.max(best, right - left - 1)
+  }
+  if (got.length !== best) return bad(`The palindrome has length ${got.length}, but there is one with length ${best}.`)
+  return good(`Valid: a palindrome with the best length ${best}.`)
+}
+
 export const ORDER_CHECKS = {
   'topological-order': checkTopologicalOrder,
   'directed-cycle': checkDirectedCycle,
@@ -350,6 +402,8 @@ export const ORDER_CHECKS = {
   'alien-order': checkAlienOrder,
   'negative-cycle': checkNegativeCycle,
   'same-sum-subsets': checkSameSumSubsets,
+  'any-common-subsequence': checkAnyCommonSubsequence,
+  'longest-palindrome': checkLongestPalindrome,
 } satisfies Record<string, (input: string, output: string) => Verdict>
 
 export type OrderCheck = keyof typeof ORDER_CHECKS

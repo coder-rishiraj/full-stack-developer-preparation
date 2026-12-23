@@ -74,6 +74,7 @@ export function verdict(tests: CsesTests | LeetCodeTests, input: string, output:
       'cses-acyclic-graph-edges': 'acyclic-edges',
       'cses-cycle-finding': 'negative-cycle',
       'cses-same-sum-subsets': 'same-sum-subsets',
+      'cses-longest-common-subsequence': 'any-common-subsequence',
     }
     if (checkers[tests.problemId]) {
       const kind = checkers[tests.problemId]
@@ -93,6 +94,7 @@ export function verdict(tests: CsesTests | LeetCodeTests, input: string, output:
     'nc-course-schedule-ii': 'course-order',
     'nc-build-matrix-with-conditions': 'condition-matrix',
     'nc-alien-dictionary': 'alien-order',
+    'nc-longest-palindromic-substring': 'longest-palindrome',
   }
   if (rules[tests.problemId]) {
     const v = check({ check: rules[tests.problemId], format: 'leetcode' }, input, output, undefined)

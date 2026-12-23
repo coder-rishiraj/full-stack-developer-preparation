@@ -120,11 +120,31 @@ describe('orders that are checked by rule', () => {
     expect(judge('same-sum-subsets', input, 'IMPOSSIBLE\n')).toBe(false)
     expect(judge('same-sum-subsets', '3\n1 2 4\n', 'IMPOSSIBLE\n')).toBe(true) // outside the limits, really impossible
   })
+
+  test('any common subsequence', () => {
+    const input = '4 4\n1 2 1 3\n2 1 3 1\n'
+    expect(judge('any-common-subsequence', input, '3\n2 1 3\n')).toBe(true)
+    expect(judge('any-common-subsequence', '2 2\n1 2\n2 1\n', '1\n1\n')).toBe(true)
+    expect(judge('any-common-subsequence', '2 2\n1 2\n2 1\n', '1\n2\n')).toBe(true) // another valid answer
+    expect(judge('any-common-subsequence', input, '2\n1 3\n')).toBe(false) // too short
+    expect(judge('any-common-subsequence', input, '3\n1 2 1\n')).toBe(false) // not in the second array
+    expect(judge('any-common-subsequence', input, '3\n1 3\n')).toBe(false) // a value is missing
+    expect(judge('any-common-subsequence', '1 1\n1\n2\n', '0\n\n')).toBe(true) // nothing in common
+  })
+
+  test('longest palindrome', () => {
+    expect(judge('longest-palindrome', 's = "babad"', '"bab"')).toBe(true)
+    expect(judge('longest-palindrome', 's = "babad"', '"aba"')).toBe(true) // another valid answer
+    expect(judge('longest-palindrome', 's = "cbbd"', '"bb"')).toBe(true)
+    expect(judge('longest-palindrome', 's = "cbbd"', '"b"')).toBe(false) // too short
+    expect(judge('longest-palindrome', 's = "babad"', '"bad"')).toBe(false) // no palindrome
+    expect(judge('longest-palindrome', 's = "babad"', '"aaa"')).toBe(false) // not in s
+  })
 })
 
 const official = import.meta.glob<{ tests: { input: string; output: string | null }[] }>(
   [
-    '../../public/tests/cses/cses-{course-schedule,round-trip-ii,longest-flight-route,acyclic-graph-edges,cycle-finding,same-sum-subsets}.json',
+    '../../public/tests/cses/cses-{course-schedule,round-trip-ii,longest-flight-route,acyclic-graph-edges,cycle-finding,same-sum-subsets,longest-common-subsequence}.json',
     '../../public/tests/leetcode/nc-{course-schedule-ii,build-matrix-with-conditions}.json',
   ],
   { eager: true, import: 'default' },
@@ -136,12 +156,13 @@ const KINDS: Record<string, OrderCheck> = {
   'cses-acyclic-graph-edges': 'acyclic-edges',
   'cses-cycle-finding': 'negative-cycle',
   'cses-same-sum-subsets': 'same-sum-subsets',
+  'cses-longest-common-subsequence': 'any-common-subsequence',
   'nc-course-schedule-ii': 'course-order',
   'nc-build-matrix-with-conditions': 'condition-matrix',
 }
 
 test('the official answers pass', () => {
-  expect(Object.keys(official)).toHaveLength(8)
+  expect(Object.keys(official)).toHaveLength(9)
   for (const [path, data] of Object.entries(official)) {
     const id = path.split('/').pop()!.replace('.json', '')
     for (const t of data.tests) expect(ORDER_CHECKS[KINDS[id]](t.input, t.output!), id).toMatchObject({ ok: true })
