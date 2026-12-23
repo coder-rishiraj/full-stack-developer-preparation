@@ -2,7 +2,7 @@
   "chunks": {
     "1d-dp": "bac555e4f05cde61",
     "2d-dp": "d7213d000981bfef",
-    "additional-1": "22e719a719fcf73d",
+    "additional-1": "f3c5bdcd06f015d3",
     "additional-2": "bead5bff863da028",
     "advanced-graphs": "bed9e1bb7915d26a",
     "advanced-techniques": "88e9c778ccd99613",
@@ -23,7 +23,7 @@
     "linked-list": "d0eeefec15ef279c",
     "math-geometry": "8bcbc79f279d5990",
     "mathematics": "8fd798b0f0ce7080",
-    "range-queries": "23ad5ccb2e0af255",
+    "range-queries": "e82ca5e78c72f364",
     "sliding-window": "9e1b00336f67863e",
     "sorting-searching": "c86a13dfe7bd9c3c",
     "stack": "2bf3c43310976496",
@@ -339,6 +339,33 @@
           "key": "cses-array-division#7",
           "title": "Array Division, binary search on the limit",
           "hash": "704b9811"
+        }
+      ]
+    },
+    "cses-bit-inversions": {
+      "chunk": "additional-1",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-bit-inversions#1",
+          "title": "Approach 1: scan the string after each change (only for small inputs)",
+          "hash": "0a8539a5"
+        },
+        {
+          "key": "cses-bit-inversions#2",
+          "title": "Approach 2: a sorted set of borders and a count of the lengths",
+          "hash": "1fa31426"
+        },
+        {
+          "key": "cses-bit-inversions#3",
+          "title": "Approach 3: segment tree of runs (recommended)",
+          "hash": "21a124dc"
+        },
+        {
+          "key": "cses-bit-inversions#4",
+          "title": "Bit Inversions with a segment tree",
+          "hash": "c2fbb447"
         }
       ]
     },
@@ -1988,6 +2015,43 @@
         }
       ]
     },
+    "cses-dynamic-range-minimum-queries": {
+      "chunk": "range-queries",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-dynamic-range-minimum-queries#1",
+          "title": "Approach 1: walk over the range (only for small inputs)",
+          "hash": "ba348e13"
+        },
+        {
+          "key": "cses-dynamic-range-minimum-queries#2",
+          "title": "Approach 2: sparse table, repaired after each change (only for small inputs)",
+          "hash": "8617a5ab"
+        },
+        {
+          "key": "cses-dynamic-range-minimum-queries#3",
+          "title": "Approach 3: blocks of about √n values",
+          "hash": "71dc6918"
+        },
+        {
+          "key": "cses-dynamic-range-minimum-queries#4",
+          "title": "Approach 4: segment tree (recommended)",
+          "hash": "c54bbec5"
+        },
+        {
+          "key": "cses-dynamic-range-minimum-queries#5",
+          "title": "Alternative: the same tree, asked from the root down",
+          "hash": "780f982e"
+        },
+        {
+          "key": "cses-dynamic-range-minimum-queries#6",
+          "title": "Dynamic Range Minimum Queries with a segment tree",
+          "hash": "13a27083"
+        }
+      ]
+    },
     "cses-dynamic-range-sum-queries": {
       "chunk": "range-queries",
       "format": "stdin",
@@ -3071,6 +3135,38 @@
         }
       ]
     },
+    "cses-hotel-queries": {
+      "chunk": "range-queries",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-hotel-queries#1",
+          "title": "Approach 1: walk along the street (only for small inputs)",
+          "hash": "43f567dd"
+        },
+        {
+          "key": "cses-hotel-queries#2",
+          "title": "Approach 2: maximums of blocks",
+          "hash": "53fe839b"
+        },
+        {
+          "key": "cses-hotel-queries#3",
+          "title": "Approach 3: segment tree with binary search",
+          "hash": "6d655d96"
+        },
+        {
+          "key": "cses-hotel-queries#4",
+          "title": "Approach 4: walk down the segment tree (recommended)",
+          "hash": "6408c27e"
+        },
+        {
+          "key": "cses-hotel-queries#5",
+          "title": "Hotel Queries: walk down a tree of maximums",
+          "hash": "7056906e"
+        }
+      ]
+    },
     "cses-increasing-array": {
       "chunk": "introductory",
       "format": "stdin",
@@ -3117,6 +3213,43 @@
           "key": "cses-increasing-array-ii#3",
           "title": "Approach 3: a heap that stands for the whole row (recommended)",
           "hash": "2530a9c2"
+        }
+      ]
+    },
+    "cses-increasing-array-queries": {
+      "chunk": "range-queries",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-increasing-array-queries#1",
+          "title": "Approach 1: scan each subarray (only for small inputs)",
+          "hash": "4cf329e7"
+        },
+        {
+          "key": "cses-increasing-array-queries#2",
+          "title": "Approach 2: jump from step to step (only for small inputs)",
+          "hash": "3ba21437"
+        },
+        {
+          "key": "cses-increasing-array-queries#3",
+          "title": "Approach 3: raised array in a segment tree",
+          "hash": "08f4353b"
+        },
+        {
+          "key": "cses-increasing-array-queries#4",
+          "title": "Approach 4: stack, suffix costs and binary search (recommended)",
+          "hash": "3dcbba55"
+        },
+        {
+          "key": "cses-increasing-array-queries#5",
+          "title": "Alternative: jump table",
+          "hash": "2517111c"
+        },
+        {
+          "key": "cses-increasing-array-queries#6",
+          "title": "Increasing Array Queries with a stack",
+          "hash": "dbf07aaf"
         }
       ]
     },
@@ -3927,6 +4060,38 @@
           "key": "cses-missing-coin-sum#5",
           "title": "Missing Coin Sum: sort and extend",
           "hash": "a21ae6cf"
+        }
+      ]
+    },
+    "cses-missing-coin-sum-queries": {
+      "chunk": "range-queries",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-missing-coin-sum-queries#1",
+          "title": "Approach 1: sort each range (only for small inputs)",
+          "hash": "cb852a57"
+        },
+        {
+          "key": "cses-missing-coin-sum-queries#2",
+          "title": "Approach 2: rounds without sorting (only for small inputs)",
+          "hash": "cb5c88b2"
+        },
+        {
+          "key": "cses-missing-coin-sum-queries#3",
+          "title": "Approach 3: rounds with a tree for every prefix",
+          "hash": "25927d1e"
+        },
+        {
+          "key": "cses-missing-coin-sum-queries#4",
+          "title": "Approach 4: one group per power of two (recommended)",
+          "hash": "8a8d52d8"
+        },
+        {
+          "key": "cses-missing-coin-sum-queries#5",
+          "title": "Missing Coin Sum Queries with groups",
+          "hash": "a6d4cde5"
         }
       ]
     },
@@ -4774,6 +4939,43 @@
         }
       ]
     },
+    "cses-pizzeria-queries": {
+      "chunk": "range-queries",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-pizzeria-queries#1",
+          "title": "Approach 1: look at every pizzeria (only for small inputs)",
+          "hash": "9437b631"
+        },
+        {
+          "key": "cses-pizzeria-queries#2",
+          "title": "Approach 2: all answers in two passes (only for small inputs)",
+          "hash": "2bd63b92"
+        },
+        {
+          "key": "cses-pizzeria-queries#3",
+          "title": "Approach 3: two minimums per block",
+          "hash": "f571f96c"
+        },
+        {
+          "key": "cses-pizzeria-queries#4",
+          "title": "Approach 4: two segment trees (recommended)",
+          "hash": "e918a677"
+        },
+        {
+          "key": "cses-pizzeria-queries#5",
+          "title": "Alternative: one walk from the leaf to the root",
+          "hash": "0d751476"
+        },
+        {
+          "key": "cses-pizzeria-queries#6",
+          "title": "Pizzeria Queries with two segment trees",
+          "hash": "a6917525"
+        }
+      ]
+    },
     "cses-planets-and-kingdoms": {
       "chunk": "graph-algorithms",
       "format": "stdin",
@@ -4981,6 +5183,38 @@
         }
       ]
     },
+    "cses-polynomial-queries": {
+      "chunk": "range-queries",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-polynomial-queries#1",
+          "title": "Approach 1: change value by value (only for small inputs)",
+          "hash": "4b3f97e9"
+        },
+        {
+          "key": "cses-polynomial-queries#2",
+          "title": "Approach 2: blocks with a progression as a note",
+          "hash": "7bb81ed9"
+        },
+        {
+          "key": "cses-polynomial-queries#3",
+          "title": "Approach 3: lazy segment tree with (first, step) (recommended)",
+          "hash": "7447348e"
+        },
+        {
+          "key": "cses-polynomial-queries#4",
+          "title": "Alternative: three Fenwick trees",
+          "hash": "9f5ecd03"
+        },
+        {
+          "key": "cses-polynomial-queries#5",
+          "title": "Polynomial Queries with a lazy segment tree",
+          "hash": "f44504b1"
+        }
+      ]
+    },
     "cses-pr-fer-code": {
       "chunk": "advanced-graphs",
       "format": "stdin",
@@ -5010,6 +5244,38 @@
           "key": "cses-pr-fer-code#5",
           "title": "Prüfer code, decoded with one pointer",
           "hash": "d82defe5"
+        }
+      ]
+    },
+    "cses-prefix-sum-queries": {
+      "chunk": "range-queries",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-prefix-sum-queries#1",
+          "title": "Approach 1: walk over the range (only for small inputs)",
+          "hash": "041b5112"
+        },
+        {
+          "key": "cses-prefix-sum-queries#2",
+          "title": "Approach 2: blocks of about √n values",
+          "hash": "7afa7500"
+        },
+        {
+          "key": "cses-prefix-sum-queries#3",
+          "title": "Approach 3: segment tree with sum and best prefix (recommended)",
+          "hash": "5d7000a3"
+        },
+        {
+          "key": "cses-prefix-sum-queries#4",
+          "title": "Alternative: maximum over the heights, with pending additions",
+          "hash": "d7768ea0"
+        },
+        {
+          "key": "cses-prefix-sum-queries#5",
+          "title": "Prefix Sum Queries with a segment tree",
+          "hash": "97674948"
         }
       ]
     },
@@ -5109,6 +5375,38 @@
         }
       ]
     },
+    "cses-range-queries-and-copies": {
+      "chunk": "range-queries",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-range-queries-and-copies#1",
+          "title": "Approach 1: really copy the arrays (only for small inputs)",
+          "hash": "05a39af4"
+        },
+        {
+          "key": "cses-range-queries-and-copies#2",
+          "title": "Approach 2: store only the changes (only for small inputs)",
+          "hash": "58d05cb4"
+        },
+        {
+          "key": "cses-range-queries-and-copies#3",
+          "title": "Approach 3: visit all states with one array and undo",
+          "hash": "db317c1c"
+        },
+        {
+          "key": "cses-range-queries-and-copies#4",
+          "title": "Approach 4: persistent segment tree (recommended)",
+          "hash": "98f8a014"
+        },
+        {
+          "key": "cses-range-queries-and-copies#5",
+          "title": "Range Queries and Copies with a persistent segment tree",
+          "hash": "97913e38"
+        }
+      ]
+    },
     "cses-range-update-queries": {
       "chunk": "range-queries",
       "format": "stdin",
@@ -5143,6 +5441,38 @@
           "key": "cses-range-update-queries#6",
           "title": "Range Update Queries with marks in a Fenwick tree",
           "hash": "e648d9b5"
+        }
+      ]
+    },
+    "cses-range-updates-and-sums": {
+      "chunk": "range-queries",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-range-updates-and-sums#1",
+          "title": "Approach 1: change value by value (only for small inputs)",
+          "hash": "dc5a8b51"
+        },
+        {
+          "key": "cses-range-updates-and-sums#2",
+          "title": "Approach 2: blocks with a note",
+          "hash": "7e83cb36"
+        },
+        {
+          "key": "cses-range-updates-and-sums#3",
+          "title": "Approach 3: lazy segment tree (recommended)",
+          "hash": "e75d974c"
+        },
+        {
+          "key": "cses-range-updates-and-sums#4",
+          "title": "Alternative: one kind of note, times m plus c",
+          "hash": "017ed585"
+        },
+        {
+          "key": "cses-range-updates-and-sums#5",
+          "title": "Range Updates and Sums with a lazy segment tree",
+          "hash": "ee6d3039"
         }
       ]
     },
@@ -6573,6 +6903,65 @@
         }
       ]
     },
+    "cses-subarray-sum-queries": {
+      "chunk": "range-queries",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-subarray-sum-queries#1",
+          "title": "Approach 1: Kadane's algorithm after each update (only for small inputs)",
+          "hash": "af1bc2bb"
+        },
+        {
+          "key": "cses-subarray-sum-queries#2",
+          "title": "Approach 2: blocks of about √n values with four numbers",
+          "hash": "979e4cbe"
+        },
+        {
+          "key": "cses-subarray-sum-queries#3",
+          "title": "Approach 3: segment tree with four numbers (recommended)",
+          "hash": "1d3e6333"
+        },
+        {
+          "key": "cses-subarray-sum-queries#4",
+          "title": "Subarray Sum Queries with a segment tree",
+          "hash": "328d5bb7"
+        }
+      ]
+    },
+    "cses-subarray-sum-queries-ii": {
+      "chunk": "range-queries",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-subarray-sum-queries-ii#1",
+          "title": "Approach 1: Kadane's algorithm for each query (only for small inputs)",
+          "hash": "ac49c11c"
+        },
+        {
+          "key": "cses-subarray-sum-queries-ii#2",
+          "title": "Approach 2: jump over blocks of about √n values",
+          "hash": "0b5013ca"
+        },
+        {
+          "key": "cses-subarray-sum-queries-ii#3",
+          "title": "Approach 3: jump over the blocks of a segment tree (recommended)",
+          "hash": "e531f67b"
+        },
+        {
+          "key": "cses-subarray-sum-queries-ii#4",
+          "title": "Approach 4: prepare the results around fixed borders",
+          "hash": "c371474e"
+        },
+        {
+          "key": "cses-subarray-sum-queries-ii#5",
+          "title": "Subarray Sum Queries II with a segment tree",
+          "hash": "7206b92b"
+        }
+      ]
+    },
     "cses-subarray-sums-i": {
       "chunk": "sorting-searching",
       "format": "stdin",
@@ -7537,6 +7926,43 @@
           "key": "cses-two-stacks-sorting#5",
           "title": "Two Stacks Sorting, compact version",
           "hash": "c8556564"
+        }
+      ]
+    },
+    "cses-visible-buildings-queries": {
+      "chunk": "range-queries",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-visible-buildings-queries#1",
+          "title": "Approach 1: walk along the range (only for small inputs)",
+          "hash": "b51f9e5c"
+        },
+        {
+          "key": "cses-visible-buildings-queries#2",
+          "title": "Approach 2: follow the arrows (only for small inputs)",
+          "hash": "38397ed6"
+        },
+        {
+          "key": "cses-visible-buildings-queries#3",
+          "title": "Approach 3: jump over many arrows at once",
+          "hash": "628df269"
+        },
+        {
+          "key": "cses-visible-buildings-queries#4",
+          "title": "Approach 4: the stack is the view (recommended)",
+          "hash": "4c89d1b8"
+        },
+        {
+          "key": "cses-visible-buildings-queries#5",
+          "title": "Alternative: segment tree that counts visible buildings",
+          "hash": "094da05b"
+        },
+        {
+          "key": "cses-visible-buildings-queries#6",
+          "title": "Visible Buildings Queries with a stack",
+          "hash": "a85dd5ee"
         }
       ]
     },
