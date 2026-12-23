@@ -3,9 +3,9 @@
     "1d-dp": "bac555e4f05cde61",
     "2d-dp": "d7213d000981bfef",
     "additional-1": "e17d338ff75261ef",
-    "additional-2": "c391197689040898",
+    "additional-2": "bead5bff863da028",
     "advanced-graphs": "bed9e1bb7915d26a",
-    "advanced-techniques": "058d67281c410234",
+    "advanced-techniques": "9a063b21cb608168",
     "arrays-hashing": "3015921a60fe04a9",
     "backtracking": "6666d2018ea648e4",
     "binary-search": "8782821db2c11d5c",
@@ -13,7 +13,7 @@
     "bitwise": "7ecd37a5a72d492f",
     "counting": "69196803093a164e",
     "dynamic-programming": "c4b4e90c915d26ac",
-    "graph-algorithms": "c060a2557dda3911",
+    "graph-algorithms": "e7e319caa7075e88",
     "graphs": "f3df7d715f0545e8",
     "greedy": "04a39972a307abe1",
     "heap": "42a8b74d650ab1dc",
@@ -747,6 +747,43 @@
           "key": "cses-coin-combinations-ii#5",
           "title": "Coin Combinations II with one row",
           "hash": "c5cd6e13"
+        }
+      ]
+    },
+    "cses-coin-grid": {
+      "chunk": "additional-2",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-coin-grid#1",
+          "title": "Approach 1: row or column, for each coin (only for small grids)",
+          "hash": "95bd1f43"
+        },
+        {
+          "key": "cses-coin-grid#2",
+          "title": "Approach 2: try all sets of rows (only for small grids)",
+          "hash": "27243bde"
+        },
+        {
+          "key": "cses-coin-grid#3",
+          "title": "Approach 3: know the number, then test each line",
+          "hash": "c4d2c84d"
+        },
+        {
+          "key": "cses-coin-grid#4",
+          "title": "Approach 4: one matching, then follow the forced columns (recommended)",
+          "hash": "18472238"
+        },
+        {
+          "key": "cses-coin-grid#5",
+          "title": "Alternative: as a minimum cut",
+          "hash": "00084e9d"
+        },
+        {
+          "key": "cses-coin-grid#6",
+          "title": "Coin Grid with a matching and the forced columns",
+          "hash": "12965e7c"
         }
       ]
     },
@@ -1520,6 +1557,65 @@
         }
       ]
     },
+    "cses-distinct-routes": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-distinct-routes#1",
+          "title": "Approach 1: try every set of routes (only for small games)",
+          "hash": "aeeba867"
+        },
+        {
+          "key": "cses-distinct-routes#2",
+          "title": "Approach 2: shortest routes, never changed (can be too few)",
+          "hash": "327b1a73"
+        },
+        {
+          "key": "cses-distinct-routes#3",
+          "title": "Approach 3: take steps back, then collect the routes (recommended)",
+          "hash": "4c465dfb"
+        },
+        {
+          "key": "cses-distinct-routes#4",
+          "title": "Approach 4: many routes per search (Dinic)",
+          "hash": "9822e81d"
+        },
+        {
+          "key": "cses-distinct-routes#5",
+          "title": "Distinct Routes with BFS",
+          "hash": "fdd70a64"
+        }
+      ]
+    },
+    "cses-distinct-routes-ii": {
+      "chunk": "advanced-techniques",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-distinct-routes-ii#1",
+          "title": "Approach 1: try every set of routes (only for small inputs)",
+          "hash": "90d9fe57"
+        },
+        {
+          "key": "cses-distinct-routes-ii#2",
+          "title": "Approach 2: one cheapest way per day, then split into routes (recommended)",
+          "hash": "e5084f78"
+        },
+        {
+          "key": "cses-distinct-routes-ii#3",
+          "title": "Approach 3: buckets instead of passes",
+          "hash": "5a241e57"
+        },
+        {
+          "key": "cses-distinct-routes-ii#4",
+          "title": "Distinct Routes II with Bellman-Ford and splitting",
+          "hash": "c09afe2a"
+        }
+      ]
+    },
     "cses-distinct-subsequences": {
       "chunk": "string-algorithms",
       "format": "stdin",
@@ -1650,6 +1746,48 @@
           "key": "cses-distinct-values-subsequences#4",
           "title": "Distinct Values Subsequences, sort and multiply",
           "hash": "e72877b4"
+        }
+      ]
+    },
+    "cses-download-speed": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-download-speed#1",
+          "title": "Approach 1: try every amount on every route (only for small inputs)",
+          "hash": "e38c0d62"
+        },
+        {
+          "key": "cses-download-speed#2",
+          "title": "Approach 2: fill routes and never take back (can be too small)",
+          "hash": "550384e2"
+        },
+        {
+          "key": "cses-download-speed#3",
+          "title": "Approach 3: let the search take data back",
+          "hash": "f85aba23"
+        },
+        {
+          "key": "cses-download-speed#4",
+          "title": "Approach 4: shortest routes first (recommended)",
+          "hash": "f2095ab1"
+        },
+        {
+          "key": "cses-download-speed#5",
+          "title": "Approach 5: many routes per search (Dinic)",
+          "hash": "52497c22"
+        },
+        {
+          "key": "cses-download-speed#6",
+          "title": "Alternative: wide routes first (capacity scaling)",
+          "hash": "d0071525"
+        },
+        {
+          "key": "cses-download-speed#7",
+          "title": "Download Speed with BFS",
+          "hash": "d6b8f8d8"
         }
       ]
     },
@@ -2398,6 +2536,70 @@
           "key": "cses-grid-paths-i#5",
           "title": "Grid Paths I with a table",
           "hash": "a851627f"
+        }
+      ]
+    },
+    "cses-grid-puzzle-i": {
+      "chunk": "additional-2",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-grid-puzzle-i#1",
+          "title": "Approach 1: try both options for each square (only for small n)",
+          "hash": "7a22e13f"
+        },
+        {
+          "key": "cses-grid-puzzle-i#2",
+          "title": "Approach 2: fill the rows and repair",
+          "hash": "64869cf8"
+        },
+        {
+          "key": "cses-grid-puzzle-i#3",
+          "title": "Approach 3: neediest columns first (recommended)",
+          "hash": "923f6ac1"
+        },
+        {
+          "key": "cses-grid-puzzle-i#4",
+          "title": "Approach 4: keep the columns in order",
+          "hash": "ea7ab71b"
+        },
+        {
+          "key": "cses-grid-puzzle-i#5",
+          "title": "Grid Puzzle I: neediest columns first",
+          "hash": "57f1b4ac"
+        }
+      ]
+    },
+    "cses-grid-puzzle-ii": {
+      "chunk": "additional-2",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-grid-puzzle-ii#1",
+          "title": "Approach 1: try every valid choice (only for small n)",
+          "hash": "a54a3aca"
+        },
+        {
+          "key": "cses-grid-puzzle-ii#2",
+          "title": "Approach 2: take any choice and exchange squares in circles",
+          "hash": "8766bc50"
+        },
+        {
+          "key": "cses-grid-puzzle-ii#3",
+          "title": "Approach 3: always the best way for one more square (recommended)",
+          "hash": "80c77b26"
+        },
+        {
+          "key": "cses-grid-puzzle-ii#4",
+          "title": "Approach 4: Dijkstra with levels",
+          "hash": "a7e41c43"
+        },
+        {
+          "key": "cses-grid-puzzle-ii#5",
+          "title": "Grid Puzzle II: always the best way",
+          "hash": "cccd283a"
         }
       ]
     },
@@ -4030,6 +4232,38 @@
         }
       ]
     },
+    "cses-parcel-delivery": {
+      "chunk": "advanced-techniques",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-parcel-delivery#1",
+          "title": "Approach 1: try every plan (only for small inputs)",
+          "hash": "e9a30521"
+        },
+        {
+          "key": "cses-parcel-delivery#2",
+          "title": "Approach 2: take any plan and repair it",
+          "hash": "424cd6bf"
+        },
+        {
+          "key": "cses-parcel-delivery#3",
+          "title": "Approach 3: always the cheapest way, with Bellman-Ford (recommended)",
+          "hash": "ee7564e4"
+        },
+        {
+          "key": "cses-parcel-delivery#4",
+          "title": "Approach 4: Dijkstra with adjusted costs",
+          "hash": "c87d8e6b"
+        },
+        {
+          "key": "cses-parcel-delivery#5",
+          "title": "Parcel Delivery with Bellman-Ford rounds",
+          "hash": "fd6ec9fe"
+        }
+      ]
+    },
     "cses-path-queries": {
       "chunk": "tree-algorithms",
       "format": "stdin",
@@ -4330,6 +4564,43 @@
           "key": "cses-playlist#6",
           "title": "Playlist: last-seen jump",
           "hash": "bb8e2a34"
+        }
+      ]
+    },
+    "cses-police-chase": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-police-chase#1",
+          "title": "Approach 1: try every set of streets (only for small answers)",
+          "hash": "c84f55ab"
+        },
+        {
+          "key": "cses-police-chase#2",
+          "title": "Approach 2: try every side (only for small cities)",
+          "hash": "fdf0cba6"
+        },
+        {
+          "key": "cses-police-chase#3",
+          "title": "Approach 3: count separate routes, then test each street",
+          "hash": "ed495be3"
+        },
+        {
+          "key": "cses-police-chase#4",
+          "title": "Approach 4: read the border from the last search (recommended)",
+          "hash": "7965a449"
+        },
+        {
+          "key": "cses-police-chase#5",
+          "title": "Alternative: many routes per search (Dinic)",
+          "hash": "f43a05df"
+        },
+        {
+          "key": "cses-police-chase#6",
+          "title": "Police Chase with one flow",
+          "hash": "f1ffc30a"
         }
       ]
     },
@@ -4940,6 +5211,38 @@
           "key": "cses-same-sum-subsets#5",
           "title": "Same Sum Subsets by halving the range",
           "hash": "ffb05313"
+        }
+      ]
+    },
+    "cses-school-dance": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-school-dance#1",
+          "title": "Approach 1: try every choice (only for small inputs)",
+          "hash": "9af1c0df"
+        },
+        {
+          "key": "cses-school-dance#2",
+          "title": "Approach 2: one search for each boy (recommended)",
+          "hash": "f9393f21"
+        },
+        {
+          "key": "cses-school-dance#3",
+          "title": "Approach 3: many chains in one phase (Hopcroft-Karp)",
+          "hash": "7b7bc80b"
+        },
+        {
+          "key": "cses-school-dance#4",
+          "title": "Alternative: as a maximum flow",
+          "hash": "7d015ccd"
+        },
+        {
+          "key": "cses-school-dance#5",
+          "title": "School Dance with one search for each boy",
+          "hash": "acd15148"
         }
       ]
     },
@@ -6030,6 +6333,38 @@
           "key": "cses-swap-round-sorting#4",
           "title": "Swap Round Sorting, mirror then read",
           "hash": "f3ee6cd3"
+        }
+      ]
+    },
+    "cses-task-assignment": {
+      "chunk": "advanced-techniques",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-task-assignment#1",
+          "title": "Approach 1: try all orders (only for small n)",
+          "hash": "95b01e57"
+        },
+        {
+          "key": "cses-task-assignment#2",
+          "title": "Approach 2: one number for each set of tasks (only for small n)",
+          "hash": "86d4e7de"
+        },
+        {
+          "key": "cses-task-assignment#3",
+          "title": "Approach 3: the cheapest chain of changes (min-cost flow)",
+          "hash": "711ee972"
+        },
+        {
+          "key": "cses-task-assignment#4",
+          "title": "Approach 4: labels for rows and columns, the Hungarian algorithm (recommended)",
+          "hash": "5bd8ea5a"
+        },
+        {
+          "key": "cses-task-assignment#5",
+          "title": "Task Assignment with the Hungarian algorithm",
+          "hash": "4bb9b933"
         }
       ]
     },

@@ -27,6 +27,9 @@ const config = samplesConfig as Record<string, { samples: Sample[] }>
 type BuiltPage = { chunk: string; programs: { key: string; title: string; hash: string }[] }
 const built = (manifest as unknown as { pages: Record<string, BuiltPage> }).pages
 
+/** Some pages show a tempting idea that is wrong and say so in the title. A sample must show the mistake. */
+const WRONG_ON_PURPOSE = /\(can be too (few|small)\)$/
+
 describe('in-browser Java runner', () => {
   test('every walkthrough page can be run: it has samples in run-samples.json and a build', () => {
     expect(pageIds.filter((id) => !config[id]), 'add these pages to run-samples.json, then npm run problems:runner').toEqual([])
@@ -51,12 +54,17 @@ describe('in-browser Java runner', () => {
       for (const program of built[id].programs) {
         const runnable = runnables.find((r) => r?.key === program.key)
         expect(runnable, program.title).toBeTruthy()
+        const wrongOnPurpose = WRONG_ON_PURPOSE.test(program.title)
+        let misses = 0
         for (const sample of config[id].samples) {
           const { status, stdout, stderr } = parseRun(bundle.run(program.key, sample.input))
           const label = `${program.title} on ${sample.label}`
           expect(status, `${label}: ${stderr}`).toBe('ok')
-          expect(check(runnable!, sample.input, stdout, sample.output)?.ok, `${label}: got ${stdout}`).toBe(true)
+          const ok = check(runnable!, sample.input, stdout, sample.output)?.ok
+          if (wrongOnPurpose) misses += ok ? 0 : 1
+          else expect(ok, `${label}: got ${stdout}`).toBe(true)
         }
+        if (wrongOnPurpose) expect(misses, `${program.title}: no sample shows the mistake`).toBeGreaterThan(0)
       }
     }, 60_000) // slow rungs (exhaustive search) run as JavaScript here
   }

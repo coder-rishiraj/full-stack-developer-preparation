@@ -1,6 +1,7 @@
 import type { CheckKind, Runnable } from './context'
 import { CONNECTIVITY_CHECKS, isConnectivityCheck } from './connectivity-checkers'
 import { EULER_CHECKS, isEulerCheck } from './euler-checkers'
+import { FLOW_CHECKS, isFlowCheck } from './flow-checkers'
 import { GRAPH_CHECKS, isGraphCheck } from './graph-checkers'
 import { ORDER_CHECKS, isOrderCheck } from './order-checkers'
 
@@ -719,6 +720,7 @@ export function check(runnable: Pick<Runnable, 'check' | 'format'>, input: strin
   if (isOrderCheck(kind)) return ORDER_CHECKS[kind](input, output)
   if (isConnectivityCheck(kind)) return CONNECTIVITY_CHECKS[kind](input, output)
   if (isEulerCheck(kind)) return EULER_CHECKS[kind](input, output)
+  if (isFlowCheck(kind)) return FLOW_CHECKS[kind](input, output)
   if (kind === 'reorganized-string') return checkReorganizedString(input, output)
   if (kind === 'happy-string') return checkHappyString(input, output)
   if (kind === 'sum-of-2' || kind === 'sum-of-3' || kind === 'sum-of-4') return checkKSum(input, output, Number(kind.slice(-1)))
