@@ -3,9 +3,9 @@
     "1d-dp": "bac555e4f05cde61",
     "2d-dp": "d7213d000981bfef",
     "additional-1": "f3c5bdcd06f015d3",
-    "additional-2": "bead5bff863da028",
+    "additional-2": "6314c4fdc594d2e2",
     "advanced-graphs": "bed9e1bb7915d26a",
-    "advanced-techniques": "88e9c778ccd99613",
+    "advanced-techniques": "faff09a0b4c7732b",
     "arrays-hashing": "3015921a60fe04a9",
     "backtracking": "6666d2018ea648e4",
     "binary-search": "8782821db2c11d5c",
@@ -23,7 +23,7 @@
     "linked-list": "d0eeefec15ef279c",
     "math-geometry": "8bcbc79f279d5990",
     "mathematics": "8fd798b0f0ce7080",
-    "range-queries": "e82ca5e78c72f364",
+    "range-queries": "e24992be1380ff7e",
     "sliding-window": "9e1b00336f67863e",
     "sorting-searching": "c86a13dfe7bd9c3c",
     "stack": "2bf3c43310976496",
@@ -1530,6 +1530,38 @@
         }
       ]
     },
+    "cses-cut-and-paste": {
+      "chunk": "advanced-techniques",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-cut-and-paste#1",
+          "title": "Approach 1: copy the letters (only for small inputs)",
+          "hash": "3ad9cff1"
+        },
+        {
+          "key": "cses-cut-and-paste#2",
+          "title": "Approach 2: move whole pieces, rebuild every √n operations",
+          "hash": "5a95a540"
+        },
+        {
+          "key": "cses-cut-and-paste#3",
+          "title": "Approach 3: a treap with split and merge (recommended)",
+          "hash": "b6d8cdb6"
+        },
+        {
+          "key": "cses-cut-and-paste#4",
+          "title": "Alternative: a treap whose nodes are pieces of the text",
+          "hash": "eadecb80"
+        },
+        {
+          "key": "cses-cut-and-paste#5",
+          "title": "Cut and Paste with a treap",
+          "hash": "6eac9f9f"
+        }
+      ]
+    },
     "cses-cycle-finding": {
       "chunk": "graph-algorithms",
       "format": "stdin",
@@ -1877,6 +1909,70 @@
         }
       ]
     },
+    "cses-distinct-values-queries": {
+      "chunk": "range-queries",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-distinct-values-queries#1",
+          "title": "Approach 1: a set for each question (only for small inputs)",
+          "hash": "e04673b2"
+        },
+        {
+          "key": "cses-distinct-values-queries#2",
+          "title": "Approach 2: move two borders, questions sorted in blocks",
+          "hash": "13eeb88e"
+        },
+        {
+          "key": "cses-distinct-values-queries#3",
+          "title": "Approach 3: marks at the last places and a Fenwick tree (recommended)",
+          "hash": "4c358af2"
+        },
+        {
+          "key": "cses-distinct-values-queries#4",
+          "title": "Alternative: a persistent tree over the previous places",
+          "hash": "6464a5f2"
+        },
+        {
+          "key": "cses-distinct-values-queries#5",
+          "title": "Distinct Values Queries with last places and a Fenwick tree",
+          "hash": "eef79bc8"
+        }
+      ]
+    },
+    "cses-distinct-values-queries-ii": {
+      "chunk": "range-queries",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-distinct-values-queries-ii#1",
+          "title": "Approach 1: a set for each question (only for small inputs)",
+          "hash": "c03eb45f"
+        },
+        {
+          "key": "cses-distinct-values-queries-ii#2",
+          "title": "Approach 2: prepare how far each start can go (only for small inputs or few changes)",
+          "hash": "305149a7"
+        },
+        {
+          "key": "cses-distinct-values-queries-ii#3",
+          "title": "Approach 3: next copies, a segment tree and a sorted set (recommended)",
+          "hash": "144d7d90"
+        },
+        {
+          "key": "cses-distinct-values-queries-ii#4",
+          "title": "Alternative: number all pairs first and find neighbours with bits",
+          "hash": "0605e919"
+        },
+        {
+          "key": "cses-distinct-values-queries-ii#5",
+          "title": "Distinct Values Queries II with next copies and a sorted set",
+          "hash": "62597778"
+        }
+      ]
+    },
     "cses-distinct-values-subarrays": {
       "chunk": "sorting-searching",
       "format": "stdin",
@@ -2012,6 +2108,38 @@
           "key": "cses-download-speed#7",
           "title": "Download Speed with BFS",
           "hash": "d6b8f8d8"
+        }
+      ]
+    },
+    "cses-dynamic-connectivity": {
+      "chunk": "advanced-techniques",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-dynamic-connectivity#1",
+          "title": "Approach 1: count from scratch after every event (only for small inputs)",
+          "hash": "0ed9d519"
+        },
+        {
+          "key": "cses-dynamic-connectivity#2",
+          "title": "Approach 2: blocks of events",
+          "hash": "a7dbf1d4"
+        },
+        {
+          "key": "cses-dynamic-connectivity#3",
+          "title": "Approach 3: a segment tree over time, and a union-find with undo (recommended)",
+          "hash": "4578e0bf"
+        },
+        {
+          "key": "cses-dynamic-connectivity#4",
+          "title": "Alternative: keep the edges that live longest (link-cut tree)",
+          "hash": "ab1d5d4c"
+        },
+        {
+          "key": "cses-dynamic-connectivity#5",
+          "title": "Dynamic Connectivity: divide the time, join and undo",
+          "hash": "8d30b6a5"
         }
       ]
     },
@@ -3967,6 +4095,38 @@
         }
       ]
     },
+    "cses-mex-grid-queries": {
+      "chunk": "additional-2",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-mex-grid-queries#1",
+          "title": "Approach 1: fill the grid and search for each value (only for small grids)",
+          "hash": "8d1778d7"
+        },
+        {
+          "key": "cses-mex-grid-queries#2",
+          "title": "Approach 2: remember the used numbers (only for small grids)",
+          "hash": "68ec7d87"
+        },
+        {
+          "key": "cses-mex-grid-queries#3",
+          "title": "Approach 3: go down through the quarters",
+          "hash": "f8dd9598"
+        },
+        {
+          "key": "cses-mex-grid-queries#4",
+          "title": "Approach 4: XOR of row and column (recommended)",
+          "hash": "31ee9a9f"
+        },
+        {
+          "key": "cses-mex-grid-queries#5",
+          "title": "Mex Grid Queries as one XOR",
+          "hash": "e4706178"
+        }
+      ]
+    },
     "cses-minimal-grid-path": {
       "chunk": "dynamic-programming",
       "format": "stdin",
@@ -4720,6 +4880,43 @@
         }
       ]
     },
+    "cses-new-roads-queries": {
+      "chunk": "advanced-techniques",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-new-roads-queries#1",
+          "title": "Approach 1: search on every day, for every question (only for small inputs)",
+          "hash": "e147e822"
+        },
+        {
+          "key": "cses-new-roads-queries#2",
+          "title": "Approach 2: build the groups once and ask all open questions each day (only for small inputs)",
+          "hash": "54ca3101"
+        },
+        {
+          "key": "cses-new-roads-queries#3",
+          "title": "Approach 3: binary search for all questions at the same time",
+          "hash": "1e18217b"
+        },
+        {
+          "key": "cses-new-roads-queries#4",
+          "title": "Approach 4: write the day on each link (recommended)",
+          "hash": "c90ea701"
+        },
+        {
+          "key": "cses-new-roads-queries#5",
+          "title": "Alternative: give the questions to the groups",
+          "hash": "6436d59a"
+        },
+        {
+          "key": "cses-new-roads-queries#6",
+          "title": "New Roads Queries with a day on each link",
+          "hash": "30a9a93c"
+        }
+      ]
+    },
     "cses-number-spiral": {
       "chunk": "introductory",
       "format": "stdin",
@@ -5375,6 +5572,38 @@
         }
       ]
     },
+    "cses-range-interval-queries": {
+      "chunk": "range-queries",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-range-interval-queries#1",
+          "title": "Approach 1: look at every place (only for small inputs)",
+          "hash": "e4366481"
+        },
+        {
+          "key": "cses-range-interval-queries#2",
+          "title": "Approach 2: sorted blocks",
+          "hash": "7dcc8956"
+        },
+        {
+          "key": "cses-range-interval-queries#3",
+          "title": "Approach 3: two halves per question and a Fenwick tree (recommended)",
+          "hash": "24d44f7f"
+        },
+        {
+          "key": "cses-range-interval-queries#4",
+          "title": "Alternative: sorted blocks of all sizes (merge sort tree)",
+          "hash": "50a574f5"
+        },
+        {
+          "key": "cses-range-interval-queries#5",
+          "title": "Range Interval Queries with halves and a Fenwick tree",
+          "hash": "58d05fa4"
+        }
+      ]
+    },
     "cses-range-queries-and-copies": {
       "chunk": "range-queries",
       "format": "stdin",
@@ -5805,6 +6034,65 @@
           "key": "cses-restaurant-customers#4",
           "title": "Restaurant Customers: the core",
           "hash": "0a985ae9"
+        }
+      ]
+    },
+    "cses-reversal-sorting": {
+      "chunk": "additional-2",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-reversal-sorting#1",
+          "title": "Approach 1: search and reverse in the array (only for small inputs)",
+          "hash": "ee803646"
+        },
+        {
+          "key": "cses-reversal-sorting#2",
+          "title": "Approach 2: ranges of an old copy, rebuilt every √n reversals",
+          "hash": "e100224b"
+        },
+        {
+          "key": "cses-reversal-sorting#3",
+          "title": "Approach 3: a treap that finds its smallest value (recommended)",
+          "hash": "8acf08c2"
+        },
+        {
+          "key": "cses-reversal-sorting#4",
+          "title": "Alternative: a splay tree that starts at the value",
+          "hash": "166cfe8f"
+        },
+        {
+          "key": "cses-reversal-sorting#5",
+          "title": "Reversal Sorting with a treap",
+          "hash": "651d9673"
+        }
+      ]
+    },
+    "cses-reversals-and-sums": {
+      "chunk": "advanced-techniques",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-reversals-and-sums#1",
+          "title": "Approach 1: reverse and add in the array (only for small inputs)",
+          "hash": "30ff9f8e"
+        },
+        {
+          "key": "cses-reversals-and-sums#2",
+          "title": "Approach 2: ranges with a direction, rebuilt every √n reversals",
+          "hash": "c6960efa"
+        },
+        {
+          "key": "cses-reversals-and-sums#3",
+          "title": "Approach 3: a treap with sums and waiting reversals (recommended)",
+          "hash": "43560982"
+        },
+        {
+          "key": "cses-reversals-and-sums#4",
+          "title": "Reversals and Sums with a treap",
+          "hash": "7f8fbb0d"
         }
       ]
     },
@@ -7092,6 +7380,38 @@
           "key": "cses-subsets-with-fixed-average#5",
           "title": "Subsets with Fixed Average, two sides",
           "hash": "cde532ef"
+        }
+      ]
+    },
+    "cses-substring-reversals": {
+      "chunk": "advanced-techniques",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-substring-reversals#1",
+          "title": "Approach 1: swap the letters (only for small inputs)",
+          "hash": "c9b26d2f"
+        },
+        {
+          "key": "cses-substring-reversals#2",
+          "title": "Approach 2: a list of parts with a direction",
+          "hash": "6a6b3bdf"
+        },
+        {
+          "key": "cses-substring-reversals#3",
+          "title": "Approach 3: a treap with a reverse mark (recommended)",
+          "hash": "591d02ca"
+        },
+        {
+          "key": "cses-substring-reversals#4",
+          "title": "Alternative: two trees, the string and its mirror image",
+          "hash": "16df2735"
+        },
+        {
+          "key": "cses-substring-reversals#5",
+          "title": "Substring Reversals with a treap",
+          "hash": "ef547c2d"
         }
       ]
     },

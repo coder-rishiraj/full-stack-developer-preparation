@@ -2,6 +2,7 @@ import { check, parseValue, sameTokens, sameValues } from './checkers'
 import type { ConnectivityCheck } from './connectivity-checkers'
 import type { EulerCheck } from './euler-checkers'
 import type { FlowCheck } from './flow-checkers'
+import type { ConstructionCheck } from './construction-checkers'
 import type { GraphCheck } from './graph-checkers'
 import type { OrderCheck } from './order-checkers'
 
@@ -50,7 +51,7 @@ export function verdict(tests: CsesTests | LeetCodeTests, input: string, output:
   if (expected === null) return { result: 'unknown', note: 'The expected output could not be read from the statement.' }
   if (tests.source === 'cses') {
     if (sameTokens(output, expected)) return { result: 'pass' }
-    const checkers: Record<string, 'permutations' | 'two-sets' | 'palindrome' | 'sum-of-2' | 'sum-of-3' | 'sum-of-4' | 'swap-rounds' | 'subarray-constraints' | 'two-stacks' | 'gray-code' | 'common-subsequence' | 'prufer-edges' | 'rooms' | 'shortest-absent' | GraphCheck | OrderCheck | ConnectivityCheck | EulerCheck | FlowCheck> = {
+    const checkers: Record<string, 'permutations' | 'two-sets' | 'palindrome' | 'sum-of-2' | 'sum-of-3' | 'sum-of-4' | 'swap-rounds' | 'subarray-constraints' | 'two-stacks' | 'gray-code' | 'common-subsequence' | 'prufer-edges' | 'rooms' | 'shortest-absent' | GraphCheck | OrderCheck | ConnectivityCheck | EulerCheck | FlowCheck | ConstructionCheck> = {
       'cses-permutations': 'permutations',
       'cses-two-sets': 'two-sets',
       'cses-palindrome-reorder': 'palindrome',
@@ -102,6 +103,10 @@ export function verdict(tests: CsesTests | LeetCodeTests, input: string, output:
       'cses-distinct-routes-ii': 'cheapest-routes',
       'cses-grid-puzzle-i': 'choose-squares',
       'cses-grid-puzzle-ii': 'best-squares',
+      'cses-reversal-sorting': 'sorting-reversals',
+      'cses-longest-palindrome': 'longest-palindrome-in-line',
+      'cses-repeating-substring': 'longest-repeat',
+      'cses-inverse-suffix-array': 'string-of-suffix-array',
     }
     if (checkers[tests.problemId]) {
       const kind = checkers[tests.problemId]
