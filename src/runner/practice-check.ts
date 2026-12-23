@@ -72,6 +72,7 @@ export function verdict(tests: CsesTests | LeetCodeTests, input: string, output:
       'cses-round-trip-ii': 'directed-cycle',
       'cses-longest-flight-route': 'longest-route',
       'cses-acyclic-graph-edges': 'acyclic-edges',
+      'cses-cycle-finding': 'negative-cycle',
     }
     if (checkers[tests.problemId]) {
       const kind = checkers[tests.problemId]

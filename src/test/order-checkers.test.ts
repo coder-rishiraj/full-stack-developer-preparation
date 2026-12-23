@@ -94,11 +94,25 @@ describe('orders that are checked by rule', () => {
     expect(judge('alien-order', 'words = ["abc","ab"]\n', '"abc"\n')).toBe(false)
     expect(judge('alien-order', 'words = ["z","x","z"]\n', '""\n')).toBe(true)
   })
+
+  test('negative-cycle: closed, real edges, sum below zero', () => {
+    const g = '4 5\n1 2 1\n2 4 1\n3 1 1\n4 1 -3\n4 3 -2\n'
+    expect(judge('negative-cycle', g, 'YES\n1 2 4 1\n')).toBe(true)
+    expect(judge('negative-cycle', g, 'YES\n4 1 2 4\n')).toBe(true)
+    expect(judge('negative-cycle', g, 'YES\n1 2 4 3 1\n')).toBe(false) // sum 1
+    expect(judge('negative-cycle', g, 'YES\n1 4 2 1\n')).toBe(false) // against the arrows
+    expect(judge('negative-cycle', g, 'YES\n1 2 4\n')).toBe(false) // not closed
+    expect(judge('negative-cycle', g, 'YES\n')).toBe(false)
+    expect(judge('negative-cycle', g, 'NO\n')).toBe(false)
+    expect(judge('negative-cycle', '1 1\n1 1 -1\n', 'YES\n1 1\n')).toBe(true)
+    expect(judge('negative-cycle', '2 2\n1 2 0\n2 1 0\n', 'NO\n')).toBe(true) // zero is not negative
+    expect(judge('negative-cycle', '3 3\n1 2 5\n1 2 -4\n2 1 3\n', 'YES\n1 2 1\n')).toBe(true) // the cheaper copy counts
+  })
 })
 
 const official = import.meta.glob<{ tests: { input: string; output: string | null }[] }>(
   [
-    '../../public/tests/cses/cses-{course-schedule,round-trip-ii,longest-flight-route,acyclic-graph-edges}.json',
+    '../../public/tests/cses/cses-{course-schedule,round-trip-ii,longest-flight-route,acyclic-graph-edges,cycle-finding}.json',
     '../../public/tests/leetcode/nc-{course-schedule-ii,build-matrix-with-conditions}.json',
   ],
   { eager: true, import: 'default' },
@@ -108,12 +122,13 @@ const KINDS: Record<string, OrderCheck> = {
   'cses-round-trip-ii': 'directed-cycle',
   'cses-longest-flight-route': 'longest-route',
   'cses-acyclic-graph-edges': 'acyclic-edges',
+  'cses-cycle-finding': 'negative-cycle',
   'nc-course-schedule-ii': 'course-order',
   'nc-build-matrix-with-conditions': 'condition-matrix',
 }
 
 test('the official answers pass', () => {
-  expect(Object.keys(official)).toHaveLength(6)
+  expect(Object.keys(official)).toHaveLength(7)
   for (const [path, data] of Object.entries(official)) {
     const id = path.split('/').pop()!.replace('.json', '')
     for (const t of data.tests) expect(ORDER_CHECKS[KINDS[id]](t.input, t.output!), id).toMatchObject({ ok: true })

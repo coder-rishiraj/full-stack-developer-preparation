@@ -241,6 +241,56 @@ function checkAlienOrder(input: string, output: string): Verdict {
   return good('Valid: all letters once, and the words are in this order.')
 }
 
+/** True if some cycle has a negative sum. Whole rounds with a copy keep every value within n · 10^9, so sums stay exact. */
+function hasNegativeCycle(n: number, edges: [number, number, number][]): boolean {
+  let dist = new Float64Array(n + 1)
+  for (let round = 0; round < n; round++) {
+    const after = dist.slice()
+    let changed = false
+    for (const [a, b, c] of edges) {
+      if (dist[a] + c < after[b]) {
+        after[b] = dist[a] + c
+        changed = true
+      }
+    }
+    if (!changed) return false
+    dist = after
+  }
+  return true
+}
+
+/** Cycle Finding: YES and the nodes of a closed way with a negative sum, or NO. */
+function checkNegativeCycle(input: string, output: string): Verdict {
+  const t = tokens(input).map(Number)
+  const [n, m] = t
+  if (!Number.isInteger(n) || !Number.isInteger(m) || n < 1 || n > 5000 || m < 0 || m > 20_000 || t.length !== 2 + 3 * m) return null
+  const edges: [number, number, number][] = []
+  const cheapest = new Map<number, number>()
+  for (let i = 2; i < t.length; i += 3) {
+    const [a, b, c] = [t[i], t[i + 1], t[i + 2]]
+    if (![a, b].every((v) => Number.isInteger(v) && v >= 1 && v <= n) || !Number.isInteger(c)) return null
+    edges.push([a, b, c])
+    const key = a * (n + 1) + b
+    cheapest.set(key, Math.min(c, cheapest.get(key) ?? c))
+  }
+  const out = tokens(output)
+  if (out[0] === 'NO' && out.length === 1) return hasNegativeCycle(n, edges) ? bad('A negative cycle exists, so NO is wrong.') : good('No negative cycle exists.')
+  if (out[0] !== 'YES') return bad('The first line must be YES or NO.')
+  const way = out.slice(1).map(Number)
+  const wrong = way.findIndex((v) => !Number.isInteger(v) || v < 1 || v > n)
+  if (wrong >= 0) return bad(`"${out[wrong + 1]}" is not a node from 1 to ${n}.`)
+  if (way.length < 2) return bad('After YES, print the nodes of the cycle, with the first node again at the end.')
+  if (way[0] !== way.at(-1)) return bad(`The cycle starts in ${way[0]} and ends in ${way.at(-1)}.`)
+  let sum = 0
+  for (let i = 1; i < way.length; i++) {
+    const c = cheapest.get(way[i - 1] * (n + 1) + way[i])
+    if (c === undefined) return bad(`There is no edge from ${way[i - 1]} to ${way[i]}.`)
+    sum += c
+  }
+  if (sum >= 0) return bad(`The cycle is real, but its length is ${sum}, which is not negative.`)
+  return good(`Valid: a cycle with the negative length ${sum}.`)
+}
+
 export const ORDER_CHECKS = {
   'topological-order': checkTopologicalOrder,
   'directed-cycle': checkDirectedCycle,
@@ -249,6 +299,7 @@ export const ORDER_CHECKS = {
   'course-order': checkCourseOrder,
   'condition-matrix': checkConditionMatrix,
   'alien-order': checkAlienOrder,
+  'negative-cycle': checkNegativeCycle,
 } satisfies Record<string, (input: string, output: string) => Verdict>
 
 export type OrderCheck = keyof typeof ORDER_CHECKS

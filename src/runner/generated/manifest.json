@@ -2,7 +2,7 @@
   "chunks": {
     "additional-1": "98d7869e4e74c279",
     "additional-2": "6baa1df3c9524096",
-    "advanced-graphs": "9cfddb6b3e048ba1",
+    "advanced-graphs": "eec903034ab51730",
     "advanced-techniques": "5f77fb6e840298f9",
     "arrays-hashing": "3015921a60fe04a9",
     "backtracking": "17c45c90e2a8f036",
@@ -10,7 +10,7 @@
     "bit-manipulation": "a637fe6bdfd4768f",
     "bitwise": "5f34389aa96d0d9f",
     "dynamic-programming": "f69aeaae1727ed45",
-    "graph-algorithms": "4d6256135a7367b5",
+    "graph-algorithms": "6fbc3cee51d9b2eb",
     "graphs": "f3df7d715f0545e8",
     "greedy": "4e86a9773c970bac",
     "heap": "42a8b74d650ab1dc",
@@ -345,6 +345,33 @@
         }
       ]
     },
+    "cses-bus-companies": {
+      "chunk": "advanced-graphs",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-bus-companies#1",
+          "title": "Approach 1: connect all pairs of cities (only for small companies)",
+          "hash": "576c572e"
+        },
+        {
+          "key": "cses-bus-companies#2",
+          "title": "Approach 2: a node for each company",
+          "hash": "95cb192c"
+        },
+        {
+          "key": "cses-bus-companies#3",
+          "title": "Approach 3: only tickets in the heap (recommended)",
+          "hash": "31e158b2"
+        },
+        {
+          "key": "cses-bus-companies#4",
+          "title": "Bus Companies with one heap entry per ticket",
+          "hash": "ec5cf5a6"
+        }
+      ]
+    },
     "cses-chessboard-and-queens": {
       "chunk": "introductory",
       "format": "stdin",
@@ -657,6 +684,33 @@
         }
       ]
     },
+    "cses-cycle-finding": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-cycle-finding#1",
+          "title": "Approach 1: try all paths (only for small inputs)",
+          "hash": "33dae663"
+        },
+        {
+          "key": "cses-cycle-finding#2",
+          "title": "Approach 2: Bellman-Ford from every node (only for small inputs)",
+          "hash": "181a305e"
+        },
+        {
+          "key": "cses-cycle-finding#3",
+          "title": "Approach 3: one Bellman-Ford run with all distances 0 (recommended)",
+          "hash": "243955fa"
+        },
+        {
+          "key": "cses-cycle-finding#4",
+          "title": "Cycle Finding with one Bellman-Ford run",
+          "hash": "64d70d50"
+        }
+      ]
+    },
     "cses-digit-queries": {
       "chunk": "introductory",
       "format": "stdin",
@@ -898,6 +952,33 @@
         }
       ]
     },
+    "cses-flight-discount": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-flight-discount#1",
+          "title": "Approach 1: a new search for every flight (only for small networks)",
+          "hash": "eacf8d83"
+        },
+        {
+          "key": "cses-flight-discount#2",
+          "title": "Approach 2: one search from each end",
+          "hash": "d2258c8e"
+        },
+        {
+          "key": "cses-flight-discount#3",
+          "title": "Approach 3: Dijkstra on pairs of city and coupon (recommended)",
+          "hash": "e3535618"
+        },
+        {
+          "key": "cses-flight-discount#4",
+          "title": "Flight Discount with Dijkstra on (city, coupon)",
+          "hash": "feae75fa"
+        }
+      ]
+    },
     "cses-flight-route-requests": {
       "chunk": "advanced-graphs",
       "format": "stdin",
@@ -922,6 +1003,38 @@
           "key": "cses-flight-route-requests#4",
           "title": "Flight Route Requests",
           "hash": "249bf72d"
+        }
+      ]
+    },
+    "cses-flight-routes": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-flight-routes#1",
+          "title": "Approach 1: all routes in order of price (only for small networks)",
+          "hash": "92571413"
+        },
+        {
+          "key": "cses-flight-routes#2",
+          "title": "Approach 2: k prices per city, repeated rounds (only for small networks)",
+          "hash": "7d933188"
+        },
+        {
+          "key": "cses-flight-routes#3",
+          "title": "Approach 3: every city leaves the heap at most k times (recommended)",
+          "hash": "958eb7b4"
+        },
+        {
+          "key": "cses-flight-routes#4",
+          "title": "Alternative: refuse offers that come too late",
+          "hash": "e3f28dd8"
+        },
+        {
+          "key": "cses-flight-routes#5",
+          "title": "Flight Routes with a counter per city",
+          "hash": "5b68762b"
         }
       ]
     },
@@ -1176,6 +1289,38 @@
         }
       ]
     },
+    "cses-high-score": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-high-score#1",
+          "title": "Approach 1: try all routes (only for small inputs)",
+          "hash": "5af02661"
+        },
+        {
+          "key": "cses-high-score#2",
+          "title": "Approach 2: best scores with at most k tunnels",
+          "hash": "c4ed621e"
+        },
+        {
+          "key": "cses-high-score#3",
+          "title": "Approach 3: Bellman-Ford with one array (recommended)",
+          "hash": "2b0c950d"
+        },
+        {
+          "key": "cses-high-score#4",
+          "title": "Alternative: only rooms with news, in a queue",
+          "hash": "c75affac"
+        },
+        {
+          "key": "cses-high-score#5",
+          "title": "High Score with Bellman-Ford",
+          "hash": "1a90a8ca"
+        }
+      ]
+    },
     "cses-increasing-array": {
       "chunk": "introductory",
       "format": "stdin",
@@ -1200,6 +1345,33 @@
           "key": "cses-increasing-array#4",
           "title": "Increasing Array in a dozen lines",
           "hash": "43b5abee"
+        }
+      ]
+    },
+    "cses-investigation": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-investigation#1",
+          "title": "Approach 1: try every route (only for small networks)",
+          "hash": "14ce3a25"
+        },
+        {
+          "key": "cses-investigation#2",
+          "title": "Approach 2: prices first, then a second pass in order of price",
+          "hash": "da832a71"
+        },
+        {
+          "key": "cses-investigation#3",
+          "title": "Approach 3: four answers in one pass (recommended)",
+          "hash": "8bbe381d"
+        },
+        {
+          "key": "cses-investigation#4",
+          "title": "Investigation in one pass",
+          "hash": "2d3f04eb"
         }
       ]
     },
@@ -2561,6 +2733,65 @@
         }
       ]
     },
+    "cses-shortest-routes-i": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-shortest-routes-i#1",
+          "title": "Approach 1: try every flight until nothing changes (only for small maps)",
+          "hash": "89d44d5d"
+        },
+        {
+          "key": "cses-shortest-routes-i#2",
+          "title": "Approach 2: Dijkstra, scanning for the nearest open city (only for small maps)",
+          "hash": "87ab4d40"
+        },
+        {
+          "key": "cses-shortest-routes-i#3",
+          "title": "Approach 3: Dijkstra with a heap (recommended)",
+          "hash": "55671046"
+        },
+        {
+          "key": "cses-shortest-routes-i#4",
+          "title": "Alternative: one entry per city in a TreeSet",
+          "hash": "1a29af54"
+        },
+        {
+          "key": "cses-shortest-routes-i#5",
+          "title": "Shortest Routes I: the core",
+          "hash": "9981425d"
+        }
+      ]
+    },
+    "cses-shortest-routes-ii": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-shortest-routes-ii#1",
+          "title": "Approach 1: one search per question (only for small inputs)",
+          "hash": "6cbae799"
+        },
+        {
+          "key": "cses-shortest-routes-ii#2",
+          "title": "Approach 2: one search per city",
+          "hash": "8d86e7cd"
+        },
+        {
+          "key": "cses-shortest-routes-ii#3",
+          "title": "Approach 3: Floyd-Warshall (recommended)",
+          "hash": "41eb52a6"
+        },
+        {
+          "key": "cses-shortest-routes-ii#4",
+          "title": "Shortest Routes II with Floyd-Warshall",
+          "hash": "f4e87fcb"
+        }
+      ]
+    },
     "cses-shortest-subsequence": {
       "chunk": "additional-1",
       "format": "stdin",
@@ -3737,6 +3968,33 @@
         }
       ]
     },
+    "cses-visiting-cities": {
+      "chunk": "advanced-graphs",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-visiting-cities#1",
+          "title": "Approach 1: close each city and search again (only for small networks)",
+          "hash": "71ad26cf"
+        },
+        {
+          "key": "cses-visiting-cities#2",
+          "title": "Approach 2: count from both ends, modulo two random primes",
+          "hash": "d8e5ed22"
+        },
+        {
+          "key": "cses-visiting-cities#3",
+          "title": "Approach 3: flights that pass over a city (recommended)",
+          "hash": "7d1387e3"
+        },
+        {
+          "key": "cses-visiting-cities#4",
+          "title": "Visiting Cities with a sweep over the price line",
+          "hash": "3e527d8a"
+        }
+      ]
+    },
     "cses-weird-algorithm": {
       "chunk": "introductory",
       "format": "stdin",
@@ -4448,6 +4706,33 @@
           "key": "nc-car-pooling#4",
           "title": "Approach 4: difference array over the road (recommended)",
           "hash": "9de66b02"
+        }
+      ]
+    },
+    "nc-cheapest-flights-within-k-stops": {
+      "chunk": "advanced-graphs",
+      "format": "leetcode",
+      "hint": "One value per parameter of findCheapestPrice(int n, int[][] flights, int src, int dst, int k), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-cheapest-flights-within-k-stops#1",
+          "title": "Approach 1: try all routes (only for small inputs)",
+          "hash": "7ab7e3ab"
+        },
+        {
+          "key": "nc-cheapest-flights-within-k-stops#2",
+          "title": "Approach 2: search level by level",
+          "hash": "5a05d6e2"
+        },
+        {
+          "key": "nc-cheapest-flights-within-k-stops#3",
+          "title": "Approach 3: k + 1 rounds with a copied array (recommended)",
+          "hash": "2e5d928b"
+        },
+        {
+          "key": "nc-cheapest-flights-within-k-stops#4",
+          "title": "Alternative: Dijkstra with the number of flights",
+          "hash": "7aedec3e"
         }
       ]
     },
@@ -7341,6 +7626,33 @@
         }
       ]
     },
+    "nc-network-delay-time": {
+      "chunk": "advanced-graphs",
+      "format": "leetcode",
+      "hint": "One value per parameter of networkDelayTime(int[][] times, int n, int k), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-network-delay-time#1",
+          "title": "Approach 1: follow the signal along every way",
+          "hash": "254e550f"
+        },
+        {
+          "key": "nc-network-delay-time#2",
+          "title": "Approach 2: improve all arrival times in rounds",
+          "hash": "e5708fdd"
+        },
+        {
+          "key": "nc-network-delay-time#3",
+          "title": "Approach 3: arrivals in the order of time, with a heap",
+          "hash": "a3d38455"
+        },
+        {
+          "key": "nc-network-delay-time#4",
+          "title": "Approach 4: find the next arrival with a scan (recommended)",
+          "hash": "1db1bcfb"
+        }
+      ]
+    },
     "nc-non-overlapping-intervals": {
       "chunk": "intervals",
       "format": "leetcode",
@@ -7628,6 +7940,33 @@
           "key": "nc-partition-to-k-equal-sum-subsets#5",
           "title": "Alternative: every number chooses a group, with pruning",
           "hash": "cb9c4251"
+        }
+      ]
+    },
+    "nc-path-with-minimum-effort": {
+      "chunk": "advanced-graphs",
+      "format": "leetcode",
+      "hint": "One value per parameter of minimumEffortPath(int[][] heights), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-path-with-minimum-effort#1",
+          "title": "Approach 1: try every route (only for small grids)",
+          "hash": "c0f8ceb5"
+        },
+        {
+          "key": "nc-path-with-minimum-effort#2",
+          "title": "Approach 2: binary search for the smallest limit",
+          "hash": "0944bcb8"
+        },
+        {
+          "key": "nc-path-with-minimum-effort#3",
+          "title": "Approach 3: open the borders from the smallest to the largest",
+          "hash": "73c0b25d"
+        },
+        {
+          "key": "nc-path-with-minimum-effort#4",
+          "title": "Approach 4: Dijkstra with the hardest step (recommended)",
+          "hash": "85830cd1"
         }
       ]
     },
@@ -8845,6 +9184,38 @@
           "key": "nc-surrounded-regions#5",
           "title": "Surrounded Regions, compact",
           "hash": "a421ba16"
+        }
+      ]
+    },
+    "nc-swim-in-rising-water": {
+      "chunk": "advanced-graphs",
+      "format": "leetcode",
+      "hint": "One value per parameter of swimInWater(int[][] grid), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-swim-in-rising-water#1",
+          "title": "Approach 1: wait one step, then search again",
+          "hash": "f3eba703"
+        },
+        {
+          "key": "nc-swim-in-rising-water#2",
+          "title": "Approach 2: binary search for the time",
+          "hash": "def135ca"
+        },
+        {
+          "key": "nc-swim-in-rising-water#3",
+          "title": "Approach 3: always enter the lowest cell on the shore (recommended)",
+          "hash": "2c6390f0"
+        },
+        {
+          "key": "nc-swim-in-rising-water#4",
+          "title": "Approach 4: flood all cells in order, with union-find",
+          "hash": "662f2f57"
+        },
+        {
+          "key": "nc-swim-in-rising-water#5",
+          "title": "Approach 5: follow my own lake in flood order (linear time)",
+          "hash": "ece1b387"
         }
       ]
     },

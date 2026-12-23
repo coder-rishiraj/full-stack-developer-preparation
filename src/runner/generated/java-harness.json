@@ -26,6 +26,18 @@
  "nc-build-matrix-with-conditions#4": {
   "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int k = runner.In.toInt(runner.In.arg(in, 0, \"k\"));\n        int[][] rowConditions = runner.In.toIntArray2(runner.In.arg(in, 1, \"rowConditions\"));\n        int[][] colConditions = runner.In.toIntArray2(runner.In.arg(in, 2, \"colConditions\"));\n        int[][] result = new Solution().buildMatrix(k, rowConditions, colConditions);\n        System.out.println(runner.Show.of(result));\n    }\n}"
  },
+ "nc-cheapest-flights-within-k-stops#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int n = runner.In.toInt(runner.In.arg(in, 0, \"n\"));\n        int[][] flights = runner.In.toIntArray2(runner.In.arg(in, 1, \"flights\"));\n        int src = runner.In.toInt(runner.In.arg(in, 2, \"src\"));\n        int dst = runner.In.toInt(runner.In.arg(in, 3, \"dst\"));\n        int k = runner.In.toInt(runner.In.arg(in, 4, \"k\"));\n        int result = new Solution().findCheapestPrice(n, flights, src, dst, k);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-cheapest-flights-within-k-stops#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int n = runner.In.toInt(runner.In.arg(in, 0, \"n\"));\n        int[][] flights = runner.In.toIntArray2(runner.In.arg(in, 1, \"flights\"));\n        int src = runner.In.toInt(runner.In.arg(in, 2, \"src\"));\n        int dst = runner.In.toInt(runner.In.arg(in, 3, \"dst\"));\n        int k = runner.In.toInt(runner.In.arg(in, 4, \"k\"));\n        int result = new Solution().findCheapestPrice(n, flights, src, dst, k);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-cheapest-flights-within-k-stops#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int n = runner.In.toInt(runner.In.arg(in, 0, \"n\"));\n        int[][] flights = runner.In.toIntArray2(runner.In.arg(in, 1, \"flights\"));\n        int src = runner.In.toInt(runner.In.arg(in, 2, \"src\"));\n        int dst = runner.In.toInt(runner.In.arg(in, 3, \"dst\"));\n        int k = runner.In.toInt(runner.In.arg(in, 4, \"k\"));\n        int result = new Solution().findCheapestPrice(n, flights, src, dst, k);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-cheapest-flights-within-k-stops#4": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int n = runner.In.toInt(runner.In.arg(in, 0, \"n\"));\n        int[][] flights = runner.In.toIntArray2(runner.In.arg(in, 1, \"flights\"));\n        int src = runner.In.toInt(runner.In.arg(in, 2, \"src\"));\n        int dst = runner.In.toInt(runner.In.arg(in, 3, \"dst\"));\n        int k = runner.In.toInt(runner.In.arg(in, 4, \"k\"));\n        int result = new Solution().findCheapestPrice(n, flights, src, dst, k);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
  "nc-gcd-traversal#1": {
   "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        boolean result = new Solution().canTraverseAllPairs(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
  },
@@ -40,6 +52,45 @@
  },
  "nc-gcd-traversal#5": {
   "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        boolean result = new Solution().canTraverseAllPairs(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-network-delay-time#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] times = runner.In.toIntArray2(runner.In.arg(in, 0, \"times\"));\n        int n = runner.In.toInt(runner.In.arg(in, 1, \"n\"));\n        int k = runner.In.toInt(runner.In.arg(in, 2, \"k\"));\n        int result = new Solution().networkDelayTime(times, n, k);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-network-delay-time#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] times = runner.In.toIntArray2(runner.In.arg(in, 0, \"times\"));\n        int n = runner.In.toInt(runner.In.arg(in, 1, \"n\"));\n        int k = runner.In.toInt(runner.In.arg(in, 2, \"k\"));\n        int result = new Solution().networkDelayTime(times, n, k);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-network-delay-time#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] times = runner.In.toIntArray2(runner.In.arg(in, 0, \"times\"));\n        int n = runner.In.toInt(runner.In.arg(in, 1, \"n\"));\n        int k = runner.In.toInt(runner.In.arg(in, 2, \"k\"));\n        int result = new Solution().networkDelayTime(times, n, k);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-network-delay-time#4": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] times = runner.In.toIntArray2(runner.In.arg(in, 0, \"times\"));\n        int n = runner.In.toInt(runner.In.arg(in, 1, \"n\"));\n        int k = runner.In.toInt(runner.In.arg(in, 2, \"k\"));\n        int result = new Solution().networkDelayTime(times, n, k);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-path-with-minimum-effort#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] heights = runner.In.toIntArray2(runner.In.arg(in, 0, \"heights\"));\n        int result = new Solution().minimumEffortPath(heights);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-path-with-minimum-effort#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] heights = runner.In.toIntArray2(runner.In.arg(in, 0, \"heights\"));\n        int result = new Solution().minimumEffortPath(heights);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-path-with-minimum-effort#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] heights = runner.In.toIntArray2(runner.In.arg(in, 0, \"heights\"));\n        int result = new Solution().minimumEffortPath(heights);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-path-with-minimum-effort#4": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] heights = runner.In.toIntArray2(runner.In.arg(in, 0, \"heights\"));\n        int result = new Solution().minimumEffortPath(heights);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-swim-in-rising-water#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] grid = runner.In.toIntArray2(runner.In.arg(in, 0, \"grid\"));\n        int result = new Solution().swimInWater(grid);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-swim-in-rising-water#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] grid = runner.In.toIntArray2(runner.In.arg(in, 0, \"grid\"));\n        int result = new Solution().swimInWater(grid);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-swim-in-rising-water#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] grid = runner.In.toIntArray2(runner.In.arg(in, 0, \"grid\"));\n        int result = new Solution().swimInWater(grid);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-swim-in-rising-water#4": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] grid = runner.In.toIntArray2(runner.In.arg(in, 0, \"grid\"));\n        int result = new Solution().swimInWater(grid);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-swim-in-rising-water#5": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] grid = runner.In.toIntArray2(runner.In.arg(in, 0, \"grid\"));\n        int result = new Solution().swimInWater(grid);\n        System.out.println(runner.Show.of(result));\n    }\n}"
  },
  "cses-hidden-integer#1": {
   "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        Harness.run(in);\n    }\n}",
