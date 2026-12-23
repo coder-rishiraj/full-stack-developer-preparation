@@ -1,5 +1,6 @@
 import { check, parseValue, sameTokens } from './checkers'
 import type { GraphCheck } from './graph-checkers'
+import type { OrderCheck } from './order-checkers'
 
 /** One test's verdict: pass, fail, or `unknown` (several answers are correct and no checker exists). */
 export type TestVerdict = { result: 'pass' | 'fail' | 'unknown'; note?: string }
@@ -46,7 +47,7 @@ export function verdict(tests: CsesTests | LeetCodeTests, input: string, output:
   if (expected === null) return { result: 'unknown', note: 'The expected output could not be read from the statement.' }
   if (tests.source === 'cses') {
     if (sameTokens(output, expected)) return { result: 'pass' }
-    const checkers: Record<string, 'permutations' | 'two-sets' | 'palindrome' | 'sum-of-2' | 'sum-of-3' | 'sum-of-4' | 'swap-rounds' | 'subarray-constraints' | 'two-stacks' | 'gray-code' | 'common-subsequence' | 'prufer-edges' | 'rooms' | 'shortest-absent' | GraphCheck> = {
+    const checkers: Record<string, 'permutations' | 'two-sets' | 'palindrome' | 'sum-of-2' | 'sum-of-3' | 'sum-of-4' | 'swap-rounds' | 'subarray-constraints' | 'two-stacks' | 'gray-code' | 'common-subsequence' | 'prufer-edges' | 'rooms' | 'shortest-absent' | GraphCheck | OrderCheck> = {
       'cses-permutations': 'permutations',
       'cses-two-sets': 'two-sets',
       'cses-palindrome-reorder': 'palindrome',
@@ -67,6 +68,10 @@ export function verdict(tests: CsesTests | LeetCodeTests, input: string, output:
       'cses-building-roads': 'connect-roads',
       'cses-building-teams': 'two-teams',
       'cses-round-trip': 'round-trip',
+      'cses-course-schedule': 'topological-order',
+      'cses-round-trip-ii': 'directed-cycle',
+      'cses-longest-flight-route': 'longest-route',
+      'cses-acyclic-graph-edges': 'acyclic-edges',
     }
     if (checkers[tests.problemId]) {
       const kind = checkers[tests.problemId]
@@ -78,11 +83,14 @@ export function verdict(tests: CsesTests | LeetCodeTests, input: string, output:
     }
     return { result: 'fail' }
   }
-  const rules: Record<string, 'bst-same-values' | 'reorganized-string' | 'happy-string'> = {
+  const rules: Record<string, 'bst-same-values' | 'reorganized-string' | 'happy-string' | OrderCheck> = {
     'nc-insert-into-a-bst': 'bst-same-values',
     'nc-delete-node-in-a-bst': 'bst-same-values',
     'nc-reorganize-string': 'reorganized-string',
     'nc-longest-happy-string': 'happy-string',
+    'nc-course-schedule-ii': 'course-order',
+    'nc-build-matrix-with-conditions': 'condition-matrix',
+    'nc-alien-dictionary': 'alien-order',
   }
   if (rules[tests.problemId]) {
     const v = check({ check: rules[tests.problemId], format: 'leetcode' }, input, output, undefined)

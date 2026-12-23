@@ -319,6 +319,9 @@ function BlockView({ block }: { block: MdBlock }): ReactNode {
   }
 }
 
+/** Counts renders: mermaid first deletes any element with the id it is given, so a repeated id would blank a shown diagram. */
+let mermaidRuns = 0
+
 /** Mermaid diagram that re-renders with the light or dark palette. */
 export function ThemedMermaid({ diagram, caption }: { diagram: string; caption?: string }) {
   const id = useId().replace(/:/g, '')
@@ -338,7 +341,7 @@ export function ThemedMermaid({ diagram, caption }: { diagram: string; caption?:
           securityLevel: 'strict',
           fontFamily: 'IBM Plex Sans, system-ui, sans-serif',
         })
-        const { svg: rendered } = await mermaid.render(`mmd-${id}-${dark ? 'd' : 'l'}`, diagram)
+        const { svg: rendered } = await mermaid.render(`mmd-${id}-${dark ? 'd' : 'l'}-${++mermaidRuns}`, diagram)
         if (!cancelled) {
           setSvg(rendered)
           setError(null)

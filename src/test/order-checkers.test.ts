@@ -1,0 +1,121 @@
+import { describe, expect, test } from 'vitest'
+import { ORDER_CHECKS, type OrderCheck } from '@/runner/order-checkers'
+
+const judge = (kind: OrderCheck, input: string, output: string) => ORDER_CHECKS[kind](input, output)?.ok
+
+describe('orders that are checked by rule', () => {
+  test('topological-order: every course once, requirements first', () => {
+    const g = '5 3\n1 2\n3 1\n4 5\n'
+    expect(judge('topological-order', g, '3 4 1 5 2\n')).toBe(true)
+    expect(judge('topological-order', g, '4 5 3 1 2\n')).toBe(true)
+    expect(judge('topological-order', g, '1 3 2 4 5\n')).toBe(false)
+    expect(judge('topological-order', g, '3 1 2 4\n')).toBe(false)
+    expect(judge('topological-order', g, '3 1 2 4 4\n')).toBe(false)
+    expect(judge('topological-order', g, '3 1 2 4 6\n')).toBe(false)
+    expect(judge('topological-order', g, 'IMPOSSIBLE\n')).toBe(false)
+    expect(judge('topological-order', '2 2\n1 2\n2 1\n', 'IMPOSSIBLE\n')).toBe(true)
+    expect(judge('topological-order', '2 2\n1 2\n2 1\n', '1 2\n')).toBe(false)
+  })
+
+  test('directed-cycle: follows the directions', () => {
+    const g = '4 5\n1 3\n2 1\n2 4\n3 2\n3 4\n'
+    expect(judge('directed-cycle', g, '4\n2 1 3 2\n')).toBe(true)
+    expect(judge('directed-cycle', g, '4\n1 3 2 1\n')).toBe(true)
+    expect(judge('directed-cycle', g, '4\n2 3 1 2\n')).toBe(false) // against the arrows
+    expect(judge('directed-cycle', g, '3\n2 1 3\n')).toBe(false) // not closed
+    expect(judge('directed-cycle', g, '7\n2 1 3 2 1 3 2\n')).toBe(false) // twice around
+    expect(judge('directed-cycle', g, 'IMPOSSIBLE\n')).toBe(false)
+    expect(judge('directed-cycle', '2 2\n1 2\n2 1\n', '3\n1 2 1\n')).toBe(true) // two cities are enough here
+    expect(judge('directed-cycle', '2 1\n1 2\n', 'IMPOSSIBLE\n')).toBe(true)
+    expect(judge('directed-cycle', '2 1\n1 2\n', '1\n1\n')).toBe(false)
+  })
+
+  test('longest-route: as many cities as possible', () => {
+    const g = '5 5\n1 2\n2 5\n1 3\n3 4\n4 5\n'
+    expect(judge('longest-route', g, '4\n1 3 4 5\n')).toBe(true)
+    expect(judge('longest-route', g, '3\n1 2 5\n')).toBe(false)
+    expect(judge('longest-route', g, '3\n3 4 5\n')).toBe(false)
+    expect(judge('longest-route', g, 'IMPOSSIBLE\n')).toBe(false)
+    // City 3 has a longer way behind it, but cannot be reached from 1.
+    expect(judge('longest-route', '4 3\n3 2\n2 4\n1 4\n', '2\n1 4\n')).toBe(true)
+    expect(judge('longest-route', '3 1\n2 3\n', 'IMPOSSIBLE\n')).toBe(true)
+    expect(judge('longest-route', '3 1\n2 3\n', '2\n2 3\n')).toBe(false)
+  })
+
+  test('acyclic-edges: the same edges without a cycle', () => {
+    const g = '3 3\n1 2\n2 3\n3 1\n'
+    expect(judge('acyclic-edges', g, '1 2\n3 2\n3 1\n')).toBe(true)
+    expect(judge('acyclic-edges', g, '1 3\n1 2\n2 3\n')).toBe(true)
+    expect(judge('acyclic-edges', g, '1 2\n2 3\n3 1\n')).toBe(false)
+    expect(judge('acyclic-edges', g, '1 2\n2 3\n')).toBe(false)
+    expect(judge('acyclic-edges', g, '1 2\n1 2\n1 3\n')).toBe(false)
+    expect(judge('acyclic-edges', '2 2\n1 2\n2 1\n', '1 2\n1 2\n')).toBe(true) // the same edge given twice
+    expect(judge('acyclic-edges', '2 2\n1 2\n2 1\n', '1 2\n2 1\n')).toBe(false)
+  })
+
+  test('course-order: LeetCode courses from 0, [a, b] means b first', () => {
+    const g = 'numCourses = 4\nprerequisites = [[1,0],[2,0],[3,1],[3,2]]\n'
+    expect(judge('course-order', g, '[0, 1, 2, 3]\n')).toBe(true)
+    expect(judge('course-order', g, 'log\n[0,2,1,3]\n')).toBe(true)
+    expect(judge('course-order', g, '[1, 0, 2, 3]\n')).toBe(false)
+    expect(judge('course-order', g, '[0, 1, 1, 3]\n')).toBe(false)
+    expect(judge('course-order', g, '[0, 1, 2]\n')).toBe(false)
+    expect(judge('course-order', g, '[]\n')).toBe(false)
+    expect(judge('course-order', 'numCourses = 2\nprerequisites = [[1,0],[0,1]]\n', '[]\n')).toBe(true)
+    expect(judge('course-order', 'numCourses = 2\nprerequisites = [[1,0],[0,1]]\n', '[0, 1]\n')).toBe(false)
+    expect(judge('course-order', 'numCourses = 1\nprerequisites = []\n', '[0]\n')).toBe(true)
+  })
+
+  test('condition-matrix: each number once, conditions hold', () => {
+    const g = 'k = 3\nrowConditions = [[1,2],[3,2]]\ncolConditions = [[2,1],[3,2]]\n'
+    expect(judge('condition-matrix', g, '[[3, 0, 0], [0, 0, 1], [0, 2, 0]]\n')).toBe(true)
+    expect(judge('condition-matrix', g, '[[0, 0, 1], [3, 0, 0], [0, 2, 0]]\n')).toBe(true)
+    expect(judge('condition-matrix', g, '[[3, 0, 1], [0, 0, 0], [0, 2, 0]]\n')).toBe(true) // two in one row
+    expect(judge('condition-matrix', g, '[[0, 2, 0], [0, 0, 1], [3, 0, 0]]\n')).toBe(false)
+    expect(judge('condition-matrix', g, '[[1, 0, 0], [0, 0, 3], [0, 2, 0]]\n')).toBe(false)
+    expect(judge('condition-matrix', g, '[[3, 0, 0], [0, 0, 1], [0, 0, 0]]\n')).toBe(false)
+    expect(judge('condition-matrix', g, '[[3, 0, 0], [0, 0, 1], [0, 2, 2]]\n')).toBe(false)
+    expect(judge('condition-matrix', g, '[]\n')).toBe(false)
+    const loop = 'k = 3\nrowConditions = [[1,2],[2,3],[3,1],[2,3]]\ncolConditions = [[2,1]]\n'
+    expect(judge('condition-matrix', loop, '[]\n')).toBe(true)
+    expect(judge('condition-matrix', loop, '[[1, 0, 0], [0, 2, 0], [0, 0, 3]]\n')).toBe(false)
+  })
+
+  test('alien-order: letters that explain the order of the words', () => {
+    const g = 'words = ["hrn","hrf","er","enn","rfnn"]\n'
+    expect(judge('alien-order', g, '"hernf"\n')).toBe(true)
+    expect(judge('alien-order', g, '"hrenf"\n')).toBe(false)
+    expect(judge('alien-order', g, '"hern"\n')).toBe(false)
+    expect(judge('alien-order', g, '"hernff"\n')).toBe(false)
+    expect(judge('alien-order', g, '""\n')).toBe(false)
+    expect(judge('alien-order', 'words = ["z","o"]\n', '"zo"\n')).toBe(true)
+    expect(judge('alien-order', 'words = ["ab","c"]\n', '"bac"\n')).toBe(true)
+    expect(judge('alien-order', 'words = ["abc","ab"]\n', '""\n')).toBe(true) // the longer word stands first
+    expect(judge('alien-order', 'words = ["abc","ab"]\n', '"abc"\n')).toBe(false)
+    expect(judge('alien-order', 'words = ["z","x","z"]\n', '""\n')).toBe(true)
+  })
+})
+
+const official = import.meta.glob<{ tests: { input: string; output: string | null }[] }>(
+  [
+    '../../public/tests/cses/cses-{course-schedule,round-trip-ii,longest-flight-route,acyclic-graph-edges}.json',
+    '../../public/tests/leetcode/nc-{course-schedule-ii,build-matrix-with-conditions}.json',
+  ],
+  { eager: true, import: 'default' },
+)
+const KINDS: Record<string, OrderCheck> = {
+  'cses-course-schedule': 'topological-order',
+  'cses-round-trip-ii': 'directed-cycle',
+  'cses-longest-flight-route': 'longest-route',
+  'cses-acyclic-graph-edges': 'acyclic-edges',
+  'nc-course-schedule-ii': 'course-order',
+  'nc-build-matrix-with-conditions': 'condition-matrix',
+}
+
+test('the official answers pass', () => {
+  expect(Object.keys(official)).toHaveLength(6)
+  for (const [path, data] of Object.entries(official)) {
+    const id = path.split('/').pop()!.replace('.json', '')
+    for (const t of data.tests) expect(ORDER_CHECKS[KINDS[id]](t.input, t.output!), id).toMatchObject({ ok: true })
+  }
+})

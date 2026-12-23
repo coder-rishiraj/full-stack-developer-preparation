@@ -2,16 +2,16 @@
   "chunks": {
     "additional-1": "98d7869e4e74c279",
     "additional-2": "e218a5805693acf8",
-    "advanced-graphs": "ec0b9b0e2dc6af95",
-    "advanced-techniques": "f28b6c18461aeb99",
+    "advanced-graphs": "1575dba00420dd0b",
+    "advanced-techniques": "5f77fb6e840298f9",
     "arrays-hashing": "3015921a60fe04a9",
     "backtracking": "17c45c90e2a8f036",
     "binary-search": "8782821db2c11d5c",
     "bit-manipulation": "a637fe6bdfd4768f",
     "bitwise": "5f34389aa96d0d9f",
     "dynamic-programming": "f69aeaae1727ed45",
-    "graph-algorithms": "a1d9a4f2f310bcd7",
-    "graphs": "1940cfc35c5676ae",
+    "graph-algorithms": "93508122dd478fbe",
+    "graphs": "351016b15c607fe2",
     "greedy": "4e86a9773c970bac",
     "heap": "42a8b74d650ab1dc",
     "interactive": "b405f36dc73c9027",
@@ -30,6 +30,38 @@
     "two-pointers": "8e0ace82f8508a4a"
   },
   "pages": {
+    "cses-acyclic-graph-edges": {
+      "chunk": "advanced-graphs",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-acyclic-graph-edges#1",
+          "title": "Approach 1: all combinations of directions (only for small graphs)",
+          "hash": "2c02d88f"
+        },
+        {
+          "key": "cses-acyclic-graph-edges#2",
+          "title": "Approach 2: add the edges one by one (only for small graphs)",
+          "hash": "700531d0"
+        },
+        {
+          "key": "cses-acyclic-graph-edges#3",
+          "title": "Approach 3: tickets from a breadth-first search",
+          "hash": "26bee9b8"
+        },
+        {
+          "key": "cses-acyclic-graph-edges#4",
+          "title": "Approach 4: from the smaller to the larger number (recommended)",
+          "hash": "18e4a463"
+        },
+        {
+          "key": "cses-acyclic-graph-edges#5",
+          "title": "Acyclic Graph Edges in one pass",
+          "hash": "66822785"
+        }
+      ]
+    },
     "cses-advertisement": {
       "chunk": "additional-1",
       "format": "stdin",
@@ -544,6 +576,60 @@
         }
       ]
     },
+    "cses-course-schedule": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-course-schedule#1",
+          "title": "Approach 1: look for a free course again and again (only for small inputs)",
+          "hash": "f253e668"
+        },
+        {
+          "key": "cses-course-schedule#2",
+          "title": "Approach 2: count the open requirements (recommended)",
+          "hash": "c835bb47"
+        },
+        {
+          "key": "cses-course-schedule#3",
+          "title": "Alternative: depth-first search, filled from the back",
+          "hash": "ab7b83b2"
+        },
+        {
+          "key": "cses-course-schedule#4",
+          "title": "Course Schedule with Kahn's algorithm",
+          "hash": "a2a61c05"
+        }
+      ]
+    },
+    "cses-course-schedule-ii": {
+      "chunk": "advanced-graphs",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-course-schedule-ii#1",
+          "title": "Approach 1: try all valid orders (only for small n)",
+          "hash": "43215c91"
+        },
+        {
+          "key": "cses-course-schedule-ii#2",
+          "title": "Approach 2: give each course what it needs (only for small n)",
+          "hash": "513b1548"
+        },
+        {
+          "key": "cses-course-schedule-ii#3",
+          "title": "Approach 3: from the back with a max-heap (recommended)",
+          "hash": "759411a9"
+        },
+        {
+          "key": "cses-course-schedule-ii#4",
+          "title": "Course Schedule II with a max-heap from the back",
+          "hash": "fa855976"
+        }
+      ]
+    },
     "cses-creating-strings": {
       "chunk": "introductory",
       "format": "stdin",
@@ -873,6 +959,33 @@
           "key": "cses-forest-queries#4",
           "title": "Forest Queries, 2D prefix sums",
           "hash": "89a16b33"
+        }
+      ]
+    },
+    "cses-game-routes": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-game-routes#1",
+          "title": "Approach 1: walk through every way (only for small numbers of ways)",
+          "hash": "35914704"
+        },
+        {
+          "key": "cses-game-routes#2",
+          "title": "Approach 2: remember the number of each level (only for small depth)",
+          "hash": "c56d65f9"
+        },
+        {
+          "key": "cses-game-routes#3",
+          "title": "Approach 3: pass the numbers on in topological order (recommended)",
+          "hash": "bb946a37"
+        },
+        {
+          "key": "cses-game-routes#4",
+          "title": "Game Routes with Kahn's algorithm",
+          "hash": "5c2c37b7"
         }
       ]
     },
@@ -1311,6 +1424,33 @@
           "key": "cses-labyrinth#4",
           "title": "Labyrinth, compact",
           "hash": "f5a40b73"
+        }
+      ]
+    },
+    "cses-longest-flight-route": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-longest-flight-route#1",
+          "title": "Approach 1: try every trip (only for small networks)",
+          "hash": "639f153c"
+        },
+        {
+          "key": "cses-longest-flight-route#2",
+          "title": "Approach 2: remember the best way on from each city (deep recursion)",
+          "hash": "a7337f4e"
+        },
+        {
+          "key": "cses-longest-flight-route#3",
+          "title": "Approach 3: longest trips in topological order (recommended)",
+          "hash": "4a6807f0"
+        },
+        {
+          "key": "cses-longest-flight-route#4",
+          "title": "Longest Flight Route with Kahn's algorithm",
+          "hash": "8b8ec697"
         }
       ]
     },
@@ -2109,6 +2249,33 @@
         }
       ]
     },
+    "cses-reachable-nodes": {
+      "chunk": "advanced-techniques",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-reachable-nodes#1",
+          "title": "Approach 1: one search per node (only for small graphs)",
+          "hash": "da8da9f3"
+        },
+        {
+          "key": "cses-reachable-nodes#2",
+          "title": "Approach 2: one bitset per node, in reverse topological order",
+          "hash": "0ae77c4a"
+        },
+        {
+          "key": "cses-reachable-nodes#3",
+          "title": "Approach 3: 64 targets per round (recommended)",
+          "hash": "753d3fed"
+        },
+        {
+          "key": "cses-reachable-nodes#4",
+          "title": "Reachable Nodes with 64 targets per round",
+          "hash": "eaec6f48"
+        }
+      ]
+    },
     "cses-reading-books": {
       "chunk": "sorting-searching",
       "format": "stdin",
@@ -2246,6 +2413,33 @@
           "key": "cses-round-trip#5",
           "title": "Depth-first search with the path as a stack",
           "hash": "243521a9"
+        }
+      ]
+    },
+    "cses-round-trip-ii": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-round-trip-ii#1",
+          "title": "Approach 1: search for a way back from every city (only for small inputs)",
+          "hash": "7185af6c"
+        },
+        {
+          "key": "cses-round-trip-ii#2",
+          "title": "Approach 2: one depth-first search with three states (recommended)",
+          "hash": "bf60495e"
+        },
+        {
+          "key": "cses-round-trip-ii#3",
+          "title": "Alternative: remove cities without arrivals, then walk backwards",
+          "hash": "8612da04"
+        },
+        {
+          "key": "cses-round-trip-ii#4",
+          "title": "Round Trip II with three states and an own stack",
+          "hash": "ca512b68"
         }
       ]
     },
@@ -3545,6 +3739,38 @@
         }
       ]
     },
+    "nc-alien-dictionary": {
+      "chunk": "advanced-graphs",
+      "format": "leetcode",
+      "hint": "One value per parameter of foreignDictionary(String[] words), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-alien-dictionary#1",
+          "title": "Approach 1: try every alphabet (only for small alphabets)",
+          "hash": "7c64d187"
+        },
+        {
+          "key": "nc-alien-dictionary#2",
+          "title": "Approach 2: facts from all pairs of words",
+          "hash": "0992f148"
+        },
+        {
+          "key": "nc-alien-dictionary#3",
+          "title": "Approach 3: neighbours and Kahn's algorithm (recommended)",
+          "hash": "cbbec94f"
+        },
+        {
+          "key": "nc-alien-dictionary#4",
+          "title": "Alternative: depth-first search, read backwards",
+          "hash": "8b43cae8"
+        },
+        {
+          "key": "nc-alien-dictionary#5",
+          "title": "Alien Dictionary with Kahn's algorithm",
+          "hash": "b5086f90"
+        }
+      ]
+    },
     "nc-asteroid-collision": {
       "chunk": "stack",
       "format": "leetcode",
@@ -3920,6 +4146,33 @@
           "key": "nc-boats-to-save-people#4",
           "title": "Heaviest with lightest",
           "hash": "4714c211"
+        }
+      ]
+    },
+    "nc-build-matrix-with-conditions": {
+      "chunk": "advanced-graphs",
+      "format": "leetcode",
+      "hint": "One value per parameter of buildMatrix(int k, int[][] rowConditions, int[][] colConditions), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-build-matrix-with-conditions#1",
+          "title": "Approach 1: try all cells (only for small k)",
+          "hash": "502baa38"
+        },
+        {
+          "key": "nc-build-matrix-with-conditions#2",
+          "title": "Approach 2: look for a free number, place by place",
+          "hash": "f95f46a2"
+        },
+        {
+          "key": "nc-build-matrix-with-conditions#3",
+          "title": "Approach 3: two topological sorts (recommended)",
+          "hash": "4ffcf935"
+        },
+        {
+          "key": "nc-build-matrix-with-conditions#4",
+          "title": "Build Matrix With Conditions with two topological sorts",
+          "hash": "f40ee2fe"
         }
       ]
     },
@@ -4369,6 +4622,82 @@
           "key": "nc-counting-bits#4",
           "title": "Alternative: look up i without its lowest one (O(n))",
           "hash": "cd56adf3"
+        }
+      ]
+    },
+    "nc-course-schedule": {
+      "chunk": "graphs",
+      "format": "leetcode",
+      "hint": "One value per parameter of canFinish(int numCourses, int[][] prerequisites), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-course-schedule#1",
+          "title": "Approach 1: follow every chain of needs (only for small inputs)",
+          "hash": "c94e1d06"
+        },
+        {
+          "key": "nc-course-schedule#2",
+          "title": "Approach 2: three states (recommended)",
+          "hash": "ce9bc350"
+        },
+        {
+          "key": "nc-course-schedule#3",
+          "title": "Alternative: take what is free and count",
+          "hash": "a66bb9a3"
+        },
+        {
+          "key": "nc-course-schedule#4",
+          "title": "Course Schedule with three states",
+          "hash": "283ec2cc"
+        }
+      ]
+    },
+    "nc-course-schedule-ii": {
+      "chunk": "graphs",
+      "format": "leetcode",
+      "hint": "One value per parameter of findOrder(int numCourses, int[][] prerequisites), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-course-schedule-ii#1",
+          "title": "Approach 1: term by term (too slow)",
+          "hash": "7de21616"
+        },
+        {
+          "key": "nc-course-schedule-ii#2",
+          "title": "Approach 2: depth-first search, the order from the back",
+          "hash": "b9f0738d"
+        },
+        {
+          "key": "nc-course-schedule-ii#3",
+          "title": "Approach 3: count what is missing (recommended)",
+          "hash": "9bad1445"
+        }
+      ]
+    },
+    "nc-course-schedule-iv": {
+      "chunk": "graphs",
+      "format": "leetcode",
+      "hint": "One value per parameter of checkIfPrerequisite(int numCourses, int[][] prerequisites, int[][] queries), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-course-schedule-iv#1",
+          "title": "Approach 1: one search per question",
+          "hash": "9b5b2a4d"
+        },
+        {
+          "key": "nc-course-schedule-iv#2",
+          "title": "Approach 2: one search per course",
+          "hash": "412fd20e"
+        },
+        {
+          "key": "nc-course-schedule-iv#3",
+          "title": "Approach 3: sets as bits, passed on in topological order (recommended)",
+          "hash": "3ae7c422"
+        },
+        {
+          "key": "nc-course-schedule-iv#4",
+          "title": "Alternative: Floyd-Warshall for reachability",
+          "hash": "d59c612d"
         }
       ]
     },

@@ -1,0 +1,256 @@
+import { lastLine, namedValue, parseValue, type Verdict } from './checkers'
+
+const tokens = (s: string) => s.split(/\s+/).filter(Boolean)
+const bad = (message: string): Verdict => ({ ok: false, message })
+const good = (message: string): Verdict => ({ ok: true, message })
+const isImpossible = (output: string) => tokens(output).join(' ') === 'IMPOSSIBLE'
+
+type Arrows = { n: number; edges: [number, number][] }
+
+/** A directed CSES graph, "n m" and then m lines "a b", or null when the input is not one. */
+function readArrows(input: string): Arrows | null {
+  const t = tokens(input).map(Number)
+  const [n, m] = t
+  if (!Number.isInteger(n) || !Number.isInteger(m) || n < 1 || n > 200_000 || m < 0 || m > 500_000 || t.length !== 2 + 2 * m) return null
+  const edges: [number, number][] = []
+  for (let i = 2; i < t.length; i += 2) {
+    const [a, b] = [t[i], t[i + 1]]
+    if (![a, b].every((v) => Number.isInteger(v) && v >= 1 && v <= n)) return null
+    edges.push([a, b])
+  }
+  return { n, edges }
+}
+
+function outgoing({ n, edges }: Arrows): number[][] {
+  const next: number[][] = Array.from({ length: n + 1 }, () => [])
+  for (const [a, b] of edges) next[a].push(b)
+  return next
+}
+
+/** The nodes 1..n so that every edge points forward, or null when there is a cycle. */
+function anOrder(g: Arrows): number[] | null {
+  const next = outgoing(g)
+  const open = new Int32Array(g.n + 1)
+  for (const [, b] of g.edges) open[b]++
+  const order: number[] = []
+  for (let v = 1; v <= g.n; v++) if (!open[v]) order.push(v)
+  for (const v of order) for (const w of next[v]) if (--open[w] === 0) order.push(w)
+  return order.length === g.n ? order : null
+}
+
+/** Position of each value 1..n in `order`; a string says why it is not a list of all of them. */
+function positions(order: (number | string)[], n: number, what: string): Int32Array | string {
+  if (order.length !== n) return `Expected ${n} ${what}s, got ${order.length}.`
+  const at = new Int32Array(n + 1).fill(-1)
+  for (let i = 0; i < n; i++) {
+    const v = Number(order[i])
+    if (!Number.isInteger(v) || v < 1 || v > n) return `"${order[i]}" is not a ${what} from 1 to ${n}.`
+    if (at[v] >= 0) return `The ${what} ${v} appears twice.`
+    at[v] = i
+  }
+  return at
+}
+
+/** Course Schedule: every course once, and every requirement points forward. */
+function checkTopologicalOrder(input: string, output: string): Verdict {
+  const g = readArrows(input)
+  if (!g) return null
+  if (isImpossible(output)) return anOrder(g) ? bad('A valid order exists, so IMPOSSIBLE is wrong.') : good('The requirements form a cycle, so no order exists.')
+  const at = positions(tokens(output), g.n, 'course')
+  if (typeof at === 'string') return bad(at)
+  const broken = g.edges.find(([a, b]) => at[a] >= at[b])
+  if (broken) return bad(`Course ${broken[0]} must come before course ${broken[1]}.`)
+  return good('Valid: every course appears once, after all courses it needs.')
+}
+
+/** Reads "k" and k cities that one-way flights connect; a string says what is wrong. */
+function readFlights(g: Arrows, output: string): number[] | string {
+  const t = tokens(output)
+  const k = Number(t[0])
+  if (!t.length || !Number.isInteger(k) || k < 1) return 'The first line must be the number of cities, or IMPOSSIBLE.'
+  if (t.length !== k + 1) return `Expected ${k} cities after the first line, got ${t.length - 1}.`
+  const route = t.slice(1).map(Number)
+  const wrong = route.findIndex((v) => !Number.isInteger(v) || v < 1 || v > g.n)
+  if (wrong >= 0) return `"${t[wrong + 1]}" is not a number from 1 to ${g.n}.`
+  const flights = new Set(g.edges.map(([a, b]) => a * (g.n + 1) + b))
+  for (let i = 1; i < k; i++) {
+    if (!flights.has(route[i - 1] * (g.n + 1) + route[i])) return `There is no flight from ${route[i - 1]} to ${route[i]}.`
+  }
+  return route
+}
+
+/** Round Trip II: a cycle that follows the directions of the flights. */
+function checkDirectedCycle(input: string, output: string): Verdict {
+  const g = readArrows(input)
+  if (!g) return null
+  if (isImpossible(output)) return anOrder(g) ? good('No round trip exists.') : bad('A round trip exists, so IMPOSSIBLE is wrong.')
+  const route = readFlights(g, output)
+  if (typeof route === 'string') return bad(route)
+  if (route.length < 3) return bad('A round trip goes through at least one other city, so it has at least three numbers.')
+  if (route[0] !== route.at(-1)) return bad(`The trip starts in ${route[0]} and ends in ${route.at(-1)}.`)
+  const seen = new Set<number>()
+  for (const v of route.slice(1)) {
+    if (seen.has(v)) return bad(`City ${v} is visited twice.`)
+    seen.add(v)
+  }
+  return good(`Valid: a round trip through ${route.length - 1} different cities.`)
+}
+
+/** Longest Flight Route: from 1 to n through as many cities as possible. */
+function checkLongestRoute(input: string, output: string): Verdict {
+  const g = readArrows(input)
+  const order = g && anOrder(g)
+  if (!g || !order) return null
+  const next = outgoing(g)
+  const count = new Int32Array(g.n + 1)
+  count[1] = 1
+  for (const v of order) if (count[v]) for (const w of next[v]) count[w] = Math.max(count[w], count[v] + 1)
+  const best = count[g.n]
+  if (isImpossible(output)) return best ? bad(`A route with ${best} cities exists.`) : good(`No route from 1 to ${g.n} exists.`)
+  if (!best) return bad(`No route from 1 to ${g.n} exists; expected IMPOSSIBLE.`)
+  const route = readFlights(g, output)
+  if (typeof route === 'string') return bad(route)
+  if (route[0] !== 1 || route.at(-1) !== g.n) return bad(`The route must begin with 1 and end with ${g.n}.`)
+  if (route.length !== best) return bad(`The route is real, but one with ${best} cities exists; this one has ${route.length}.`)
+  return good(`Valid: a longest route, with ${best} cities.`)
+}
+
+/** Acyclic Graph Edges: the given edges, each with a direction, and no cycle. Lines may come in any order. */
+function checkAcyclicEdges(input: string, output: string): Verdict {
+  const g = readArrows(input)
+  if (!g) return null
+  const t = tokens(output).map(Number)
+  if (t.length !== 2 * g.edges.length) return bad(`Expected ${g.edges.length} edges with two nodes each, got ${t.length} numbers.`)
+  const key = (a: number, b: number) => Math.min(a, b) * (g.n + 1) + Math.max(a, b)
+  const left = new Map<number, number>()
+  for (const [a, b] of g.edges) left.set(key(a, b), (left.get(key(a, b)) ?? 0) + 1)
+  const edges: [number, number][] = []
+  for (let i = 0; i < t.length; i += 2) {
+    const [a, b] = [t[i], t[i + 1]]
+    const known = [a, b].every((v) => Number.isInteger(v) && v >= 1 && v <= g.n)
+    const count = known ? (left.get(key(a, b)) ?? 0) : 0
+    if (!count) return bad(`Line ${i / 2 + 1}: "${a} ${b}" is not an edge of the graph, or was printed too often.`)
+    left.set(key(a, b), count - 1)
+    edges.push([a, b])
+  }
+  return anOrder({ n: g.n, edges }) ? good('Valid: every edge has a direction, and there is no cycle.') : bad('The directed edges contain a cycle.')
+}
+
+/** A list of number pairs such as [[1,0],[2,1]], or null. */
+function pairs(input: string, name: string): [number, number][] | null {
+  const v = numbers(namedValue(input, name))
+  return v && v.every((p) => p.length === 2) ? (v as [number, number][]) : null
+}
+
+/** A list of lists of whole numbers, or null. */
+function numbers(v: ReturnType<typeof parseValue>): number[][] | null {
+  if (!Array.isArray(v)) return null
+  const rows: number[][] = []
+  for (const row of v) {
+    if (!Array.isArray(row)) return null
+    const list: number[] = []
+    for (const x of row) {
+      if (x === null || typeof x !== 'object' || Array.isArray(x) || !Number.isInteger(x.num)) return null
+      list.push(x.num)
+    }
+    rows.push(list)
+  }
+  return rows
+}
+
+function wholeNumber(input: string, name: string): number | null {
+  const v = namedValue(input, name)
+  return v !== undefined && v !== null && typeof v === 'object' && !Array.isArray(v) && Number.isInteger(v.num) ? v.num : null
+}
+
+/** Course Schedule II: [a, b] means b before a; an empty list when no order exists. */
+function checkCourseOrder(input: string, output: string): Verdict {
+  const n = wholeNumber(input, 'numCourses')
+  const needs = pairs(input, 'prerequisites')
+  if (n === null || n < 1 || n > 100_000 || !needs || needs.some((p) => p.some((v) => v < 0 || v >= n))) return null
+  const g: Arrows = { n, edges: needs.map(([a, b]) => [b + 1, a + 1]) }
+  const possible = anOrder(g) !== null
+  const wrapped = numbers(parseValue(`[${lastLine(output)}]`))
+  if (!wrapped || wrapped.length !== 1) return bad('The answer is not a list of numbers.')
+  const got = wrapped[0]
+  if (!got.length) return possible ? bad('A valid order exists, so the empty list is wrong.') : good('The prerequisites form a cycle, so the empty list is right.')
+  if (!possible) return bad('The prerequisites form a cycle; expected the empty list.')
+  if (got.length !== n) return bad(`Expected ${n} courses, got ${got.length}.`)
+  const at = new Map(got.map((v, i) => [v, i]))
+  for (let v = 0; v < n; v++) if (!at.has(v)) return bad(`Course ${v} is missing.`)
+  const broken = needs.find(([a, b]) => at.get(b)! >= at.get(a)!)
+  if (broken) return bad(`Course ${broken[1]} must come before course ${broken[0]}.`)
+  return good('Valid: every course appears once, after its prerequisites.')
+}
+
+/** Build a Matrix With Conditions: 1..k once each, rows and columns in the asked order; empty when impossible. */
+function checkConditionMatrix(input: string, output: string): Verdict {
+  const k = wholeNumber(input, 'k')
+  const above = pairs(input, 'rowConditions')
+  const leftOf = pairs(input, 'colConditions')
+  if (k === null || k < 1 || k > 1000 || !above || !leftOf || [...above, ...leftOf].some((p) => p.some((v) => v < 1 || v > k))) return null
+  const possible = anOrder({ n: k, edges: above }) !== null && anOrder({ n: k, edges: leftOf }) !== null
+  const got = numbers(parseValue(lastLine(output)))
+  if (!got) return bad('The answer is not a matrix.')
+  if (!got.length) return possible ? bad('A matrix exists, so the empty one is wrong.') : good('The conditions form a cycle, so the empty matrix is right.')
+  if (!possible) return bad('The conditions form a cycle; expected the empty matrix.')
+  if (got.length !== k || got.some((r) => r.length !== k)) return bad(`The matrix must have ${k} rows and ${k} columns.`)
+  const row = new Int32Array(k + 1).fill(-1)
+  const col = new Int32Array(k + 1).fill(-1)
+  for (let r = 0; r < k; r++) {
+    for (let c = 0; c < k; c++) {
+      const v = got[r][c]
+      if (v === 0) continue
+      if (v < 0 || v > k) return bad(`${v} is not a number from 0 to ${k}.`)
+      if (row[v] >= 0) return bad(`The number ${v} appears twice.`)
+      row[v] = r
+      col[v] = c
+    }
+  }
+  for (let v = 1; v <= k; v++) if (row[v] < 0) return bad(`The number ${v} is missing.`)
+  const high = above.find(([a, b]) => row[a] >= row[b])
+  if (high) return bad(`${high[0]} must be in a row above ${high[1]}.`)
+  const side = leftOf.find(([a, b]) => col[a] >= col[b])
+  if (side) return bad(`${side[0]} must be in a column to the left of ${side[1]}.`)
+  return good(`Valid: 1 to ${k} once each, and every condition holds.`)
+}
+
+/** Alien Dictionary: all letters once, in an order that explains the order of the words; "" when none does. */
+function checkAlienOrder(input: string, output: string): Verdict {
+  const words = namedValue(input, 'words')
+  if (!Array.isArray(words) || !words.length || !words.every((w): w is string => typeof w === 'string' && /^[a-z]+$/.test(w))) return null
+  const letters = [...new Set(words.join(''))].sort()
+  const id = new Map(letters.map((c, i) => [c, i + 1]))
+  const rules: [string, string][] = []
+  let possible = true
+  for (let i = 1; i < words.length; i++) {
+    const [a, b] = [words[i - 1], words[i]]
+    let j = 0
+    while (j < a.length && j < b.length && a[j] === b[j]) j++
+    if (j < a.length && j < b.length) rules.push([a[j], b[j]])
+    else if (a.length > b.length) possible = false
+  }
+  possible &&= anOrder({ n: letters.length, edges: rules.map(([a, b]) => [id.get(a)!, id.get(b)!]) }) !== null
+  const got = parseValue(lastLine(output))
+  if (typeof got !== 'string') return bad('The answer is not a string in quotes.')
+  if (!got) return possible ? bad('An order exists, so the empty string is wrong.') : good('No order fits these words, so the empty string is right.')
+  if (!possible) return bad('No order fits these words; expected the empty string.')
+  if ([...got].sort().join('') !== letters.join('')) return bad(`The answer must contain each of these letters once: ${letters.join(' ')}.`)
+  const broken = rules.find(([a, b]) => got.indexOf(a) >= got.indexOf(b))
+  if (broken) return bad(`"${broken[0]}" must come before "${broken[1]}".`)
+  return good('Valid: all letters once, and the words are in this order.')
+}
+
+export const ORDER_CHECKS = {
+  'topological-order': checkTopologicalOrder,
+  'directed-cycle': checkDirectedCycle,
+  'longest-route': checkLongestRoute,
+  'acyclic-edges': checkAcyclicEdges,
+  'course-order': checkCourseOrder,
+  'condition-matrix': checkConditionMatrix,
+  'alien-order': checkAlienOrder,
+} satisfies Record<string, (input: string, output: string) => Verdict>
+
+export type OrderCheck = keyof typeof ORDER_CHECKS
+
+export const isOrderCheck = (kind: string): kind is OrderCheck => kind in ORDER_CHECKS
