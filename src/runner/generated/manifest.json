@@ -1,7 +1,7 @@
 {
   "chunks": {
-    "1d-dp": "27190a903561e54f",
-    "2d-dp": "6eec1df56730b412",
+    "1d-dp": "bac555e4f05cde61",
+    "2d-dp": "d7213d000981bfef",
     "additional-1": "20b5a4ae7a4f19db",
     "additional-2": "b069e771780794ee",
     "advanced-graphs": "b56aaa365038b9d9",
@@ -11,7 +11,8 @@
     "binary-search": "8782821db2c11d5c",
     "bit-manipulation": "a637fe6bdfd4768f",
     "bitwise": "5f34389aa96d0d9f",
-    "dynamic-programming": "a8f4ce527787d317",
+    "counting": "69196803093a164e",
+    "dynamic-programming": "e62c69c86f18c0ca",
     "graph-algorithms": "89241fa19d2b03ee",
     "graphs": "f3df7d715f0545e8",
     "greedy": "04a39972a307abe1",
@@ -1227,6 +1228,38 @@
           "key": "cses-edit-distance#6",
           "title": "Edit distance with two rows",
           "hash": "aa9ef54e"
+        }
+      ]
+    },
+    "cses-empty-string": {
+      "chunk": "counting",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-empty-string#1",
+          "title": "Approach 1: play every possible turn (only for small strings)",
+          "hash": "b02cffa0"
+        },
+        {
+          "key": "cses-empty-string#2",
+          "title": "Approach 2: remember each remaining string (only for small strings)",
+          "hash": "a2cdce8b"
+        },
+        {
+          "key": "cses-empty-string#3",
+          "title": "Approach 3: split at the partner of the first character",
+          "hash": "c687b34b"
+        },
+        {
+          "key": "cses-empty-string#4",
+          "title": "Approach 4: fill a table by length (recommended)",
+          "hash": "3b00a6d3"
+        },
+        {
+          "key": "cses-empty-string#5",
+          "title": "Empty String with a table over pieces",
+          "hash": "4ed849e6"
         }
       ]
     },
@@ -2581,6 +2614,38 @@
         }
       ]
     },
+    "cses-mountain-range": {
+      "chunk": "dynamic-programming",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-mountain-range#1",
+          "title": "Approach 1: try every route (only for small rows)",
+          "hash": "8b327d2a"
+        },
+        {
+          "key": "cses-mountain-range#2",
+          "title": "Approach 2: remember each mountain (only for small rows)",
+          "hash": "dac4ec60"
+        },
+        {
+          "key": "cses-mountain-range#3",
+          "title": "Approach 3: from low to high, with a tree for the largest value",
+          "hash": "9fcf3aad"
+        },
+        {
+          "key": "cses-mountain-range#4",
+          "title": "Approach 4: one stack that carries the best value (recommended)",
+          "hash": "d9884202"
+        },
+        {
+          "key": "cses-mountain-range#5",
+          "title": "Mountain Range with one stack",
+          "hash": "8f504e90"
+        }
+      ]
+    },
     "cses-movie-festival": {
       "chunk": "sorting-searching",
       "format": "stdin",
@@ -3316,6 +3381,43 @@
           "key": "cses-rectangle-cutting#5",
           "title": "Rectangle Cutting with cuts up to the middle",
           "hash": "464cb85e"
+        }
+      ]
+    },
+    "cses-removal-game": {
+      "chunk": "dynamic-programming",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-removal-game#1",
+          "title": "Approach 1: play every game to the end (only for small n)",
+          "hash": "df5e0613"
+        },
+        {
+          "key": "cses-removal-game#2",
+          "title": "Approach 2: store the lead for each piece (only for small n)",
+          "hash": "e162b350"
+        },
+        {
+          "key": "cses-removal-game#3",
+          "title": "Approach 3: fill a table of all pieces",
+          "hash": "dc3bd400"
+        },
+        {
+          "key": "cses-removal-game#4",
+          "title": "Approach 4: keep one row (recommended)",
+          "hash": "b89705f2"
+        },
+        {
+          "key": "cses-removal-game#5",
+          "title": "Alternative: remove the peaks, then take the larger end",
+          "hash": "d962d8aa"
+        },
+        {
+          "key": "cses-removal-game#6",
+          "title": "Removal Game with one row",
+          "hash": "757bf871"
         }
       ]
     },
@@ -5639,6 +5741,33 @@
           "key": "nc-build-matrix-with-conditions#4",
           "title": "Build Matrix With Conditions with two topological sorts",
           "hash": "f40ee2fe"
+        }
+      ]
+    },
+    "nc-burst-balloons": {
+      "chunk": "2d-dp",
+      "format": "leetcode",
+      "hint": "One value per parameter of maxCoins(int[] nums), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-burst-balloons#1",
+          "title": "Approach 1: try every order (only for small rows)",
+          "hash": "0fbb00ae"
+        },
+        {
+          "key": "nc-burst-balloons#2",
+          "title": "Approach 2: remember each set of balloons (only for small rows)",
+          "hash": "71b173c1"
+        },
+        {
+          "key": "nc-burst-balloons#3",
+          "title": "Approach 3: choose the last balloon, and remember each pair of borders",
+          "hash": "55706d7f"
+        },
+        {
+          "key": "nc-burst-balloons#4",
+          "title": "Approach 4: fill the table from close borders to distant ones (recommended)",
+          "hash": "1f77c798"
         }
       ]
     },
@@ -10876,6 +11005,92 @@
           "key": "nc-sqrt-x#3",
           "title": "Alternative: integer Newton's method",
           "hash": "76b0ebc0"
+        }
+      ]
+    },
+    "nc-stone-game": {
+      "chunk": "2d-dp",
+      "format": "leetcode",
+      "hint": "One value per parameter of stoneGame(int[] piles), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-stone-game#1",
+          "title": "Approach 1: try both ends in every turn (only for small rows)",
+          "hash": "0b77224f"
+        },
+        {
+          "key": "nc-stone-game#2",
+          "title": "Approach 2: remember each piece",
+          "hash": "2bb573ce"
+        },
+        {
+          "key": "nc-stone-game#3",
+          "title": "Approach 3: one row, for any row of piles (recommended)",
+          "hash": "65af5510"
+        },
+        {
+          "key": "nc-stone-game#4",
+          "title": "Approach 4: always true",
+          "hash": "27966588"
+        },
+        {
+          "key": "nc-stone-game#5",
+          "title": "Stone Game, general version",
+          "hash": "3db2b3db"
+        }
+      ]
+    },
+    "nc-stone-game-ii": {
+      "chunk": "2d-dp",
+      "format": "leetcode",
+      "hint": "One value per parameter of stoneGameII(int[] piles), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-stone-game-ii#1",
+          "title": "Approach 1: follow both players through every game (only for small rows)",
+          "hash": "8f4e8698"
+        },
+        {
+          "key": "nc-stone-game-ii#2",
+          "title": "Approach 2: remember the stones for each pair (i, M)",
+          "hash": "dc9c0a32"
+        },
+        {
+          "key": "nc-stone-game-ii#3",
+          "title": "Approach 3: fill the pairs from the last pile to the first (recommended)",
+          "hash": "b1e3b1e2"
+        },
+        {
+          "key": "nc-stone-game-ii#4",
+          "title": "Alternative: keep the minimum of two moving ranges",
+          "hash": "05ff13db"
+        }
+      ]
+    },
+    "nc-stone-game-iii": {
+      "chunk": "1d-dp",
+      "format": "leetcode",
+      "hint": "One value per parameter of stoneGameIII(int[] stoneValue), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-stone-game-iii#1",
+          "title": "Approach 1: try one, two and three stones (only for small rows)",
+          "hash": "4e16e82b"
+        },
+        {
+          "key": "nc-stone-game-iii#2",
+          "title": "Approach 2: remember the lead for each position (only for small depth)",
+          "hash": "aa2ba0d0"
+        },
+        {
+          "key": "nc-stone-game-iii#3",
+          "title": "Approach 3: fill an array from the end",
+          "hash": "dd26949a"
+        },
+        {
+          "key": "nc-stone-game-iii#4",
+          "title": "Approach 4: keep only three numbers (recommended)",
+          "hash": "05ec1a02"
         }
       ]
     },
