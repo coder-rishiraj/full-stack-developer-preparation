@@ -28,7 +28,7 @@
     "sorting-searching": "c86a13dfe7bd9c3c",
     "stack": "2bf3c43310976496",
     "string-algorithms": "0192be19a41cef6d",
-    "tree-algorithms": "41dac2e486a94cf6",
+    "tree-algorithms": "d4c50b8b385b91e9",
     "trees": "8879c74a921544ce",
     "trie": "a7af00069ac08033",
     "two-pointers": "8e0ace82f8508a4a"
@@ -745,6 +745,80 @@
         }
       ]
     },
+    "cses-company-queries-i": {
+      "chunk": "tree-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-company-queries-i#1",
+          "title": "Approach 1: walk up one boss at a time (only for small depth)",
+          "hash": "b86585fd"
+        },
+        {
+          "key": "cses-company-queries-i#2",
+          "title": "Approach 2: write down all bosses of everybody (only for small depth)",
+          "hash": "5acb594d"
+        },
+        {
+          "key": "cses-company-queries-i#3",
+          "title": "Approach 3: store the jumps of length 1, 2, 4, 8, ... (recommended)",
+          "hash": "c6346260"
+        },
+        {
+          "key": "cses-company-queries-i#4",
+          "title": "Alternative: one long jump for each person",
+          "hash": "dc850a15"
+        },
+        {
+          "key": "cses-company-queries-i#5",
+          "title": "Alternative: read all questions first and keep one list",
+          "hash": "f51b0991"
+        },
+        {
+          "key": "cses-company-queries-i#6",
+          "title": "Company Queries I, compact",
+          "hash": "4e4f42e8"
+        }
+      ]
+    },
+    "cses-company-queries-ii": {
+      "chunk": "tree-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-company-queries-ii#1",
+          "title": "Approach 1: mark one way up, then follow the other (only for small depth)",
+          "hash": "722fc9ce"
+        },
+        {
+          "key": "cses-company-queries-ii#2",
+          "title": "Approach 2: same level first, then up together (only for small depth)",
+          "hash": "59924775"
+        },
+        {
+          "key": "cses-company-queries-ii#3",
+          "title": "Approach 3: same level first, then together, with jumps (recommended)",
+          "hash": "ba8d6f07"
+        },
+        {
+          "key": "cses-company-queries-ii#4",
+          "title": "Alternative: write the tree as a line and ask for a minimum",
+          "hash": "3dc7471a"
+        },
+        {
+          "key": "cses-company-queries-ii#5",
+          "title": "Alternative: read all questions first and merge groups",
+          "hash": "f6364160"
+        },
+        {
+          "key": "cses-company-queries-ii#6",
+          "title": "Company Queries II, compact",
+          "hash": "daab3f92"
+        }
+      ]
+    },
     "cses-concert-tickets": {
       "chunk": "sorting-searching",
       "format": "stdin",
@@ -833,6 +907,38 @@
           "key": "cses-counting-numbers#5",
           "title": "Counting Numbers with powers of nine",
           "hash": "d41e7b61"
+        }
+      ]
+    },
+    "cses-counting-paths": {
+      "chunk": "tree-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-counting-paths#1",
+          "title": "Approach 1: search for every path (only for small trees)",
+          "hash": "274a777f"
+        },
+        {
+          "key": "cses-counting-paths#2",
+          "title": "Approach 2: climb from both ends (only for small trees)",
+          "hash": "56b2d863"
+        },
+        {
+          "key": "cses-counting-paths#3",
+          "title": "Approach 3: four marks for each path, binary lifting (recommended)",
+          "hash": "dc922c2f"
+        },
+        {
+          "key": "cses-counting-paths#4",
+          "title": "Approach 4: four marks for each path, jumps over chains",
+          "hash": "20b89041"
+        },
+        {
+          "key": "cses-counting-paths#5",
+          "title": "Counting Paths, compact",
+          "hash": "36a8bf90"
         }
       ]
     },
@@ -1133,6 +1239,75 @@
           "key": "cses-digit-queries#4",
           "title": "Digit Queries",
           "hash": "b7a82d41"
+        }
+      ]
+    },
+    "cses-distance-queries": {
+      "chunk": "tree-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-distance-queries#1",
+          "title": "Approach 1: a search for each question (only for small n)",
+          "hash": "81242329"
+        },
+        {
+          "key": "cses-distance-queries#2",
+          "title": "Approach 2: hang up the tree and walk up from both sides (only for small depth)",
+          "hash": "7e92f1ae"
+        },
+        {
+          "key": "cses-distance-queries#3",
+          "title": "Approach 3: three depths and a fast search for the meeting point (recommended)",
+          "hash": "f0ef520a"
+        },
+        {
+          "key": "cses-distance-queries#4",
+          "title": "Alternative: read the depth of the meeting point from an array",
+          "hash": "9a3b40e0"
+        },
+        {
+          "key": "cses-distance-queries#5",
+          "title": "Distance Queries, compact",
+          "hash": "e2c62d22"
+        }
+      ]
+    },
+    "cses-distinct-colors": {
+      "chunk": "tree-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-distinct-colors#1",
+          "title": "Approach 1: walk through every subtree (only for small trees)",
+          "hash": "adea88e1"
+        },
+        {
+          "key": "cses-distinct-colors#2",
+          "title": "Approach 2: pour every set into the parent's (only for small depth)",
+          "hash": "b36c5d29"
+        },
+        {
+          "key": "cses-distinct-colors#3",
+          "title": "Approach 3: merge the smaller set into the larger one (recommended)",
+          "hash": "a7bfdbbe"
+        },
+        {
+          "key": "cses-distinct-colors#4",
+          "title": "Alternative: depth-first positions and a Fenwick tree",
+          "hash": "8de749d8"
+        },
+        {
+          "key": "cses-distinct-colors#5",
+          "title": "Alternative: subtract one where two equal colors meet",
+          "hash": "fd726a55"
+        },
+        {
+          "key": "cses-distinct-colors#6",
+          "title": "Distinct Colors, compact",
+          "hash": "3a522a8e"
         }
       ]
     },
@@ -1495,6 +1670,75 @@
           "key": "cses-finding-a-centroid#5",
           "title": "Finding a Centroid with sizes from the bottom up",
           "hash": "892faf0f"
+        }
+      ]
+    },
+    "cses-fixed-length-paths-i": {
+      "chunk": "tree-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-fixed-length-paths-i#1",
+          "title": "Approach 1: search from every node (only for small inputs)",
+          "hash": "7fdf3a78"
+        },
+        {
+          "key": "cses-fixed-length-paths-i#2",
+          "title": "Approach 2: count each path at its highest node (only for small depth)",
+          "hash": "416e5d24"
+        },
+        {
+          "key": "cses-fixed-length-paths-i#3",
+          "title": "Approach 3: always take the middle node (centroid decomposition)",
+          "hash": "91dbdc4f"
+        },
+        {
+          "key": "cses-fixed-length-paths-i#4",
+          "title": "Approach 4: take over the counts of the deepest child (recommended)",
+          "hash": "1e06ad54"
+        },
+        {
+          "key": "cses-fixed-length-paths-i#5",
+          "title": "Fixed-Length Paths I with shared lists",
+          "hash": "b0dd2eae"
+        }
+      ]
+    },
+    "cses-fixed-length-paths-ii": {
+      "chunk": "tree-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-fixed-length-paths-ii#1",
+          "title": "Approach 1: search from every node (only for small inputs)",
+          "hash": "c41c273b"
+        },
+        {
+          "key": "cses-fixed-length-paths-ii#2",
+          "title": "Approach 2: add up all lengths of the range (only for small inputs)",
+          "hash": "069a9550"
+        },
+        {
+          "key": "cses-fixed-length-paths-ii#3",
+          "title": "Approach 3: centroids with a Fenwick tree",
+          "hash": "cc0347fc"
+        },
+        {
+          "key": "cses-fixed-length-paths-ii#4",
+          "title": "Approach 4: centroids, count all pairs, subtract the wrong ones",
+          "hash": "43352ba3"
+        },
+        {
+          "key": "cses-fixed-length-paths-ii#5",
+          "title": "Approach 5: shared lists with sums from the deep end (recommended)",
+          "hash": "8e8017eb"
+        },
+        {
+          "key": "cses-fixed-length-paths-ii#6",
+          "title": "Fixed-Length Paths II with shared sums",
+          "hash": "6fbb3cd9"
         }
       ]
     },
@@ -3282,6 +3526,75 @@
         }
       ]
     },
+    "cses-path-queries": {
+      "chunk": "tree-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-path-queries#1",
+          "title": "Approach 1: climb to the root (only for small trees)",
+          "hash": "8d672d66"
+        },
+        {
+          "key": "cses-path-queries#2",
+          "title": "Approach 2: keep all answers ready (only for small trees)",
+          "hash": "e921697f"
+        },
+        {
+          "key": "cses-path-queries#3",
+          "title": "Approach 3: two marks per change, Fenwick tree (recommended)",
+          "hash": "2082ed3d"
+        },
+        {
+          "key": "cses-path-queries#4",
+          "title": "Alternative: blocks, a question reads two numbers",
+          "hash": "5ff2a34f"
+        },
+        {
+          "key": "cses-path-queries#5",
+          "title": "Path Queries, compact",
+          "hash": "b0785429"
+        }
+      ]
+    },
+    "cses-path-queries-ii": {
+      "chunk": "tree-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-path-queries-ii#1",
+          "title": "Approach 1: walk along the path (only for small depth)",
+          "hash": "b073ed41"
+        },
+        {
+          "key": "cses-path-queries-ii#2",
+          "title": "Approach 2: jump tables for the maximum (only for small trees)",
+          "hash": "c811e823"
+        },
+        {
+          "key": "cses-path-queries-ii#3",
+          "title": "Approach 3: heavy chains, and a scan for each piece",
+          "hash": "41aa5359"
+        },
+        {
+          "key": "cses-path-queries-ii#4",
+          "title": "Approach 4: heavy chains with a segment tree (recommended)",
+          "hash": "7e46dec0"
+        },
+        {
+          "key": "cses-path-queries-ii#5",
+          "title": "Alternative: a balanced search tree for each chain",
+          "hash": "37426290"
+        },
+        {
+          "key": "cses-path-queries-ii#6",
+          "title": "Path Queries II, compact",
+          "hash": "c619e2fa"
+        }
+      ]
+    },
     "cses-permutation-subsequence": {
       "chunk": "additional-1",
       "format": "stdin",
@@ -4807,6 +5120,38 @@
           "key": "cses-subsets-with-fixed-average#5",
           "title": "Subsets with Fixed Average, two sides",
           "hash": "cde532ef"
+        }
+      ]
+    },
+    "cses-subtree-queries": {
+      "chunk": "tree-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-subtree-queries#1",
+          "title": "Approach 1: walk through the subtree (only for small trees)",
+          "hash": "8ecfe8d2"
+        },
+        {
+          "key": "cses-subtree-queries#2",
+          "title": "Approach 2: keep all sums ready (only for small trees)",
+          "hash": "77e5ba7c"
+        },
+        {
+          "key": "cses-subtree-queries#3",
+          "title": "Approach 3: subtrees as ranges, sums of blocks",
+          "hash": "8294215f"
+        },
+        {
+          "key": "cses-subtree-queries#4",
+          "title": "Approach 4: subtrees as ranges, Fenwick tree (recommended)",
+          "hash": "693eb36e"
+        },
+        {
+          "key": "cses-subtree-queries#5",
+          "title": "Subtree Queries, compact",
+          "hash": "9973e8e6"
         }
       ]
     },
