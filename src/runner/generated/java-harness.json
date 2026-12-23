@@ -101,6 +101,24 @@
  "nc-path-with-minimum-effort#4": {
   "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] heights = runner.In.toIntArray2(runner.In.arg(in, 0, \"heights\"));\n        int result = new Solution().minimumEffortPath(heights);\n        System.out.println(runner.Show.of(result));\n    }\n}"
  },
+ "nc-reconstruct-itinerary#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        java.util.List<java.util.List<String>> tickets = runner.In.toStrListList(runner.In.arg(in, 0, \"tickets\"));\n        java.util.List<String> result = new Solution().findItinerary(tickets);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-reconstruct-itinerary#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        java.util.List<java.util.List<String>> tickets = runner.In.toStrListList(runner.In.arg(in, 0, \"tickets\"));\n        java.util.List<String> result = new Solution().findItinerary(tickets);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-reconstruct-itinerary#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        java.util.List<java.util.List<String>> tickets = runner.In.toStrListList(runner.In.arg(in, 0, \"tickets\"));\n        java.util.List<String> result = new Solution().findItinerary(tickets);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-reconstruct-itinerary#4": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        java.util.List<java.util.List<String>> tickets = runner.In.toStrListList(runner.In.arg(in, 0, \"tickets\"));\n        java.util.List<String> result = new Solution().findItinerary(tickets);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-reconstruct-itinerary#5": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        java.util.List<java.util.List<String>> tickets = runner.In.toStrListList(runner.In.arg(in, 0, \"tickets\"));\n        java.util.List<String> result = new Solution().findItinerary(tickets);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-reconstruct-itinerary#6": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        java.util.List<java.util.List<String>> tickets = runner.In.toStrListList(runner.In.arg(in, 0, \"tickets\"));\n        java.util.List<String> result = new Solution().findItinerary(tickets);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
  "nc-swim-in-rising-water#1": {
   "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] grid = runner.In.toIntArray2(runner.In.arg(in, 0, \"grid\"));\n        int result = new Solution().swimInWater(grid);\n        System.out.println(runner.Show.of(result));\n    }\n}"
  },

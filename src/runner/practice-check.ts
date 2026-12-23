@@ -1,5 +1,6 @@
 import { check, parseValue, sameTokens, sameValues } from './checkers'
 import type { ConnectivityCheck } from './connectivity-checkers'
+import type { EulerCheck } from './euler-checkers'
 import type { GraphCheck } from './graph-checkers'
 import type { OrderCheck } from './order-checkers'
 
@@ -48,7 +49,7 @@ export function verdict(tests: CsesTests | LeetCodeTests, input: string, output:
   if (expected === null) return { result: 'unknown', note: 'The expected output could not be read from the statement.' }
   if (tests.source === 'cses') {
     if (sameTokens(output, expected)) return { result: 'pass' }
-    const checkers: Record<string, 'permutations' | 'two-sets' | 'palindrome' | 'sum-of-2' | 'sum-of-3' | 'sum-of-4' | 'swap-rounds' | 'subarray-constraints' | 'two-stacks' | 'gray-code' | 'common-subsequence' | 'prufer-edges' | 'rooms' | 'shortest-absent' | GraphCheck | OrderCheck | ConnectivityCheck> = {
+    const checkers: Record<string, 'permutations' | 'two-sets' | 'palindrome' | 'sum-of-2' | 'sum-of-3' | 'sum-of-4' | 'swap-rounds' | 'subarray-constraints' | 'two-stacks' | 'gray-code' | 'common-subsequence' | 'prufer-edges' | 'rooms' | 'shortest-absent' | GraphCheck | OrderCheck | ConnectivityCheck | EulerCheck> = {
       'cses-permutations': 'permutations',
       'cses-two-sets': 'two-sets',
       'cses-palindrome-reorder': 'palindrome',
@@ -86,6 +87,12 @@ export function verdict(tests: CsesTests | LeetCodeTests, input: string, output:
       'cses-network-renovation': 'renovation',
       'cses-necessary-roads': 'bridge-roads',
       'cses-necessary-cities': 'necessary-cities',
+      'cses-mail-delivery': 'euler-circuit',
+      'cses-teleporters-path': 'euler-path',
+      'cses-de-bruijn-sequence': 'de-bruijn',
+      'cses-knight-s-tour': 'knights-tour',
+      'cses-even-outdegree-edges': 'even-outdegree',
+      'cses-split-into-two-paths': 'two-paths',
     }
     if (checkers[tests.problemId]) {
       const kind = checkers[tests.problemId]

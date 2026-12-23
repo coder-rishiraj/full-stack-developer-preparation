@@ -4,8 +4,8 @@
     "2d-dp": "d7213d000981bfef",
     "additional-1": "e17d338ff75261ef",
     "additional-2": "c391197689040898",
-    "advanced-graphs": "11cfdd3071890d4c",
-    "advanced-techniques": "8b387dccf5a46978",
+    "advanced-graphs": "bed9e1bb7915d26a",
+    "advanced-techniques": "058d67281c410234",
     "arrays-hashing": "3015921a60fe04a9",
     "backtracking": "6666d2018ea648e4",
     "binary-search": "8782821db2c11d5c",
@@ -13,7 +13,7 @@
     "bitwise": "7ecd37a5a72d492f",
     "counting": "69196803093a164e",
     "dynamic-programming": "c4b4e90c915d26ac",
-    "graph-algorithms": "8fd046ad95900f1c",
+    "graph-algorithms": "c060a2557dda3911",
     "graphs": "f3df7d715f0545e8",
     "greedy": "04a39972a307abe1",
     "heap": "42a8b74d650ab1dc",
@@ -1328,6 +1328,43 @@
         }
       ]
     },
+    "cses-de-bruijn-sequence": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-de-bruijn-sequence#1",
+          "title": "Approach 1: try all strings, shortest first (only for small n)",
+          "hash": "121c04fb"
+        },
+        {
+          "key": "cses-de-bruijn-sequence#2",
+          "title": "Approach 2: build bit by bit, never repeat a window (only for small n)",
+          "hash": "51f2f97a"
+        },
+        {
+          "key": "cses-de-bruijn-sequence#3",
+          "title": "Approach 3: always prefer a 1",
+          "hash": "27515cb6"
+        },
+        {
+          "key": "cses-de-bruijn-sequence#4",
+          "title": "Approach 4: a round trip through all arrows (recommended)",
+          "hash": "d7a59cac"
+        },
+        {
+          "key": "cses-de-bruijn-sequence#5",
+          "title": "Alternative: compute the next bit from the last n bits only",
+          "hash": "28e2e9ca"
+        },
+        {
+          "key": "cses-de-bruijn-sequence#6",
+          "title": "De Bruijn Sequence with a stack of windows",
+          "hash": "1e08975c"
+        }
+      ]
+    },
     "cses-dice-combinations": {
       "chunk": "dynamic-programming",
       "format": "stdin",
@@ -1719,6 +1756,60 @@
           "key": "cses-empty-string#5",
           "title": "Empty String with a table over pieces",
           "hash": "4ed849e6"
+        }
+      ]
+    },
+    "cses-eulerian-subgraphs": {
+      "chunk": "advanced-techniques",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-eulerian-subgraphs#1",
+          "title": "Approach 1: test every choice of edges (only for small m)",
+          "hash": "990ad363"
+        },
+        {
+          "key": "cses-eulerian-subgraphs#2",
+          "title": "Approach 2: decide only the edges outside a tree (only for small numbers of circles)",
+          "hash": "70dae088"
+        },
+        {
+          "key": "cses-eulerian-subgraphs#3",
+          "title": "Approach 3: double the answer for each edge that closes a circle (recommended)",
+          "hash": "d09fe556"
+        },
+        {
+          "key": "cses-eulerian-subgraphs#4",
+          "title": "Eulerian Subgraphs with union–find",
+          "hash": "85ae9c33"
+        }
+      ]
+    },
+    "cses-even-outdegree-edges": {
+      "chunk": "advanced-graphs",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-even-outdegree-edges#1",
+          "title": "Approach 1: try all directions (only for small m)",
+          "hash": "0b945834"
+        },
+        {
+          "key": "cses-even-outdegree-edges#2",
+          "title": "Approach 2: repair odd nodes in pairs (only for small graphs)",
+          "hash": "37e1fd7a"
+        },
+        {
+          "key": "cses-even-outdegree-edges#3",
+          "title": "Approach 3: fix the nodes from the leaves to the root (recommended)",
+          "hash": "523cd1eb"
+        },
+        {
+          "key": "cses-even-outdegree-edges#4",
+          "title": "Even Outdegree Edges with a spanning tree",
+          "hash": "f6176ebe"
         }
       ]
     },
@@ -2812,6 +2903,38 @@
         }
       ]
     },
+    "cses-knight-s-tour": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-knight-s-tour#1",
+          "title": "Approach 1: try the moves in a fixed order (only for small numbers of steps)",
+          "hash": "b20e7ec9"
+        },
+        {
+          "key": "cses-knight-s-tour#2",
+          "title": "Approach 2: stop when a square is cut off (only for small numbers of steps)",
+          "hash": "8fe34687"
+        },
+        {
+          "key": "cses-knight-s-tour#3",
+          "title": "Approach 3: fewest exits first (recommended)",
+          "hash": "86551bac"
+        },
+        {
+          "key": "cses-knight-s-tour#4",
+          "title": "Alternative: one round trip for all first squares",
+          "hash": "ce99daf9"
+        },
+        {
+          "key": "cses-knight-s-tour#5",
+          "title": "Knight's Tour with the fewest exits first",
+          "hash": "7b3ea377"
+        }
+      ]
+    },
     "cses-labyrinth": {
       "chunk": "graph-algorithms",
       "format": "stdin",
@@ -2900,6 +3023,38 @@
           "key": "cses-longest-flight-route#4",
           "title": "Longest Flight Route with Kahn's algorithm",
           "hash": "8b8ec697"
+        }
+      ]
+    },
+    "cses-mail-delivery": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-mail-delivery#1",
+          "title": "Approach 1: try every route (only for small inputs)",
+          "hash": "5784e0f6"
+        },
+        {
+          "key": "cses-mail-delivery#2",
+          "title": "Approach 2: insert round trips into the route (only for small inputs)",
+          "hash": "6980513d"
+        },
+        {
+          "key": "cses-mail-delivery#3",
+          "title": "Approach 3: a linked route and a pointer that only moves forward",
+          "hash": "74def596"
+        },
+        {
+          "key": "cses-mail-delivery#4",
+          "title": "Approach 4: one stack (recommended)",
+          "hash": "0d6a0f7b"
+        },
+        {
+          "key": "cses-mail-delivery#5",
+          "title": "Mail Delivery with one stack",
+          "hash": "f0354d24"
         }
       ]
     },
@@ -5290,6 +5445,38 @@
         }
       ]
     },
+    "cses-split-into-two-paths": {
+      "chunk": "advanced-graphs",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-split-into-two-paths#1",
+          "title": "Approach 1: try both paths for every node (only for small inputs)",
+          "hash": "95254fac"
+        },
+        {
+          "key": "cses-split-into-two-paths#2",
+          "title": "Approach 2: a table of the possible other ends (only for small inputs)",
+          "hash": "62417cfc"
+        },
+        {
+          "key": "cses-split-into-two-paths#3",
+          "title": "Approach 3: one row that is only extended or wiped (recommended)",
+          "hash": "27b91e4d"
+        },
+        {
+          "key": "cses-split-into-two-paths#4",
+          "title": "Alternative: path cover by matching (Hopcroft-Karp)",
+          "hash": "dd364488"
+        },
+        {
+          "key": "cses-split-into-two-paths#5",
+          "title": "Split into Two Paths with one row",
+          "hash": "2f91cec6"
+        }
+      ]
+    },
     "cses-stack-weights": {
       "chunk": "additional-1",
       "format": "stdin",
@@ -5870,6 +6057,38 @@
           "key": "cses-tasks-and-deadlines#4",
           "title": "Tasks and Deadlines: shortest first",
           "hash": "6d17ab47"
+        }
+      ]
+    },
+    "cses-teleporters-path": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-teleporters-path#1",
+          "title": "Approach 1: try every order (only for small inputs)",
+          "hash": "7fe1776f"
+        },
+        {
+          "key": "cses-teleporters-path#2",
+          "title": "Approach 2: test each jump before taking it (only for small inputs)",
+          "hash": "841b238b"
+        },
+        {
+          "key": "cses-teleporters-path#3",
+          "title": "Approach 3: one stack, and reverse the result (recommended)",
+          "hash": "4ddae64e"
+        },
+        {
+          "key": "cses-teleporters-path#4",
+          "title": "Alternative: choose the last exit of each level in advance",
+          "hash": "e4eb470b"
+        },
+        {
+          "key": "cses-teleporters-path#5",
+          "title": "Teleporters Path, filled from the back",
+          "hash": "fe99806f"
         }
       ]
     },
@@ -11499,6 +11718,43 @@
           "key": "nc-range-sum-query-2d-immutable#4",
           "title": "2D prefix sums, padded",
           "hash": "f0f1dc33"
+        }
+      ]
+    },
+    "nc-reconstruct-itinerary": {
+      "chunk": "advanced-graphs",
+      "format": "leetcode",
+      "hint": "One value per parameter of findItinerary(List<List<String>> tickets), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-reconstruct-itinerary#1",
+          "title": "Approach 1: try every route (only for small numbers of tickets)",
+          "hash": "2374c708"
+        },
+        {
+          "key": "nc-reconstruct-itinerary#2",
+          "title": "Approach 2: smallest destination first (only for small numbers of tickets)",
+          "hash": "94b4514f"
+        },
+        {
+          "key": "nc-reconstruct-itinerary#3",
+          "title": "Approach 3: look ahead before each flight",
+          "hash": "2f32f358"
+        },
+        {
+          "key": "nc-reconstruct-itinerary#4",
+          "title": "Approach 4: write airports down when they are finished (recommended)",
+          "hash": "6a2d621c"
+        },
+        {
+          "key": "nc-reconstruct-itinerary#5",
+          "title": "Alternative: Hierholzer with an explicit stack",
+          "hash": "6cf78f23"
+        },
+        {
+          "key": "nc-reconstruct-itinerary#6",
+          "title": "Reconstruct Itinerary with Hierholzer",
+          "hash": "c4bfd168"
         }
       ]
     },
