@@ -2,7 +2,7 @@
   "chunks": {
     "1d-dp": "bac555e4f05cde61",
     "2d-dp": "d7213d000981bfef",
-    "additional-1": "e17d338ff75261ef",
+    "additional-1": "22e719a719fcf73d",
     "additional-2": "bead5bff863da028",
     "advanced-graphs": "bed9e1bb7915d26a",
     "advanced-techniques": "88e9c778ccd99613",
@@ -23,8 +23,8 @@
     "linked-list": "d0eeefec15ef279c",
     "math-geometry": "8bcbc79f279d5990",
     "mathematics": "8fd798b0f0ce7080",
-    "range-queries": "b15caa0b4317039f",
-    "sliding-window": "a5faaf2b6a4c8bfb",
+    "range-queries": "23ad5ccb2e0af255",
+    "sliding-window": "9e1b00336f67863e",
     "sorting-searching": "c86a13dfe7bd9c3c",
     "stack": "2bf3c43310976496",
     "string-algorithms": "0192be19a41cef6d",
@@ -1988,6 +1988,43 @@
         }
       ]
     },
+    "cses-dynamic-range-sum-queries": {
+      "chunk": "range-queries",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-dynamic-range-sum-queries#1",
+          "title": "Approach 1: walk over the range (only for small inputs)",
+          "hash": "95eeef2b"
+        },
+        {
+          "key": "cses-dynamic-range-sum-queries#2",
+          "title": "Approach 2: prefix sums, repaired after each change (only for small inputs)",
+          "hash": "32acaa64"
+        },
+        {
+          "key": "cses-dynamic-range-sum-queries#3",
+          "title": "Approach 3: blocks of about √n values",
+          "hash": "da1d2e07"
+        },
+        {
+          "key": "cses-dynamic-range-sum-queries#4",
+          "title": "Approach 4: Fenwick tree (recommended)",
+          "hash": "692664fc"
+        },
+        {
+          "key": "cses-dynamic-range-sum-queries#5",
+          "title": "Alternative: segment tree",
+          "hash": "830a2686"
+        },
+        {
+          "key": "cses-dynamic-range-sum-queries#6",
+          "title": "Dynamic Range Sum Queries with a Fenwick tree",
+          "hash": "ca8e0824"
+        }
+      ]
+    },
     "cses-edit-distance": {
       "chunk": "dynamic-programming",
       "format": "stdin",
@@ -2620,6 +2657,38 @@
           "key": "cses-forest-queries#4",
           "title": "Forest Queries, 2D prefix sums",
           "hash": "89a16b33"
+        }
+      ]
+    },
+    "cses-forest-queries-ii": {
+      "chunk": "range-queries",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-forest-queries-ii#1",
+          "title": "Approach 1: count square by square (only for small inputs)",
+          "hash": "0a92e412"
+        },
+        {
+          "key": "cses-forest-queries-ii#2",
+          "title": "Approach 2: table of corner counts, repaired after each change (only for small inputs)",
+          "hash": "6e35db63"
+        },
+        {
+          "key": "cses-forest-queries-ii#3",
+          "title": "Approach 3: prefix sums for each row",
+          "hash": "8b48ed4e"
+        },
+        {
+          "key": "cses-forest-queries-ii#4",
+          "title": "Approach 4: Fenwick tree in both directions (recommended)",
+          "hash": "f6ae53f3"
+        },
+        {
+          "key": "cses-forest-queries-ii#5",
+          "title": "Forest Queries II with a Fenwick tree in both directions",
+          "hash": "25c7e8bb"
         }
       ]
     },
@@ -3427,6 +3496,48 @@
           "key": "cses-labyrinth#4",
           "title": "Labyrinth, compact",
           "hash": "f5a40b73"
+        }
+      ]
+    },
+    "cses-list-removals": {
+      "chunk": "range-queries",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-list-removals#1",
+          "title": "Approach 1: mark removed elements and walk (only for small inputs)",
+          "hash": "1e3fc594"
+        },
+        {
+          "key": "cses-list-removals#2",
+          "title": "Approach 2: close the gap in the array",
+          "hash": "fc1b0276"
+        },
+        {
+          "key": "cses-list-removals#3",
+          "title": "Approach 3: count what is left in each block",
+          "hash": "f555d39b"
+        },
+        {
+          "key": "cses-list-removals#4",
+          "title": "Approach 4: Fenwick tree and binary search",
+          "hash": "ff99c36d"
+        },
+        {
+          "key": "cses-list-removals#5",
+          "title": "Approach 5: walk down the Fenwick tree (recommended)",
+          "hash": "391d7a8e"
+        },
+        {
+          "key": "cses-list-removals#6",
+          "title": "Alternative: segment tree with counts",
+          "hash": "3b1bdf36"
+        },
+        {
+          "key": "cses-list-removals#7",
+          "title": "List Removals with a walk down the Fenwick tree",
+          "hash": "37d19855"
         }
       ]
     },
@@ -4966,6 +5077,75 @@
         }
       ]
     },
+    "cses-pyramid-array": {
+      "chunk": "additional-1",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-pyramid-array#1",
+          "title": "Approach 1: try every pyramid (only for small n)",
+          "hash": "54d75190"
+        },
+        {
+          "key": "cses-pyramid-array#2",
+          "title": "Approach 2: send the smallest value to the nearer end (only for small inputs)",
+          "hash": "c588aaee"
+        },
+        {
+          "key": "cses-pyramid-array#3",
+          "title": "Approach 3: count the larger values on both sides with a Fenwick tree (recommended)",
+          "hash": "c0bc5f95"
+        },
+        {
+          "key": "cses-pyramid-array#4",
+          "title": "Alternative: count with merge sort",
+          "hash": "08aa244a"
+        },
+        {
+          "key": "cses-pyramid-array#5",
+          "title": "Pyramid Array with a Fenwick tree",
+          "hash": "1b9ad4f5"
+        }
+      ]
+    },
+    "cses-range-update-queries": {
+      "chunk": "range-queries",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-range-update-queries#1",
+          "title": "Approach 1: raise value by value (only for small inputs)",
+          "hash": "240633fa"
+        },
+        {
+          "key": "cses-range-update-queries#2",
+          "title": "Approach 2: two marks per raise (only for small inputs)",
+          "hash": "4b5b08fe"
+        },
+        {
+          "key": "cses-range-update-queries#3",
+          "title": "Approach 3: blocks with a pending amount",
+          "hash": "1b3800f4"
+        },
+        {
+          "key": "cses-range-update-queries#4",
+          "title": "Approach 4: marks in a Fenwick tree (recommended)",
+          "hash": "cf014fac"
+        },
+        {
+          "key": "cses-range-update-queries#5",
+          "title": "Alternative: segment tree, read from the leaf upwards",
+          "hash": "0d765868"
+        },
+        {
+          "key": "cses-range-update-queries#6",
+          "title": "Range Update Queries with marks in a Fenwick tree",
+          "hash": "e648d9b5"
+        }
+      ]
+    },
     "cses-range-xor-queries": {
       "chunk": "range-queries",
       "format": "stdin",
@@ -5448,6 +5628,43 @@
         }
       ]
     },
+    "cses-salary-queries": {
+      "chunk": "range-queries",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-salary-queries#1",
+          "title": "Approach 1: look at every employee (only for small inputs)",
+          "hash": "b9584e60"
+        },
+        {
+          "key": "cses-salary-queries#2",
+          "title": "Approach 2: keep all salaries in a sorted array",
+          "hash": "6cb7fb6b"
+        },
+        {
+          "key": "cses-salary-queries#3",
+          "title": "Approach 3: number the salaries and count in blocks",
+          "hash": "66244c61"
+        },
+        {
+          "key": "cses-salary-queries#4",
+          "title": "Approach 4: ranks and a Fenwick tree (recommended)",
+          "hash": "eb5505ab"
+        },
+        {
+          "key": "cses-salary-queries#5",
+          "title": "Alternative: a tree over all salaries that grows when needed",
+          "hash": "03a74078"
+        },
+        {
+          "key": "cses-salary-queries#6",
+          "title": "Salary Queries with ranks and a Fenwick tree",
+          "hash": "f89412df"
+        }
+      ]
+    },
     "cses-same-sum-subsets": {
       "chunk": "additional-2",
       "format": "stdin",
@@ -5718,6 +5935,38 @@
           "key": "cses-sliding-window-distinct-values#4",
           "title": "Approach 4: coordinate compression and a count array (recommended)",
           "hash": "a707d33d"
+        }
+      ]
+    },
+    "cses-sliding-window-inversions": {
+      "chunk": "sliding-window",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-sliding-window-inversions#1",
+          "title": "Approach 1: count every window from scratch (only for small inputs)",
+          "hash": "e25be5c4"
+        },
+        {
+          "key": "cses-sliding-window-inversions#2",
+          "title": "Approach 2: keep the count and scan the window (only for small inputs)",
+          "hash": "61f08100"
+        },
+        {
+          "key": "cses-sliding-window-inversions#3",
+          "title": "Approach 3: Fenwick tree over the ranks (recommended)",
+          "hash": "6e55ac96"
+        },
+        {
+          "key": "cses-sliding-window-inversions#4",
+          "title": "Alternative: keep the window as a sorted array",
+          "hash": "dd059f00"
+        },
+        {
+          "key": "cses-sliding-window-inversions#5",
+          "title": "Sliding Window Inversions with a Fenwick tree",
+          "hash": "e160fbc2"
         }
       ]
     },
