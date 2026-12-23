@@ -27,7 +27,7 @@
     "sliding-window": "9e1b00336f67863e",
     "sorting-searching": "c86a13dfe7bd9c3c",
     "stack": "2bf3c43310976496",
-    "string-algorithms": "57e161c04b41588b",
+    "string-algorithms": "70c13d066f860d15",
     "tree-algorithms": "d4c50b8b385b91e9",
     "trees": "8879c74a921544ce",
     "trie": "a7af00069ac08033",
@@ -1326,6 +1326,38 @@
         }
       ]
     },
+    "cses-counting-patterns": {
+      "chunk": "string-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-counting-patterns#1",
+          "title": "Approach 1: try every place for every pattern (only for small inputs)",
+          "hash": "be332faf"
+        },
+        {
+          "key": "cses-counting-patterns#2",
+          "title": "Approach 2: walk down a tree from every place (only for small inputs)",
+          "hash": "68354707"
+        },
+        {
+          "key": "cses-counting-patterns#3",
+          "title": "Approach 3: links between the nodes, one pass (recommended)",
+          "hash": "ba639bc9"
+        },
+        {
+          "key": "cses-counting-patterns#4",
+          "title": "Alternative: two borders in the suffix array",
+          "hash": "093bfa7a"
+        },
+        {
+          "key": "cses-counting-patterns#5",
+          "title": "Counting Patterns with Aho-Corasick",
+          "hash": "fedf7b83"
+        }
+      ]
+    },
     "cses-counting-rooms": {
       "chunk": "graph-algorithms",
       "format": "stdin",
@@ -1943,6 +1975,38 @@
           "key": "cses-distinct-subsequences#6",
           "title": "Distinct Subsequences with one number per letter",
           "hash": "8beff03f"
+        }
+      ]
+    },
+    "cses-distinct-substrings": {
+      "chunk": "string-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-distinct-substrings#1",
+          "title": "Approach 1: put all substrings into a set (only for small inputs)",
+          "hash": "05a55554"
+        },
+        {
+          "key": "cses-distinct-substrings#2",
+          "title": "Approach 2: a trie of all suffixes (only for small inputs)",
+          "hash": "cb861831"
+        },
+        {
+          "key": "cses-distinct-substrings#3",
+          "title": "Approach 3: subtract the LCP array (recommended)",
+          "hash": "0beee98e"
+        },
+        {
+          "key": "cses-distinct-substrings#4",
+          "title": "Alternative: suffix automaton",
+          "hash": "5f20acc4"
+        },
+        {
+          "key": "cses-distinct-substrings#5",
+          "title": "Distinct Substrings: all pairs minus the LCP array",
+          "hash": "29d35a86"
         }
       ]
     },
@@ -2608,6 +2672,48 @@
           "key": "cses-finding-borders#5",
           "title": "Finding Borders with the prefix function",
           "hash": "0c10e4fe"
+        }
+      ]
+    },
+    "cses-finding-patterns": {
+      "chunk": "string-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-finding-patterns#1",
+          "title": "Approach 1: try every place for every pattern (only for small inputs)",
+          "hash": "f0d5028c"
+        },
+        {
+          "key": "cses-finding-patterns#2",
+          "title": "Approach 2: one KMP search per pattern (only for small inputs)",
+          "hash": "b1632571"
+        },
+        {
+          "key": "cses-finding-patterns#3",
+          "title": "Approach 3: one pass per pattern length",
+          "hash": "10840212"
+        },
+        {
+          "key": "cses-finding-patterns#4",
+          "title": "Approach 4: sort the endings and search (only for small inputs)",
+          "hash": "f9d09937"
+        },
+        {
+          "key": "cses-finding-patterns#5",
+          "title": "Approach 5: suffix array by doubling (recommended)",
+          "hash": "d8dd31a8"
+        },
+        {
+          "key": "cses-finding-patterns#6",
+          "title": "Alternative: one pass for all patterns (Aho-Corasick)",
+          "hash": "9fe5d9d5"
+        },
+        {
+          "key": "cses-finding-patterns#7",
+          "title": "Finding Patterns with a suffix array",
+          "hash": "612e99af"
         }
       ]
     },
@@ -3551,6 +3657,33 @@
         }
       ]
     },
+    "cses-inverse-suffix-array": {
+      "chunk": "string-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-inverse-suffix-array#1",
+          "title": "Approach 1: try all strings (only for small inputs)",
+          "hash": "9de7baf6"
+        },
+        {
+          "key": "cses-inverse-suffix-array#2",
+          "title": "Approach 2: decide each pair, and search for the rests",
+          "hash": "b070c95a"
+        },
+        {
+          "key": "cses-inverse-suffix-array#3",
+          "title": "Approach 3: look up the ranks (recommended)",
+          "hash": "09941c7a"
+        },
+        {
+          "key": "cses-inverse-suffix-array#4",
+          "title": "Inverse Suffix Array with ranks",
+          "hash": "22a4abb2"
+        }
+      ]
+    },
     "cses-investigation": {
       "chunk": "graph-algorithms",
       "format": "stdin",
@@ -4294,6 +4427,43 @@
           "key": "cses-minimal-grid-path#5",
           "title": "Minimal Grid Path with one value per column",
           "hash": "db7bfba0"
+        }
+      ]
+    },
+    "cses-minimal-rotation": {
+      "chunk": "string-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-minimal-rotation#1",
+          "title": "Approach 1: build every rotation (only for small inputs)",
+          "hash": "f5c0000b"
+        },
+        {
+          "key": "cses-minimal-rotation#2",
+          "title": "Approach 2: compare inside the string (only for small inputs)",
+          "hash": "0e6992a1"
+        },
+        {
+          "key": "cses-minimal-rotation#3",
+          "title": "Approach 3: fingerprints and binary search",
+          "hash": "27fb4f47"
+        },
+        {
+          "key": "cses-minimal-rotation#4",
+          "title": "Approach 4: two candidates that jump (recommended)",
+          "hash": "956670b5"
+        },
+        {
+          "key": "cses-minimal-rotation#5",
+          "title": "Alternative: cut the doubled string into blocks (Duval)",
+          "hash": "8393c296"
+        },
+        {
+          "key": "cses-minimal-rotation#6",
+          "title": "Minimal Rotation with two candidates",
+          "hash": "7a4b560f"
         }
       ]
     },
@@ -5242,6 +5412,38 @@
         }
       ]
     },
+    "cses-pattern-positions": {
+      "chunk": "string-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-pattern-positions#1",
+          "title": "Approach 1: search each pattern from the left (only for small inputs)",
+          "hash": "39bcb972"
+        },
+        {
+          "key": "cses-pattern-positions#2",
+          "title": "Approach 2: suffix array and range minimum",
+          "hash": "684a7913"
+        },
+        {
+          "key": "cses-pattern-positions#3",
+          "title": "Approach 3: Aho-Corasick with first visits (recommended)",
+          "hash": "ab2f8748"
+        },
+        {
+          "key": "cses-pattern-positions#4",
+          "title": "Alternative: suffix automaton with first ends",
+          "hash": "0c0a11a7"
+        },
+        {
+          "key": "cses-pattern-positions#5",
+          "title": "Pattern Positions with Aho-Corasick",
+          "hash": "68442c24"
+        }
+      ]
+    },
     "cses-permutation-subsequence": {
       "chunk": "additional-1",
       "format": "stdin",
@@ -6113,6 +6315,38 @@
           "key": "cses-removing-digits-ii#5",
           "title": "Removing Digits II with tables for all block sizes",
           "hash": "c3a252f1"
+        }
+      ]
+    },
+    "cses-repeating-substring": {
+      "chunk": "string-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-repeating-substring#1",
+          "title": "Approach 1: compare every pair of starts (only for small inputs)",
+          "hash": "6460fcc1"
+        },
+        {
+          "key": "cses-repeating-substring#2",
+          "title": "Approach 2: reuse the run of the next pair (only for small inputs)",
+          "hash": "e291df74"
+        },
+        {
+          "key": "cses-repeating-substring#3",
+          "title": "Approach 3: binary search the length, with rolling hashes",
+          "hash": "df5bb1ec"
+        },
+        {
+          "key": "cses-repeating-substring#4",
+          "title": "Approach 4: suffix array and the largest LCP (recommended)",
+          "hash": "4d61d73b"
+        },
+        {
+          "key": "cses-repeating-substring#5",
+          "title": "Repeating Substring with a suffix array and the LCP array",
+          "hash": "d7871a29"
         }
       ]
     },
@@ -7371,6 +7605,38 @@
         }
       ]
     },
+    "cses-string-transform": {
+      "chunk": "string-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-string-transform#1",
+          "title": "Approach 1: rebuild the table column by column (only for small inputs)",
+          "hash": "b0112afa"
+        },
+        {
+          "key": "cses-string-transform#2",
+          "title": "Approach 2: follow one row, and count for each step (only for small inputs)",
+          "hash": "519bd7c8"
+        },
+        {
+          "key": "cses-string-transform#3",
+          "title": "Approach 3: number the characters and sort them",
+          "hash": "9b7088a2"
+        },
+        {
+          "key": "cses-string-transform#4",
+          "title": "Approach 4: counting sort for the links (recommended)",
+          "hash": "72335d39"
+        },
+        {
+          "key": "cses-string-transform#5",
+          "title": "String Transform with a stable counting sort",
+          "hash": "51695c27"
+        }
+      ]
+    },
     "cses-strongly-connected-edges": {
       "chunk": "advanced-graphs",
       "format": "stdin",
@@ -7646,6 +7912,102 @@
           "key": "cses-subsets-with-fixed-average#5",
           "title": "Subsets with Fixed Average, two sides",
           "hash": "cde532ef"
+        }
+      ]
+    },
+    "cses-substring-distribution": {
+      "chunk": "string-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-substring-distribution#1",
+          "title": "Approach 1: one set per length (only for small inputs)",
+          "hash": "880d828e"
+        },
+        {
+          "key": "cses-substring-distribution#2",
+          "title": "Approach 2: extend names by one letter (only for small inputs)",
+          "hash": "73d855ae"
+        },
+        {
+          "key": "cses-substring-distribution#3",
+          "title": "Approach 3: ranges of new lengths from the LCP array (recommended)",
+          "hash": "b0ea03fa"
+        },
+        {
+          "key": "cses-substring-distribution#4",
+          "title": "Alternative: ranges from the suffix automaton",
+          "hash": "0eaf0f3f"
+        },
+        {
+          "key": "cses-substring-distribution#5",
+          "title": "Substring Distribution: one range of lengths per suffix",
+          "hash": "98f69ff6"
+        }
+      ]
+    },
+    "cses-substring-order-i": {
+      "chunk": "string-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-substring-order-i#1",
+          "title": "Approach 1: sort all different substrings (only for small inputs)",
+          "hash": "2bab366f"
+        },
+        {
+          "key": "cses-substring-order-i#2",
+          "title": "Approach 2: walk down a trie with counts (only for small inputs)",
+          "hash": "35948adf"
+        },
+        {
+          "key": "cses-substring-order-i#3",
+          "title": "Approach 3: walk along the suffix array (recommended)",
+          "hash": "d25ab21e"
+        },
+        {
+          "key": "cses-substring-order-i#4",
+          "title": "Alternative: walk through the suffix automaton",
+          "hash": "eb2a0650"
+        },
+        {
+          "key": "cses-substring-order-i#5",
+          "title": "Substring Order I: skip the new substrings of each suffix",
+          "hash": "3bee75dc"
+        }
+      ]
+    },
+    "cses-substring-order-ii": {
+      "chunk": "string-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-substring-order-ii#1",
+          "title": "Approach 1: write down and sort all substrings (only for small inputs)",
+          "hash": "9582681b"
+        },
+        {
+          "key": "cses-substring-order-ii#2",
+          "title": "Approach 2: grow the answer, with a list of its places",
+          "hash": "99a37366"
+        },
+        {
+          "key": "cses-substring-order-ii#3",
+          "title": "Approach 3: suffix array, prefix sums and binary search (recommended)",
+          "hash": "0301357e"
+        },
+        {
+          "key": "cses-substring-order-ii#4",
+          "title": "Alternative: suffix automaton with copies",
+          "hash": "2abb320f"
+        },
+        {
+          "key": "cses-substring-order-ii#5",
+          "title": "Substring Order II with a suffix array",
+          "hash": "6c32d209"
         }
       ]
     },
