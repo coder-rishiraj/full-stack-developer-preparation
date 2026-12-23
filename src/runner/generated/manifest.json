@@ -10,10 +10,10 @@
     "backtracking": "6666d2018ea648e4",
     "binary-search": "8782821db2c11d5c",
     "bit-manipulation": "a637fe6bdfd4768f",
-    "bitwise": "5f34389aa96d0d9f",
+    "bitwise": "7ecd37a5a72d492f",
     "counting": "69196803093a164e",
-    "dynamic-programming": "e62c69c86f18c0ca",
-    "graph-algorithms": "89241fa19d2b03ee",
+    "dynamic-programming": "c4b4e90c915d26ac",
+    "graph-algorithms": "350220a6e6016296",
     "graphs": "f3df7d715f0545e8",
     "greedy": "04a39972a307abe1",
     "heap": "42a8b74d650ab1dc",
@@ -99,6 +99,38 @@
           "key": "cses-advertisement#6",
           "title": "Advertisement, one pass with a stack",
           "hash": "918301bc"
+        }
+      ]
+    },
+    "cses-and-subset-count": {
+      "chunk": "bitwise",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-and-subset-count#1",
+          "title": "Approach 1: build every subset (only for small n)",
+          "hash": "1d077b11"
+        },
+        {
+          "key": "cses-and-subset-count#2",
+          "title": "Approach 2: count the subsets by their AND, element by element (only for small n)",
+          "hash": "07b714f0"
+        },
+        {
+          "key": "cses-and-subset-count#3",
+          "title": "Approach 3: count at least k, then subtract the larger ones (only for small inputs)",
+          "hash": "4eb12c93"
+        },
+        {
+          "key": "cses-and-subset-count#4",
+          "title": "Approach 4: add bit by bit, then undo it bit by bit (recommended)",
+          "hash": "88b0f7f9"
+        },
+        {
+          "key": "cses-and-subset-count#5",
+          "title": "And Subset Count in four steps",
+          "hash": "c8b351a5"
         }
       ]
     },
@@ -830,6 +862,38 @@
         }
       ]
     },
+    "cses-counting-tilings": {
+      "chunk": "dynamic-programming",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-counting-tilings#1",
+          "title": "Approach 1: fill the first free cell (only for small grids)",
+          "hash": "bbeeb26c"
+        },
+        {
+          "key": "cses-counting-tilings#2",
+          "title": "Approach 2: try every pair of column pictures (only for small n)",
+          "hash": "6d27ac49"
+        },
+        {
+          "key": "cses-counting-tilings#3",
+          "title": "Approach 3: list the pairs that fit",
+          "hash": "26758c9f"
+        },
+        {
+          "key": "cses-counting-tilings#4",
+          "title": "Approach 4: move the border cell by cell",
+          "hash": "04997d31"
+        },
+        {
+          "key": "cses-counting-tilings#5",
+          "title": "Counting Tilings with a broken profile",
+          "hash": "3ea60abe"
+        }
+      ]
+    },
     "cses-counting-towers": {
       "chunk": "dynamic-programming",
       "format": "stdin",
@@ -1228,6 +1292,43 @@
           "key": "cses-edit-distance#6",
           "title": "Edit distance with two rows",
           "hash": "aa9ef54e"
+        }
+      ]
+    },
+    "cses-elevator-rides": {
+      "chunk": "dynamic-programming",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-elevator-rides#1",
+          "title": "Approach 1: try every order (only for small n)",
+          "hash": "4a95c0f9"
+        },
+        {
+          "key": "cses-elevator-rides#2",
+          "title": "Approach 2: give each person a ride (only for small or lucky inputs)",
+          "hash": "e132334e"
+        },
+        {
+          "key": "cses-elevator-rides#3",
+          "title": "Approach 3: split off one whole ride (only for small n)",
+          "hash": "7fd4c1d5"
+        },
+        {
+          "key": "cses-elevator-rides#4",
+          "title": "Approach 4: add one person at a time and store a pair",
+          "hash": "4db02d90"
+        },
+        {
+          "key": "cses-elevator-rides#5",
+          "title": "Alternative: the pair as one number",
+          "hash": "03f08c2d"
+        },
+        {
+          "key": "cses-elevator-rides#6",
+          "title": "Elevator Rides with one pair per set",
+          "hash": "82469b09"
         }
       ]
     },
@@ -1656,6 +1757,43 @@
           "key": "cses-grid-paths-i#5",
           "title": "Grid Paths I with a table",
           "hash": "a851627f"
+        }
+      ]
+    },
+    "cses-hamiltonian-flights": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-hamiltonian-flights#1",
+          "title": "Approach 1: follow every route (only for small n)",
+          "hash": "4086ead6"
+        },
+        {
+          "key": "cses-hamiltonian-flights#2",
+          "title": "Approach 2: remember the set and the city",
+          "hash": "8438837d"
+        },
+        {
+          "key": "cses-hamiltonian-flights#3",
+          "title": "Approach 3: fill a table over sets",
+          "hash": "b8ee339a"
+        },
+        {
+          "key": "cses-hamiltonian-flights#4",
+          "title": "Approach 4: store only the cities in between",
+          "hash": "d5360dab"
+        },
+        {
+          "key": "cses-hamiltonian-flights#5",
+          "title": "Alternative: count too much and subtract (only for small n in the browser)",
+          "hash": "e26c012b"
+        },
+        {
+          "key": "cses-hamiltonian-flights#6",
+          "title": "Hamiltonian Flights with a table over sets",
+          "hash": "92262745"
         }
       ]
     },
@@ -4220,6 +4358,38 @@
           "key": "cses-sorting-methods#5",
           "title": "Sorting Methods, Fenwick + smallest tails",
           "hash": "272f1fbc"
+        }
+      ]
+    },
+    "cses-sos-bit-problem": {
+      "chunk": "bitwise",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-sos-bit-problem#1",
+          "title": "Approach 1: compare every pair (only for small n)",
+          "hash": "5b203c88"
+        },
+        {
+          "key": "cses-sos-bit-problem#2",
+          "title": "Approach 2: walk through all subsets of each value (only for small values)",
+          "hash": "4390be90"
+        },
+        {
+          "key": "cses-sos-bit-problem#3",
+          "title": "Approach 3: free one bit at a time, with one layer per bit (only for small values in the browser)",
+          "hash": "b73179a6"
+        },
+        {
+          "key": "cses-sos-bit-problem#4",
+          "title": "Approach 4: free one bit at a time in one array (recommended)",
+          "hash": "6187d376"
+        },
+        {
+          "key": "cses-sos-bit-problem#5",
+          "title": "SOS Bit Problem with subset and superset sums",
+          "hash": "f3201b33"
         }
       ]
     },
