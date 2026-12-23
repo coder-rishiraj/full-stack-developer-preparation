@@ -5,13 +5,13 @@
     "additional-1": "e17d338ff75261ef",
     "additional-2": "bead5bff863da028",
     "advanced-graphs": "bed9e1bb7915d26a",
-    "advanced-techniques": "9a063b21cb608168",
+    "advanced-techniques": "88e9c778ccd99613",
     "arrays-hashing": "3015921a60fe04a9",
     "backtracking": "6666d2018ea648e4",
     "binary-search": "8782821db2c11d5c",
     "bit-manipulation": "a637fe6bdfd4768f",
     "bitwise": "7ecd37a5a72d492f",
-    "counting": "69196803093a164e",
+    "counting": "a0bb324833849022",
     "dynamic-programming": "c4b4e90c915d26ac",
     "graph-algorithms": "e7e319caa7075e88",
     "graphs": "f3df7d715f0545e8",
@@ -23,7 +23,7 @@
     "linked-list": "d0eeefec15ef279c",
     "math-geometry": "8bcbc79f279d5990",
     "mathematics": "8fd798b0f0ce7080",
-    "range-queries": "f64a621c428c2212",
+    "range-queries": "b15caa0b4317039f",
     "sliding-window": "a5faaf2b6a4c8bfb",
     "sorting-searching": "c86a13dfe7bd9c3c",
     "stack": "2bf3c43310976496",
@@ -100,6 +100,75 @@
           "key": "cses-advertisement#6",
           "title": "Advertisement, one pass with a stack",
           "hash": "918301bc"
+        }
+      ]
+    },
+    "cses-all-letter-subgrid-count-i": {
+      "chunk": "counting",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-all-letter-subgrid-count-i#1",
+          "title": "Approach 1: check every square from scratch (only for small n)",
+          "hash": "6fdceb36"
+        },
+        {
+          "key": "cses-all-letter-subgrid-count-i#2",
+          "title": "Approach 2: let the square grow (only for small n)",
+          "hash": "4ca4e579"
+        },
+        {
+          "key": "cses-all-letter-subgrid-count-i#3",
+          "title": "Approach 3: slide a square along each diagonal",
+          "hash": "75bf4b53"
+        },
+        {
+          "key": "cses-all-letter-subgrid-count-i#4",
+          "title": "Approach 4: one small table per letter (recommended)",
+          "hash": "e4884c99"
+        },
+        {
+          "key": "cses-all-letter-subgrid-count-i#5",
+          "title": "All Letter Subgrid Count I with one row",
+          "hash": "a1a11ff4"
+        }
+      ]
+    },
+    "cses-all-letter-subgrid-count-ii": {
+      "chunk": "counting",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-all-letter-subgrid-count-ii#1",
+          "title": "Approach 1: look at every rectangle (only for small n)",
+          "hash": "77599029"
+        },
+        {
+          "key": "cses-all-letter-subgrid-count-ii#2",
+          "title": "Approach 2: turn each column into a set (only for small n)",
+          "hash": "6487d84c"
+        },
+        {
+          "key": "cses-all-letter-subgrid-count-ii#3",
+          "title": "Approach 3: a sliding window with letter counters (only for small n or k)",
+          "hash": "66288051"
+        },
+        {
+          "key": "cses-all-letter-subgrid-count-ii#4",
+          "title": "Approach 4: a sliding window in two parts (recommended)",
+          "hash": "a5eedc5c"
+        },
+        {
+          "key": "cses-all-letter-subgrid-count-ii#5",
+          "title": "Alternative: count the rectangles with missing letters (only for small k)",
+          "hash": "3e8b5ebb"
+        },
+        {
+          "key": "cses-all-letter-subgrid-count-ii#6",
+          "title": "All Letter Subgrid Count II with a window in two parts",
+          "hash": "65c86d46"
         }
       ]
     },
@@ -356,6 +425,70 @@
           "key": "cses-book-shop-ii#5",
           "title": "Book Shop II with packages",
           "hash": "f11cc35b"
+        }
+      ]
+    },
+    "cses-border-subgrid-count-i": {
+      "chunk": "counting",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-border-subgrid-count-i#1",
+          "title": "Approach 1: walk along each border (only for small n)",
+          "hash": "8e19c669"
+        },
+        {
+          "key": "cses-border-subgrid-count-i#2",
+          "title": "Approach 2: ask the two corners (only for small n)",
+          "hash": "2d3c5aa3"
+        },
+        {
+          "key": "cses-border-subgrid-count-i#3",
+          "title": "Approach 3: walk along each diagonal with a Fenwick tree (recommended)",
+          "hash": "6a64b812"
+        },
+        {
+          "key": "cses-border-subgrid-count-i#4",
+          "title": "Alternative: store the open starts as bits",
+          "hash": "9b55c5d6"
+        },
+        {
+          "key": "cses-border-subgrid-count-i#5",
+          "title": "Border Subgrid Count I with a walk along the diagonals",
+          "hash": "d477a4d3"
+        }
+      ]
+    },
+    "cses-border-subgrid-count-ii": {
+      "chunk": "counting",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-border-subgrid-count-ii#1",
+          "title": "Approach 1: walk along each border (only for small n)",
+          "hash": "eed2f7f0"
+        },
+        {
+          "key": "cses-border-subgrid-count-ii#2",
+          "title": "Approach 2: store how far each letter goes on (only for small n)",
+          "hash": "b415a626"
+        },
+        {
+          "key": "cses-border-subgrid-count-ii#3",
+          "title": "Approach 3: fix two rows and count filled columns (recommended)",
+          "hash": "bd1d1096"
+        },
+        {
+          "key": "cses-border-subgrid-count-ii#4",
+          "title": "Alternative: keep a list of the filled columns",
+          "hash": "69d9169d"
+        },
+        {
+          "key": "cses-border-subgrid-count-ii#5",
+          "title": "Border Subgrid Count II with one counter",
+          "hash": "1507c413"
         }
       ]
     },
@@ -971,6 +1104,70 @@
           "key": "cses-concert-tickets#5",
           "title": "Concert Tickets, TreeMap as a multiset",
           "hash": "b37fd531"
+        }
+      ]
+    },
+    "cses-corner-subgrid-check": {
+      "chunk": "advanced-techniques",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-corner-subgrid-check#1",
+          "title": "Approach 1: check the corners of every subgrid (only for small n)",
+          "hash": "78734dbb"
+        },
+        {
+          "key": "cses-corner-subgrid-check#2",
+          "title": "Approach 2: compare each pair of rows (only for small n)",
+          "hash": "10870d18"
+        },
+        {
+          "key": "cses-corner-subgrid-check#3",
+          "title": "Approach 3: bit rows for each letter (only for small grids with many NO letters)",
+          "hash": "4b4db762"
+        },
+        {
+          "key": "cses-corner-subgrid-check#4",
+          "title": "Approach 4: remember the pairs of columns (recommended)",
+          "hash": "a54e1529"
+        },
+        {
+          "key": "cses-corner-subgrid-check#5",
+          "title": "Corner Subgrid Check with marked pairs of columns",
+          "hash": "fbf5ece0"
+        }
+      ]
+    },
+    "cses-corner-subgrid-count": {
+      "chunk": "advanced-techniques",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-corner-subgrid-count#1",
+          "title": "Approach 1: check the corners of every subgrid (only for small n)",
+          "hash": "e1d7b09f"
+        },
+        {
+          "key": "cses-corner-subgrid-count#2",
+          "title": "Approach 2: count the common columns of two rows (only for small n)",
+          "hash": "2b75e7f0"
+        },
+        {
+          "key": "cses-corner-subgrid-count#3",
+          "title": "Approach 3: pack 64 columns into one number (recommended)",
+          "hash": "308aa441"
+        },
+        {
+          "key": "cses-corner-subgrid-count#4",
+          "title": "Alternative: remember pairs of columns (only for small or nearly white grids)",
+          "hash": "284984ee"
+        },
+        {
+          "key": "cses-corner-subgrid-count#5",
+          "title": "Corner Subgrid Count with bit rows",
+          "hash": "26f25e83"
         }
       ]
     },
@@ -2012,6 +2209,75 @@
           "key": "cses-ferris-wheel#5",
           "title": "Ferris Wheel, heaviest with lightest",
           "hash": "93a112de"
+        }
+      ]
+    },
+    "cses-filled-subgrid-count-i": {
+      "chunk": "counting",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-filled-subgrid-count-i#1",
+          "title": "Approach 1: check every square from scratch (only for small n)",
+          "hash": "59d1b8d0"
+        },
+        {
+          "key": "cses-filled-subgrid-count-i#2",
+          "title": "Approach 2: let the square grow (only for small n)",
+          "hash": "0f206544"
+        },
+        {
+          "key": "cses-filled-subgrid-count-i#3",
+          "title": "Approach 3: climb up with the narrowest run",
+          "hash": "5b4640f8"
+        },
+        {
+          "key": "cses-filled-subgrid-count-i#4",
+          "title": "Approach 4: ask the three neighbours (recommended)",
+          "hash": "517bffc0"
+        },
+        {
+          "key": "cses-filled-subgrid-count-i#5",
+          "title": "Alternative: binary search with a table of mixed blocks",
+          "hash": "d159f11a"
+        },
+        {
+          "key": "cses-filled-subgrid-count-i#6",
+          "title": "Filled Subgrid Count I with one row",
+          "hash": "00891923"
+        }
+      ]
+    },
+    "cses-filled-subgrid-count-ii": {
+      "chunk": "counting",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-filled-subgrid-count-ii#1",
+          "title": "Approach 1: check every rectangle from scratch (only for small n)",
+          "hash": "2eba15ec"
+        },
+        {
+          "key": "cses-filled-subgrid-count-ii#2",
+          "title": "Approach 2: count one by one (only for small n)",
+          "hash": "48198efd"
+        },
+        {
+          "key": "cses-filled-subgrid-count-ii#3",
+          "title": "Approach 3: bars and a walk to the left",
+          "hash": "55e7b62e"
+        },
+        {
+          "key": "cses-filled-subgrid-count-ii#4",
+          "title": "Approach 4: jump to the nearest lower bar (recommended)",
+          "hash": "d5a7c14b"
+        },
+        {
+          "key": "cses-filled-subgrid-count-ii#5",
+          "title": "Filled Subgrid Count II with bars and a stack",
+          "hash": "50953add"
         }
       ]
     },
@@ -5809,6 +6075,38 @@
           "key": "cses-stack-weights#5",
           "title": "Stack Weights, compact version",
           "hash": "7074041c"
+        }
+      ]
+    },
+    "cses-static-range-minimum-queries": {
+      "chunk": "range-queries",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-static-range-minimum-queries#1",
+          "title": "Approach 1: look through every range (only for small inputs)",
+          "hash": "dc7fcc2e"
+        },
+        {
+          "key": "cses-static-range-minimum-queries#2",
+          "title": "Approach 2: cut the array into blocks",
+          "hash": "fe5f5519"
+        },
+        {
+          "key": "cses-static-range-minimum-queries#3",
+          "title": "Approach 3: sparse table with blocks of length 2^j (recommended)",
+          "hash": "91963849"
+        },
+        {
+          "key": "cses-static-range-minimum-queries#4",
+          "title": "Alternative: answer the questions sorted by their right end",
+          "hash": "bcd8a2e2"
+        },
+        {
+          "key": "cses-static-range-minimum-queries#5",
+          "title": "Static Range Minimum Queries with a sparse table",
+          "hash": "adb2bc8c"
         }
       ]
     },
