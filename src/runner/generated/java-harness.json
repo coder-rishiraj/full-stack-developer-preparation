@@ -1562,6 +1562,33 @@
  "nc-last-stone-weight-ii#4": {
   "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] stones = runner.In.toIntArray(runner.In.arg(in, 0, \"stones\"));\n        int result = new Solution().lastStoneWeightII(stones);\n        System.out.println(runner.Show.of(result));\n    }\n}"
  },
+ "nc-longest-increasing-path-in-a-matrix#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] matrix = runner.In.toIntArray2(runner.In.arg(in, 0, \"matrix\"));\n        int result = new Solution().longestIncreasingPath(matrix);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-longest-increasing-path-in-a-matrix#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] matrix = runner.In.toIntArray2(runner.In.arg(in, 0, \"matrix\"));\n        int result = new Solution().longestIncreasingPath(matrix);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-longest-increasing-path-in-a-matrix#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] matrix = runner.In.toIntArray2(runner.In.arg(in, 0, \"matrix\"));\n        int result = new Solution().longestIncreasingPath(matrix);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-longest-increasing-path-in-a-matrix#4": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] matrix = runner.In.toIntArray2(runner.In.arg(in, 0, \"matrix\"));\n        int result = new Solution().longestIncreasingPath(matrix);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-minimum-path-sum#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] grid = runner.In.toIntArray2(runner.In.arg(in, 0, \"grid\"));\n        int result = new Solution().minPathSum(grid);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-minimum-path-sum#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] grid = runner.In.toIntArray2(runner.In.arg(in, 0, \"grid\"));\n        int result = new Solution().minPathSum(grid);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-minimum-path-sum#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] grid = runner.In.toIntArray2(runner.In.arg(in, 0, \"grid\"));\n        int result = new Solution().minPathSum(grid);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-minimum-path-sum#4": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] grid = runner.In.toIntArray2(runner.In.arg(in, 0, \"grid\"));\n        int result = new Solution().minPathSum(grid);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-minimum-path-sum#5": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] grid = runner.In.toIntArray2(runner.In.arg(in, 0, \"grid\"));\n        int result = new Solution().minPathSum(grid);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
  "nc-target-sum#1": {
   "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int target = runner.In.toInt(runner.In.arg(in, 1, \"target\"));\n        int result = new Solution().findTargetSumWays(nums, target);\n        System.out.println(runner.Show.of(result));\n    }\n}"
  },
@@ -1576,6 +1603,33 @@
  },
  "nc-target-sum#5": {
   "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        int target = runner.In.toInt(runner.In.arg(in, 1, \"target\"));\n        int result = new Solution().findTargetSumWays(nums, target);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-unique-paths#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int m = runner.In.toInt(runner.In.arg(in, 0, \"m\"));\n        int n = runner.In.toInt(runner.In.arg(in, 1, \"n\"));\n        int result = new Solution().uniquePaths(m, n);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-unique-paths#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int m = runner.In.toInt(runner.In.arg(in, 0, \"m\"));\n        int n = runner.In.toInt(runner.In.arg(in, 1, \"n\"));\n        int result = new Solution().uniquePaths(m, n);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-unique-paths#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int m = runner.In.toInt(runner.In.arg(in, 0, \"m\"));\n        int n = runner.In.toInt(runner.In.arg(in, 1, \"n\"));\n        int result = new Solution().uniquePaths(m, n);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-unique-paths#4": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int m = runner.In.toInt(runner.In.arg(in, 0, \"m\"));\n        int n = runner.In.toInt(runner.In.arg(in, 1, \"n\"));\n        int result = new Solution().uniquePaths(m, n);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-unique-paths#5": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int m = runner.In.toInt(runner.In.arg(in, 0, \"m\"));\n        int n = runner.In.toInt(runner.In.arg(in, 1, \"n\"));\n        int result = new Solution().uniquePaths(m, n);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-unique-paths-ii#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] obstacleGrid = runner.In.toIntArray2(runner.In.arg(in, 0, \"obstacleGrid\"));\n        int result = new Solution().uniquePathsWithObstacles(obstacleGrid);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-unique-paths-ii#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] obstacleGrid = runner.In.toIntArray2(runner.In.arg(in, 0, \"obstacleGrid\"));\n        int result = new Solution().uniquePathsWithObstacles(obstacleGrid);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-unique-paths-ii#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] obstacleGrid = runner.In.toIntArray2(runner.In.arg(in, 0, \"obstacleGrid\"));\n        int result = new Solution().uniquePathsWithObstacles(obstacleGrid);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-unique-paths-ii#4": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] obstacleGrid = runner.In.toIntArray2(runner.In.arg(in, 0, \"obstacleGrid\"));\n        int result = new Solution().uniquePathsWithObstacles(obstacleGrid);\n        System.out.println(runner.Show.of(result));\n    }\n}"
  },
  "nc-best-time-to-buy-sell-stock-ii#1": {
   "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] prices = runner.In.toIntArray(runner.In.arg(in, 0, \"prices\"));\n        int result = new Solution().maxProfit(prices);\n        System.out.println(runner.Show.of(result));\n    }\n}"

@@ -1,7 +1,7 @@
 {
   "chunks": {
     "1d-dp": "ed62a748c84fd516",
-    "2d-dp": "46d88a54af9d644d",
+    "2d-dp": "30586cc188796a60",
     "additional-1": "20b5a4ae7a4f19db",
     "additional-2": "b069e771780794ee",
     "advanced-graphs": "b56aaa365038b9d9",
@@ -11,7 +11,7 @@
     "binary-search": "8782821db2c11d5c",
     "bit-manipulation": "a637fe6bdfd4768f",
     "bitwise": "5f34389aa96d0d9f",
-    "dynamic-programming": "7e844f5a46d58a92",
+    "dynamic-programming": "863945c2996b6c9f",
     "graph-algorithms": "89241fa19d2b03ee",
     "graphs": "f3df7d715f0545e8",
     "greedy": "04a39972a307abe1",
@@ -829,6 +829,43 @@
         }
       ]
     },
+    "cses-counting-towers": {
+      "chunk": "dynamic-programming",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-counting-towers#1",
+          "title": "Approach 1: place block after block (only for small n)",
+          "hash": "3372529c"
+        },
+        {
+          "key": "cses-counting-towers#2",
+          "title": "Approach 2: one number for each pair of heights (only for small n)",
+          "hash": "652ca7e2"
+        },
+        {
+          "key": "cses-counting-towers#3",
+          "title": "Approach 3: two numbers per height, computed for each question",
+          "hash": "e6edc57b"
+        },
+        {
+          "key": "cses-counting-towers#4",
+          "title": "Approach 4: compute all heights once (recommended)",
+          "hash": "111ed3ae"
+        },
+        {
+          "key": "cses-counting-towers#5",
+          "title": "Alternative: powers of a 2 x 2 matrix",
+          "hash": "8a3a7223"
+        },
+        {
+          "key": "cses-counting-towers#6",
+          "title": "Counting Towers with one table for all questions",
+          "hash": "bf241931"
+        }
+      ]
+    },
     "cses-course-schedule": {
       "chunk": "graph-algorithms",
       "format": "stdin",
@@ -1480,6 +1517,38 @@
           "key": "cses-grid-path-description#6",
           "title": "Grid Path Description: target, cut, dead ends",
           "hash": "5d72b40f"
+        }
+      ]
+    },
+    "cses-grid-paths-i": {
+      "chunk": "dynamic-programming",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-grid-paths-i#1",
+          "title": "Approach 1: ask for the last move (only for small grids)",
+          "hash": "09f79eeb"
+        },
+        {
+          "key": "cses-grid-paths-i#2",
+          "title": "Approach 2: remember each cell",
+          "hash": "b6665d2c"
+        },
+        {
+          "key": "cses-grid-paths-i#3",
+          "title": "Approach 3: fill the grid row by row (recommended)",
+          "hash": "4dcdd128"
+        },
+        {
+          "key": "cses-grid-paths-i#4",
+          "title": "Approach 4: keep only one row",
+          "hash": "156519b9"
+        },
+        {
+          "key": "cses-grid-paths-i#5",
+          "title": "Grid Paths I with a table",
+          "hash": "a851627f"
         }
       ]
     },
@@ -2196,6 +2265,38 @@
           "key": "cses-message-route#4",
           "title": "Message Route with breadth-first search",
           "hash": "fa68d6ea"
+        }
+      ]
+    },
+    "cses-minimal-grid-path": {
+      "chunk": "dynamic-programming",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-minimal-grid-path#1",
+          "title": "Approach 1: try every path (only for small grids)",
+          "hash": "2dd6359b"
+        },
+        {
+          "key": "cses-minimal-grid-path#2",
+          "title": "Approach 2: the smallest string for each square (only for small grids)",
+          "hash": "ff4e048e"
+        },
+        {
+          "key": "cses-minimal-grid-path#3",
+          "title": "Approach 3: keep only the best squares of each diagonal",
+          "hash": "fa767b19"
+        },
+        {
+          "key": "cses-minimal-grid-path#4",
+          "title": "Approach 4: one yes-or-no value per column (recommended)",
+          "hash": "682d78f5"
+        },
+        {
+          "key": "cses-minimal-grid-path#5",
+          "title": "Minimal Grid Path with one value per column",
+          "hash": "db7bfba0"
         }
       ]
     },
@@ -3072,6 +3173,38 @@
           "key": "cses-reading-books#4",
           "title": "Reading Books: larger of two bounds",
           "hash": "0de919ae"
+        }
+      ]
+    },
+    "cses-rectangle-cutting": {
+      "chunk": "dynamic-programming",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-rectangle-cutting#1",
+          "title": "Approach 1: try every first cut (only for small rectangles)",
+          "hash": "6ee4e205"
+        },
+        {
+          "key": "cses-rectangle-cutting#2",
+          "title": "Approach 2: remember each size",
+          "hash": "d16c75c2"
+        },
+        {
+          "key": "cses-rectangle-cutting#3",
+          "title": "Approach 3: fill the table from small to large",
+          "hash": "f6a7e498"
+        },
+        {
+          "key": "cses-rectangle-cutting#4",
+          "title": "Approach 4: use both symmetries (recommended)",
+          "hash": "5611e05e"
+        },
+        {
+          "key": "cses-rectangle-cutting#5",
+          "title": "Rectangle Cutting with cuts up to the middle",
+          "hash": "464cb85e"
         }
       ]
     },
@@ -7848,6 +7981,33 @@
         }
       ]
     },
+    "nc-longest-increasing-path-in-a-matrix": {
+      "chunk": "2d-dp",
+      "format": "leetcode",
+      "hint": "One value per parameter of longestIncreasingPath(int[][] matrix), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-longest-increasing-path-in-a-matrix#1",
+          "title": "Approach 1: try every growing walk (only for small matrices)",
+          "hash": "fddc2be6"
+        },
+        {
+          "key": "nc-longest-increasing-path-in-a-matrix#2",
+          "title": "Approach 2: store the result of each cell (only for small depth)",
+          "hash": "a8805817"
+        },
+        {
+          "key": "nc-longest-increasing-path-in-a-matrix#3",
+          "title": "Approach 3: handle the cells in the order of their numbers",
+          "hash": "444d3c39"
+        },
+        {
+          "key": "nc-longest-increasing-path-in-a-matrix#4",
+          "title": "Approach 4: remove the cells layer by layer (recommended)",
+          "hash": "057209a8"
+        }
+      ]
+    },
     "nc-longest-increasing-subsequence": {
       "chunk": "1d-dp",
       "format": "leetcode",
@@ -8675,6 +8835,38 @@
           "key": "nc-minimum-interval-to-include-each-query#5",
           "title": "Alternative: smallest interval first, union-find for the open queries",
           "hash": "3fbfecbc"
+        }
+      ]
+    },
+    "nc-minimum-path-sum": {
+      "chunk": "2d-dp",
+      "format": "leetcode",
+      "hint": "One value per parameter of minPathSum(int[][] grid), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-minimum-path-sum#1",
+          "title": "Approach 1: compare all paths with a recursion (only for small grids)",
+          "hash": "f381b33d"
+        },
+        {
+          "key": "nc-minimum-path-sum#2",
+          "title": "Approach 2: remember each cell",
+          "hash": "4f91ca61"
+        },
+        {
+          "key": "nc-minimum-path-sum#3",
+          "title": "Approach 3: fill a table of cheapest sums",
+          "hash": "22172a95"
+        },
+        {
+          "key": "nc-minimum-path-sum#4",
+          "title": "Approach 4: keep one row, with infinity above the grid (recommended)",
+          "hash": "d2df4666"
+        },
+        {
+          "key": "nc-minimum-path-sum#5",
+          "title": "Alternative: write the sums into the grid (changes the input)",
+          "hash": "39a85218"
         }
       ]
     },
@@ -10742,6 +10934,65 @@
           "key": "nc-two-sum-ii-input-array-is-sorted#3",
           "title": "Approach 3: two pointers (recommended)",
           "hash": "0f7f1fbd"
+        }
+      ]
+    },
+    "nc-unique-paths": {
+      "chunk": "2d-dp",
+      "format": "leetcode",
+      "hint": "One value per parameter of uniquePaths(int m, int n), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-unique-paths#1",
+          "title": "Approach 1: make the first move and count the rest (only for small grids)",
+          "hash": "f8b82a49"
+        },
+        {
+          "key": "nc-unique-paths#2",
+          "title": "Approach 2: remember each size, in either direction",
+          "hash": "357338bf"
+        },
+        {
+          "key": "nc-unique-paths#3",
+          "title": "Approach 3: fill the whole table",
+          "hash": "66b2a926"
+        },
+        {
+          "key": "nc-unique-paths#4",
+          "title": "Approach 4: keep one row, along the shorter side",
+          "hash": "058f51a6"
+        },
+        {
+          "key": "nc-unique-paths#5",
+          "title": "Approach 5: choose the places of the down moves (recommended)",
+          "hash": "e5992e23"
+        }
+      ]
+    },
+    "nc-unique-paths-ii": {
+      "chunk": "2d-dp",
+      "format": "leetcode",
+      "hint": "One value per parameter of uniquePathsWithObstacles(int[][] obstacleGrid), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-unique-paths-ii#1",
+          "title": "Approach 1: go back from the end (only for small grids)",
+          "hash": "ca7a0d4f"
+        },
+        {
+          "key": "nc-unique-paths-ii#2",
+          "title": "Approach 2: remember each cell that is asked",
+          "hash": "ea6df1d8"
+        },
+        {
+          "key": "nc-unique-paths-ii#3",
+          "title": "Approach 3: fill the whole table",
+          "hash": "9b5d9d89"
+        },
+        {
+          "key": "nc-unique-paths-ii#4",
+          "title": "Approach 4: keep one row (recommended)",
+          "hash": "8ebcf7ec"
         }
       ]
     },
