@@ -1,7 +1,9 @@
 {
   "chunks": {
+    "1d-dp": "ab42fa3593d6d8de",
+    "2d-dp": "4b87e87e023d3a79",
     "additional-1": "98d7869e4e74c279",
-    "additional-2": "6baa1df3c9524096",
+    "additional-2": "e2eed11e9072b123",
     "advanced-graphs": "b56aaa365038b9d9",
     "advanced-techniques": "5f77fb6e840298f9",
     "arrays-hashing": "3015921a60fe04a9",
@@ -9,10 +11,10 @@
     "binary-search": "8782821db2c11d5c",
     "bit-manipulation": "a637fe6bdfd4768f",
     "bitwise": "5f34389aa96d0d9f",
-    "dynamic-programming": "f69aeaae1727ed45",
+    "dynamic-programming": "842c6d9ec915ad85",
     "graph-algorithms": "89241fa19d2b03ee",
     "graphs": "f3df7d715f0545e8",
-    "greedy": "4e86a9773c970bac",
+    "greedy": "04a39972a307abe1",
     "heap": "42a8b74d650ab1dc",
     "interactive": "b405f36dc73c9027",
     "intervals": "829b1f3092677478",
@@ -22,7 +24,7 @@
     "mathematics": "8fd798b0f0ce7080",
     "range-queries": "f64a621c428c2212",
     "sliding-window": "a5faaf2b6a4c8bfb",
-    "sorting-searching": "5fd1b63acc9127c2",
+    "sorting-searching": "c86a13dfe7bd9c3c",
     "stack": "2bf3c43310976496",
     "string-algorithms": "114a46e109de9606",
     "trees": "8879c74a921544ce",
@@ -160,6 +162,38 @@
           "key": "cses-apple-division#5",
           "title": "Apple Division: in or out, with the first apple fixed",
           "hash": "dc3122e0"
+        }
+      ]
+    },
+    "cses-array-description": {
+      "chunk": "dynamic-programming",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-array-description#1",
+          "title": "Approach 1: fill the places one after another (only for small n)",
+          "hash": "f1432fb9"
+        },
+        {
+          "key": "cses-array-description#2",
+          "title": "Approach 2: remember each pair of place and value (only for small n)",
+          "hash": "ed62dfdf"
+        },
+        {
+          "key": "cses-array-description#3",
+          "title": "Approach 3: a table with a row for each place",
+          "hash": "6efa61b6"
+        },
+        {
+          "key": "cses-array-description#4",
+          "title": "Approach 4: only two rows (recommended)",
+          "hash": "9d00c1d3"
+        },
+        {
+          "key": "cses-array-description#5",
+          "title": "Array Description with two rows",
+          "hash": "d0eb0782"
         }
       ]
     },
@@ -576,6 +610,38 @@
         }
       ]
     },
+    "cses-counting-numbers": {
+      "chunk": "dynamic-programming",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-counting-numbers#1",
+          "title": "Approach 1: check every number (only for small ranges)",
+          "hash": "bfc750df"
+        },
+        {
+          "key": "cses-counting-numbers#2",
+          "title": "Approach 2: build the allowed numbers digit by digit (only for small b)",
+          "hash": "53e93565"
+        },
+        {
+          "key": "cses-counting-numbers#3",
+          "title": "Approach 3: store the count for each state (digit DP)",
+          "hash": "0c4e0221"
+        },
+        {
+          "key": "cses-counting-numbers#4",
+          "title": "Approach 4: nine choices per place (recommended)",
+          "hash": "3121e7a5"
+        },
+        {
+          "key": "cses-counting-numbers#5",
+          "title": "Counting Numbers with powers of nine",
+          "hash": "d41e7b61"
+        }
+      ]
+    },
     "cses-counting-rooms": {
       "chunk": "graph-algorithms",
       "format": "stdin",
@@ -708,6 +774,38 @@
           "key": "cses-cycle-finding#4",
           "title": "Cycle Finding with one Bellman-Ford run",
           "hash": "64d70d50"
+        }
+      ]
+    },
+    "cses-dice-combinations": {
+      "chunk": "dynamic-programming",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-dice-combinations#1",
+          "title": "Approach 1: try every last throw (only for small n)",
+          "hash": "f6828fe0"
+        },
+        {
+          "key": "cses-dice-combinations#2",
+          "title": "Approach 2: remember each sum (only for small depth)",
+          "hash": "22a5acec"
+        },
+        {
+          "key": "cses-dice-combinations#3",
+          "title": "Approach 3: fill a table from small sums to large ones (recommended)",
+          "hash": "a0d5bd39"
+        },
+        {
+          "key": "cses-dice-combinations#4",
+          "title": "Approach 4: keep only the last six values",
+          "hash": "55a6aad6"
+        },
+        {
+          "key": "cses-dice-combinations#5",
+          "title": "Dice Combinations with a table",
+          "hash": "ac9c4933"
         }
       ]
     },
@@ -1348,6 +1446,97 @@
         }
       ]
     },
+    "cses-increasing-array-ii": {
+      "chunk": "additional-2",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-increasing-array-ii#1",
+          "title": "Approach 1: stay or go higher (only for small arrays)",
+          "hash": "1f8a52ab"
+        },
+        {
+          "key": "cses-increasing-array-ii#2",
+          "title": "Approach 2: one row of costs for all values (only for small n in the browser)",
+          "hash": "138a2e46"
+        },
+        {
+          "key": "cses-increasing-array-ii#3",
+          "title": "Approach 3: a heap that stands for the whole row (recommended)",
+          "hash": "2530a9c2"
+        }
+      ]
+    },
+    "cses-increasing-subsequence": {
+      "chunk": "dynamic-programming",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-increasing-subsequence#1",
+          "title": "Approach 1: try every number as the previous one (only for small n)",
+          "hash": "0b77fb60"
+        },
+        {
+          "key": "cses-increasing-subsequence#2",
+          "title": "Approach 2: a table with one length per position (only for small n)",
+          "hash": "5c1f2e96"
+        },
+        {
+          "key": "cses-increasing-subsequence#3",
+          "title": "Approach 3: the smallest last number for each length",
+          "hash": "0265584d"
+        },
+        {
+          "key": "cses-increasing-subsequence#4",
+          "title": "Approach 4: binary search in the smallest last numbers (recommended)",
+          "hash": "673f9196"
+        },
+        {
+          "key": "cses-increasing-subsequence#5",
+          "title": "Alternative: the best length for each value, in a Fenwick tree",
+          "hash": "d88c2c43"
+        },
+        {
+          "key": "cses-increasing-subsequence#6",
+          "title": "Increasing Subsequence with binary search",
+          "hash": "03d506ec"
+        }
+      ]
+    },
+    "cses-increasing-subsequence-ii": {
+      "chunk": "dynamic-programming",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-increasing-subsequence-ii#1",
+          "title": "Approach 1: build every subsequence from its end (only for small n)",
+          "hash": "0d276127"
+        },
+        {
+          "key": "cses-increasing-subsequence-ii#2",
+          "title": "Approach 2: a table with the number of ways per position (only for small n)",
+          "hash": "6fdbb314"
+        },
+        {
+          "key": "cses-increasing-subsequence-ii#3",
+          "title": "Approach 3: a Fenwick tree over the sorted values (recommended)",
+          "hash": "48e07c65"
+        },
+        {
+          "key": "cses-increasing-subsequence-ii#4",
+          "title": "Alternative: from the smallest value to the largest, with a tree over positions",
+          "hash": "21c79650"
+        },
+        {
+          "key": "cses-increasing-subsequence-ii#5",
+          "title": "Increasing Subsequence II with a Fenwick tree",
+          "hash": "54e8d563"
+        }
+      ]
+    },
     "cses-investigation": {
       "chunk": "graph-algorithms",
       "format": "stdin",
@@ -1714,6 +1903,43 @@
           "key": "cses-maximum-building-ii#5",
           "title": "Maximum Building II, one stack pass per row",
           "hash": "79554edc"
+        }
+      ]
+    },
+    "cses-maximum-subarray-sum": {
+      "chunk": "sorting-searching",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-maximum-subarray-sum#1",
+          "title": "Approach 1: add up every piece (only for small n)",
+          "hash": "ba535de9"
+        },
+        {
+          "key": "cses-maximum-subarray-sum#2",
+          "title": "Approach 2: one running sum for each start (only for small n)",
+          "hash": "415754f2"
+        },
+        {
+          "key": "cses-maximum-subarray-sum#3",
+          "title": "Approach 3: the best piece for each end, in a table",
+          "hash": "ea37533c"
+        },
+        {
+          "key": "cses-maximum-subarray-sum#4",
+          "title": "Approach 4: keep only two numbers, Kadane's algorithm (recommended)",
+          "hash": "1fd838af"
+        },
+        {
+          "key": "cses-maximum-subarray-sum#5",
+          "title": "Alternative: the smallest earlier total",
+          "hash": "3435d1dc"
+        },
+        {
+          "key": "cses-maximum-subarray-sum#6",
+          "title": "Maximum Subarray Sum with Kadane's algorithm",
+          "hash": "7679303f"
         }
       ]
     },
@@ -2622,6 +2848,65 @@
           "key": "cses-reading-books#4",
           "title": "Reading Books: larger of two bounds",
           "hash": "0de919ae"
+        }
+      ]
+    },
+    "cses-removing-digits": {
+      "chunk": "dynamic-programming",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-removing-digits#1",
+          "title": "Approach 1: try every digit (only for small n)",
+          "hash": "526ea21c"
+        },
+        {
+          "key": "cses-removing-digits#2",
+          "title": "Approach 2: a table from small numbers to large ones",
+          "hash": "a7cb9d86"
+        },
+        {
+          "key": "cses-removing-digits#3",
+          "title": "Approach 3: always subtract the largest digit (recommended)",
+          "hash": "8fdac45f"
+        },
+        {
+          "key": "cses-removing-digits#4",
+          "title": "Removing Digits with the largest digit",
+          "hash": "56cad4a0"
+        }
+      ]
+    },
+    "cses-removing-digits-ii": {
+      "chunk": "additional-2",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-removing-digits-ii#1",
+          "title": "Approach 1: try every digit, for every number (only for small n)",
+          "hash": "aa7036af"
+        },
+        {
+          "key": "cses-removing-digits-ii#2",
+          "title": "Approach 2: always subtract the largest digit (only for small n)",
+          "hash": "e4f238bf"
+        },
+        {
+          "key": "cses-removing-digits-ii#3",
+          "title": "Approach 3: jump over blocks of 100 numbers (only for small n)",
+          "hash": "feb5f9df"
+        },
+        {
+          "key": "cses-removing-digits-ii#4",
+          "title": "Approach 4: tables for all block sizes (digit DP, recommended)",
+          "hash": "309f7ffa"
+        },
+        {
+          "key": "cses-removing-digits-ii#5",
+          "title": "Removing Digits II with tables for all block sizes",
+          "hash": "c3a252f1"
         }
       ]
     },
@@ -4427,6 +4712,28 @@
         }
       ]
     },
+    "nc-best-time-to-buy-and-sell-stock-with-cooldown": {
+      "chunk": "2d-dp",
+      "format": "leetcode",
+      "hint": "One value per parameter of maxProfit(int[] prices), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-best-time-to-buy-and-sell-stock-with-cooldown#1",
+          "title": "Approach 1: try both choices on every day (only for small inputs)",
+          "hash": "f0b16e89"
+        },
+        {
+          "key": "nc-best-time-to-buy-and-sell-stock-with-cooldown#2",
+          "title": "Approach 2: store the answer for each day (only for small inputs in the browser)",
+          "hash": "dcdb75de"
+        },
+        {
+          "key": "nc-best-time-to-buy-and-sell-stock-with-cooldown#3",
+          "title": "Approach 3: three situations, three numbers (recommended)",
+          "hash": "36688352"
+        }
+      ]
+    },
     "nc-best-time-to-buy-sell-stock-ii": {
       "chunk": "arrays-hashing",
       "format": "leetcode",
@@ -4861,6 +5168,33 @@
           "key": "nc-cheapest-flights-within-k-stops#4",
           "title": "Alternative: Dijkstra with the number of flights",
           "hash": "7aedec3e"
+        }
+      ]
+    },
+    "nc-climbing-stairs": {
+      "chunk": "1d-dp",
+      "format": "leetcode",
+      "hint": "One value per parameter of climbStairs(int n), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-climbing-stairs#1",
+          "title": "Approach 1: split by the last move (only for small n)",
+          "hash": "b21fe33f"
+        },
+        {
+          "key": "nc-climbing-stairs#2",
+          "title": "Approach 2: store each result",
+          "hash": "7b03f97a"
+        },
+        {
+          "key": "nc-climbing-stairs#3",
+          "title": "Approach 3: go up with two numbers (recommended)",
+          "hash": "0db22330"
+        },
+        {
+          "key": "nc-climbing-stairs#4",
+          "title": "Alternative: count by the number of 2-steps",
+          "hash": "3d5623ce"
         }
       ]
     },
@@ -6234,6 +6568,60 @@
         }
       ]
     },
+    "nc-house-robber": {
+      "chunk": "1d-dp",
+      "format": "leetcode",
+      "hint": "One value per parameter of rob(int[] nums), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-house-robber#1",
+          "title": "Approach 1: take or skip each house (only for small streets)",
+          "hash": "c7200573"
+        },
+        {
+          "key": "nc-house-robber#2",
+          "title": "Approach 2: store the answer for each house",
+          "hash": "4c2e46c1"
+        },
+        {
+          "key": "nc-house-robber#3",
+          "title": "Approach 3: a table for growing streets",
+          "hash": "17610eae"
+        },
+        {
+          "key": "nc-house-robber#4",
+          "title": "Approach 4: two numbers while walking along the street (recommended)",
+          "hash": "8028d73b"
+        }
+      ]
+    },
+    "nc-house-robber-ii": {
+      "chunk": "1d-dp",
+      "format": "leetcode",
+      "hint": "One value per parameter of rob(int[] nums), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-house-robber-ii#1",
+          "title": "Approach 1: take or skip, and remember house 0 (only for small circles)",
+          "hash": "efb45b40"
+        },
+        {
+          "key": "nc-house-robber-ii#2",
+          "title": "Approach 2: store the answers for position and flag",
+          "hash": "39b5a734"
+        },
+        {
+          "key": "nc-house-robber-ii#3",
+          "title": "Approach 3: two straight streets (recommended)",
+          "hash": "a9ed898e"
+        },
+        {
+          "key": "nc-house-robber-ii#4",
+          "title": "House Robber II: the compact version",
+          "hash": "0e8c306b"
+        }
+      ]
+    },
     "nc-house-robber-iii": {
       "chunk": "trees",
       "format": "leetcode",
@@ -6418,6 +6806,33 @@
         }
       ]
     },
+    "nc-integer-break": {
+      "chunk": "1d-dp",
+      "format": "leetcode",
+      "hint": "One value per parameter of integerBreak(int n), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-integer-break#1",
+          "title": "Approach 1: try every first part (only for small n)",
+          "hash": "18373e49"
+        },
+        {
+          "key": "nc-integer-break#2",
+          "title": "Approach 2: remember each total",
+          "hash": "f7f6af09"
+        },
+        {
+          "key": "nc-integer-break#3",
+          "title": "Approach 3: a table over growing totals",
+          "hash": "22a5d68b"
+        },
+        {
+          "key": "nc-integer-break#4",
+          "title": "Approach 4: threes, with a small remainder (recommended)",
+          "hash": "8de2cf1d"
+        }
+      ]
+    },
     "nc-invert-binary-tree": {
       "chunk": "trees",
       "format": "leetcode",
@@ -6540,6 +6955,33 @@
           "key": "nc-jump-game-ii#4",
           "title": "Approach 4: levels as windows, one pass (recommended)",
           "hash": "997af265"
+        }
+      ]
+    },
+    "nc-jump-game-vii": {
+      "chunk": "greedy",
+      "format": "leetcode",
+      "hint": "One value per parameter of canReach(String s, int minJump, int maxJump), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-jump-game-vii#1",
+          "title": "Approach 1: try every jump (only for small inputs)",
+          "hash": "e8329416"
+        },
+        {
+          "key": "nc-jump-game-vii#2",
+          "title": "Approach 2: look back from every index (only for small inputs)",
+          "hash": "aa983594"
+        },
+        {
+          "key": "nc-jump-game-vii#3",
+          "title": "Approach 3: count the reachable indices in a moving window (recommended)",
+          "hash": "14a03cdf"
+        },
+        {
+          "key": "nc-jump-game-vii#4",
+          "title": "Approach 4: search forward with a border that never goes back",
+          "hash": "7d85a9ea"
         }
       ]
     },
@@ -6973,6 +7415,33 @@
         }
       ]
     },
+    "nc-longest-increasing-subsequence": {
+      "chunk": "1d-dp",
+      "format": "leetcode",
+      "hint": "One value per parameter of lengthOfLIS(int[] nums), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-longest-increasing-subsequence#1",
+          "title": "Approach 1: choose it or leave it (only for small arrays)",
+          "hash": "1373c9e2"
+        },
+        {
+          "key": "nc-longest-increasing-subsequence#2",
+          "title": "Approach 2: store the result for each pair (only for small arrays)",
+          "hash": "ccc35c3e"
+        },
+        {
+          "key": "nc-longest-increasing-subsequence#3",
+          "title": "Approach 3: for each element, the longest one that ends there (recommended)",
+          "hash": "2337ce31"
+        },
+        {
+          "key": "nc-longest-increasing-subsequence#4",
+          "title": "Approach 4: one number for each length (the O(n log n) follow-up)",
+          "hash": "64cf2e29"
+        }
+      ]
+    },
     "nc-longest-repeating-character-replacement": {
       "chunk": "sliding-window",
       "format": "leetcode",
@@ -7029,6 +7498,33 @@
           "key": "nc-longest-substring-without-repeating-characters#5",
           "title": "Last-seen jump",
           "hash": "9d23d954"
+        }
+      ]
+    },
+    "nc-longest-turbulent-subarray": {
+      "chunk": "greedy",
+      "format": "leetcode",
+      "hint": "One value per parameter of maxTurbulenceSize(int[] arr), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-longest-turbulent-subarray#1",
+          "title": "Approach 1: walk from every start (only for small arrays)",
+          "hash": "c7948d68"
+        },
+        {
+          "key": "nc-longest-turbulent-subarray#2",
+          "title": "Approach 2: two lengths for each position, in tables",
+          "hash": "4a5bda47"
+        },
+        {
+          "key": "nc-longest-turbulent-subarray#3",
+          "title": "Approach 3: two lengths in two variables (recommended)",
+          "hash": "4b8abc0c"
+        },
+        {
+          "key": "nc-longest-turbulent-subarray#4",
+          "title": "Alternative: one length and the last direction",
+          "hash": "fc44030a"
         }
       ]
     },
@@ -7238,6 +7734,97 @@
           "key": "nc-maximum-frequency-stack#4",
           "title": "Maximum Frequency Stack, one stack per level",
           "hash": "b2557fa8"
+        }
+      ]
+    },
+    "nc-maximum-product-subarray": {
+      "chunk": "1d-dp",
+      "format": "leetcode",
+      "hint": "One value per parameter of maxProduct(int[] nums), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-maximum-product-subarray#1",
+          "title": "Approach 1: try every part with a running product (only for small arrays)",
+          "hash": "1ab4e815"
+        },
+        {
+          "key": "nc-maximum-product-subarray#2",
+          "title": "Approach 2: the largest and the smallest product for each end, in tables",
+          "hash": "366ddcde"
+        },
+        {
+          "key": "nc-maximum-product-subarray#3",
+          "title": "Approach 3: two running products (recommended)",
+          "hash": "703fc2e5"
+        },
+        {
+          "key": "nc-maximum-product-subarray#4",
+          "title": "Alternative: products from the left and from the right",
+          "hash": "cf8235db"
+        }
+      ]
+    },
+    "nc-maximum-subarray": {
+      "chunk": "greedy",
+      "format": "leetcode",
+      "hint": "One value per parameter of maxSubArray(int[] nums), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-maximum-subarray#1",
+          "title": "Approach 1: try every part with a running sum (only for small arrays)",
+          "hash": "6dd765f9"
+        },
+        {
+          "key": "nc-maximum-subarray#2",
+          "title": "Approach 2: divide and conquer, walking from the cut",
+          "hash": "ef785c8a"
+        },
+        {
+          "key": "nc-maximum-subarray#3",
+          "title": "Approach 3: divide and conquer with four numbers per half",
+          "hash": "30760b27"
+        },
+        {
+          "key": "nc-maximum-subarray#4",
+          "title": "Approach 4: one pass, Kadane's algorithm (recommended)",
+          "hash": "0d18a0ae"
+        },
+        {
+          "key": "nc-maximum-subarray#5",
+          "title": "Alternative: one pass that also finds the borders",
+          "hash": "89f5da19"
+        },
+        {
+          "key": "nc-maximum-subarray#6",
+          "title": "Maximum Subarray: halves with four numbers",
+          "hash": "8d710c57"
+        }
+      ]
+    },
+    "nc-maximum-sum-circular-subarray": {
+      "chunk": "greedy",
+      "format": "leetcode",
+      "hint": "One value per parameter of maxSubarraySumCircular(int[] nums), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-maximum-sum-circular-subarray#1",
+          "title": "Approach 1: walk around the ring from every start (only for small arrays)",
+          "hash": "25a2ac9a"
+        },
+        {
+          "key": "nc-maximum-sum-circular-subarray#2",
+          "title": "Approach 2: a front piece plus the best back piece",
+          "hash": "68b57903"
+        },
+        {
+          "key": "nc-maximum-sum-circular-subarray#3",
+          "title": "Approach 3: the total minus the smallest part (recommended)",
+          "hash": "faac20b0"
+        },
+        {
+          "key": "nc-maximum-sum-circular-subarray#4",
+          "title": "Alternative: the array written twice, with a window",
+          "hash": "f7dd198b"
         }
       ]
     },
@@ -7493,6 +8080,33 @@
           "key": "nc-merge-two-sorted-lists#3",
           "title": "Approach 3: loop with a dummy head (recommended)",
           "hash": "957f3c8c"
+        }
+      ]
+    },
+    "nc-min-cost-climbing-stairs": {
+      "chunk": "1d-dp",
+      "format": "leetcode",
+      "hint": "One value per parameter of minCostClimbingStairs(int[] cost), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-min-cost-climbing-stairs#1",
+          "title": "Approach 1: try both steps from every stair (only for small staircases)",
+          "hash": "39913093"
+        },
+        {
+          "key": "nc-min-cost-climbing-stairs#2",
+          "title": "Approach 2: store the result for each stair",
+          "hash": "102dad99"
+        },
+        {
+          "key": "nc-min-cost-climbing-stairs#3",
+          "title": "Approach 3: a table with the price for reaching each position",
+          "hash": "bfe0a762"
+        },
+        {
+          "key": "nc-min-cost-climbing-stairs#4",
+          "title": "Approach 4: only the two positions below (recommended)",
+          "hash": "82143fb2"
         }
       ]
     },
@@ -7805,6 +8419,33 @@
           "key": "nc-n-queens-ii#6",
           "title": "N-Queens II with three masks",
           "hash": "794134e2"
+        }
+      ]
+    },
+    "nc-n-th-tribonacci-number": {
+      "chunk": "1d-dp",
+      "format": "leetcode",
+      "hint": "One value per parameter of tribonacci(int n), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-n-th-tribonacci-number#1",
+          "title": "Approach 1: type in the definition (only for small n)",
+          "hash": "75ffe2cc"
+        },
+        {
+          "key": "nc-n-th-tribonacci-number#2",
+          "title": "Approach 2: write the list from left to right",
+          "hash": "f06eec5f"
+        },
+        {
+          "key": "nc-n-th-tribonacci-number#3",
+          "title": "Approach 3: three variables (recommended)",
+          "hash": "2dd47f06"
+        },
+        {
+          "key": "nc-n-th-tribonacci-number#4",
+          "title": "Alternative: double the step with a matrix",
+          "hash": "e83e94ef"
         }
       ]
     },
@@ -8149,6 +8790,33 @@
           "key": "nc-path-with-minimum-effort#4",
           "title": "Approach 4: Dijkstra with the hardest step (recommended)",
           "hash": "85830cd1"
+        }
+      ]
+    },
+    "nc-perfect-squares": {
+      "chunk": "1d-dp",
+      "format": "leetcode",
+      "hint": "One value per parameter of numSquares(int n), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-perfect-squares#1",
+          "title": "Approach 1: try every square (only for small n)",
+          "hash": "c8401d2c"
+        },
+        {
+          "key": "nc-perfect-squares#2",
+          "title": "Approach 2: a table for all numbers up to n (recommended)",
+          "hash": "20d27070"
+        },
+        {
+          "key": "nc-perfect-squares#3",
+          "title": "Approach 3: search level by level from n",
+          "hash": "dd90051c"
+        },
+        {
+          "key": "nc-perfect-squares#4",
+          "title": "Alternative: four squares are always enough",
+          "hash": "f9334bcf"
         }
       ]
     },
