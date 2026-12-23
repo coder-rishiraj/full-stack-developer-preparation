@@ -2,7 +2,7 @@
   "chunks": {
     "1d-dp": "bac555e4f05cde61",
     "2d-dp": "d7213d000981bfef",
-    "additional-1": "f3c5bdcd06f015d3",
+    "additional-1": "f09d49f9f8330fe2",
     "additional-2": "6314c4fdc594d2e2",
     "advanced-graphs": "bed9e1bb7915d26a",
     "advanced-techniques": "faff09a0b4c7732b",
@@ -27,7 +27,7 @@
     "sliding-window": "9e1b00336f67863e",
     "sorting-searching": "c86a13dfe7bd9c3c",
     "stack": "2bf3c43310976496",
-    "string-algorithms": "0192be19a41cef6d",
+    "string-algorithms": "db0b788f74873955",
     "tree-algorithms": "d4c50b8b385b91e9",
     "trees": "8879c74a921544ce",
     "trie": "a7af00069ac08033",
@@ -2539,6 +2539,70 @@
           "key": "cses-finding-a-centroid#5",
           "title": "Finding a Centroid with sizes from the bottom up",
           "hash": "892faf0f"
+        }
+      ]
+    },
+    "cses-finding-borders": {
+      "chunk": "string-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-finding-borders#1",
+          "title": "Approach 1: compare both ends for every length (only for small inputs)",
+          "hash": "6aa5c7ae"
+        },
+        {
+          "key": "cses-finding-borders#2",
+          "title": "Approach 2: one number for each end (rolling hash)",
+          "hash": "b5863737"
+        },
+        {
+          "key": "cses-finding-borders#3",
+          "title": "Approach 3: the prefix function and its chain (recommended)",
+          "hash": "89ddd3a8"
+        },
+        {
+          "key": "cses-finding-borders#4",
+          "title": "Alternative: the Z-function",
+          "hash": "c850dce9"
+        },
+        {
+          "key": "cses-finding-borders#5",
+          "title": "Finding Borders with the prefix function",
+          "hash": "0c10e4fe"
+        }
+      ]
+    },
+    "cses-finding-periods": {
+      "chunk": "string-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-finding-periods#1",
+          "title": "Approach 1: write the copies below the string (only for small inputs)",
+          "hash": "2470b67c"
+        },
+        {
+          "key": "cses-finding-periods#2",
+          "title": "Approach 2: compare whole copies by their hash",
+          "hash": "bce0c842"
+        },
+        {
+          "key": "cses-finding-periods#3",
+          "title": "Approach 3: periods from the prefix function (recommended)",
+          "hash": "7377f355"
+        },
+        {
+          "key": "cses-finding-periods#4",
+          "title": "Alternative: the Z-function",
+          "hash": "0007f872"
+        },
+        {
+          "key": "cses-finding-periods#5",
+          "title": "Finding Periods with the prefix function",
+          "hash": "4221c116"
         }
       ]
     },
@@ -6881,6 +6945,38 @@
         }
       ]
     },
+    "cses-special-substrings": {
+      "chunk": "additional-1",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-special-substrings#1",
+          "title": "Approach 1: count every substring (only for small inputs)",
+          "hash": "48e97477"
+        },
+        {
+          "key": "cses-special-substrings#2",
+          "title": "Approach 2: compare the length with the largest counter (only for small inputs)",
+          "hash": "6dce70d7"
+        },
+        {
+          "key": "cses-special-substrings#3",
+          "title": "Approach 3: take complete sets away and count equal prefixes (recommended)",
+          "hash": "54092a80"
+        },
+        {
+          "key": "cses-special-substrings#4",
+          "title": "Alternative: one random weight per letter",
+          "hash": "2510a8fd"
+        },
+        {
+          "key": "cses-special-substrings#5",
+          "title": "Special Substrings with leftovers as keys",
+          "hash": "663ebf96"
+        }
+      ]
+    },
     "cses-split-into-two-paths": {
       "chunk": "advanced-graphs",
       "format": "stdin",
@@ -7070,6 +7166,70 @@
           "key": "cses-stick-lengths#6",
           "title": "Stick Lengths: the median",
           "hash": "a15e362c"
+        }
+      ]
+    },
+    "cses-string-functions": {
+      "chunk": "string-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-string-functions#1",
+          "title": "Approach 1: both definitions, letter by letter (only for small inputs)",
+          "hash": "62b37a9d"
+        },
+        {
+          "key": "cses-string-functions#2",
+          "title": "Approach 2: binary search with hashes, and pi from z",
+          "hash": "06668836"
+        },
+        {
+          "key": "cses-string-functions#3",
+          "title": "Approach 3: two linear scans (recommended)",
+          "hash": "978882d5"
+        },
+        {
+          "key": "cses-string-functions#4",
+          "title": "Alternative: z from pi, without the letters",
+          "hash": "5eec7810"
+        },
+        {
+          "key": "cses-string-functions#5",
+          "title": "String Functions: z and pi in linear time",
+          "hash": "12fe4991"
+        }
+      ]
+    },
+    "cses-string-matching": {
+      "chunk": "string-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-string-matching#1",
+          "title": "Approach 1: try every start (only for small inputs)",
+          "hash": "ef8018f1"
+        },
+        {
+          "key": "cses-string-matching#2",
+          "title": "Approach 2: one number per window (rolling hash)",
+          "hash": "afebfca6"
+        },
+        {
+          "key": "cses-string-matching#3",
+          "title": "Approach 3: the prefix function, KMP (recommended)",
+          "hash": "e2fe7c89"
+        },
+        {
+          "key": "cses-string-matching#4",
+          "title": "Alternative: the Z-function on pattern + # + text",
+          "hash": "1ffebde5"
+        },
+        {
+          "key": "cses-string-matching#5",
+          "title": "String Matching with the prefix function",
+          "hash": "971cb17b"
         }
       ]
     },
