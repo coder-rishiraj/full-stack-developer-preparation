@@ -140,11 +140,55 @@ describe('orders that are checked by rule', () => {
     expect(judge('longest-palindrome', 's = "babad"', '"bad"')).toBe(false) // no palindrome
     expect(judge('longest-palindrome', 's = "babad"', '"aaa"')).toBe(false) // not in s
   })
+
+  test('centroid', () => {
+    const input = '5\n1 2\n2 3\n3 4\n3 5\n'
+    expect(judge('centroid', input, '3\n')).toBe(true)
+    expect(judge('centroid', input, '2\n')).toBe(false) // 3 nodes behind node 3
+    expect(judge('centroid', input, '1\n')).toBe(false)
+    expect(judge('centroid', input, '6\n')).toBe(false)
+    expect(judge('centroid', input, '3 2\n')).toBe(false)
+    expect(judge('centroid', '4\n1 2\n2 3\n3 4\n', '2\n')).toBe(true)
+    expect(judge('centroid', '4\n1 2\n2 3\n3 4\n', '3\n')).toBe(true) // two centroids
+    expect(judge('centroid', '1\n', '1\n')).toBe(true)
+  })
+
+  test('offices', () => {
+    const input = '5 3\n1 2\n2 3\n3 4\n3 5\n'
+    expect(judge('offices', input, '2\n1 4\n')).toBe(true)
+    expect(judge('offices', input, '2\n5 1\n')).toBe(true) // another valid answer
+    expect(judge('offices', input, '1\n3\n')).toBe(false) // too few
+    expect(judge('offices', input, '2\n4 5\n')).toBe(false) // distance 2
+    expect(judge('offices', input, '2\n1 1\n')).toBe(false)
+    expect(judge('offices', input, '2\n1\n')).toBe(false)
+    expect(judge('offices', '1 5\n', '1\n1\n')).toBe(true)
+  })
+
+  test('offices: the best number agrees with trying every set on small trees', () => {
+    let seed = 7
+    const random = (k: number) => (seed = (seed * 48271) % 2147483647) % k
+    for (let round = 0; round < 400; round++) {
+      const n = 1 + random(9)
+      const d = 1 + random(6)
+      const edges = Array.from({ length: n - 1 }, (_, i) => [1 + random(i + 1), i + 2])
+      const dist = Array.from({ length: n + 1 }, (_, a) => Array.from({ length: n + 1 }, (_, b): number => (a === b ? 0 : 99)))
+      for (const [a, b] of edges) dist[a][b] = dist[b][a] = 1
+      for (let k = 1; k <= n; k++) for (let a = 1; a <= n; a++) for (let b = 1; b <= n; b++) dist[a][b] = Math.min(dist[a][b], dist[a][k] + dist[k][b])
+      let best: number[] = []
+      for (let set = 1; set < 1 << n; set++) {
+        const cities = Array.from({ length: n }, (_, i) => i + 1).filter((c) => set & (1 << (c - 1)))
+        if (cities.length > best.length && cities.every((a) => cities.every((b) => a === b || dist[a][b] >= d))) best = cities
+      }
+      const input = `${n} ${d}\n${edges.map((e) => e.join(' ')).join('\n')}\n`
+      expect(judge('offices', input, `${best.length}\n${best.join(' ')}\n`), input).toBe(true)
+      if (best.length > 1) expect(judge('offices', input, `${best.length - 1}\n${best.slice(1).join(' ')}\n`), input).toBe(false)
+    }
+  })
 })
 
 const official = import.meta.glob<{ tests: { input: string; output: string | null }[] }>(
   [
-    '../../public/tests/cses/cses-{course-schedule,round-trip-ii,longest-flight-route,acyclic-graph-edges,cycle-finding,same-sum-subsets,longest-common-subsequence}.json',
+    '../../public/tests/cses/cses-{course-schedule,round-trip-ii,longest-flight-route,acyclic-graph-edges,cycle-finding,same-sum-subsets,longest-common-subsequence,finding-a-centroid,creating-offices}.json',
     '../../public/tests/leetcode/nc-{course-schedule-ii,build-matrix-with-conditions}.json',
   ],
   { eager: true, import: 'default' },
@@ -157,12 +201,14 @@ const KINDS: Record<string, OrderCheck> = {
   'cses-cycle-finding': 'negative-cycle',
   'cses-same-sum-subsets': 'same-sum-subsets',
   'cses-longest-common-subsequence': 'any-common-subsequence',
+  'cses-finding-a-centroid': 'centroid',
+  'cses-creating-offices': 'offices',
   'nc-course-schedule-ii': 'course-order',
   'nc-build-matrix-with-conditions': 'condition-matrix',
 }
 
 test('the official answers pass', () => {
-  expect(Object.keys(official)).toHaveLength(9)
+  expect(Object.keys(official)).toHaveLength(11)
   for (const [path, data] of Object.entries(official)) {
     const id = path.split('/').pop()!.replace('.json', '')
     for (const t of data.tests) expect(ORDER_CHECKS[KINDS[id]](t.input, t.output!), id).toMatchObject({ ok: true })

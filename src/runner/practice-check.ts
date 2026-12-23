@@ -75,6 +75,8 @@ export function verdict(tests: CsesTests | LeetCodeTests, input: string, output:
       'cses-cycle-finding': 'negative-cycle',
       'cses-same-sum-subsets': 'same-sum-subsets',
       'cses-longest-common-subsequence': 'any-common-subsequence',
+      'cses-finding-a-centroid': 'centroid',
+      'cses-creating-offices': 'offices',
     }
     if (checkers[tests.problemId]) {
       const kind = checkers[tests.problemId]

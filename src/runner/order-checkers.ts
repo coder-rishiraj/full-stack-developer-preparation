@@ -392,6 +392,90 @@ function checkLongestPalindrome(input: string, output: string): Verdict {
   return good(`Valid: a palindrome with the best length ${best}.`)
 }
 
+type Tree = { n: number; parent: Int32Array; order: Int32Array }
+
+/** A CSES tree with n nodes whose edges are the numbers in `ends`, rooted at node 1; null when it is not a tree. */
+function rootTree(n: number, ends: number[]): Tree | null {
+  if (!Number.isInteger(n) || n < 1 || n > 200_000 || ends.length !== 2 * (n - 1)) return null
+  const next: number[][] = Array.from({ length: n + 1 }, () => [])
+  for (let i = 0; i < ends.length; i += 2) {
+    const [a, b] = [ends[i], ends[i + 1]]
+    if (![a, b].every((v) => Number.isInteger(v) && v >= 1 && v <= n)) return null
+    next[a].push(b)
+    next[b].push(a)
+  }
+  const parent = new Int32Array(n + 1).fill(-1)
+  const order = new Int32Array(n)
+  let found = 1
+  order[0] = 1
+  parent[1] = 0
+  for (let i = 0; i < found; i++) {
+    for (const w of next[order[i]]) {
+      if (parent[w] >= 0) continue
+      parent[w] = order[i]
+      order[found++] = w
+    }
+  }
+  return found === n ? { n, parent, order } : null
+}
+
+/** Finding a Centroid: any node whose removal leaves no part with more than n / 2 nodes. */
+function checkCentroid(input: string, output: string): Verdict {
+  const [n, ...ends] = tokens(input).map(Number)
+  const tree = rootTree(n, ends)
+  if (!tree) return null
+  const got = tokens(output)
+  const c = Number(got[0])
+  if (got.length !== 1 || !Number.isInteger(c) || c < 1 || c > n) return bad(`Print one node from 1 to ${n}.`)
+  const size = new Int32Array(n + 1).fill(1)
+  let largest = 0
+  for (let i = n - 1; i > 0; i--) {
+    const v = tree.order[i]
+    size[tree.parent[v]] += size[v]
+    if (tree.parent[v] === c) largest = Math.max(largest, size[v])
+  }
+  largest = Math.max(largest, n - size[c])
+  const limit = Math.floor(n / 2)
+  if (largest > limit) return bad(`Node ${c} is not a centroid: one of its subtrees has ${largest} nodes, and ${limit} are allowed.`)
+  return good(`Valid: node ${c} is a centroid. Its largest subtree has ${largest} of at most ${limit} nodes.`)
+}
+
+/** Creating Offices: the largest number of cities, any set of them with all distances at least d. */
+function checkOffices(input: string, output: string): Verdict {
+  const [n, d, ...ends] = tokens(input).map(Number)
+  const tree = rootTree(n, ends)
+  if (!tree || !Number.isInteger(d) || d < 1) return null
+  const [count, ...cities] = tokens(output).map(Number)
+  if (!Number.isInteger(count)) return bad('Print the number of offices, then the cities.')
+  if (cities.length !== count) return bad(`The number of offices is ${count}, but ${cities.length} cities follow.`)
+  const FAR = 1e9
+  const chosen = new Float64Array(n + 1).fill(FAR) // distance down to the nearest printed office
+  const near = new Float64Array(n + 1).fill(FAR) // the same for a best set in this subtree
+  for (const c of cities) {
+    if (!Number.isInteger(c) || c < 1 || c > n) return bad(`"${c}" is not a city from 1 to ${n}.`)
+    if (chosen[c] === 0) return bad(`City ${c} appears twice.`)
+    chosen[c] = 0
+  }
+  let best = 0
+  for (let i = n - 1; i >= 0; i--) {
+    const v = tree.order[i]
+    if (near[v] >= d) {
+      near[v] = 0
+      best++
+    }
+    const up = tree.parent[v]
+    if (!up) break
+    if (chosen[up] + chosen[v] + 1 < d) return bad(`Two offices are only ${chosen[up] + chosen[v] + 1} apart, but the distance must be at least ${d}.`)
+    chosen[up] = Math.min(chosen[up], chosen[v] + 1)
+    // Two nearest offices that are too close can't both stay: keep the one that is further down.
+    const [a, b] = [near[up], near[v] + 1]
+    if (a + b < d) best--
+    near[up] = a + b < d ? Math.max(a, b) : Math.min(a, b)
+  }
+  if (count !== best) return bad(`There are ${count} offices, but ${best} are possible.`)
+  return good(`Valid: ${best} offices, which is the most possible, and all are at least ${d} apart.`)
+}
+
 export const ORDER_CHECKS = {
   'topological-order': checkTopologicalOrder,
   'directed-cycle': checkDirectedCycle,
@@ -404,6 +488,8 @@ export const ORDER_CHECKS = {
   'same-sum-subsets': checkSameSumSubsets,
   'any-common-subsequence': checkAnyCommonSubsequence,
   'longest-palindrome': checkLongestPalindrome,
+  centroid: checkCentroid,
+  offices: checkOffices,
 } satisfies Record<string, (input: string, output: string) => Verdict>
 
 export type OrderCheck = keyof typeof ORDER_CHECKS

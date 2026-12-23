@@ -4,7 +4,7 @@
     "2d-dp": "d7213d000981bfef",
     "additional-1": "20b5a4ae7a4f19db",
     "additional-2": "b069e771780794ee",
-    "advanced-graphs": "b56aaa365038b9d9",
+    "advanced-graphs": "6849f9f96a9ad13a",
     "advanced-techniques": "5f77fb6e840298f9",
     "arrays-hashing": "3015921a60fe04a9",
     "backtracking": "6666d2018ea648e4",
@@ -28,6 +28,7 @@
     "sorting-searching": "c86a13dfe7bd9c3c",
     "stack": "2bf3c43310976496",
     "string-algorithms": "0192be19a41cef6d",
+    "tree-algorithms": "41dac2e486a94cf6",
     "trees": "8879c74a921544ce",
     "trie": "a7af00069ac08033",
     "two-pointers": "8e0ace82f8508a4a"
@@ -985,6 +986,43 @@
         }
       ]
     },
+    "cses-creating-offices": {
+      "chunk": "advanced-graphs",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-creating-offices#1",
+          "title": "Approach 1: try every set of cities (only for small n)",
+          "hash": "0932e65b"
+        },
+        {
+          "key": "cses-creating-offices#2",
+          "title": "Approach 2: deepest city first, walk around it (only for small inputs)",
+          "hash": "0274c5a5"
+        },
+        {
+          "key": "cses-creating-offices#3",
+          "title": "Approach 3: stop a walk where another office is as near",
+          "hash": "ac13997b"
+        },
+        {
+          "key": "cses-creating-offices#4",
+          "title": "Approach 4: one pass from the bottom to the top (recommended)",
+          "hash": "68796eb0"
+        },
+        {
+          "key": "cses-creating-offices#5",
+          "title": "Alternative: ask a tree of centres for the nearest office",
+          "hash": "3f651579"
+        },
+        {
+          "key": "cses-creating-offices#6",
+          "title": "Creating Offices, compact",
+          "hash": "0a2a090d"
+        }
+      ]
+    },
     "cses-creating-strings": {
       "chunk": "introductory",
       "format": "stdin",
@@ -1425,6 +1463,38 @@
           "key": "cses-ferris-wheel#5",
           "title": "Ferris Wheel, heaviest with lightest",
           "hash": "93a112de"
+        }
+      ]
+    },
+    "cses-finding-a-centroid": {
+      "chunk": "tree-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-finding-a-centroid#1",
+          "title": "Approach 1: take out every node and measure (only for small inputs)",
+          "hash": "c3947276"
+        },
+        {
+          "key": "cses-finding-a-centroid#2",
+          "title": "Approach 2: walk into the part that is too large (only for small inputs)",
+          "hash": "bfaee242"
+        },
+        {
+          "key": "cses-finding-a-centroid#3",
+          "title": "Approach 3: measure all subtrees once, then walk down (only for small depth)",
+          "hash": "3756b985"
+        },
+        {
+          "key": "cses-finding-a-centroid#4",
+          "title": "Approach 4: add up from the bottom, stop at half (recommended)",
+          "hash": "3e3c8601"
+        },
+        {
+          "key": "cses-finding-a-centroid#5",
+          "title": "Finding a Centroid with sizes from the bottom up",
+          "hash": "892faf0f"
         }
       ]
     },
@@ -4676,6 +4746,38 @@
         }
       ]
     },
+    "cses-subordinates": {
+      "chunk": "tree-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-subordinates#1",
+          "title": "Approach 1: walk up from every employee (only for small inputs)",
+          "hash": "4aab8cb5"
+        },
+        {
+          "key": "cses-subordinates#2",
+          "title": "Approach 2: ask the direct reports (only for small depth)",
+          "hash": "ffc671f6"
+        },
+        {
+          "key": "cses-subordinates#3",
+          "title": "Approach 3: a list from the top down, read backwards (recommended)",
+          "hash": "277457c9"
+        },
+        {
+          "key": "cses-subordinates#4",
+          "title": "Approach 4: count the missing reports",
+          "hash": "c2d983b4"
+        },
+        {
+          "key": "cses-subordinates#5",
+          "title": "Subordinates with a list read backwards",
+          "hash": "7fd89c03"
+        }
+      ]
+    },
     "cses-subsets-with-fixed-average": {
       "chunk": "additional-1",
       "format": "stdin",
@@ -5030,6 +5132,166 @@
         }
       ]
     },
+    "cses-tree-coin-collecting-i": {
+      "chunk": "advanced-graphs",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-tree-coin-collecting-i#1",
+          "title": "Approach 1: two searches per question (only for small inputs)",
+          "hash": "84371c7e"
+        },
+        {
+          "key": "cses-tree-coin-collecting-i#2",
+          "title": "Approach 2: coin distances once, then walk over the route (only for small depth)",
+          "hash": "ffddf8bf"
+        },
+        {
+          "key": "cses-tree-coin-collecting-i#3",
+          "title": "Approach 3: jumps of 1, 2, 4, 8, ... edges (recommended)",
+          "hash": "08994494"
+        },
+        {
+          "key": "cses-tree-coin-collecting-i#4",
+          "title": "Approach 4: one long jump per node",
+          "hash": "49637cb0"
+        },
+        {
+          "key": "cses-tree-coin-collecting-i#5",
+          "title": "Tree Coin Collecting I, compact",
+          "hash": "35be0832"
+        }
+      ]
+    },
+    "cses-tree-coin-collecting-ii": {
+      "chunk": "advanced-graphs",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-tree-coin-collecting-ii#1",
+          "title": "Approach 1: try every order of the coins (only for small numbers of coins)",
+          "hash": "27055274"
+        },
+        {
+          "key": "cses-tree-coin-collecting-ii#2",
+          "title": "Approach 2: count the edges that must be used (only for small inputs)",
+          "hash": "810e4181"
+        },
+        {
+          "key": "cses-tree-coin-collecting-ii#3",
+          "title": "Approach 3: prepare the coin tree once, then climb (only for small depth)",
+          "hash": "b2c0d1d0"
+        },
+        {
+          "key": "cses-tree-coin-collecting-ii#4",
+          "title": "Approach 4: find the meeting node with jumps (recommended)",
+          "hash": "3eae5ae4"
+        },
+        {
+          "key": "cses-tree-coin-collecting-ii#5",
+          "title": "Alternative: answer each question with two lookups",
+          "hash": "559ea9ad"
+        },
+        {
+          "key": "cses-tree-coin-collecting-ii#6",
+          "title": "Tree Coin Collecting II, compact",
+          "hash": "d3bca5bf"
+        }
+      ]
+    },
+    "cses-tree-diameter": {
+      "chunk": "tree-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-tree-diameter#1",
+          "title": "Approach 1: search from every node (only for small trees)",
+          "hash": "2ee99977"
+        },
+        {
+          "key": "cses-tree-diameter#2",
+          "title": "Approach 2: join the two deepest branches at each node (only for small depth)",
+          "hash": "f7da1687"
+        },
+        {
+          "key": "cses-tree-diameter#3",
+          "title": "Approach 3: the same calculation in a loop, from the last node back",
+          "hash": "109af736"
+        },
+        {
+          "key": "cses-tree-diameter#4",
+          "title": "Approach 4: two searches (recommended)",
+          "hash": "8770e309"
+        },
+        {
+          "key": "cses-tree-diameter#5",
+          "title": "Tree Diameter, compact",
+          "hash": "4f7043e7"
+        }
+      ]
+    },
+    "cses-tree-distances-i": {
+      "chunk": "tree-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-tree-distances-i#1",
+          "title": "Approach 1: search from every node (only for small trees)",
+          "hash": "60a78a1d"
+        },
+        {
+          "key": "cses-tree-distances-i#2",
+          "title": "Approach 2: longest way down and up, looking at all siblings (only for small degrees)",
+          "hash": "9224be36"
+        },
+        {
+          "key": "cses-tree-distances-i#3",
+          "title": "Approach 3: keep the best and the second best branch",
+          "hash": "28d86e4d"
+        },
+        {
+          "key": "cses-tree-distances-i#4",
+          "title": "Approach 4: distances from the two ends of a longest way (recommended)",
+          "hash": "051aaabc"
+        },
+        {
+          "key": "cses-tree-distances-i#5",
+          "title": "Tree Distances I, compact",
+          "hash": "daf49862"
+        }
+      ]
+    },
+    "cses-tree-distances-ii": {
+      "chunk": "tree-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-tree-distances-ii#1",
+          "title": "Approach 1: search from every node (only for small trees)",
+          "hash": "7cab904e"
+        },
+        {
+          "key": "cses-tree-distances-ii#2",
+          "title": "Approach 2: sum inside the subtree and sum outside of it (only for small depth)",
+          "hash": "ca522430"
+        },
+        {
+          "key": "cses-tree-distances-ii#3",
+          "title": "Approach 3: move the root over each edge (recommended)",
+          "hash": "6cef5f55"
+        },
+        {
+          "key": "cses-tree-distances-ii#4",
+          "title": "Tree Distances II, compact",
+          "hash": "aa97aa76"
+        }
+      ]
+    },
     "cses-tree-isomorphism-i": {
       "chunk": "advanced-graphs",
       "format": "stdin",
@@ -5091,6 +5353,38 @@
           "key": "cses-tree-isomorphism-ii#4",
           "title": "Tree Isomorphism II: centres and numbers for shapes",
           "hash": "9ce24970"
+        }
+      ]
+    },
+    "cses-tree-matching": {
+      "chunk": "tree-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-tree-matching#1",
+          "title": "Approach 1: take or leave each edge (only for small inputs)",
+          "hash": "dc588d8c"
+        },
+        {
+          "key": "cses-tree-matching#2",
+          "title": "Approach 2: two results per node (only for small depth)",
+          "hash": "fb90b2cb"
+        },
+        {
+          "key": "cses-tree-matching#3",
+          "title": "Approach 3: the same table without recursion",
+          "hash": "b0e5531e"
+        },
+        {
+          "key": "cses-tree-matching#4",
+          "title": "Approach 4: from the leaves up, pair whoever is free (recommended)",
+          "hash": "4ab13ade"
+        },
+        {
+          "key": "cses-tree-matching#5",
+          "title": "Tree Matching from the leaves up",
+          "hash": "c429ff52"
         }
       ]
     },
