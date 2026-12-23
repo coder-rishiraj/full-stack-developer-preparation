@@ -1,3 +1,4 @@
+import type { ConnectivityCheck } from './connectivity-checkers'
 import type { GraphCheck } from './graph-checkers'
 import type { OrderCheck } from './order-checkers'
 import { createContext } from 'react'
@@ -11,7 +12,7 @@ export type Sample = { label: string; input: string; output: string }
  * inside each list but not the order of the lists, and `first-line` judges
  * only the first line (the rest is extra information such as a call count).
  */
-export type CheckKind = 'exact' | 'unordered' | 'unordered-nested' | 'two-lists' | 'first-line' | 'permutations' | 'two-sets' | 'palindrome' | 'sum-of-2' | 'sum-of-3' | 'sum-of-4' | 'swap-rounds' | 'subarray-constraints' | 'two-stacks' | 'gray-code' | 'common-subsequence' | 'bst-same-values' | 'prufer-edges' | 'reorganized-string' | 'happy-string' | 'rooms' | 'shortest-absent' | GraphCheck | OrderCheck
+export type CheckKind = 'exact' | 'unordered' | 'unordered-nested' | 'two-lists' | 'first-line' | 'permutations' | 'two-sets' | 'palindrome' | 'sum-of-2' | 'sum-of-3' | 'sum-of-4' | 'swap-rounds' | 'subarray-constraints' | 'two-stacks' | 'gray-code' | 'common-subsequence' | 'bst-same-values' | 'prufer-edges' | 'reorganized-string' | 'happy-string' | 'rooms' | 'shortest-absent' | GraphCheck | OrderCheck | ConnectivityCheck
 
 /** A program on a page that the reader can run. */
 export type Runnable = {

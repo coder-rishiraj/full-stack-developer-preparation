@@ -4,8 +4,8 @@
     "2d-dp": "d7213d000981bfef",
     "additional-1": "e17d338ff75261ef",
     "additional-2": "c391197689040898",
-    "advanced-graphs": "6849f9f96a9ad13a",
-    "advanced-techniques": "5f77fb6e840298f9",
+    "advanced-graphs": "11cfdd3071890d4c",
+    "advanced-techniques": "8b387dccf5a46978",
     "arrays-hashing": "3015921a60fe04a9",
     "backtracking": "6666d2018ea648e4",
     "binary-search": "8782821db2c11d5c",
@@ -13,7 +13,7 @@
     "bitwise": "7ecd37a5a72d492f",
     "counting": "69196803093a164e",
     "dynamic-programming": "c4b4e90c915d26ac",
-    "graph-algorithms": "f09869e6509ac660",
+    "graph-algorithms": "8fd046ad95900f1c",
     "graphs": "f3df7d715f0545e8",
     "greedy": "04a39972a307abe1",
     "heap": "42a8b74d650ab1dc",
@@ -654,6 +654,38 @@
         }
       ]
     },
+    "cses-coin-collector": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-coin-collector#1",
+          "title": "Approach 1: try all walks (only for small inputs)",
+          "hash": "c502dead"
+        },
+        {
+          "key": "cses-coin-collector#2",
+          "title": "Approach 2: merge the groups, then repeat until nothing improves (only for small inputs)",
+          "hash": "20a64dd7"
+        },
+        {
+          "key": "cses-coin-collector#3",
+          "title": "Approach 3: merge the groups, then take each one when it is ready",
+          "hash": "a926e9f0"
+        },
+        {
+          "key": "cses-coin-collector#4",
+          "title": "Approach 4: compute the totals while collecting the groups (recommended)",
+          "hash": "9d80559c"
+        },
+        {
+          "key": "cses-coin-collector#5",
+          "title": "Coin Collector with two passes",
+          "hash": "61126496"
+        }
+      ]
+    },
     "cses-coin-combinations-i": {
       "chunk": "dynamic-programming",
       "format": "stdin",
@@ -1207,6 +1239,33 @@
           "key": "cses-creating-strings#4",
           "title": "Creating Strings with letter counts",
           "hash": "0b6b92ac"
+        }
+      ]
+    },
+    "cses-critical-cities": {
+      "chunk": "advanced-graphs",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-critical-cities#1",
+          "title": "Approach 1: take out every city (only for small inputs)",
+          "hash": "514cc2b0"
+        },
+        {
+          "key": "cses-critical-cities#2",
+          "title": "Approach 2: test only the cities on one route (only for small inputs)",
+          "hash": "b3210c79"
+        },
+        {
+          "key": "cses-critical-cities#3",
+          "title": "Approach 3: walk along one route and keep the farthest jump (recommended)",
+          "hash": "359c20cb"
+        },
+        {
+          "key": "cses-critical-cities#4",
+          "title": "Critical Cities with the farthest jump",
+          "hash": "02917bde"
         }
       ]
     },
@@ -1941,6 +2000,38 @@
         }
       ]
     },
+    "cses-flight-routes-check": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-flight-routes-check#1",
+          "title": "Approach 1: search from every city (only for small inputs)",
+          "hash": "c7a8da08"
+        },
+        {
+          "key": "cses-flight-routes-check#2",
+          "title": "Approach 2: use city 1 as a hub (only for small inputs)",
+          "hash": "a58c8860"
+        },
+        {
+          "key": "cses-flight-routes-check#3",
+          "title": "Approach 3: two searches from city 1, with and against the flights (recommended)",
+          "hash": "cc13eb30"
+        },
+        {
+          "key": "cses-flight-routes-check#4",
+          "title": "Alternative: one depth-first search with entry numbers",
+          "hash": "c2feb1b2"
+        },
+        {
+          "key": "cses-flight-routes-check#5",
+          "title": "Flight Routes Check with two searches",
+          "hash": "8adb4b23"
+        }
+      ]
+    },
     "cses-food-division": {
       "chunk": "additional-2",
       "format": "stdin",
@@ -1975,6 +2066,38 @@
           "key": "cses-food-division#6",
           "title": "Food Division: the core",
           "hash": "7663077b"
+        }
+      ]
+    },
+    "cses-forbidden-cities": {
+      "chunk": "advanced-graphs",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-forbidden-cities#1",
+          "title": "Approach 1: search for every question (only for small inputs)",
+          "hash": "e174e0cf"
+        },
+        {
+          "key": "cses-forbidden-cities#2",
+          "title": "Approach 2: answer all questions with the same c together (only for small inputs)",
+          "hash": "2310797d"
+        },
+        {
+          "key": "cses-forbidden-cities#3",
+          "title": "Approach 3: one depth-first search, then climb (only for small depth)",
+          "hash": "da2a5c1c"
+        },
+        {
+          "key": "cses-forbidden-cities#4",
+          "title": "Approach 4: find the branch by binary search (recommended)",
+          "hash": "aa0959a2"
+        },
+        {
+          "key": "cses-forbidden-cities#5",
+          "title": "Forbidden Cities with low values and sorted children",
+          "hash": "f449f7cd"
         }
       ]
     },
@@ -2029,6 +2152,33 @@
           "key": "cses-game-routes#4",
           "title": "Game Routes with Kahn's algorithm",
           "hash": "5c2c37b7"
+        }
+      ]
+    },
+    "cses-giant-pizza": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-giant-pizza#1",
+          "title": "Approach 1: try every pizza (only for small m)",
+          "hash": "d2c68267"
+        },
+        {
+          "key": "cses-giant-pizza#2",
+          "title": "Approach 2: guess one topping and follow the consequences",
+          "hash": "53fefb36"
+        },
+        {
+          "key": "cses-giant-pizza#3",
+          "title": "Approach 3: components of the implication graph (recommended)",
+          "hash": "4974b3e8"
+        },
+        {
+          "key": "cses-giant-pizza#4",
+          "title": "Giant Pizza with the components of the implication graph",
+          "hash": "96971da5"
         }
       ]
     },
@@ -3472,6 +3622,65 @@
         }
       ]
     },
+    "cses-necessary-cities": {
+      "chunk": "advanced-techniques",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-necessary-cities#1",
+          "title": "Approach 1: close every city and search (only for small inputs)",
+          "hash": "fdf4d0f1"
+        },
+        {
+          "key": "cses-necessary-cities#2",
+          "title": "Approach 2: one walk, then examine each branch (only for small inputs)",
+          "hash": "0c45552f"
+        },
+        {
+          "key": "cses-necessary-cities#3",
+          "title": "Approach 3: pass the smallest number upwards (recommended)",
+          "hash": "6f3260b8"
+        },
+        {
+          "key": "cses-necessary-cities#4",
+          "title": "Necessary Cities with entry numbers and low values",
+          "hash": "500f871c"
+        }
+      ]
+    },
+    "cses-necessary-roads": {
+      "chunk": "advanced-techniques",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-necessary-roads#1",
+          "title": "Approach 1: close every road and search (only for small inputs)",
+          "hash": "8902a782"
+        },
+        {
+          "key": "cses-necessary-roads#2",
+          "title": "Approach 2: test only the roads of a tree (only for small inputs)",
+          "hash": "78e70e0e"
+        },
+        {
+          "key": "cses-necessary-roads#3",
+          "title": "Approach 3: let every extra road save the roads around it (only for small inputs)",
+          "hash": "28da2848"
+        },
+        {
+          "key": "cses-necessary-roads#4",
+          "title": "Approach 4: remember how far up each part gets (recommended)",
+          "hash": "dfe7d600"
+        },
+        {
+          "key": "cses-necessary-roads#5",
+          "title": "Necessary Roads with entry numbers and low values",
+          "hash": "a021da94"
+        }
+      ]
+    },
     "cses-nested-ranges-check": {
       "chunk": "sorting-searching",
       "format": "stdin",
@@ -3555,6 +3764,60 @@
           "key": "cses-network-breakdown#4",
           "title": "Network Breakdown, backwards",
           "hash": "b08bb43a"
+        }
+      ]
+    },
+    "cses-network-renovation": {
+      "chunk": "advanced-graphs",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-network-renovation#1",
+          "title": "Approach 1: try every set of new connections (only for small inputs)",
+          "hash": "16932c95"
+        },
+        {
+          "key": "cses-network-renovation#2",
+          "title": "Approach 2: pair the leaves, then repair (only for small inputs)",
+          "hash": "726cfa63"
+        },
+        {
+          "key": "cses-network-renovation#3",
+          "title": "Approach 3: pair the leaves in depth-first order (recommended)",
+          "hash": "477ff6e3"
+        },
+        {
+          "key": "cses-network-renovation#4",
+          "title": "Network Renovation with leaves in depth-first order",
+          "hash": "4b8983b6"
+        }
+      ]
+    },
+    "cses-new-flight-routes": {
+      "chunk": "advanced-graphs",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-new-flight-routes#1",
+          "title": "Approach 1: try all sets of new flights (only for small inputs)",
+          "hash": "cb17bb54"
+        },
+        {
+          "key": "cses-new-flight-routes#2",
+          "title": "Approach 2: pair starts with ends, a fresh search each time (only for small inputs)",
+          "hash": "96d9be28"
+        },
+        {
+          "key": "cses-new-flight-routes#3",
+          "title": "Approach 3: one depth-first walk with shared marks (recommended)",
+          "hash": "1801c774"
+        },
+        {
+          "key": "cses-new-flight-routes#4",
+          "title": "New Flight Routes with groups, pairs and one ring",
+          "hash": "811a62d2"
         }
       ]
     },
@@ -3742,6 +4005,38 @@
           "key": "cses-permutations#4",
           "title": "Permutations in a few lines",
           "hash": "c8cdaab7"
+        }
+      ]
+    },
+    "cses-planets-and-kingdoms": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-planets-and-kingdoms#1",
+          "title": "Approach 1: compare what all planets can reach (only for small inputs)",
+          "hash": "df810814"
+        },
+        {
+          "key": "cses-planets-and-kingdoms#2",
+          "title": "Approach 2: two searches for each kingdom (only for small inputs)",
+          "hash": "8503b7c9"
+        },
+        {
+          "key": "cses-planets-and-kingdoms#3",
+          "title": "Approach 3: finishing order, then backward searches (recommended)",
+          "hash": "617c3570"
+        },
+        {
+          "key": "cses-planets-and-kingdoms#4",
+          "title": "Approach 4: one walk with entry numbers (Tarjan)",
+          "hash": "da0cfae7"
+        },
+        {
+          "key": "cses-planets-and-kingdoms#5",
+          "title": "Planets and Kingdoms with two passes",
+          "hash": "abe0fec3"
         }
       ]
     },
@@ -4003,6 +4298,38 @@
           "key": "cses-range-xor-queries#4",
           "title": "Range Xor Queries, prefix XOR",
           "hash": "41d26b52"
+        }
+      ]
+    },
+    "cses-reachability-queries": {
+      "chunk": "advanced-techniques",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-reachability-queries#1",
+          "title": "Approach 1: one search per question (only for small inputs)",
+          "hash": "8148a19a"
+        },
+        {
+          "key": "cses-reachability-queries#2",
+          "title": "Approach 2: one search per start (only for small inputs)",
+          "hash": "2d0449ac"
+        },
+        {
+          "key": "cses-reachability-queries#3",
+          "title": "Approach 3: a set of bits for each group",
+          "hash": "830bb288"
+        },
+        {
+          "key": "cses-reachability-queries#4",
+          "title": "Approach 4: 64 target groups per round (recommended)",
+          "hash": "29a3f3cf"
+        },
+        {
+          "key": "cses-reachability-queries#5",
+          "title": "Reachability Queries with 64 targets per round",
+          "hash": "6ed894f7"
         }
       ]
     },
@@ -5120,6 +5447,38 @@
           "key": "cses-string-reorder#5",
           "title": "String Reorder: the core",
           "hash": "ab01f928"
+        }
+      ]
+    },
+    "cses-strongly-connected-edges": {
+      "chunk": "advanced-graphs",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-strongly-connected-edges#1",
+          "title": "Approach 1: try all directions (only for small m)",
+          "hash": "fbc89cb6"
+        },
+        {
+          "key": "cses-strongly-connected-edges#2",
+          "title": "Approach 2: look for a bridge, then direct along a deep walk (only for small graphs)",
+          "hash": "8cfc2d5e"
+        },
+        {
+          "key": "cses-strongly-connected-edges#3",
+          "title": "Approach 3: direct first, then check the result",
+          "hash": "079117af"
+        },
+        {
+          "key": "cses-strongly-connected-edges#4",
+          "title": "Approach 4: notice bridges during the walk (recommended)",
+          "hash": "d226f16a"
+        },
+        {
+          "key": "cses-strongly-connected-edges#5",
+          "title": "Strongly Connected Edges with one depth-first search",
+          "hash": "d76d550b"
         }
       ]
     },

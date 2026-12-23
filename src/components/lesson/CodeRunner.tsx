@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Runnable } from '@/runner/context'
 import { check } from '@/runner/checkers'
+import { isConnectivityCheck } from '@/runner/connectivity-checkers'
 import { isGraphCheck } from '@/runner/graph-checkers'
 import { isOrderCheck } from '@/runner/order-checkers'
 import { RUN_TIME_LIMIT_MS, runJava, type RunResult } from '@/runner/worker-run'
@@ -156,7 +157,7 @@ function RunOutput({ runnable, input, run }: { runnable: Runnable; input: string
   const ok = run.status === 'ok' || run.status === 'exit 0'
   const verdict = ok ? check(runnable, input, run.stdout, sample?.output) : null
   const out = clip(run.stdout)
-  const byRule = ['permutations', 'two-sets', 'palindrome', 'sum-of-2', 'sum-of-3', 'sum-of-4', 'swap-rounds', 'subarray-constraints', 'two-stacks', 'gray-code', 'common-subsequence', 'bst-same-values', 'prufer-edges', 'reorganized-string', 'happy-string', 'rooms', 'shortest-absent'].includes(runnable.check) || isGraphCheck(runnable.check) || isOrderCheck(runnable.check)
+  const byRule = ['permutations', 'two-sets', 'palindrome', 'sum-of-2', 'sum-of-3', 'sum-of-4', 'swap-rounds', 'subarray-constraints', 'two-stacks', 'gray-code', 'common-subsequence', 'bst-same-values', 'prufer-edges', 'reorganized-string', 'happy-string', 'rooms', 'shortest-absent'].includes(runnable.check) || isGraphCheck(runnable.check) || isOrderCheck(runnable.check) || isConnectivityCheck(runnable.check)
   const showExpected = sample && verdict && !verdict.ok && !byRule
 
   return (
