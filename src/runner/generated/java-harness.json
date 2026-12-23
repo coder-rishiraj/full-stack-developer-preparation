@@ -38,6 +38,18 @@
  "nc-cheapest-flights-within-k-stops#4": {
   "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int n = runner.In.toInt(runner.In.arg(in, 0, \"n\"));\n        int[][] flights = runner.In.toIntArray2(runner.In.arg(in, 1, \"flights\"));\n        int src = runner.In.toInt(runner.In.arg(in, 2, \"src\"));\n        int dst = runner.In.toInt(runner.In.arg(in, 3, \"dst\"));\n        int k = runner.In.toInt(runner.In.arg(in, 4, \"k\"));\n        int result = new Solution().findCheapestPrice(n, flights, src, dst, k);\n        System.out.println(runner.Show.of(result));\n    }\n}"
  },
+ "nc-find-critical-pseudo-edges-mst#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int n = runner.In.toInt(runner.In.arg(in, 0, \"n\"));\n        int[][] edges = runner.In.toIntArray2(runner.In.arg(in, 1, \"edges\"));\n        java.util.List<java.util.List<Integer>> result = new Solution().findCriticalAndPseudoCriticalEdges(n, edges);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-find-critical-pseudo-edges-mst#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int n = runner.In.toInt(runner.In.arg(in, 0, \"n\"));\n        int[][] edges = runner.In.toIntArray2(runner.In.arg(in, 1, \"edges\"));\n        java.util.List<java.util.List<Integer>> result = new Solution().findCriticalAndPseudoCriticalEdges(n, edges);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-find-critical-pseudo-edges-mst#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int n = runner.In.toInt(runner.In.arg(in, 0, \"n\"));\n        int[][] edges = runner.In.toIntArray2(runner.In.arg(in, 1, \"edges\"));\n        java.util.List<java.util.List<Integer>> result = new Solution().findCriticalAndPseudoCriticalEdges(n, edges);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-find-critical-pseudo-edges-mst#4": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int n = runner.In.toInt(runner.In.arg(in, 0, \"n\"));\n        int[][] edges = runner.In.toIntArray2(runner.In.arg(in, 1, \"edges\"));\n        java.util.List<java.util.List<Integer>> result = new Solution().findCriticalAndPseudoCriticalEdges(n, edges);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
  "nc-gcd-traversal#1": {
   "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        boolean result = new Solution().canTraverseAllPairs(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
  },
@@ -52,6 +64,18 @@
  },
  "nc-gcd-traversal#5": {
   "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[] nums = runner.In.toIntArray(runner.In.arg(in, 0, \"nums\"));\n        boolean result = new Solution().canTraverseAllPairs(nums);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-min-cost-to-connect-points#1": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] points = runner.In.toIntArray2(runner.In.arg(in, 0, \"points\"));\n        int result = new Solution().minCostConnectPoints(points);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-min-cost-to-connect-points#2": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] points = runner.In.toIntArray2(runner.In.arg(in, 0, \"points\"));\n        int result = new Solution().minCostConnectPoints(points);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-min-cost-to-connect-points#3": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] points = runner.In.toIntArray2(runner.In.arg(in, 0, \"points\"));\n        int result = new Solution().minCostConnectPoints(points);\n        System.out.println(runner.Show.of(result));\n    }\n}"
+ },
+ "nc-min-cost-to-connect-points#4": {
+  "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] points = runner.In.toIntArray2(runner.In.arg(in, 0, \"points\"));\n        int result = new Solution().minCostConnectPoints(points);\n        System.out.println(runner.Show.of(result));\n    }\n}"
  },
  "nc-network-delay-time#1": {
   "main": "public class Main {\n    public static void main(String[] args) throws Exception {\n        java.util.List<Object> in = runner.In.values(System.in);\n        int[][] times = runner.In.toIntArray2(runner.In.arg(in, 0, \"times\"));\n        int n = runner.In.toInt(runner.In.arg(in, 1, \"n\"));\n        int k = runner.In.toInt(runner.In.arg(in, 2, \"k\"));\n        int result = new Solution().networkDelayTime(times, n, k);\n        System.out.println(runner.Show.of(result));\n    }\n}"

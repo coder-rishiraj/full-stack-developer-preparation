@@ -182,6 +182,8 @@ describe('answer checkers', () => {
     expect(sameValues('[3, 2]', '[2, 3]', 'unordered')).toBe(true)
     expect(sameValues('[["b"], ["a", "c"]]', '[["c", "a"], ["b"]]', 'unordered')).toBe(false)
     expect(sameValues('[["b"], ["a", "c"]]', '[["c", "a"], ["b"]]', 'unordered-nested')).toBe(true)
+    expect(sameValues('[[1, 0], [3, 2]]', '[[0,1],[2,3]]', 'two-lists')).toBe(true)
+    expect(sameValues('[[3, 2], [1, 0]]', '[[0,1],[2,3]]', 'two-lists')).toBe(false)
     expect(sameValues('2.0', '2', 'exact')).toBe(true)
     expect(sameValues("s = ['o', 'k']", 's = ["o", "k"]', 'exact')).toBe(true)
     expect(sameValues('k = 2\nnums = [2, 1]', 'k = 2\nnums = [1, 2]', 'unordered')).toBe(true)

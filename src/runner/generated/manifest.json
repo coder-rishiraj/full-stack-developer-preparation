@@ -2,7 +2,7 @@
   "chunks": {
     "additional-1": "98d7869e4e74c279",
     "additional-2": "6baa1df3c9524096",
-    "advanced-graphs": "eec903034ab51730",
+    "advanced-graphs": "b56aaa365038b9d9",
     "advanced-techniques": "5f77fb6e840298f9",
     "arrays-hashing": "3015921a60fe04a9",
     "backtracking": "17c45c90e2a8f036",
@@ -10,7 +10,7 @@
     "bit-manipulation": "a637fe6bdfd4768f",
     "bitwise": "5f34389aa96d0d9f",
     "dynamic-programming": "f69aeaae1727ed45",
-    "graph-algorithms": "6fbc3cee51d9b2eb",
+    "graph-algorithms": "89241fa19d2b03ee",
     "graphs": "f3df7d715f0545e8",
     "greedy": "4e86a9773c970bac",
     "heap": "42a8b74d650ab1dc",
@@ -2015,6 +2015,102 @@
         }
       ]
     },
+    "cses-mst-edge-check": {
+      "chunk": "advanced-graphs",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-mst-edge-check#1",
+          "title": "Approach 1: force each edge into a tree (only for small graphs)",
+          "hash": "1a046802"
+        },
+        {
+          "key": "cses-mst-edge-check#2",
+          "title": "Approach 2: one search over lighter edges per edge (only for small graphs)",
+          "hash": "dba18961"
+        },
+        {
+          "key": "cses-mst-edge-check#3",
+          "title": "Approach 3: sort, ask the whole group, then merge it (recommended)",
+          "hash": "2afde80c"
+        },
+        {
+          "key": "cses-mst-edge-check#4",
+          "title": "Alternative: compare with the heaviest edge on the tree path",
+          "hash": "783c67d3"
+        },
+        {
+          "key": "cses-mst-edge-check#5",
+          "title": "MST Edge Check",
+          "hash": "d8acd0dd"
+        }
+      ]
+    },
+    "cses-mst-edge-cost": {
+      "chunk": "advanced-graphs",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-mst-edge-cost#1",
+          "title": "Approach 1: build a tree for each edge (only for small graphs)",
+          "hash": "edf03f67"
+        },
+        {
+          "key": "cses-mst-edge-cost#2",
+          "title": "Approach 2: one tree, and walk along the path (only for small graphs)",
+          "hash": "f205eb6f"
+        },
+        {
+          "key": "cses-mst-edge-cost#3",
+          "title": "Approach 3: jumps of 1, 2, 4, 8, ... steps (binary lifting)",
+          "hash": "537023aa"
+        },
+        {
+          "key": "cses-mst-edge-cost#4",
+          "title": "Approach 4: climb the union-find itself (recommended)",
+          "hash": "d5ee79cb"
+        },
+        {
+          "key": "cses-mst-edge-cost#5",
+          "title": "MST Edge Cost",
+          "hash": "af10c7c2"
+        }
+      ]
+    },
+    "cses-mst-edge-set-check": {
+      "chunk": "advanced-graphs",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-mst-edge-set-check#1",
+          "title": "Approach 1: force the set into a tree (only for small inputs)",
+          "hash": "bd73c855"
+        },
+        {
+          "key": "cses-mst-edge-set-check#2",
+          "title": "Approach 2: check each weight alone (only for small inputs)",
+          "hash": "f56ef591"
+        },
+        {
+          "key": "cses-mst-edge-set-check#3",
+          "title": "Approach 3: sweep over the weights, and undo each check",
+          "hash": "8c261fab"
+        },
+        {
+          "key": "cses-mst-edge-set-check#4",
+          "title": "Approach 4: rename the ends once, then check each set alone (recommended)",
+          "hash": "e2e18406"
+        },
+        {
+          "key": "cses-mst-edge-set-check#5",
+          "title": "MST Edge Set Check",
+          "hash": "74377372"
+        }
+      ]
+    },
     "cses-multiplication-table": {
       "chunk": "additional-1",
       "format": "stdin",
@@ -2612,6 +2708,38 @@
           "key": "cses-road-construction#5",
           "title": "Road Construction: the core",
           "hash": "30b98fae"
+        }
+      ]
+    },
+    "cses-road-reparation": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-road-reparation#1",
+          "title": "Approach 1: try every selection of n − 1 roads (only for small maps)",
+          "hash": "9a92a86f"
+        },
+        {
+          "key": "cses-road-reparation#2",
+          "title": "Approach 2: cheapest road first, search for a ring each time (only for small maps)",
+          "hash": "17e36088"
+        },
+        {
+          "key": "cses-road-reparation#3",
+          "title": "Approach 3: Kruskal's algorithm, with union-find (recommended)",
+          "hash": "4ce66d23"
+        },
+        {
+          "key": "cses-road-reparation#4",
+          "title": "Alternative: Prim's algorithm, grow one network with a heap",
+          "hash": "0c212418"
+        },
+        {
+          "key": "cses-road-reparation#5",
+          "title": "Road Reparation: the core",
+          "hash": "b7a1754b"
         }
       ]
     },
@@ -5637,6 +5765,33 @@
         }
       ]
     },
+    "nc-find-critical-pseudo-edges-mst": {
+      "chunk": "advanced-graphs",
+      "format": "leetcode",
+      "hint": "One value per parameter of findCriticalAndPseudoCriticalEdges(int n, int[][] edges), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-find-critical-pseudo-edges-mst#1",
+          "title": "Approach 1: list all minimum spanning trees (only for small graphs)",
+          "hash": "7895d7d8"
+        },
+        {
+          "key": "nc-find-critical-pseudo-edges-mst#2",
+          "title": "Approach 2: run Kruskal without each edge, and with it (recommended)",
+          "hash": "59449f60"
+        },
+        {
+          "key": "nc-find-critical-pseudo-edges-mst#3",
+          "title": "Approach 3: one pass, equal weights together, bridges between the groups",
+          "hash": "359bbed8"
+        },
+        {
+          "key": "nc-find-critical-pseudo-edges-mst#4",
+          "title": "Find Critical/Pseudo Edges MST: the core",
+          "hash": "dfa96b9e"
+        }
+      ]
+    },
     "nc-find-in-mountain-array": {
       "chunk": "binary-search",
       "format": "leetcode",
@@ -7338,6 +7493,33 @@
           "key": "nc-merge-two-sorted-lists#3",
           "title": "Approach 3: loop with a dummy head (recommended)",
           "hash": "957f3c8c"
+        }
+      ]
+    },
+    "nc-min-cost-to-connect-points": {
+      "chunk": "advanced-graphs",
+      "format": "leetcode",
+      "hint": "One value per parameter of minCostConnectPoints(int[][] points), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-min-cost-to-connect-points#1",
+          "title": "Approach 1: compare all pairs in every round (only for small sets of points)",
+          "hash": "c65be675"
+        },
+        {
+          "key": "nc-min-cost-to-connect-points#2",
+          "title": "Approach 2: sort all pairs (Kruskal)",
+          "hash": "ae6cca3d"
+        },
+        {
+          "key": "nc-min-cost-to-connect-points#3",
+          "title": "Approach 3: grow the network with a heap (Prim)",
+          "hash": "32a10e07"
+        },
+        {
+          "key": "nc-min-cost-to-connect-points#4",
+          "title": "Approach 4: one best distance per point (recommended)",
+          "hash": "82591e51"
         }
       ]
     },

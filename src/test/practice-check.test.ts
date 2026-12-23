@@ -111,6 +111,9 @@ describe('Check verdicts', () => {
     expect(verdict(ins, tree, '[4, 2, 7, 1, 3, null, 5]\n', '[4,2,7,1,3,5]').result).toBe('fail')
     expect(verdict(ins, tree, '[4, 2, 7, 1, 3]\n', '[4,2,7,1,3,5]').result).toBe('fail')
     expect(verdict(ins, 'root = []\nval = 5\n', '[5]\n', '[5]').result).toBe('pass')
+    const mst = { ...rule('nc-find-critical-pseudo-edges-mst'), anyOrder: true }
+    expect(verdict(mst, '', '[[1, 0], [5, 2, 3, 4]]\n', '[[0,1],[2,3,4,5]]').result).toBe('pass')
+    expect(verdict(mst, '', '[[2, 3, 4, 5], [0, 1]]\n', '[[0,1],[2,3,4,5]]').result).toBe('fail')
     const del = rule('nc-delete-node-in-a-bst')
     const seven = 'root = [5,3,6,2,4,null,7]\nkey = 3\n'
     expect(verdict(del, seven, '[5, 2, 6, null, 4, null, 7]\n', '[5,4,6,2,null,null,7]').result).toBe('pass')

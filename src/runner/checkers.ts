@@ -406,7 +406,8 @@ function normalise(v: Value, mode: CheckKind, depth = 0): Value {
   if (!Array.isArray(v)) return v
   const nested = mode === 'unordered-nested'
   const items = v.map((x) => (nested ? normalise(x, mode, depth + 1) : x))
-  return (mode === 'unordered' && depth === 0) || nested ? [...items].sort((a, b) => key(a).localeCompare(key(b))) : items
+  if (mode === 'two-lists' && depth === 0) return v.map((x) => normalise(x, mode, 1))
+  return (mode === 'unordered' && depth === 0) || (mode === 'two-lists' && depth === 1) || nested ? [...items].sort((a, b) => key(a).localeCompare(key(b))) : items
 }
 
 /** One output line as [name or "", value]; the value is undefined if it does not parse. */
@@ -721,7 +722,7 @@ export function check(runnable: Pick<Runnable, 'check' | 'format'>, input: strin
   const same = runnable.format === 'stdin' ? sameTokens(output, expected) : sameValues(output, expected, kind)
   const extra =
     runnable.format !== 'stdin' && kind !== 'first-line' && output.split('\n').filter((l) => l.trim()).length > expected.split('\n').filter((l) => l.trim()).length
-  const note = (kind === 'unordered' || kind === 'unordered-nested' ? ' (in any order)' : '') + (extra ? '; the lines printed before the answer are ignored' : '')
+  const note = (kind === 'unordered' || kind === 'unordered-nested' ? ' (in any order)' : kind === 'two-lists' ? ' (each list in any order)' : '') + (extra ? '; the lines printed before the answer are ignored' : '')
   return same
     ? { ok: true, message: `Matches the expected output${note}.` }
     : { ok: false, message: `Differs from the expected output${note}.` }

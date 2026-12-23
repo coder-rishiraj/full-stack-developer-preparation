@@ -316,11 +316,12 @@ function pagePrograms(id, entry) {
  * browser build) compare with their lists sorted: the top level, or every level.
  */
 function canonical(stdout, mode) {
-  if (mode !== 'unordered' && mode !== 'unordered-nested') return stdout
+  if (mode !== 'unordered' && mode !== 'unordered-nested' && mode !== 'two-lists') return stdout
   const sortDeep = (v, depth) => {
     if (!Array.isArray(v)) return v
+    if (mode === 'two-lists' && depth === 0) return v.map((x) => sortDeep(x, 1))
     const items = v.map((x) => (mode === 'unordered-nested' ? sortDeep(x, depth + 1) : x))
-    return depth === 0 || mode === 'unordered-nested' ? items.map((x) => JSON.stringify(x)).sort() : items
+    return depth === 0 || mode !== 'unordered' ? items.map((x) => JSON.stringify(x)).sort() : items
   }
   return stdout
     .split('\n')

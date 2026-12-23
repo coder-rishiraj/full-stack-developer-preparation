@@ -1,4 +1,4 @@
-import { check, parseValue, sameTokens } from './checkers'
+import { check, parseValue, sameTokens, sameValues } from './checkers'
 import type { GraphCheck } from './graph-checkers'
 import type { OrderCheck } from './order-checkers'
 
@@ -99,6 +99,7 @@ export function verdict(tests: CsesTests | LeetCodeTests, input: string, output:
   }
   const lines = output.split('\n').filter((l) => l.trim())
   const answer = lines.at(-1) ?? ''
+  if (tests.problemId === 'nc-find-critical-pseudo-edges-mst' && lines.length) return { result: sameValues(answer, expected, 'two-lists') ? 'pass' : 'fail' }
   const inPlace = sameInPlace(answer, expected, tests.anyOrder)
   const same = inPlace ?? sameValue(answer, expected, tests.anyOrder)
   if (same === null) return { result: 'unknown', note: 'The expected output is not in a form that can be compared automatically.' }
