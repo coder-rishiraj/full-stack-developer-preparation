@@ -2,8 +2,8 @@
   "chunks": {
     "1d-dp": "bac555e4f05cde61",
     "2d-dp": "d7213d000981bfef",
-    "additional-1": "20b5a4ae7a4f19db",
-    "additional-2": "b069e771780794ee",
+    "additional-1": "e17d338ff75261ef",
+    "additional-2": "c391197689040898",
     "advanced-graphs": "6849f9f96a9ad13a",
     "advanced-techniques": "5f77fb6e840298f9",
     "arrays-hashing": "3015921a60fe04a9",
@@ -13,7 +13,7 @@
     "bitwise": "7ecd37a5a72d492f",
     "counting": "69196803093a164e",
     "dynamic-programming": "c4b4e90c915d26ac",
-    "graph-algorithms": "350220a6e6016296",
+    "graph-algorithms": "f09869e6509ac660",
     "graphs": "f3df7d715f0545e8",
     "greedy": "04a39972a307abe1",
     "heap": "42a8b74d650ab1dc",
@@ -356,6 +356,60 @@
           "key": "cses-book-shop-ii#5",
           "title": "Book Shop II with packages",
           "hash": "f11cc35b"
+        }
+      ]
+    },
+    "cses-bouncing-ball-cycle": {
+      "chunk": "additional-2",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-bouncing-ball-cycle#1",
+          "title": "Approach 1: move the ball and collect the cells (only for small grids)",
+          "hash": "ebacfa79"
+        },
+        {
+          "key": "cses-bouncing-ball-cycle#2",
+          "title": "Approach 2: test the cells of each row with a remainder rule (only for small numbers of rows)",
+          "hash": "f74df75c"
+        },
+        {
+          "key": "cses-bouncing-ball-cycle#3",
+          "title": "Approach 3: the length of the path minus the crossings (recommended)",
+          "hash": "7cdb8b21"
+        },
+        {
+          "key": "cses-bouncing-ball-cycle#4",
+          "title": "Bouncing Ball Cycle, compact",
+          "hash": "bd51ee77"
+        }
+      ]
+    },
+    "cses-bouncing-ball-steps": {
+      "chunk": "additional-2",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-bouncing-ball-steps#1",
+          "title": "Approach 1: move the ball step by step (only for small k)",
+          "hash": "2f6a75fe"
+        },
+        {
+          "key": "cses-bouncing-ball-steps#2",
+          "title": "Approach 2: jump from wall to wall (only for small numbers of wall contacts)",
+          "hash": "efe0fe82"
+        },
+        {
+          "key": "cses-bouncing-ball-steps#3",
+          "title": "Approach 3: two rhythms and a formula (recommended)",
+          "hash": "74895c86"
+        },
+        {
+          "key": "cses-bouncing-ball-steps#4",
+          "title": "Bouncing Ball Steps, compact",
+          "hash": "eda900c6"
         }
       ]
     },
@@ -1180,6 +1234,38 @@
           "key": "cses-cycle-finding#4",
           "title": "Cycle Finding with one Bellman-Ford run",
           "hash": "64d70d50"
+        }
+      ]
+    },
+    "cses-cyclic-array": {
+      "chunk": "additional-1",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-cyclic-array#1",
+          "title": "Approach 1: try every beginning (only for small n)",
+          "hash": "9508fc84"
+        },
+        {
+          "key": "cses-cyclic-array#2",
+          "title": "Approach 2: jump over 1, 2, 4, 8, ... parts at once",
+          "hash": "2bbf6e02"
+        },
+        {
+          "key": "cses-cyclic-array#3",
+          "title": "Approach 3: try only the places after the shortest full part (recommended)",
+          "hash": "082741a0"
+        },
+        {
+          "key": "cses-cyclic-array#4",
+          "title": "Alternative: follow the jumps until they repeat",
+          "hash": "f5702970"
+        },
+        {
+          "key": "cses-cyclic-array#5",
+          "title": "Cyclic Array, compact",
+          "hash": "49be3c7d"
         }
       ]
     },
@@ -3656,6 +3742,107 @@
           "key": "cses-permutations#4",
           "title": "Permutations in a few lines",
           "hash": "c8cdaab7"
+        }
+      ]
+    },
+    "cses-planets-cycles": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-planets-cycles#1",
+          "title": "Approach 1: walk from every planet with marks (only for small answers)",
+          "hash": "13700f8d"
+        },
+        {
+          "key": "cses-planets-cycles#2",
+          "title": "Approach 2: measure the circles once (only for small tails)",
+          "hash": "f9982b6e"
+        },
+        {
+          "key": "cses-planets-cycles#3",
+          "title": "Approach 3: read each walk backwards (recommended)",
+          "hash": "dc750e67"
+        },
+        {
+          "key": "cses-planets-cycles#4",
+          "title": "Alternative: peel off the tails first",
+          "hash": "cda69b7b"
+        },
+        {
+          "key": "cses-planets-cycles#5",
+          "title": "Planets Cycles, compact",
+          "hash": "4ef6f4ac"
+        }
+      ]
+    },
+    "cses-planets-queries-i": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-planets-queries-i#1",
+          "title": "Approach 1: walk k steps (only for small k)",
+          "hash": "0694ae9a"
+        },
+        {
+          "key": "cses-planets-queries-i#2",
+          "title": "Approach 2: stop at the first planet that repeats (only for small walks)",
+          "hash": "21f47d73"
+        },
+        {
+          "key": "cses-planets-queries-i#3",
+          "title": "Approach 3: store the jumps of length 1, 2, 4, 8, ... (recommended)",
+          "hash": "2912b64f"
+        },
+        {
+          "key": "cses-planets-queries-i#4",
+          "title": "Approach 4: keep one row and move all questions together",
+          "hash": "cc8f8b72"
+        },
+        {
+          "key": "cses-planets-queries-i#5",
+          "title": "Approach 5: find circles and tails once",
+          "hash": "b3601962"
+        },
+        {
+          "key": "cses-planets-queries-i#6",
+          "title": "Planets Queries I, compact",
+          "hash": "6712b8e4"
+        }
+      ]
+    },
+    "cses-planets-queries-ii": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-planets-queries-ii#1",
+          "title": "Approach 1: walk until you see b (only for small maps)",
+          "hash": "2838afec"
+        },
+        {
+          "key": "cses-planets-queries-ii#2",
+          "title": "Approach 2: use the circle, and walk only on the tails (only for small tails)",
+          "hash": "d9994ead"
+        },
+        {
+          "key": "cses-planets-queries-ii#3",
+          "title": "Approach 3: check the candidate with jumps (recommended)",
+          "hash": "757679a2"
+        },
+        {
+          "key": "cses-planets-queries-ii#4",
+          "title": "Approach 4: number the planets in blocks",
+          "hash": "c2e8308a"
+        },
+        {
+          "key": "cses-planets-queries-ii#5",
+          "title": "Planets Queries II, compact",
+          "hash": "b9fe596f"
         }
       ]
     },
