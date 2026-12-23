@@ -108,11 +108,23 @@ describe('orders that are checked by rule', () => {
     expect(judge('negative-cycle', '2 2\n1 2 0\n2 1 0\n', 'NO\n')).toBe(true) // zero is not negative
     expect(judge('negative-cycle', '3 3\n1 2 5\n1 2 -4\n2 1 3\n', 'YES\n1 2 1\n')).toBe(true) // the cheaper copy counts
   })
+  test('same sum subsets', () => {
+    const input = '6\n1 2 3 5 7 8\n'
+    expect(judge('same-sum-subsets', input, '2\n2 3\n1\n5\n')).toBe(true)
+    expect(judge('same-sum-subsets', input, '1\n8\n2\n1 7\n')).toBe(true) // another valid answer
+    expect(judge('same-sum-subsets', input, '2\n2 3\n1\n7\n')).toBe(false) // different sums
+    expect(judge('same-sum-subsets', input, '1\n5\n1\n5\n')).toBe(false) // not disjoint
+    expect(judge('same-sum-subsets', input, '2\n1 4\n1\n5\n')).toBe(false) // 4 is not in the set
+    expect(judge('same-sum-subsets', input, '0\n0\n')).toBe(false) // empty subsets
+    expect(judge('same-sum-subsets', input, '2\n2 3\n1\n5 7\n')).toBe(false) // something left over
+    expect(judge('same-sum-subsets', input, 'IMPOSSIBLE\n')).toBe(false)
+    expect(judge('same-sum-subsets', '3\n1 2 4\n', 'IMPOSSIBLE\n')).toBe(true) // outside the limits, really impossible
+  })
 })
 
 const official = import.meta.glob<{ tests: { input: string; output: string | null }[] }>(
   [
-    '../../public/tests/cses/cses-{course-schedule,round-trip-ii,longest-flight-route,acyclic-graph-edges,cycle-finding}.json',
+    '../../public/tests/cses/cses-{course-schedule,round-trip-ii,longest-flight-route,acyclic-graph-edges,cycle-finding,same-sum-subsets}.json',
     '../../public/tests/leetcode/nc-{course-schedule-ii,build-matrix-with-conditions}.json',
   ],
   { eager: true, import: 'default' },
@@ -123,12 +135,13 @@ const KINDS: Record<string, OrderCheck> = {
   'cses-longest-flight-route': 'longest-route',
   'cses-acyclic-graph-edges': 'acyclic-edges',
   'cses-cycle-finding': 'negative-cycle',
+  'cses-same-sum-subsets': 'same-sum-subsets',
   'nc-course-schedule-ii': 'course-order',
   'nc-build-matrix-with-conditions': 'condition-matrix',
 }
 
 test('the official answers pass', () => {
-  expect(Object.keys(official)).toHaveLength(7)
+  expect(Object.keys(official)).toHaveLength(8)
   for (const [path, data] of Object.entries(official)) {
     const id = path.split('/').pop()!.replace('.json', '')
     for (const t of data.tests) expect(ORDER_CHECKS[KINDS[id]](t.input, t.output!), id).toMatchObject({ ok: true })

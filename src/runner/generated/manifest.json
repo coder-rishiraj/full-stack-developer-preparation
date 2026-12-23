@@ -1,9 +1,9 @@
 {
   "chunks": {
-    "1d-dp": "ab42fa3593d6d8de",
-    "2d-dp": "4b87e87e023d3a79",
-    "additional-1": "98d7869e4e74c279",
-    "additional-2": "e2eed11e9072b123",
+    "1d-dp": "ed62a748c84fd516",
+    "2d-dp": "46d88a54af9d644d",
+    "additional-1": "20b5a4ae7a4f19db",
+    "additional-2": "b069e771780794ee",
     "advanced-graphs": "b56aaa365038b9d9",
     "advanced-techniques": "5f77fb6e840298f9",
     "arrays-hashing": "3015921a60fe04a9",
@@ -11,7 +11,7 @@
     "binary-search": "8782821db2c11d5c",
     "bit-manipulation": "a637fe6bdfd4768f",
     "bitwise": "5f34389aa96d0d9f",
-    "dynamic-programming": "842c6d9ec915ad85",
+    "dynamic-programming": "7e844f5a46d58a92",
     "graph-algorithms": "89241fa19d2b03ee",
     "graphs": "f3df7d715f0545e8",
     "greedy": "04a39972a307abe1",
@@ -261,6 +261,70 @@
         }
       ]
     },
+    "cses-book-shop": {
+      "chunk": "dynamic-programming",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-book-shop#1",
+          "title": "Approach 1: skip or buy, for every book (only for small n)",
+          "hash": "8698b24e"
+        },
+        {
+          "key": "cses-book-shop#2",
+          "title": "Approach 2: store the answer for each pair (only for small tables)",
+          "hash": "f7587dc5"
+        },
+        {
+          "key": "cses-book-shop#3",
+          "title": "Approach 3: fill the table, book by book (only for small tables)",
+          "hash": "b999c0fc"
+        },
+        {
+          "key": "cses-book-shop#4",
+          "title": "Approach 4: one row, from right to left (recommended)",
+          "hash": "7f532816"
+        },
+        {
+          "key": "cses-book-shop#5",
+          "title": "Book Shop with one row",
+          "hash": "573ccddc"
+        }
+      ]
+    },
+    "cses-book-shop-ii": {
+      "chunk": "additional-2",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-book-shop-ii#1",
+          "title": "Approach 1: try every number of copies (only for small inputs)",
+          "hash": "92525685"
+        },
+        {
+          "key": "cses-book-shop-ii#2",
+          "title": "Approach 2: every copy is its own book (only for small numbers of copies)",
+          "hash": "746a1393"
+        },
+        {
+          "key": "cses-book-shop-ii#3",
+          "title": "Approach 3: packages of 1, 2, 4, 8, ... copies (recommended)",
+          "hash": "1bd8fbc2"
+        },
+        {
+          "key": "cses-book-shop-ii#4",
+          "title": "Approach 4: a moving window for each remainder",
+          "hash": "db258622"
+        },
+        {
+          "key": "cses-book-shop-ii#5",
+          "title": "Book Shop II with packages",
+          "hash": "f11cc35b"
+        }
+      ]
+    },
     "cses-bubble-sort-rounds-i": {
       "chunk": "additional-1",
       "format": "stdin",
@@ -443,6 +507,38 @@
         }
       ]
     },
+    "cses-coding-company": {
+      "chunk": "additional-2",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-coding-company#1",
+          "title": "Approach 1: build every division (only for small n)",
+          "hash": "78b26083"
+        },
+        {
+          "key": "cses-coding-company#2",
+          "title": "Approach 2: sort and count the open teams (only for small n)",
+          "hash": "91ecc47d"
+        },
+        {
+          "key": "cses-coding-company#3",
+          "title": "Approach 3: store the answer of each state (only for small n: the table is large)",
+          "hash": "54da1013"
+        },
+        {
+          "key": "cses-coding-company#4",
+          "title": "Approach 4: pay gap by gap, with two layers (recommended)",
+          "hash": "1007de1f"
+        },
+        {
+          "key": "cses-coding-company#5",
+          "title": "Coding Company with open teams",
+          "hash": "624e6470"
+        }
+      ]
+    },
     "cses-coin-arrangement": {
       "chunk": "additional-2",
       "format": "stdin",
@@ -467,6 +563,70 @@
           "key": "cses-coin-arrangement#4",
           "title": "Coin Arrangement: the core",
           "hash": "4f4c5fe2"
+        }
+      ]
+    },
+    "cses-coin-combinations-i": {
+      "chunk": "dynamic-programming",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-coin-combinations-i#1",
+          "title": "Approach 1: try every coin as the last one (only for small sums)",
+          "hash": "fb4798ed"
+        },
+        {
+          "key": "cses-coin-combinations-i#2",
+          "title": "Approach 2: remember each sum (only for small sums, because of the depth)",
+          "hash": "604e9c7c"
+        },
+        {
+          "key": "cses-coin-combinations-i#3",
+          "title": "Approach 3: fill a table, sums outside and coins inside",
+          "hash": "c823929d"
+        },
+        {
+          "key": "cses-coin-combinations-i#4",
+          "title": "Approach 4: one remainder per sum (recommended)",
+          "hash": "dc8062c3"
+        },
+        {
+          "key": "cses-coin-combinations-i#5",
+          "title": "Coin Combinations I with a table",
+          "hash": "0d1b6d0a"
+        }
+      ]
+    },
+    "cses-coin-combinations-ii": {
+      "chunk": "dynamic-programming",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-coin-combinations-ii#1",
+          "title": "Approach 1: go through the kinds one by one (only for small sums)",
+          "hash": "1decd3c2"
+        },
+        {
+          "key": "cses-coin-combinations-ii#2",
+          "title": "Approach 2: one row per kind, trying every number of copies (only for small sums)",
+          "hash": "8d7300d7"
+        },
+        {
+          "key": "cses-coin-combinations-ii#3",
+          "title": "Approach 3: two rows, and one more coin",
+          "hash": "fff5bad5"
+        },
+        {
+          "key": "cses-coin-combinations-ii#4",
+          "title": "Approach 4: one row, kinds outside and sums upwards (recommended)",
+          "hash": "57326572"
+        },
+        {
+          "key": "cses-coin-combinations-ii#5",
+          "title": "Coin Combinations II with one row",
+          "hash": "c5cd6e13"
         }
       ]
     },
@@ -2039,6 +2199,38 @@
         }
       ]
     },
+    "cses-minimizing-coins": {
+      "chunk": "dynamic-programming",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-minimizing-coins#1",
+          "title": "Approach 1: try every coin as the last one (only for small sums)",
+          "hash": "0b05280b"
+        },
+        {
+          "key": "cses-minimizing-coins#2",
+          "title": "Approach 2: remember each sum (only for small sums, because of the depth)",
+          "hash": "1f55cb1f"
+        },
+        {
+          "key": "cses-minimizing-coins#3",
+          "title": "Approach 3: fill a table from small sums to large ones (recommended)",
+          "hash": "aa35093f"
+        },
+        {
+          "key": "cses-minimizing-coins#4",
+          "title": "Alternative: one kind of coin at a time",
+          "hash": "e7626d70"
+        },
+        {
+          "key": "cses-minimizing-coins#5",
+          "title": "Minimizing Coins with a table",
+          "hash": "829682aa"
+        }
+      ]
+    },
     "cses-missing-coin-sum": {
       "chunk": "sorting-searching",
       "format": "stdin",
@@ -2115,6 +2307,38 @@
           "key": "cses-missing-number#8",
           "title": "Missing Number, sum formula",
           "hash": "607bbc8b"
+        }
+      ]
+    },
+    "cses-money-sums": {
+      "chunk": "dynamic-programming",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-money-sums#1",
+          "title": "Approach 1: try every selection (only for small n)",
+          "hash": "5491c187"
+        },
+        {
+          "key": "cses-money-sums#2",
+          "title": "Approach 2: grow a set of totals, coin by coin",
+          "hash": "c2c7eb21"
+        },
+        {
+          "key": "cses-money-sums#3",
+          "title": "Approach 3: a table of true and false (recommended)",
+          "hash": "f477e35b"
+        },
+        {
+          "key": "cses-money-sums#4",
+          "title": "Approach 4: one long binary number",
+          "hash": "e47bb785"
+        },
+        {
+          "key": "cses-money-sums#5",
+          "title": "Money Sums with a table",
+          "hash": "06aa3a28"
         }
       ]
     },
@@ -3114,6 +3338,38 @@
         }
       ]
     },
+    "cses-same-sum-subsets": {
+      "chunk": "additional-2",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-same-sum-subsets#1",
+          "title": "Approach 1: three choices for each element (only for small n)",
+          "hash": "9ef7a7cd"
+        },
+        {
+          "key": "cses-same-sum-subsets#2",
+          "title": "Approach 2: remember the sum of each subset (only for small n)",
+          "hash": "d0a4dbcc"
+        },
+        {
+          "key": "cses-same-sum-subsets#3",
+          "title": "Approach 3: meet in the middle with differences (only for small n)",
+          "hash": "fc345f6d"
+        },
+        {
+          "key": "cses-same-sum-subsets#4",
+          "title": "Approach 4: halve the range of sums (recommended)",
+          "hash": "5272f8a3"
+        },
+        {
+          "key": "cses-same-sum-subsets#5",
+          "title": "Same Sum Subsets by halving the range",
+          "hash": "ffb05313"
+        }
+      ]
+    },
     "cses-school-excursion": {
       "chunk": "additional-2",
       "format": "stdin",
@@ -3867,6 +4123,38 @@
         }
       ]
     },
+    "cses-subsets-with-fixed-average": {
+      "chunk": "additional-1",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-subsets-with-fixed-average#1",
+          "title": "Approach 1: try every subset (only for small n)",
+          "hash": "9e2f80cb"
+        },
+        {
+          "key": "cses-subsets-with-fixed-average#2",
+          "title": "Approach 2: a table over the number and the sum (only for small n)",
+          "hash": "b23b8e7e"
+        },
+        {
+          "key": "cses-subsets-with-fixed-average#3",
+          "title": "Approach 3: subtract the average, one table with negative sums",
+          "hash": "df5f3c70"
+        },
+        {
+          "key": "cses-subsets-with-fixed-average#4",
+          "title": "Approach 4: two small tables, one for each side (recommended)",
+          "hash": "59ca6f1c"
+        },
+        {
+          "key": "cses-subsets-with-fixed-average#5",
+          "title": "Subsets with Fixed Average, two sides",
+          "hash": "cde532ef"
+        }
+      ]
+    },
     "cses-sum-of-four-values": {
       "chunk": "sorting-searching",
       "format": "stdin",
@@ -4346,6 +4634,38 @@
           "key": "cses-two-sets#4",
           "title": "Two Sets, greedy",
           "hash": "a0780c57"
+        }
+      ]
+    },
+    "cses-two-sets-ii": {
+      "chunk": "dynamic-programming",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-two-sets-ii#1",
+          "title": "Approach 1: first or second set (only for small n)",
+          "hash": "89358af5"
+        },
+        {
+          "key": "cses-two-sets-ii#2",
+          "title": "Approach 2: store the count for each pair (only for small tables)",
+          "hash": "f8a3abe5"
+        },
+        {
+          "key": "cses-two-sets-ii#3",
+          "title": "Approach 3: one row of counts, halved at the end",
+          "hash": "c03edb4e"
+        },
+        {
+          "key": "cses-two-sets-ii#4",
+          "title": "Approach 4: decide that n is in the second set (recommended)",
+          "hash": "03b8f6bd"
+        },
+        {
+          "key": "cses-two-sets-ii#5",
+          "title": "Two Sets II with one row",
+          "hash": "a7292ec8"
         }
       ]
     },
@@ -5225,6 +5545,65 @@
         }
       ]
     },
+    "nc-coin-change": {
+      "chunk": "1d-dp",
+      "format": "leetcode",
+      "hint": "One value per parameter of coinChange(int[] coins, int amount), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-coin-change#1",
+          "title": "Approach 1: try every coin (only for small amounts)",
+          "hash": "ef1e9050"
+        },
+        {
+          "key": "nc-coin-change#2",
+          "title": "Approach 2: remember each rest (only for small amounts in the browser)",
+          "hash": "cd514465"
+        },
+        {
+          "key": "nc-coin-change#3",
+          "title": "Approach 3: a table from small to large amounts (recommended)",
+          "hash": "630a9c9e"
+        },
+        {
+          "key": "nc-coin-change#4",
+          "title": "Alternative: search level by level",
+          "hash": "180c92d6"
+        },
+        {
+          "key": "nc-coin-change#5",
+          "title": "Alternative: largest coin first, with a way back (only for small inputs)",
+          "hash": "ba8c1fc0"
+        }
+      ]
+    },
+    "nc-coin-change-ii": {
+      "chunk": "2d-dp",
+      "format": "leetcode",
+      "hint": "One value per parameter of change(int amount, int[] coins), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-coin-change-ii#1",
+          "title": "Approach 1: build every combination (only for small amounts)",
+          "hash": "c1ba769b"
+        },
+        {
+          "key": "nc-coin-change-ii#2",
+          "title": "Approach 2: remember each pair (only for small amounts in the browser)",
+          "hash": "18f2b48c"
+        },
+        {
+          "key": "nc-coin-change-ii#3",
+          "title": "Approach 3: a table with two dimensions",
+          "hash": "8aa0a6f3"
+        },
+        {
+          "key": "nc-coin-change-ii#4",
+          "title": "Approach 4: one row (recommended)",
+          "hash": "0b94f98e"
+        }
+      ]
+    },
     "nc-combination-sum": {
       "chunk": "backtracking",
       "format": "leetcode",
@@ -5286,6 +5665,33 @@
           "key": "nc-combination-sum-ii#5",
           "title": "Combination sum II: early stop and skip rule",
           "hash": "99ccb5e3"
+        }
+      ]
+    },
+    "nc-combination-sum-iv": {
+      "chunk": "1d-dp",
+      "format": "leetcode",
+      "hint": "One value per parameter of combinationSum4(int[] nums, int target), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-combination-sum-iv#1",
+          "title": "Approach 1: try every first number (only for small targets)",
+          "hash": "92afcee3"
+        },
+        {
+          "key": "nc-combination-sum-iv#2",
+          "title": "Approach 2: remember each rest",
+          "hash": "26150931"
+        },
+        {
+          "key": "nc-combination-sum-iv#3",
+          "title": "Approach 3: a table over the sums (recommended)",
+          "hash": "8d3dd838"
+        },
+        {
+          "key": "nc-combination-sum-iv#4",
+          "title": "Alternative: compute only the useful sums",
+          "hash": "cc734937"
         }
       ]
     },
@@ -7184,6 +7590,33 @@
         }
       ]
     },
+    "nc-last-stone-weight-ii": {
+      "chunk": "2d-dp",
+      "format": "leetcode",
+      "hint": "One value per parameter of lastStoneWeightII(int[] stones), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-last-stone-weight-ii#1",
+          "title": "Approach 1: play every game (only for small n)",
+          "hash": "03f2d862"
+        },
+        {
+          "key": "nc-last-stone-weight-ii#2",
+          "title": "Approach 2: give each stone a sign (only for small n)",
+          "hash": "4db916b9"
+        },
+        {
+          "key": "nc-last-stone-weight-ii#3",
+          "title": "Approach 3: store the result for each stone and group weight",
+          "hash": "0ca0c51d"
+        },
+        {
+          "key": "nc-last-stone-weight-ii#4",
+          "title": "Approach 4: the group weight closest to one half (recommended)",
+          "hash": "7ac0165d"
+        }
+      ]
+    },
     "nc-lca-of-a-bst": {
       "chunk": "trees",
       "format": "leetcode",
@@ -8707,6 +9140,33 @@
         }
       ]
     },
+    "nc-partition-equal-subset-sum": {
+      "chunk": "1d-dp",
+      "format": "leetcode",
+      "hint": "One value per parameter of canPartition(int[] nums), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-partition-equal-subset-sum#1",
+          "title": "Approach 1: take or skip each number (only for small n)",
+          "hash": "c07081e0"
+        },
+        {
+          "key": "nc-partition-equal-subset-sum#2",
+          "title": "Approach 2: remember what failed",
+          "hash": "6ce77484"
+        },
+        {
+          "key": "nc-partition-equal-subset-sum#3",
+          "title": "Approach 3: one row of possible sums (recommended)",
+          "hash": "75f8c2a0"
+        },
+        {
+          "key": "nc-partition-equal-subset-sum#4",
+          "title": "Approach 4: 64 sums in one step",
+          "hash": "a50e369d"
+        }
+      ]
+    },
     "nc-partition-labels": {
       "chunk": "greedy",
       "format": "leetcode",
@@ -10066,6 +10526,38 @@
           "key": "nc-swim-in-rising-water#5",
           "title": "Approach 5: follow my own lake in flood order (linear time)",
           "hash": "ece1b387"
+        }
+      ]
+    },
+    "nc-target-sum": {
+      "chunk": "2d-dp",
+      "format": "leetcode",
+      "hint": "One value per parameter of findTargetSumWays(int[] nums, int target), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-target-sum#1",
+          "title": "Approach 1: try both signs for every number",
+          "hash": "ec7de671"
+        },
+        {
+          "key": "nc-target-sum#2",
+          "title": "Approach 2: remember each pair of index and running sum",
+          "hash": "da1911aa"
+        },
+        {
+          "key": "nc-target-sum#3",
+          "title": "Approach 3: one counter for each running sum",
+          "hash": "e30a059c"
+        },
+        {
+          "key": "nc-target-sum#4",
+          "title": "Approach 4: choose the numbers that get a plus (recommended)",
+          "hash": "0104da05"
+        },
+        {
+          "key": "nc-target-sum#5",
+          "title": "Alternative: split the array into two halves",
+          "hash": "b8189eb0"
         }
       ]
     },

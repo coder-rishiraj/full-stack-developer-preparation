@@ -291,6 +291,55 @@ function checkNegativeCycle(input: string, output: string): Verdict {
   return good(`Valid: a cycle with the negative length ${sum}.`)
 }
 
+/** Whether two different subsets of the values (at most 12 of them) have the same sum. */
+function hasEqualSums(values: number[]): boolean {
+  const seen = new Set<number>()
+  for (let mask = 1; mask < 1 << values.length; mask++) {
+    let sum = 0
+    for (let i = 0; i < values.length; i++) if (mask & (1 << i)) sum += values[i]
+    if (seen.has(sum)) return true
+    seen.add(sum)
+  }
+  return false
+}
+
+/** CSES Same Sum Subsets: two disjoint non-empty subsets with equal sums, each as its size and its elements. */
+function checkSameSumSubsets(input: string, output: string): Verdict {
+  const t = tokens(input).map(Number)
+  const [n, ...values] = t
+  if (!Number.isInteger(n) || n < 1 || n > 40 || values.length !== n || !values.every((v) => Number.isSafeInteger(v) && v > 0)) return null
+  const total = values.reduce((a, b) => a + b, 0)
+  if (!Number.isSafeInteger(total)) return null
+  if (isImpossible(output)) {
+    // There are 2^n - 1 non-empty subsets and at most `total` different sums, so a small total forces two equal ones.
+    if (total <= 2 ** n - 2) return bad('A solution always exists when the sum of all elements is at most 2^n - 2.')
+    if (n > 12) return null
+    return hasEqualSums(values) ? bad('Two such subsets exist, so IMPOSSIBLE is wrong.') : good('No two such subsets exist.')
+  }
+  const out = tokens(output).map(Number)
+  if (!out.every((v) => Number.isSafeInteger(v))) return bad('Print only whole numbers, or IMPOSSIBLE.')
+  const left = new Map<number, number>()
+  for (const v of values) left.set(v, (left.get(v) ?? 0) + 1)
+  const sums: number[] = []
+  let at = 0
+  for (const name of ['first', 'second']) {
+    const size = out[at++]
+    if (size === undefined || size < 1) return bad(`The ${name} subset needs a size of at least 1.`)
+    const part = out.slice(at, at + size)
+    if (part.length !== size) return bad(`The ${name} subset should have ${size} elements, but only ${part.length} follow.`)
+    at += size
+    for (const v of part) {
+      const count = left.get(v) ?? 0
+      if (!count) return bad(`${v} is not in the set, or it is used twice.`)
+      left.set(v, count - 1)
+    }
+    sums.push(part.reduce((a, b) => a + b, 0))
+  }
+  if (at !== out.length) return bad('There are more numbers after the second subset.')
+  if (sums[0] !== sums[1]) return bad(`The sums are different: ${sums[0]} and ${sums[1]}.`)
+  return good(`Valid: two disjoint subsets with the sum ${sums[0]}.`)
+}
+
 export const ORDER_CHECKS = {
   'topological-order': checkTopologicalOrder,
   'directed-cycle': checkDirectedCycle,
@@ -300,6 +349,7 @@ export const ORDER_CHECKS = {
   'condition-matrix': checkConditionMatrix,
   'alien-order': checkAlienOrder,
   'negative-cycle': checkNegativeCycle,
+  'same-sum-subsets': checkSameSumSubsets,
 } satisfies Record<string, (input: string, output: string) => Verdict>
 
 export type OrderCheck = keyof typeof ORDER_CHECKS
