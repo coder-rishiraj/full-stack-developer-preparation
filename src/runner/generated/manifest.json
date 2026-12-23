@@ -1,8 +1,8 @@
 {
   "chunks": {
-    "additional-1": "c19999a4723b778e",
-    "additional-2": "2262780eb7daf8dd",
-    "advanced-graphs": "9b086ff7cdabed19",
+    "additional-1": "98d7869e4e74c279",
+    "additional-2": "e218a5805693acf8",
+    "advanced-graphs": "ec0b9b0e2dc6af95",
     "advanced-techniques": "f28b6c18461aeb99",
     "arrays-hashing": "3015921a60fe04a9",
     "backtracking": "17c45c90e2a8f036",
@@ -10,12 +10,13 @@
     "bit-manipulation": "a637fe6bdfd4768f",
     "bitwise": "5f34389aa96d0d9f",
     "dynamic-programming": "f69aeaae1727ed45",
-    "graphs": "c598890b81ece350",
+    "graph-algorithms": "a1d9a4f2f310bcd7",
+    "graphs": "1940cfc35c5676ae",
     "greedy": "4e86a9773c970bac",
     "heap": "42a8b74d650ab1dc",
     "interactive": "b405f36dc73c9027",
     "intervals": "829b1f3092677478",
-    "introductory": "6adcac47ed2ec0d1",
+    "introductory": "2ed61fd399d90a17",
     "linked-list": "d0eeefec15ef279c",
     "math-geometry": "8bcbc79f279d5990",
     "mathematics": "8fd798b0f0ce7080",
@@ -253,6 +254,65 @@
         }
       ]
     },
+    "cses-building-roads": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-building-roads#1",
+          "title": "Approach 1: build one road, search again (only for small maps)",
+          "hash": "706924ee"
+        },
+        {
+          "key": "cses-building-roads#2",
+          "title": "Approach 2: one pass over all cities (recommended)",
+          "hash": "d997b86f"
+        },
+        {
+          "key": "cses-building-roads#3",
+          "title": "Alternative: union-find",
+          "hash": "4de7cf74"
+        },
+        {
+          "key": "cses-building-roads#4",
+          "title": "Building Roads: the core",
+          "hash": "a0793ddd"
+        }
+      ]
+    },
+    "cses-building-teams": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-building-teams#1",
+          "title": "Approach 1: try all divisions (only for small classes)",
+          "hash": "ceb645bb"
+        },
+        {
+          "key": "cses-building-teams#2",
+          "title": "Approach 2: fill in what is forced, round by round (only for small classes)",
+          "hash": "fd0e0fea"
+        },
+        {
+          "key": "cses-building-teams#3",
+          "title": "Approach 3: spread the teams with a queue (recommended)",
+          "hash": "1432a216"
+        },
+        {
+          "key": "cses-building-teams#4",
+          "title": "Alternative: union-find with two entries per pupil",
+          "hash": "b24931c4"
+        },
+        {
+          "key": "cses-building-teams#5",
+          "title": "Building Teams: the core",
+          "hash": "804f2fca"
+        }
+      ]
+    },
     "cses-chessboard-and-queens": {
       "chunk": "introductory",
       "format": "stdin",
@@ -454,6 +514,33 @@
           "key": "cses-counting-bits#4",
           "title": "Count ones by column",
           "hash": "5088edba"
+        }
+      ]
+    },
+    "cses-counting-rooms": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-counting-rooms#1",
+          "title": "Approach 1: let neighbours agree on a number (only for small maps)",
+          "hash": "5fe7307e"
+        },
+        {
+          "key": "cses-counting-rooms#2",
+          "title": "Approach 2: walk through each room with recursion (only for small maps)",
+          "hash": "1a989ce6"
+        },
+        {
+          "key": "cses-counting-rooms#3",
+          "title": "Approach 3: walk with a queue in an array (recommended)",
+          "hash": "c47aa723"
+        },
+        {
+          "key": "cses-counting-rooms#4",
+          "title": "Counting Rooms, compact",
+          "hash": "13d8def7"
         }
       ]
     },
@@ -698,6 +785,33 @@
         }
       ]
     },
+    "cses-fixed-length-walk-queries": {
+      "chunk": "advanced-graphs",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-fixed-length-walk-queries#1",
+          "title": "Approach 1: play the turns (only for small x)",
+          "hash": "d7604886"
+        },
+        {
+          "key": "cses-fixed-length-walk-queries#2",
+          "title": "Approach 2: one search per question (only for small q)",
+          "hash": "35d70472"
+        },
+        {
+          "key": "cses-fixed-length-walk-queries#3",
+          "title": "Approach 3: keep the result for every start (recommended)",
+          "hash": "22b18abf"
+        },
+        {
+          "key": "cses-fixed-length-walk-queries#4",
+          "title": "BFS on (node, parity), one row per start",
+          "hash": "dcf78bf7"
+        }
+      ]
+    },
     "cses-food-division": {
       "chunk": "additional-2",
       "format": "stdin",
@@ -759,6 +873,33 @@
           "key": "cses-forest-queries#4",
           "title": "Forest Queries, 2D prefix sums",
           "hash": "89a16b33"
+        }
+      ]
+    },
+    "cses-graph-girth": {
+      "chunk": "advanced-graphs",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-graph-girth#1",
+          "title": "Approach 1: walk along every path (only for small graphs)",
+          "hash": "f8437a18"
+        },
+        {
+          "key": "cses-graph-girth#2",
+          "title": "Approach 2: remove each edge, find the shortest detour",
+          "hash": "459e0792"
+        },
+        {
+          "key": "cses-graph-girth#3",
+          "title": "Approach 3: one search from every node (recommended)",
+          "hash": "8f63fc7c"
+        },
+        {
+          "key": "cses-graph-girth#4",
+          "title": "Girth: a BFS from every node",
+          "hash": "c4c720c2"
         }
       ]
     },
@@ -1087,6 +1228,92 @@
         }
       ]
     },
+    "cses-knight-moves-grid": {
+      "chunk": "introductory",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-knight-moves-grid#1",
+          "title": "Approach 1: one search per square (only for small boards)",
+          "hash": "7805261c"
+        },
+        {
+          "key": "cses-knight-moves-grid#2",
+          "title": "Approach 2: repair one table in rounds (too slow for large boards)",
+          "hash": "7f9796a1"
+        },
+        {
+          "key": "cses-knight-moves-grid#3",
+          "title": "Approach 3: one breadth-first search from the corner (recommended)",
+          "hash": "22040fd2"
+        },
+        {
+          "key": "cses-knight-moves-grid#4",
+          "title": "Alternative: a formula per square",
+          "hash": "c71db68c"
+        },
+        {
+          "key": "cses-knight-moves-grid#5",
+          "title": "Knight Moves Grid with one breadth-first search",
+          "hash": "f676a2de"
+        }
+      ]
+    },
+    "cses-knight-moves-queries": {
+      "chunk": "additional-2",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-knight-moves-queries#1",
+          "title": "Approach 1: search a board for every question (only for small coordinates)",
+          "hash": "07d88c99"
+        },
+        {
+          "key": "cses-knight-moves-queries#2",
+          "title": "Approach 2: one search from the corner (only for small coordinates)",
+          "hash": "7942c9ee"
+        },
+        {
+          "key": "cses-knight-moves-queries#3",
+          "title": "Approach 3: a formula with three exceptions (recommended)",
+          "hash": "40cb8847"
+        },
+        {
+          "key": "cses-knight-moves-queries#4",
+          "title": "The formula, compact",
+          "hash": "9f22b2a6"
+        }
+      ]
+    },
+    "cses-labyrinth": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-labyrinth#1",
+          "title": "Approach 1: walk every path (only for small maps)",
+          "hash": "94a3a67e"
+        },
+        {
+          "key": "cses-labyrinth#2",
+          "title": "Approach 2: sweep until the distances are stable (too slow)",
+          "hash": "1b131af9"
+        },
+        {
+          "key": "cses-labyrinth#3",
+          "title": "Approach 3: breadth-first search with one letter per cell (recommended)",
+          "hash": "c180e2e8"
+        },
+        {
+          "key": "cses-labyrinth#4",
+          "title": "Labyrinth, compact",
+          "hash": "f5a40b73"
+        }
+      ]
+    },
     "cses-maximum-building-i": {
       "chunk": "additional-1",
       "format": "stdin",
@@ -1220,6 +1447,33 @@
         }
       ]
     },
+    "cses-message-route": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-message-route#1",
+          "title": "Approach 1: try every route (only for small networks)",
+          "hash": "7beef0b6"
+        },
+        {
+          "key": "cses-message-route#2",
+          "title": "Approach 2: improve the numbers round by round (O(n · m), too slow)",
+          "hash": "c4075dd4"
+        },
+        {
+          "key": "cses-message-route#3",
+          "title": "Approach 3: breadth-first search (recommended)",
+          "hash": "1644c446"
+        },
+        {
+          "key": "cses-message-route#4",
+          "title": "Message Route with breadth-first search",
+          "hash": "fa68d6ea"
+        }
+      ]
+    },
     "cses-missing-coin-sum": {
       "chunk": "sorting-searching",
       "format": "stdin",
@@ -1296,6 +1550,33 @@
           "key": "cses-missing-number#8",
           "title": "Missing Number, sum formula",
           "hash": "607bbc8b"
+        }
+      ]
+    },
+    "cses-monsters": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-monsters#1",
+          "title": "Approach 1: one search per monster (too slow with many monsters)",
+          "hash": "584e6aa7"
+        },
+        {
+          "key": "cses-monsters#2",
+          "title": "Approach 2: one search for all monsters, then one for the player (recommended)",
+          "hash": "1efbc36b"
+        },
+        {
+          "key": "cses-monsters#3",
+          "title": "Alternative: both searches in one queue",
+          "hash": "2498e734"
+        },
+        {
+          "key": "cses-monsters#4",
+          "title": "Monsters, two searches with one method",
+          "hash": "e952a1c2"
         }
       ]
     },
@@ -1429,6 +1710,33 @@
           "key": "cses-multiplication-table#6",
           "title": "Multiplication Table, binary search on the value",
           "hash": "2411e122"
+        }
+      ]
+    },
+    "cses-nearest-shops": {
+      "chunk": "advanced-graphs",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-nearest-shops#1",
+          "title": "Approach 1: one search from every city (only for small maps)",
+          "hash": "0875d2f3"
+        },
+        {
+          "key": "cses-nearest-shops#2",
+          "title": "Approach 2: every city keeps its two nearest shops (recommended)",
+          "hash": "d14a9b88"
+        },
+        {
+          "key": "cses-nearest-shops#3",
+          "title": "Alternative: one entry per city, then the border roads",
+          "hash": "85390326"
+        },
+        {
+          "key": "cses-nearest-shops#4",
+          "title": "Multi-source BFS with two entries per city",
+          "hash": "93a50f46"
         }
       ]
     },
@@ -1906,6 +2214,38 @@
           "key": "cses-room-allocation#4",
           "title": "Room Allocation: the core",
           "hash": "8ed4a84a"
+        }
+      ]
+    },
+    "cses-round-trip": {
+      "chunk": "graph-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-round-trip#1",
+          "title": "Approach 1: block each road (only for small maps)",
+          "hash": "45d8224e"
+        },
+        {
+          "key": "cses-round-trip#2",
+          "title": "Approach 2: recursive search (only for small maps)",
+          "hash": "0f1f575b"
+        },
+        {
+          "key": "cses-round-trip#3",
+          "title": "Approach 3: one search with your own stack (recommended)",
+          "hash": "8bbae2b9"
+        },
+        {
+          "key": "cses-round-trip#4",
+          "title": "Alternative: union-find",
+          "hash": "ea6021b6"
+        },
+        {
+          "key": "cses-round-trip#5",
+          "title": "Depth-first search with the path as a stack",
+          "hash": "243521a9"
         }
       ]
     },
@@ -2654,6 +2994,38 @@
           "key": "cses-sum-of-two-values#5",
           "title": "Sum of Two Values, packed sort and two pointers",
           "hash": "3ce1d745"
+        }
+      ]
+    },
+    "cses-swap-game": {
+      "chunk": "additional-1",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-swap-game#1",
+          "title": "Approach 1: try all sequences (only for small answers)",
+          "hash": "64ff17ea"
+        },
+        {
+          "key": "cses-swap-game#2",
+          "title": "Approach 2: breadth-first search on texts",
+          "hash": "67126d9c"
+        },
+        {
+          "key": "cses-swap-game#3",
+          "title": "Approach 3: number the grids, use an array (recommended)",
+          "hash": "171f3fdd"
+        },
+        {
+          "key": "cses-swap-game#4",
+          "title": "Alternative: search from both ends",
+          "hash": "f775f840"
+        },
+        {
+          "key": "cses-swap-game#5",
+          "title": "BFS on the grids, compact",
+          "hash": "49bf3e3d"
         }
       ]
     },
@@ -3654,6 +4026,33 @@
         }
       ]
     },
+    "nc-clone-graph": {
+      "chunk": "graphs",
+      "format": "leetcode",
+      "hint": "One value per line, for example adjList = [[2, 4], [1, 3], [2, 4], [1, 3]].",
+      "programs": [
+        {
+          "key": "nc-clone-graph#1",
+          "title": "Approach 1: two lists and a search by position",
+          "hash": "5c10623e"
+        },
+        {
+          "key": "nc-clone-graph#2",
+          "title": "Approach 2: depth-first search with a map (recommended)",
+          "hash": "b2d724b3"
+        },
+        {
+          "key": "nc-clone-graph#3",
+          "title": "Alternative: breadth-first search with a map",
+          "hash": "3d9c70ee"
+        },
+        {
+          "key": "nc-clone-graph#4",
+          "title": "Clone Graph: the core",
+          "hash": "6c72eefe"
+        }
+      ]
+    },
     "nc-combination-sum": {
       "chunk": "backtracking",
       "format": "leetcode",
@@ -4349,6 +4748,43 @@
         }
       ]
     },
+    "nc-evaluate-division": {
+      "chunk": "graphs",
+      "format": "leetcode",
+      "hint": "One value per parameter of calcEquation(List<List<String>> equations, double[] values, List<List<String>> queries), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-evaluate-division#1",
+          "title": "Approach 1: search in the list of equations",
+          "hash": "767fd6e5"
+        },
+        {
+          "key": "nc-evaluate-division#2",
+          "title": "Approach 2: neighbour lists and one search per query",
+          "hash": "2f5a7ed6"
+        },
+        {
+          "key": "nc-evaluate-division#3",
+          "title": "Approach 3: one unit for each group (recommended)",
+          "hash": "da14a1fb"
+        },
+        {
+          "key": "nc-evaluate-division#4",
+          "title": "Alternative: union-find with a ratio on each arrow",
+          "hash": "70386481"
+        },
+        {
+          "key": "nc-evaluate-division#5",
+          "title": "Alternative: a table for all pairs",
+          "hash": "d5256d23"
+        },
+        {
+          "key": "nc-evaluate-division#6",
+          "title": "Evaluate Division: the core",
+          "hash": "0473475a"
+        }
+      ]
+    },
     "nc-evaluate-reverse-polish-notation": {
       "chunk": "stack",
       "format": "leetcode",
@@ -4550,6 +4986,28 @@
         }
       ]
     },
+    "nc-find-the-town-judge": {
+      "chunk": "graphs",
+      "format": "leetcode",
+      "hint": "One value per parameter of findJudge(int n, int[][] trust), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-find-the-town-judge#1",
+          "title": "Approach 1: test every person against all pairs",
+          "hash": "fafc38eb"
+        },
+        {
+          "key": "nc-find-the-town-judge#2",
+          "title": "Approach 2: count both directions for everybody",
+          "hash": "0746aec4"
+        },
+        {
+          "key": "nc-find-the-town-judge#3",
+          "title": "Approach 3: one score per person (recommended)",
+          "hash": "109ff4e5"
+        }
+      ]
+    },
     "nc-first-missing-positive": {
       "chunk": "arrays-hashing",
       "format": "leetcode",
@@ -4643,6 +5101,33 @@
           "key": "nc-generate-parentheses#5",
           "title": "Generate parentheses: two counters",
           "hash": "0fb2dfdd"
+        }
+      ]
+    },
+    "nc-graph-valid-tree": {
+      "chunk": "graphs",
+      "format": "leetcode",
+      "hint": "One value per parameter of validTree(int n, int[][] edges), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-graph-valid-tree#1",
+          "title": "Approach 1: is every edge needed?",
+          "hash": "b0c3bb52"
+        },
+        {
+          "key": "nc-graph-valid-tree#2",
+          "title": "Approach 2: one search that watches for circles",
+          "hash": "924af26a"
+        },
+        {
+          "key": "nc-graph-valid-tree#3",
+          "title": "Approach 3: count the edges, then check that all is connected (recommended)",
+          "hash": "08ebcb08"
+        },
+        {
+          "key": "nc-graph-valid-tree#4",
+          "title": "Alternative: union-find",
+          "hash": "74b4150c"
         }
       ]
     },
@@ -5006,6 +5491,28 @@
           "key": "nc-ipo#4",
           "title": "Alternative: two heaps",
           "hash": "4db00cf8"
+        }
+      ]
+    },
+    "nc-island-perimeter": {
+      "chunk": "graphs",
+      "format": "leetcode",
+      "hint": "One value per parameter of islandPerimeter(int[][] grid), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-island-perimeter#1",
+          "title": "Approach 1: look at the four sides of every land square",
+          "hash": "e9e00c7e"
+        },
+        {
+          "key": "nc-island-perimeter#2",
+          "title": "Approach 2: four sides per square, minus two per shared border (recommended)",
+          "hash": "7060317e"
+        },
+        {
+          "key": "nc-island-perimeter#3",
+          "title": "Alternative: flood the island and count the steps that leave it",
+          "hash": "3f319e3b"
         }
       ]
     },
@@ -5685,6 +6192,33 @@
         }
       ]
     },
+    "nc-max-area-of-island": {
+      "chunk": "graphs",
+      "format": "leetcode",
+      "hint": "One value per parameter of maxAreaOfIsland(int[][] grid), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-max-area-of-island#1",
+          "title": "Approach 1: measure the island again from every land cell",
+          "hash": "5e43023d"
+        },
+        {
+          "key": "nc-max-area-of-island#2",
+          "title": "Approach 2: keep the marks, measure each island once (recommended)",
+          "hash": "163b13cb"
+        },
+        {
+          "key": "nc-max-area-of-island#3",
+          "title": "Approach 3: use your own stack",
+          "hash": "17bc06f4"
+        },
+        {
+          "key": "nc-max-area-of-island#4",
+          "title": "Max Area of Island, compact",
+          "hash": "c695a6d6"
+        }
+      ]
+    },
     "nc-maximum-depth-of-binary-tree": {
       "chunk": "trees",
       "format": "leetcode",
@@ -6043,6 +6577,28 @@
         }
       ]
     },
+    "nc-minimum-height-trees": {
+      "chunk": "graphs",
+      "format": "leetcode",
+      "hint": "One value per parameter of findMinHeightTrees(int n, int[][] edges), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-minimum-height-trees#1",
+          "title": "Approach 1: try every root (only for small trees)",
+          "hash": "d955d6d5"
+        },
+        {
+          "key": "nc-minimum-height-trees#2",
+          "title": "Approach 2: find a longest path and take its middle",
+          "hash": "08828a02"
+        },
+        {
+          "key": "nc-minimum-height-trees#3",
+          "title": "Approach 3: remove the leaves layer by layer (recommended)",
+          "hash": "b5229606"
+        }
+      ]
+    },
     "nc-minimum-interval-to-include-each-query": {
       "chunk": "intervals",
       "format": "leetcode",
@@ -6316,6 +6872,65 @@
         }
       ]
     },
+    "nc-number-of-connected-components": {
+      "chunk": "graphs",
+      "format": "leetcode",
+      "hint": "One value per parameter of countComponents(int n, int[][] edges), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-number-of-connected-components#1",
+          "title": "Approach 1: let the smallest label spread",
+          "hash": "75d9403a"
+        },
+        {
+          "key": "nc-number-of-connected-components#2",
+          "title": "Approach 2: walk through each group once",
+          "hash": "ef9d2632"
+        },
+        {
+          "key": "nc-number-of-connected-components#3",
+          "title": "Approach 3: union-find (recommended)",
+          "hash": "0a7cfb62"
+        },
+        {
+          "key": "nc-number-of-connected-components#4",
+          "title": "Number of Connected Components: the core",
+          "hash": "2a54756f"
+        }
+      ]
+    },
+    "nc-number-of-islands": {
+      "chunk": "graphs",
+      "format": "leetcode",
+      "hint": "One value per parameter of numIslands(char[][] grid), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-number-of-islands#1",
+          "title": "Approach 1: ask every land cell whether it is the first (only for small grids)",
+          "hash": "bf5cf60a"
+        },
+        {
+          "key": "nc-number-of-islands#2",
+          "title": "Approach 2: one shared set of marks, with recursion (only for small grids)",
+          "hash": "43597e41"
+        },
+        {
+          "key": "nc-number-of-islands#3",
+          "title": "Approach 3: one shared set of marks, with a queue (recommended)",
+          "hash": "d5005ff3"
+        },
+        {
+          "key": "nc-number-of-islands#4",
+          "title": "Alternative: sink the land in the grid (changes the input) (only for small grids)",
+          "hash": "149b41ea"
+        },
+        {
+          "key": "nc-number-of-islands#5",
+          "title": "Alternative: union-find, for a map that grows",
+          "hash": "ecfd5cb4"
+        }
+      ]
+    },
     "nc-online-stock-span": {
       "chunk": "stack",
       "format": "leetcode",
@@ -6335,6 +6950,60 @@
           "key": "nc-online-stock-span#3",
           "title": "Online Stock Span, stack of blocks",
           "hash": "306f8e2c"
+        }
+      ]
+    },
+    "nc-open-the-lock": {
+      "chunk": "graphs",
+      "format": "leetcode",
+      "hint": "One value per parameter of openLock(String[] deadends, String target), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-open-the-lock#1",
+          "title": "Approach 1: repair a table of all codes in rounds",
+          "hash": "8a2247af"
+        },
+        {
+          "key": "nc-open-the-lock#2",
+          "title": "Approach 2: breadth-first search over strings",
+          "hash": "18d00935"
+        },
+        {
+          "key": "nc-open-the-lock#3",
+          "title": "Approach 3: breadth-first search over numbers (recommended)",
+          "hash": "a830ecca"
+        },
+        {
+          "key": "nc-open-the-lock#4",
+          "title": "Alternative: search from both ends",
+          "hash": "70b922f9"
+        }
+      ]
+    },
+    "nc-pacific-atlantic-water-flow": {
+      "chunk": "graphs",
+      "format": "leetcode",
+      "hint": "One value per parameter of pacificAtlantic(int[][] heights), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-pacific-atlantic-water-flow#1",
+          "title": "Approach 1: follow the water from every cell (only for small grids)",
+          "hash": "f411f458"
+        },
+        {
+          "key": "nc-pacific-atlantic-water-flow#2",
+          "title": "Approach 2: climb from the edges, with recursion (only for small grids)",
+          "hash": "9115a9e8"
+        },
+        {
+          "key": "nc-pacific-atlantic-water-flow#3",
+          "title": "Approach 3: one search per ocean, from all edge cells at once (recommended)",
+          "hash": "b6925aac"
+        },
+        {
+          "key": "nc-pacific-atlantic-water-flow#4",
+          "title": "Pacific Atlantic Water Flow, compact",
+          "hash": "f5084379"
         }
       ]
     },
@@ -6981,6 +7650,28 @@
         }
       ]
     },
+    "nc-rotting-oranges": {
+      "chunk": "graphs",
+      "format": "leetcode",
+      "hint": "One value per parameter of orangesRotting(int[][] grid), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-rotting-oranges#1",
+          "title": "Approach 1: simulate the whole grid minute by minute",
+          "hash": "30c63663"
+        },
+        {
+          "key": "nc-rotting-oranges#2",
+          "title": "Approach 2: breadth-first search from all rotten oranges (recommended)",
+          "hash": "78dbde0c"
+        },
+        {
+          "key": "nc-rotting-oranges#3",
+          "title": "Alternative: write the minute into the grid",
+          "hash": "3ecca8f7"
+        }
+      ]
+    },
     "nc-same-tree": {
       "chunk": "trees",
       "format": "leetcode",
@@ -7565,6 +8256,38 @@
         }
       ]
     },
+    "nc-surrounded-regions": {
+      "chunk": "graphs",
+      "format": "leetcode",
+      "hint": "One value per parameter of solve(char[][] board), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-surrounded-regions#1",
+          "title": "Approach 1: search a way to the edge for every O (only for small boards)",
+          "hash": "e040b265"
+        },
+        {
+          "key": "nc-surrounded-regions#2",
+          "title": "Approach 2: handle each region once",
+          "hash": "62768a73"
+        },
+        {
+          "key": "nc-surrounded-regions#3",
+          "title": "Approach 3: mark from the edge, with recursion (only for small boards)",
+          "hash": "5e12a52d"
+        },
+        {
+          "key": "nc-surrounded-regions#4",
+          "title": "Approach 4: mark from the edge, with a queue (recommended)",
+          "hash": "39a40383"
+        },
+        {
+          "key": "nc-surrounded-regions#5",
+          "title": "Surrounded Regions, compact",
+          "hash": "a421ba16"
+        }
+      ]
+    },
     "nc-task-scheduler": {
       "chunk": "heap",
       "format": "leetcode",
@@ -7952,6 +8675,55 @@
           "key": "nc-verifying-an-alien-dictionary#4",
           "title": "Approach 4: neighbours in place, int[26] ranks (recommended)",
           "hash": "02d3930b"
+        }
+      ]
+    },
+    "nc-walls-and-gates": {
+      "chunk": "graphs",
+      "format": "leetcode",
+      "hint": "One value per parameter of islandsAndTreasure(int[][] grid), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-walls-and-gates#1",
+          "title": "Approach 1: one search per land cell",
+          "hash": "ff2c382b"
+        },
+        {
+          "key": "nc-walls-and-gates#2",
+          "title": "Approach 2: every treasure spreads its distances (only for small grids in the browser)",
+          "hash": "127d1f0b"
+        },
+        {
+          "key": "nc-walls-and-gates#3",
+          "title": "Approach 3: one breadth-first search from all treasures (recommended)",
+          "hash": "b672d915"
+        }
+      ]
+    },
+    "nc-word-ladder": {
+      "chunk": "graphs",
+      "format": "leetcode",
+      "hint": "One value per parameter of ladderLength(String beginWord, String endWord, List<String> wordList), LeetCode style: name = value.",
+      "programs": [
+        {
+          "key": "nc-word-ladder#1",
+          "title": "Approach 1: BFS, compare with every word",
+          "hash": "88430a3d"
+        },
+        {
+          "key": "nc-word-ladder#2",
+          "title": "Approach 2: group the words by patterns",
+          "hash": "b5b8e08f"
+        },
+        {
+          "key": "nc-word-ladder#3",
+          "title": "Approach 3: try all 26 letters (recommended)",
+          "hash": "779a1483"
+        },
+        {
+          "key": "nc-word-ladder#4",
+          "title": "Approach 4: search from both sides",
+          "hash": "31653b51"
         }
       ]
     },

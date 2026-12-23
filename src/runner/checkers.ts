@@ -1,4 +1,5 @@
 import type { CheckKind, Runnable } from './context'
+import { GRAPH_CHECKS, isGraphCheck } from './graph-checkers'
 
 /** A verdict on an output, or null when the input is outside the problem's limits. */
 export type Verdict = { ok: boolean; message: string } | null
@@ -501,13 +502,13 @@ function checkCommonSubsequence(input: string, output: string): Verdict {
 }
 
 /** The value of `name = …` in a LeetCode-style input; undefined when there is no such line. */
-function namedValue(input: string, name: string): Value | undefined {
+export function namedValue(input: string, name: string): Value | undefined {
   const line = input.split('\n').find((l) => new RegExp(`^\\s*${name}\\s*=`).test(l))
   return line === undefined ? undefined : parseValue(line.slice(line.indexOf('=') + 1).trim())
 }
 
 /** The program's answer: the last line that is not blank (anything before it is the reader's own printing). */
-const lastLine = (output: string) => output.split('\n').filter((l) => l.trim()).at(-1)?.trim() ?? ''
+export const lastLine = (output: string) => output.split('\n').filter((l) => l.trim()).at(-1)?.trim() ?? ''
 
 /** The values of a list of whole numbers and nulls, or null when it is anything else. */
 function levelOrder(v: Value | undefined): (number | null)[] | null {
@@ -710,6 +711,7 @@ export function check(runnable: Pick<Runnable, 'check' | 'format'>, input: strin
   if (kind === 'prufer-edges') return checkPruferEdges(input, output)
   if (kind === 'rooms') return checkRooms(input, output)
   if (kind === 'shortest-absent') return checkShortestAbsent(input, output)
+  if (isGraphCheck(kind)) return GRAPH_CHECKS[kind](input, output)
   if (kind === 'reorganized-string') return checkReorganizedString(input, output)
   if (kind === 'happy-string') return checkHappyString(input, output)
   if (kind === 'sum-of-2' || kind === 'sum-of-3' || kind === 'sum-of-4') return checkKSum(input, output, Number(kind.slice(-1)))
