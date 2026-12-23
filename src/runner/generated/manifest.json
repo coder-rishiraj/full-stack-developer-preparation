@@ -27,7 +27,7 @@
     "sliding-window": "9e1b00336f67863e",
     "sorting-searching": "c86a13dfe7bd9c3c",
     "stack": "2bf3c43310976496",
-    "string-algorithms": "db0b788f74873955",
+    "string-algorithms": "57e161c04b41588b",
     "tree-algorithms": "d4c50b8b385b91e9",
     "trees": "8879c74a921544ce",
     "trie": "a7af00069ac08033",
@@ -169,6 +169,43 @@
           "key": "cses-all-letter-subgrid-count-ii#6",
           "title": "All Letter Subgrid Count II with a window in two parts",
           "hash": "65c86d46"
+        }
+      ]
+    },
+    "cses-all-palindromes": {
+      "chunk": "string-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-all-palindromes#1",
+          "title": "Approach 1: try every start for every end (only for small inputs)",
+          "hash": "db6f8561"
+        },
+        {
+          "key": "cses-all-palindromes#2",
+          "title": "Approach 2: walk outwards and report every end (only for small inputs)",
+          "hash": "cffce0ed"
+        },
+        {
+          "key": "cses-all-palindromes#3",
+          "title": "Approach 3: guess from the previous answer and compare fingerprints",
+          "hash": "396dfe2b"
+        },
+        {
+          "key": "cses-all-palindromes#4",
+          "title": "Approach 4: Manacher's algorithm, the first middle wins (recommended)",
+          "hash": "0a026de3"
+        },
+        {
+          "key": "cses-all-palindromes#5",
+          "title": "Alternative: palindromic tree",
+          "hash": "6e7de327"
+        },
+        {
+          "key": "cses-all-palindromes#6",
+          "title": "All Palindromes with Manacher's algorithm",
+          "hash": "d4a3a27e"
         }
       ]
     },
@@ -3930,6 +3967,43 @@
         }
       ]
     },
+    "cses-longest-palindrome": {
+      "chunk": "string-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-longest-palindrome#1",
+          "title": "Approach 1: check every piece (only for small inputs)",
+          "hash": "8260f8c1"
+        },
+        {
+          "key": "cses-longest-palindrome#2",
+          "title": "Approach 2: walk outwards from each middle (only for small inputs)",
+          "hash": "818a1974"
+        },
+        {
+          "key": "cses-longest-palindrome#3",
+          "title": "Approach 3: fingerprints and binary search",
+          "hash": "c1e82a2d"
+        },
+        {
+          "key": "cses-longest-palindrome#4",
+          "title": "Approach 4: Manacher's algorithm (recommended)",
+          "hash": "8b818c58"
+        },
+        {
+          "key": "cses-longest-palindrome#5",
+          "title": "Alternative: fingerprints that only try to beat the record",
+          "hash": "271a1dfc"
+        },
+        {
+          "key": "cses-longest-palindrome#6",
+          "title": "Longest Palindrome with Manacher's algorithm",
+          "hash": "fd3640b7"
+        }
+      ]
+    },
     "cses-mail-delivery": {
       "chunk": "graph-algorithms",
       "format": "stdin",
@@ -5005,6 +5079,38 @@
           "key": "cses-number-spiral#4",
           "title": "Number Spiral in a few lines",
           "hash": "4db11b80"
+        }
+      ]
+    },
+    "cses-palindrome-queries": {
+      "chunk": "string-algorithms",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-palindrome-queries#1",
+          "title": "Approach 1: compare the pairs of letters (only for small inputs)",
+          "hash": "a4b32cd2"
+        },
+        {
+          "key": "cses-palindrome-queries#2",
+          "title": "Approach 2: prefix sums of two fingerprints (only for small inputs)",
+          "hash": "0a757c32"
+        },
+        {
+          "key": "cses-palindrome-queries#3",
+          "title": "Approach 3: two Fenwick trees with fingerprints (recommended)",
+          "hash": "f7260fda"
+        },
+        {
+          "key": "cses-palindrome-queries#4",
+          "title": "Alternative: segment tree with a fingerprint per block",
+          "hash": "f3fcdbff"
+        },
+        {
+          "key": "cses-palindrome-queries#5",
+          "title": "Palindrome Queries with two Fenwick trees",
+          "hash": "1c3d3945"
         }
       ]
     },
