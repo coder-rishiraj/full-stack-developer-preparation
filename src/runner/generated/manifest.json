@@ -2,15 +2,16 @@
   "chunks": {
     "1d-dp": "bac555e4f05cde61",
     "2d-dp": "d7213d000981bfef",
-    "additional-1": "cad9cbb5bfd645b8",
-    "additional-2": "24886ad8a6f1b595",
-    "advanced-graphs": "bed9e1bb7915d26a",
+    "additional-1": "b0d360ae182791f0",
+    "additional-2": "9edeb22a1b266096",
+    "advanced-graphs": "dff273f3a5ebafa7",
     "advanced-techniques": "9c354fa8a8a46f06",
     "arrays-hashing": "3015921a60fe04a9",
     "backtracking": "6666d2018ea648e4",
     "binary-search": "8782821db2c11d5c",
     "bit-manipulation": "a637fe6bdfd4768f",
     "bitwise": "f2cd4150165b2de8",
+    "construction": "5bd400a3946e606a",
     "counting": "b31512d7c62c0bc5",
     "dynamic-programming": "c4b4e90c915d26ac",
     "geometry": "3aa8f09194e95e91",
@@ -18,9 +19,9 @@
     "graphs": "f3df7d715f0545e8",
     "greedy": "04a39972a307abe1",
     "heap": "42a8b74d650ab1dc",
-    "interactive": "b405f36dc73c9027",
+    "interactive": "4a1bf0a2ded9ca12",
     "intervals": "829b1f3092677478",
-    "introductory": "2ed61fd399d90a17",
+    "introductory": "a5f6b6e98f44ab31",
     "linked-list": "d0eeefec15ef279c",
     "math-geometry": "8bcbc79f279d5990",
     "mathematics": "637da6f69f42992f",
@@ -527,6 +528,70 @@
           "key": "cses-array-division#7",
           "title": "Array Division, binary search on the limit",
           "hash": "704b9811"
+        }
+      ]
+    },
+    "cses-beautiful-permutation-ii": {
+      "chunk": "additional-1",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-beautiful-permutation-ii#1",
+          "title": "Approach 1: try all permutations in order (only for small n)",
+          "hash": "0f045bcc"
+        },
+        {
+          "key": "cses-beautiful-permutation-ii#2",
+          "title": "Approach 2: backtracking with the smallest number first (only for small n)",
+          "hash": "83a31257"
+        },
+        {
+          "key": "cses-beautiful-permutation-ii#3",
+          "title": "Approach 3: blocks of five and a fixed ending (recommended)",
+          "hash": "929620e3"
+        },
+        {
+          "key": "cses-beautiful-permutation-ii#4",
+          "title": "Alternative: backtracking with a chain of unused numbers",
+          "hash": "7905e956"
+        },
+        {
+          "key": "cses-beautiful-permutation-ii#5",
+          "title": "Beautiful Permutation II with blocks of five",
+          "hash": "1b426a40"
+        }
+      ]
+    },
+    "cses-binary-subsequences": {
+      "chunk": "additional-2",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-binary-subsequences#1",
+          "title": "Approach 1: list the subsequences of every string (only for small n)",
+          "hash": "edbd85dd"
+        },
+        {
+          "key": "cses-binary-subsequences#2",
+          "title": "Approach 2: search forwards over pairs (only for small n)",
+          "hash": "b125117b"
+        },
+        {
+          "key": "cses-binary-subsequences#3",
+          "title": "Approach 3: walk back from every last pair",
+          "hash": "87a4035c"
+        },
+        {
+          "key": "cses-binary-subsequences#4",
+          "title": "Approach 4: Euclid's algorithm with divisions",
+          "hash": "54539e04"
+        },
+        {
+          "key": "cses-binary-subsequences#5",
+          "title": "Binary Subsequences with Euclid's algorithm",
+          "hash": "a7ad745e"
         }
       ]
     },
@@ -1066,6 +1131,38 @@
         }
       ]
     },
+    "cses-chess-tournament": {
+      "chunk": "construction",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-chess-tournament#1",
+          "title": "Approach 1: try all pairs (only for small n)",
+          "hash": "8e27d3dd"
+        },
+        {
+          "key": "cses-chess-tournament#2",
+          "title": "Approach 2: sort again in each round (only for small inputs)",
+          "hash": "0ec305da"
+        },
+        {
+          "key": "cses-chess-tournament#3",
+          "title": "Approach 3: priority queue",
+          "hash": "7a1c2a29"
+        },
+        {
+          "key": "cses-chess-tournament#4",
+          "title": "Approach 4: one pile per wish",
+          "hash": "4064ad20"
+        },
+        {
+          "key": "cses-chess-tournament#5",
+          "title": "Chess Tournament with a priority queue",
+          "hash": "7eb6a712"
+        }
+      ]
+    },
     "cses-chessboard-and-queens": {
       "chunk": "introductory",
       "format": "stdin",
@@ -1437,6 +1534,33 @@
           "key": "cses-collecting-numbers-ii#4",
           "title": "Collecting Numbers II, refresh the touched flags",
           "hash": "83a00224"
+        }
+      ]
+    },
+    "cses-colored-chairs": {
+      "chunk": "interactive",
+      "format": "leetcode",
+      "hint": "What the judge hides, for example chairs = \"RBBRB\". The judge answers the program's questions while it runs.",
+      "programs": [
+        {
+          "key": "cses-colored-chairs#1",
+          "title": "Approach 1: walk around the circle (breaks the limit for some circles with n > 20)",
+          "hash": "18a38331"
+        },
+        {
+          "key": "cses-colored-chairs#2",
+          "title": "Approach 2: check whole blocks by parity (breaks the limit for some n > 109)",
+          "hash": "2791f67a"
+        },
+        {
+          "key": "cses-colored-chairs#3",
+          "title": "Approach 3: halve the broken stretch (recommended)",
+          "hash": "0a59aded"
+        },
+        {
+          "key": "cses-colored-chairs#4",
+          "title": "Colored Chairs, compact version",
+          "hash": "fc6a5255"
         }
       ]
     },
@@ -2796,6 +2920,28 @@
         }
       ]
     },
+    "cses-distinct-sums-grid": {
+      "chunk": "construction",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-distinct-sums-grid#1",
+          "title": "Approach 1: search cell by cell (only for small inputs)",
+          "hash": "460ec519"
+        },
+        {
+          "key": "cses-distinct-sums-grid#2",
+          "title": "Approach 2: start with a random grid and repair it",
+          "hash": "03eebeaa"
+        },
+        {
+          "key": "cses-distinct-sums-grid#3",
+          "title": "Approach 3: constant rows and planned exchanges (recommended)",
+          "hash": "aba15f1f"
+        }
+      ]
+    },
     "cses-distinct-values-queries": {
       "chunk": "range-queries",
       "format": "stdin",
@@ -3616,6 +3762,28 @@
         }
       ]
     },
+    "cses-filling-trominos": {
+      "chunk": "construction",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-filling-trominos#1",
+          "title": "Approach 1: cover the first empty square (only for small grids)",
+          "hash": "d4fe77c6"
+        },
+        {
+          "key": "cses-filling-trominos#2",
+          "title": "Approach 2: cut off blocks and search only the rest",
+          "hash": "cb820e96"
+        },
+        {
+          "key": "cses-filling-trominos#3",
+          "title": "Approach 3: blocks and one 9 x 5 picture (recommended)",
+          "hash": "9f54f2f4"
+        }
+      ]
+    },
     "cses-finding-a-centroid": {
       "chunk": "tree-algorithms",
       "format": "stdin",
@@ -4209,6 +4377,38 @@
         }
       ]
     },
+    "cses-graph-coloring": {
+      "chunk": "advanced-graphs",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-graph-coloring#1",
+          "title": "Approach 1: try all colorings (only for small graphs)",
+          "hash": "4fb33ff2"
+        },
+        {
+          "key": "cses-graph-coloring#2",
+          "title": "Approach 2: node by node with undo",
+          "hash": "c23ddf03"
+        },
+        {
+          "key": "cses-graph-coloring#3",
+          "title": "Approach 3: best answer for every set of nodes",
+          "hash": "e68a7e30"
+        },
+        {
+          "key": "cses-graph-coloring#4",
+          "title": "Alternative: count covers with plus and minus signs",
+          "hash": "d3503cf9"
+        },
+        {
+          "key": "cses-graph-coloring#5",
+          "title": "Graph Coloring over all sets of nodes",
+          "hash": "5954eb5e"
+        }
+      ]
+    },
     "cses-graph-girth": {
       "chunk": "advanced-graphs",
       "format": "stdin",
@@ -4327,6 +4527,65 @@
         }
       ]
     },
+    "cses-grid-coloring-i": {
+      "chunk": "introductory",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-grid-coloring-i#1",
+          "title": "Approach 1: try all fillings (only for small grids)",
+          "hash": "70b36efe"
+        },
+        {
+          "key": "cses-grid-coloring-i#2",
+          "title": "Approach 2: take the first letter that is allowed",
+          "hash": "df312b7f"
+        },
+        {
+          "key": "cses-grid-coloring-i#3",
+          "title": "Approach 3: two letters per chessboard color (recommended)",
+          "hash": "12b452b6"
+        },
+        {
+          "key": "cses-grid-coloring-i#4",
+          "title": "Grid Coloring I with a chessboard",
+          "hash": "7ccc9d8d"
+        }
+      ]
+    },
+    "cses-grid-coloring-ii": {
+      "chunk": "additional-2",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-grid-coloring-ii#1",
+          "title": "Approach 1: try all choices (only for small grids)",
+          "hash": "234ecd3f"
+        },
+        {
+          "key": "cses-grid-coloring-ii#2",
+          "title": "Approach 2: guess a square and follow what is forced",
+          "hash": "25b7dd20"
+        },
+        {
+          "key": "cses-grid-coloring-ii#3",
+          "title": "Approach 3: components of the forced choices (recommended)",
+          "hash": "e0601869"
+        },
+        {
+          "key": "cses-grid-coloring-ii#4",
+          "title": "Alternative: two guesses side by side",
+          "hash": "1db01cbd"
+        },
+        {
+          "key": "cses-grid-coloring-ii#5",
+          "title": "Grid Coloring II with components",
+          "hash": "3ce146c5"
+        }
+      ]
+    },
     "cses-grid-completion": {
       "chunk": "counting",
       "format": "stdin",
@@ -4351,6 +4610,33 @@
           "key": "cses-grid-completion#4",
           "title": "Grid Completion, compact",
           "hash": "92b987ab"
+        }
+      ]
+    },
+    "cses-grid-path-construction": {
+      "chunk": "construction",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-grid-path-construction#1",
+          "title": "Approach 1: try all paths (only for small grids)",
+          "hash": "4134e9ee"
+        },
+        {
+          "key": "cses-grid-path-construction#2",
+          "title": "Approach 2: a rule for NO, and stop at dead ends (only for small grids)",
+          "hash": "809bc12f"
+        },
+        {
+          "key": "cses-grid-path-construction#3",
+          "title": "Approach 3: remove two lines or cut between the ends (recommended)",
+          "hash": "5a1edb90"
+        },
+        {
+          "key": "cses-grid-path-construction#4",
+          "title": "Grid Path Construction by smaller grids",
+          "hash": "c0d14585"
         }
       ]
     },
@@ -4647,6 +4933,33 @@
         }
       ]
     },
+    "cses-hidden-permutation": {
+      "chunk": "interactive",
+      "format": "leetcode",
+      "hint": "What the judge hides, for example a = [3, 1, 2]. The judge answers the program's questions while it runs.",
+      "programs": [
+        {
+          "key": "cses-hidden-permutation#1",
+          "title": "Approach 1: compare all pairs (breaks the limit for n > 141)",
+          "hash": "3c8e1859"
+        },
+        {
+          "key": "cses-hidden-permutation#2",
+          "title": "Approach 2: insert each position by halving",
+          "hash": "811612fd"
+        },
+        {
+          "key": "cses-hidden-permutation#3",
+          "title": "Approach 3: merge sort with the judge as less-than (recommended)",
+          "hash": "d1df6615"
+        },
+        {
+          "key": "cses-hidden-permutation#4",
+          "title": "Hidden Permutation, compact version",
+          "hash": "3c35cd81"
+        }
+      ]
+    },
     "cses-high-score": {
       "chunk": "graph-algorithms",
       "format": "stdin",
@@ -4930,6 +5243,38 @@
         }
       ]
     },
+    "cses-inverse-inversions": {
+      "chunk": "construction",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-inverse-inversions#1",
+          "title": "Approach 1: try all permutations (only for small n)",
+          "hash": "fbd06cf0"
+        },
+        {
+          "key": "cses-inverse-inversions#2",
+          "title": "Approach 2: swap neighbours k times (only for small n)",
+          "hash": "bdff1fe8"
+        },
+        {
+          "key": "cses-inverse-inversions#3",
+          "title": "Approach 3: choose each number by its share",
+          "hash": "251f1952"
+        },
+        {
+          "key": "cses-inverse-inversions#4",
+          "title": "Approach 4: largest or smallest unused number (recommended)",
+          "hash": "940be54d"
+        },
+        {
+          "key": "cses-inverse-inversions#5",
+          "title": "Inverse Inversions with two counters",
+          "hash": "122855f8"
+        }
+      ]
+    },
     "cses-inverse-suffix-array": {
       "chunk": "string-algorithms",
       "format": "stdin",
@@ -4981,6 +5326,38 @@
           "key": "cses-inversion-probability#4",
           "title": "Inversion Probability with exact fractions",
           "hash": "75cf7b3f"
+        }
+      ]
+    },
+    "cses-inversion-sorting": {
+      "chunk": "interactive",
+      "format": "leetcode",
+      "hint": "What the judge hides, for example a = [3, 1, 2]. The judge answers the program's questions while it runs.",
+      "programs": [
+        {
+          "key": "cses-inversion-sorting#1",
+          "title": "Approach 1: swap neighbours and watch the count (breaks the limit for some rows with n > 4)",
+          "hash": "7641e366"
+        },
+        {
+          "key": "cses-inversion-sorting#2",
+          "title": "Approach 2: measure every prefix, undo, then sort",
+          "hash": "0bd58f9a"
+        },
+        {
+          "key": "cses-inversion-sorting#3",
+          "title": "Approach 3: measure without undoing (recommended)",
+          "hash": "fcd2d63d"
+        },
+        {
+          "key": "cses-inversion-sorting#4",
+          "title": "Alternative: insert each number while measuring",
+          "hash": "39acbb64"
+        },
+        {
+          "key": "cses-inversion-sorting#5",
+          "title": "Inversion Sorting, compact version",
+          "hash": "c5660b9c"
         }
       ]
     },
@@ -5210,6 +5587,38 @@
           "key": "cses-k-subset-xors#6",
           "title": "K Subset Xors with a basis that is always reduced",
           "hash": "96a34d04"
+        }
+      ]
+    },
+    "cses-k-th-highest-score": {
+      "chunk": "interactive",
+      "format": "leetcode",
+      "hint": "What the judge hides, for example k = 1, finland = [9, 4, 3], sweden = [8, 6, 1]. The judge answers the program's questions while it runs.",
+      "programs": [
+        {
+          "key": "cses-k-th-highest-score#1",
+          "title": "Approach 1: merge from the top (breaks the limit for k > 99)",
+          "hash": "4ed2b838"
+        },
+        {
+          "key": "cses-k-th-highest-score#2",
+          "title": "Approach 2: search for the score with place k (breaks the limit)",
+          "hash": "02b58bf8"
+        },
+        {
+          "key": "cses-k-th-highest-score#3",
+          "title": "Approach 3: guess how many of the best k are Finnish (recommended)",
+          "hash": "e4189399"
+        },
+        {
+          "key": "cses-k-th-highest-score#4",
+          "title": "Alternative: drop half of k in each round",
+          "hash": "48ede5ca"
+        },
+        {
+          "key": "cses-k-th-highest-score#5",
+          "title": "K-th Highest Score, compact version",
+          "hash": "cdf30d30"
         }
       ]
     },
@@ -5547,6 +5956,33 @@
           "key": "cses-lines-and-queries-ii#5",
           "title": "Lines and Queries II with a Li Chao tree and ranges",
           "hash": "b2c0f277"
+        }
+      ]
+    },
+    "cses-list-of-sums": {
+      "chunk": "additional-1",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-list-of-sums#1",
+          "title": "Approach 1: try all lists (only for small sums)",
+          "hash": "f7e79764"
+        },
+        {
+          "key": "cses-list-of-sums#2",
+          "title": "Approach 2: try every first value (only for small values)",
+          "hash": "94f956dd"
+        },
+        {
+          "key": "cses-list-of-sums#3",
+          "title": "Approach 3: guess which sum is a2 + a3",
+          "hash": "e7ff91ea"
+        },
+        {
+          "key": "cses-list-of-sums#4",
+          "title": "List of Sums: guess a2 + a3 and check",
+          "hash": "8b7cbc4c"
         }
       ]
     },
@@ -6040,6 +6476,38 @@
         }
       ]
     },
+    "cses-mex-grid-construction": {
+      "chunk": "introductory",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-mex-grid-construction#1",
+          "title": "Approach 1: test each candidate",
+          "hash": "6a4086de"
+        },
+        {
+          "key": "cses-mex-grid-construction#2",
+          "title": "Approach 2: mark the numbers that are seen",
+          "hash": "04320868"
+        },
+        {
+          "key": "cses-mex-grid-construction#3",
+          "title": "Approach 3: keep the marks for the row and each column",
+          "hash": "42c7c7be"
+        },
+        {
+          "key": "cses-mex-grid-construction#4",
+          "title": "Approach 4: XOR of row and column (recommended)",
+          "hash": "e468140d"
+        },
+        {
+          "key": "cses-mex-grid-construction#5",
+          "title": "Mex Grid Construction with XOR",
+          "hash": "af8ac127"
+        }
+      ]
+    },
     "cses-mex-grid-queries": {
       "chunk": "additional-2",
       "format": "stdin",
@@ -6377,6 +6845,28 @@
           "key": "cses-money-sums#5",
           "title": "Money Sums with a table",
           "hash": "06aa3a28"
+        }
+      ]
+    },
+    "cses-monotone-subsequences": {
+      "chunk": "construction",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-monotone-subsequences#1",
+          "title": "Approach 1: try all orders (only for small inputs)",
+          "hash": "b9f03e2b"
+        },
+        {
+          "key": "cses-monotone-subsequences#2",
+          "title": "Approach 2: two labels and early cuts (only for small inputs)",
+          "hash": "8c500a1d"
+        },
+        {
+          "key": "cses-monotone-subsequences#3",
+          "title": "Approach 3: print blocks (recommended)",
+          "hash": "5ab53a82"
         }
       ]
     },
@@ -7541,6 +8031,33 @@
         }
       ]
     },
+    "cses-permutation-prime-sums": {
+      "chunk": "construction",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-permutation-prime-sums#1",
+          "title": "Approach 1: try partners and go back when stuck (only for small inputs)",
+          "hash": "8511c7bc"
+        },
+        {
+          "key": "cses-permutation-prime-sums#2",
+          "title": "Approach 2: let numbers change their partners (only for small inputs)",
+          "hash": "47c94831"
+        },
+        {
+          "key": "cses-permutation-prime-sums#3",
+          "title": "Approach 3: largest number first (only for small inputs)",
+          "hash": "c407f8af"
+        },
+        {
+          "key": "cses-permutation-prime-sums#4",
+          "title": "Approach 4: reverse a block for each prime (recommended)",
+          "hash": "5d4e6922"
+        }
+      ]
+    },
     "cses-permutation-rounds": {
       "chunk": "mathematics",
       "format": "stdin",
@@ -7629,6 +8146,38 @@
           "key": "cses-permutations#4",
           "title": "Permutations in a few lines",
           "hash": "c8cdaab7"
+        }
+      ]
+    },
+    "cses-permuted-binary-strings": {
+      "chunk": "interactive",
+      "format": "leetcode",
+      "hint": "What the judge hides, for example a = [1, 3, 2]. The judge answers the program's questions while it runs.",
+      "programs": [
+        {
+          "key": "cses-permuted-binary-strings#1",
+          "title": "Approach 1: mark one value at a time (breaks the limit for n > 11)",
+          "hash": "7615e7c9"
+        },
+        {
+          "key": "cses-permuted-binary-strings#2",
+          "title": "Approach 2: block, then place in the block (breaks the limit for n > 36)",
+          "hash": "a74dbd8a"
+        },
+        {
+          "key": "cses-permuted-binary-strings#3",
+          "title": "Approach 3: halve the ranges of all positions at once",
+          "hash": "e30e0e8c"
+        },
+        {
+          "key": "cses-permuted-binary-strings#4",
+          "title": "Approach 4: ask for the binary digits (recommended)",
+          "hash": "9124cd9c"
+        },
+        {
+          "key": "cses-permuted-binary-strings#5",
+          "title": "Permuted Binary Strings, compact version",
+          "hash": "e2f42f8a"
         }
       ]
     },
@@ -8208,6 +8757,33 @@
         }
       ]
     },
+    "cses-raab-game-i": {
+      "chunk": "introductory",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-raab-game-i#1",
+          "title": "Approach 1: search the order of player 2 (only for small n)",
+          "hash": "a0f0c1f7"
+        },
+        {
+          "key": "cses-raab-game-i#2",
+          "title": "Approach 2: ties, then try every shift",
+          "hash": "41b460e6"
+        },
+        {
+          "key": "cses-raab-game-i#3",
+          "title": "Approach 3: shift by a (recommended)",
+          "hash": "6884f58d"
+        },
+        {
+          "key": "cses-raab-game-i#4",
+          "title": "Raab Game I: ties, then a shift by a",
+          "hash": "521fc581"
+        }
+      ]
+    },
     "cses-raab-game-ii": {
       "chunk": "counting",
       "format": "stdin",
@@ -8670,6 +9246,38 @@
           "key": "cses-repetitions#4",
           "title": "Repetitions in a few lines",
           "hash": "8e31e742"
+        }
+      ]
+    },
+    "cses-replace-with-difference": {
+      "chunk": "additional-2",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-replace-with-difference#1",
+          "title": "Approach 1: try all operations (only for small n)",
+          "hash": "9a3d1aa6"
+        },
+        {
+          "key": "cses-replace-with-difference#2",
+          "title": "Approach 2: try all splits (only for small n in the worst case)",
+          "hash": "4c6cac54"
+        },
+        {
+          "key": "cses-replace-with-difference#3",
+          "title": "Approach 3: table over all sums",
+          "hash": "54d05e17"
+        },
+        {
+          "key": "cses-replace-with-difference#4",
+          "title": "Approach 4: 64 sums at once with a bitset",
+          "hash": "d8181940"
+        },
+        {
+          "key": "cses-replace-with-difference#5",
+          "title": "Replace with Difference: bitset and two stacks",
+          "hash": "ba0c012f"
         }
       ]
     },
@@ -9859,6 +10467,38 @@
         }
       ]
     },
+    "cses-stick-difference": {
+      "chunk": "additional-2",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-stick-difference#1",
+          "title": "Approach 1: try all numbers of pieces (only for small inputs)",
+          "hash": "21e5e4e1"
+        },
+        {
+          "key": "cses-stick-difference#2",
+          "title": "Approach 2: try all pairs of limits (only for small lengths)",
+          "hash": "c6b6978c"
+        },
+        {
+          "key": "cses-stick-difference#3",
+          "title": "Approach 3: two greedy orders, try every switch (only for small m)",
+          "hash": "971f6dba"
+        },
+        {
+          "key": "cses-stick-difference#4",
+          "title": "Approach 4: sliding window over the switch",
+          "hash": "885e1519"
+        },
+        {
+          "key": "cses-stick-difference#5",
+          "title": "Stick Difference with two queues and a deque",
+          "hash": "b3e8dccd"
+        }
+      ]
+    },
     "cses-stick-divisions": {
       "chunk": "additional-2",
       "format": "stdin",
@@ -10892,6 +11532,33 @@
           "key": "cses-teleporters-path#5",
           "title": "Teleporters Path, filled from the back",
           "hash": "fe99806f"
+        }
+      ]
+    },
+    "cses-third-permutation": {
+      "chunk": "construction",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-third-permutation#1",
+          "title": "Approach 1: fill the places and go back when stuck (only for small inputs)",
+          "hash": "e51d66aa"
+        },
+        {
+          "key": "cses-third-permutation#2",
+          "title": "Approach 2: shuffle until it fits",
+          "hash": "39830758"
+        },
+        {
+          "key": "cses-third-permutation#3",
+          "title": "Approach 3: repair each wrong place with one exchange (recommended)",
+          "hash": "ca45f132"
+        },
+        {
+          "key": "cses-third-permutation#4",
+          "title": "Alternative: follow the cycles",
+          "hash": "1370753b"
         }
       ]
     },

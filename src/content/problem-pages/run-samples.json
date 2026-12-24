@@ -12202,5 +12202,507 @@
         "output": "2 14\nFILL B\nMOVE B A\n"
       }
     ]
+  },
+  "cses-raab-game-i": {
+    "check": "raab-game",
+    "samples": [
+      {
+        "label": "Example 1 (CSES)",
+        "input": "5\n4 1 2\n2 0 1\n3 0 0\n2 1 1\n4 4 1\n",
+        "output": "YES\n1 2 3 4\n1 3 4 2\nNO\nYES\n1 2 3\n1 2 3\nYES\n1 2\n2 1\nNO\n"
+      },
+      {
+        "label": "Example 2",
+        "input": "2\n5 2 1\n4 3 0\n",
+        "output": "YES\n1 2 3 4 5\n1 2 5 3 4\nNO\n"
+      },
+      {
+        "label": "One card, and as many points as cards",
+        "input": "4\n1 0 0\n1 1 1\n4 2 2\n6 1 5\n",
+        "output": "YES\n1\n1\nNO\nYES\n1 2 3 4\n3 4 1 2\nYES\n1 2 3 4 5 6\n2 3 4 5 6 1\n"
+      }
+    ]
+  },
+  "cses-mex-grid-construction": {
+    "samples": [
+      {
+        "label": "Example 1 (CSES)",
+        "input": "5\n",
+        "output": "0 1 2 3 4\n1 0 3 2 5\n2 3 0 1 6\n3 2 1 0 7\n4 5 6 7 0\n"
+      },
+      {
+        "label": "Example 2",
+        "input": "3\n",
+        "output": "0 1 2\n1 0 3\n2 3 0\n"
+      },
+      {
+        "label": "A power of two",
+        "input": "8\n",
+        "output": "0 1 2 3 4 5 6 7\n1 0 3 2 5 4 7 6\n2 3 0 1 6 7 4 5\n3 2 1 0 7 6 5 4\n4 5 6 7 0 1 2 3\n5 4 7 6 1 0 3 2\n6 7 4 5 2 3 0 1\n7 6 5 4 3 2 1 0\n"
+      }
+    ]
+  },
+  "cses-grid-coloring-i": {
+    "check": "four-letter-grid",
+    "samples": [
+      {
+        "label": "Example 1 (CSES)",
+        "input": "3 4\nAAAA\nBBBB\nCCDD\n",
+        "output": "BCBC\nCACA\nADAC\n"
+      },
+      {
+        "label": "Example 2, the dry run",
+        "input": "2 2\nBB\nAA\n",
+        "output": "AC\nCB\n"
+      },
+      {
+        "label": "One row",
+        "input": "1 5\nABCDA\n",
+        "output": "BCACB\n"
+      },
+      {
+        "label": "The old grid has no equal neighbors",
+        "input": "3 3\nACA\nCAC\nACA\n",
+        "output": "BDB\nDBD\nBDB\n"
+      }
+    ]
+  },
+  "cses-inverse-inversions": {
+    "check": "k-inversions",
+    "samples": [
+      {
+        "label": "Example 1 (CSES)",
+        "input": "5 4\n",
+        "output": "5 1 2 3 4\n"
+      },
+      {
+        "label": "Example 2, the dry run",
+        "input": "5 6\n",
+        "output": "5 1 4 2 3\n"
+      },
+      {
+        "label": "Falling order",
+        "input": "4 6\n",
+        "output": "4 3 2 1\n"
+      }
+    ]
+  },
+  "cses-monotone-subsequences": {
+    "check": "monotone-permutation",
+    "samples": [
+      {
+        "label": "Example 1 (CSES)",
+        "input": "3\n5 3\n5 2\n7 7\n",
+        "output": "2 1 4 5 3\nIMPOSSIBLE\n1 2 3 4 5 6 7\n"
+      },
+      {
+        "label": "Example 2",
+        "input": "3\n4 2\n3 1\n6 3\n",
+        "output": "3 4 1 2\nIMPOSSIBLE\n4 5 6 1 2 3\n"
+      },
+      {
+        "label": "The dry run",
+        "input": "1\n4 2\n",
+        "output": "3 4 1 2\n"
+      }
+    ]
+  },
+  "cses-beautiful-permutation-ii": {
+    "samples": [
+      {
+        "label": "Example 1 (CSES)",
+        "input": "5\n",
+        "output": "1 3 5 2 4\n"
+      },
+      {
+        "label": "Example 2 (CSES)",
+        "input": "3\n",
+        "output": "NO SOLUTION\n"
+      },
+      {
+        "label": "The dry run",
+        "input": "7\n",
+        "output": "1 3 5 2 6 4 7\n"
+      },
+      {
+        "label": "One block and an end of four",
+        "input": "9\n",
+        "output": "1 3 5 2 4 7 9 6 8\n"
+      }
+    ]
+  },
+  "cses-permutation-prime-sums": {
+    "check": "prime-sums",
+    "samples": [
+      {
+        "label": "Example 1 (CSES)",
+        "input": "5\n",
+        "output": "2 1 3 5 4\n5 1 4 2 3\n"
+      },
+      {
+        "label": "Example 2",
+        "input": "7\n",
+        "output": "1 2 3 4 5 6 7\n1 3 2 7 6 5 4\n"
+      },
+      {
+        "label": "One block is enough",
+        "input": "10\n",
+        "output": "1 2 3 4 5 6 7 8 9 10\n10 9 8 7 6 5 4 3 2 1\n"
+      }
+    ]
+  },
+  "cses-third-permutation": {
+    "check": "third-permutation",
+    "samples": [
+      {
+        "label": "Example 1 (CSES)",
+        "input": "5\n1 3 2 5 4\n4 1 3 2 5\n",
+        "output": "3 2 5 4 1\n"
+      },
+      {
+        "label": "Example 2",
+        "input": "5\n1 2 3 4 5\n2 1 4 5 3\n",
+        "output": "3 5 1 2 4\n"
+      },
+      {
+        "label": "No solution",
+        "input": "2\n1 2\n2 1\n",
+        "output": "IMPOSSIBLE\n"
+      }
+    ]
+  },
+  "cses-chess-tournament": {
+    "check": "chess-games",
+    "samples": [
+      {
+        "label": "Example 1 (CSES)",
+        "input": "5\n1 3 2 0 2\n",
+        "output": "4\n2 3\n2 5\n2 1\n3 5\n"
+      },
+      {
+        "label": "Example 2",
+        "input": "4\n1 1 2 2\n",
+        "output": "3\n3 4\n3 1\n2 4\n"
+      },
+      {
+        "label": "Example 3: impossible",
+        "input": "4\n3 3 1 1\n",
+        "output": "IMPOSSIBLE\n"
+      },
+      {
+        "label": "Everybody meets everybody",
+        "input": "4\n3 3 3 3\n",
+        "output": "6\n1 2\n1 3\n1 4\n2 3\n2 4\n3 4\n"
+      }
+    ]
+  },
+  "cses-graph-coloring": {
+    "check": "fewest-colors",
+    "samples": [
+      {
+        "label": "Example 1 (CSES)",
+        "input": "4 4\n1 2\n2 3\n3 4\n4 1\n",
+        "output": "2\n1 2 1 2\n"
+      },
+      {
+        "label": "Example 2, the dry run",
+        "input": "4 4\n1 2\n2 3\n1 3\n3 4\n",
+        "output": "3\n1 2 3 1\n"
+      },
+      {
+        "label": "Greedy would need 4 colors",
+        "input": "8 12\n1 4\n1 6\n1 8\n3 2\n3 6\n3 8\n5 2\n5 4\n5 8\n7 2\n7 4\n7 6\n",
+        "output": "2\n1 2 1 2 1 2 1 2\n"
+      },
+      {
+        "label": "A ring with 5 nodes",
+        "input": "5 5\n1 2\n2 3\n3 4\n4 5\n5 1\n",
+        "output": "3\n1 2 3 1 2\n"
+      }
+    ]
+  },
+  "cses-filling-trominos": {
+    "check": "trominos",
+    "samples": [
+      {
+        "label": "Example 1 (CSES)",
+        "input": "2\n4 6\n4 7\n",
+        "output": "YES\nAADDBB\nACCDEB\nBCAEEC\nBBAACC\nNO\n"
+      },
+      {
+        "label": "Example 2",
+        "input": "3\n3 4\n3 5\n5 9\n",
+        "output": "YES\nAABB\nACBA\nCCAA\nNO\nYES\nAABBAABBA\nACCBDABAA\nBBCDDCCBB\nBABBACDBA\nAABAADDAA\n"
+      },
+      {
+        "label": "Seven columns",
+        "input": "1\n6 7\n",
+        "output": "YES\nAABAABB\nABBACBA\nCCACCAA\nCAABBCC\nBBCBACB\nBCCAABB\n"
+      }
+    ]
+  },
+  "cses-distinct-sums-grid": {
+    "check": "distinct-sums",
+    "samples": [
+      {
+        "label": "Example 1 (CSES)",
+        "input": "5\n",
+        "output": "2 3 1 1 1\n1 5 5 3 3\n2 3 5 2 4\n5 4 5 4 1\n2 3 4 4 2\n"
+      },
+      {
+        "label": "Example 2",
+        "input": "4\n",
+        "output": "1 1 1 2\n1 2 2 3\n2 3 4 4\n3 4 4 3\n"
+      },
+      {
+        "label": "No solution",
+        "input": "3\n",
+        "output": "IMPOSSIBLE\n"
+      }
+    ]
+  },
+  "cses-grid-coloring-ii": {
+    "check": "three-letter-grid",
+    "samples": [
+      {
+        "label": "Example 1 (CSES)",
+        "input": "3 4\nAAAA\nCCBB\nABCA\n",
+        "output": "BCBC\nABCA\nBCAB\n"
+      },
+      {
+        "label": "Example 2, the dry run",
+        "input": "2 3\nAAC\nCBB\n",
+        "output": "CBA\nBAC\n"
+      },
+      {
+        "label": "No solution",
+        "input": "2 3\nABC\nCBA\n",
+        "output": "IMPOSSIBLE\n"
+      },
+      {
+        "label": "All letters equal",
+        "input": "3 3\nAAA\nAAA\nAAA\n",
+        "output": "BCB\nCBC\nBCB\n"
+      }
+    ]
+  },
+  "cses-grid-path-construction": {
+    "check": "grid-path",
+    "samples": [
+      {
+        "label": "Example 1 (CSES)",
+        "input": "5\n1 3 1 1 1 3\n1 3 1 2 1 3\n2 2 1 1 2 2\n2 2 1 1 2 1\n4 7 1 3 3 6\n",
+        "output": "YES\nRR\nNO\nNO\nYES\nRDL\nYES\nRRRRDDDLLLLLLUUURDDRURDRURD\n"
+      },
+      {
+        "label": "Example 2",
+        "input": "3\n3 3 1 1 2 2\n3 4 2 1 1 3\n2 5 1 3 2 3\n",
+        "output": "YES\nDDRRUULD\nNO\nNO\n"
+      },
+      {
+        "label": "From corner to corner",
+        "input": "1\n6 6 1 1 6 5\n",
+        "output": "YES\nDDDDDRUUUUURDDDDDRUUUUURRDLDRDLDRDL\n"
+      }
+    ]
+  },
+  "cses-list-of-sums": {
+    "check": "list-of-sums",
+    "samples": [
+      {
+        "label": "Example 1 (CSES)",
+        "input": "4\n4 4 4 6 6 6\n",
+        "output": "2 2 2 4\n"
+      },
+      {
+        "label": "Example 2, the dry run",
+        "input": "5\n10 11 12 13 15 16 17 17 18 19\n",
+        "output": "3 7 8 9 10\n"
+      },
+      {
+        "label": "Three values",
+        "input": "3\n6 7 9\n",
+        "output": "2 4 5\n"
+      },
+      {
+        "label": "The other list has a negative number",
+        "input": "4\n2 2 2 8 8 8\n",
+        "output": "1 1 1 7\n"
+      }
+    ]
+  },
+  "cses-binary-subsequences": {
+    "check": "bit-string",
+    "samples": [
+      {
+        "label": "Example 1 (CSES)",
+        "input": "6\n",
+        "output": "101\n"
+      },
+      {
+        "label": "Example 2, the dry run",
+        "input": "9\n",
+        "output": "1011\n"
+      },
+      {
+        "label": "Only equal bits work",
+        "input": "4\n",
+        "output": "1111\n"
+      },
+      {
+        "label": "n = 10",
+        "input": "10\n",
+        "output": "1001\n"
+      }
+    ]
+  },
+  "cses-replace-with-difference": {
+    "check": "difference-to-zero",
+    "samples": [
+      {
+        "label": "Example 1 (CSES)",
+        "input": "5\n2 7 4 12 1\n",
+        "output": "4 1\n3 12\n7 9\n2 2\n"
+      },
+      {
+        "label": "Example 2, the dry run",
+        "input": "5\n3 3 2 2 2\n",
+        "output": "3 2\n1 2\n3 1\n2 2\n"
+      },
+      {
+        "label": "Even total, no solution",
+        "input": "3\n1 1 4\n",
+        "output": "-1\n"
+      },
+      {
+        "label": "Zeros in between",
+        "input": "4\n5 5 5 5\n",
+        "output": "5 5\n0 5\n5 5\n"
+      }
+    ]
+  },
+  "cses-stick-difference": {
+    "samples": [
+      {
+        "label": "Example 1 (CSES)",
+        "input": "3 3\n7 3 2\n",
+        "output": "2 1 2\n"
+      },
+      {
+        "label": "Example 2, the dry run",
+        "input": "2 5\n9 24\n",
+        "output": "3 1 3 2 1\n"
+      },
+      {
+        "label": "The best switch is in the middle",
+        "input": "3 7\n3 5 20\n",
+        "output": "7 4 2 2 2 2 1\n"
+      },
+      {
+        "label": "Equal sticks",
+        "input": "3 12\n5 5 5\n",
+        "output": "3 3 1 2 2 1 1 1 1 1 1 0\n"
+      }
+    ]
+  },
+  "cses-hidden-permutation": {
+    "check": "first-line",
+    "samples": [
+      {
+        "label": "Example 1",
+        "input": "a = [3, 1, 2]\n",
+        "output": "3 1 2\n"
+      },
+      {
+        "label": "Example 2",
+        "input": "a = [4, 1, 5, 2, 3]\n",
+        "output": "4 1 5 2 3\n"
+      },
+      {
+        "label": "n = 10",
+        "input": "a = [6, 2, 7, 10, 4, 3, 9, 8, 1, 5]\n",
+        "output": "6 2 7 10 4 3 9 8 1 5\n"
+      }
+    ]
+  },
+  "cses-permuted-binary-strings": {
+    "check": "first-line",
+    "samples": [
+      {
+        "label": "Example 1",
+        "input": "a = [1, 3, 2]\n",
+        "output": "1 3 2\n"
+      },
+      {
+        "label": "Example 2",
+        "input": "a = [3, 1, 5, 2, 4]\n",
+        "output": "3 1 5 2 4\n"
+      },
+      {
+        "label": "n = 10",
+        "input": "a = [2, 5, 1, 8, 3, 9, 10, 6, 7, 4]\n",
+        "output": "2 5 1 8 3 9 10 6 7 4\n"
+      }
+    ]
+  },
+  "cses-colored-chairs": {
+    "check": "first-line",
+    "samples": [
+      {
+        "label": "Example 1",
+        "input": "chairs = \"RBBRB\"\n",
+        "output": "correct\n"
+      },
+      {
+        "label": "Example 2",
+        "input": "chairs = \"RBR\"\n",
+        "output": "correct\n"
+      },
+      {
+        "label": "n = 9, one equal pair",
+        "input": "chairs = \"RBRBRBBRB\"\n",
+        "output": "correct\n"
+      }
+    ]
+  },
+  "cses-k-th-highest-score": {
+    "check": "first-line",
+    "samples": [
+      {
+        "label": "Example 1",
+        "input": "k = 1\nfinland = [9, 4, 3]\nsweden = [8, 6, 1]\n",
+        "output": "9\n"
+      },
+      {
+        "label": "Example 2",
+        "input": "k = 6\nfinland = [90, 70, 65, 40, 20]\nsweden = [85, 80, 60, 30, 10]\n",
+        "output": "60\n"
+      },
+      {
+        "label": "k larger than n, all Finns better",
+        "input": "k = 4\nfinland = [9, 8, 7]\nsweden = [3, 2, 1]\n",
+        "output": "3\n"
+      }
+    ]
+  },
+  "cses-inversion-sorting": {
+    "check": "first-line",
+    "samples": [
+      {
+        "label": "Example 1",
+        "input": "a = [3, 1, 2]\n",
+        "output": "sorted\n"
+      },
+      {
+        "label": "Example 2",
+        "input": "a = [2, 4, 1, 3]\n",
+        "output": "sorted\n"
+      },
+      {
+        "label": "Sorted from the start",
+        "input": "a = [1, 2, 3]\n",
+        "output": "sorted\n"
+      }
+    ]
   }
 }
