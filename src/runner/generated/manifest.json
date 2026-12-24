@@ -2,7 +2,7 @@
   "chunks": {
     "1d-dp": "bac555e4f05cde61",
     "2d-dp": "d7213d000981bfef",
-    "additional-1": "674cd7ea19dd82eb",
+    "additional-1": "5667e40c8e84e976",
     "additional-2": "c5f1431e9961c499",
     "advanced-graphs": "bed9e1bb7915d26a",
     "advanced-techniques": "63675873881e16c2",
@@ -10,8 +10,8 @@
     "backtracking": "6666d2018ea648e4",
     "binary-search": "8782821db2c11d5c",
     "bit-manipulation": "a637fe6bdfd4768f",
-    "bitwise": "7ecd37a5a72d492f",
-    "counting": "a0bb324833849022",
+    "bitwise": "5a370fee3b9a4f1f",
+    "counting": "b31512d7c62c0bc5",
     "dynamic-programming": "c4b4e90c915d26ac",
     "graph-algorithms": "e7e319caa7075e88",
     "graphs": "f3df7d715f0545e8",
@@ -22,7 +22,7 @@
     "introductory": "2ed61fd399d90a17",
     "linked-list": "d0eeefec15ef279c",
     "math-geometry": "8bcbc79f279d5990",
-    "mathematics": "3e079d429f77e843",
+    "mathematics": "51adc8e60332edde",
     "range-queries": "e24992be1380ff7e",
     "sliding-window": "9e1b00336f67863e",
     "sorting-searching": "c86a13dfe7bd9c3c",
@@ -711,6 +711,70 @@
         }
       ]
     },
+    "cses-bracket-sequences-i": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-bracket-sequences-i#1",
+          "title": "Approach 1: write all rows (only for small n)",
+          "hash": "b27ab62c"
+        },
+        {
+          "key": "cses-bracket-sequences-i#2",
+          "title": "Approach 2: a table over length and balance (only for small n)",
+          "hash": "7d9c2e14"
+        },
+        {
+          "key": "cses-bracket-sequences-i#3",
+          "title": "Approach 3: subtract the bad rows with a reflection (recommended)",
+          "hash": "b5c37d40"
+        },
+        {
+          "key": "cses-bracket-sequences-i#4",
+          "title": "Alternative: split at the partner of the first bracket (only for small n)",
+          "hash": "f81e1fa0"
+        },
+        {
+          "key": "cses-bracket-sequences-i#5",
+          "title": "Bracket Sequences I, compact",
+          "hash": "a0be1d63"
+        }
+      ]
+    },
+    "cses-bracket-sequences-ii": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-bracket-sequences-ii#1",
+          "title": "Approach 1: write all endings (only for small inputs)",
+          "hash": "f8700c6b"
+        },
+        {
+          "key": "cses-bracket-sequences-ii#2",
+          "title": "Approach 2: a table over free places and open brackets (only for small inputs)",
+          "hash": "ca77f7dd"
+        },
+        {
+          "key": "cses-bracket-sequences-ii#3",
+          "title": "Approach 3: reflect the bad endings (recommended)",
+          "hash": "11d2926f"
+        },
+        {
+          "key": "cses-bracket-sequences-ii#4",
+          "title": "Alternative: one product instead of two coefficients",
+          "hash": "d0f7b889"
+        },
+        {
+          "key": "cses-bracket-sequences-ii#5",
+          "title": "Bracket Sequences II, compact",
+          "hash": "37e5ad7d"
+        }
+      ]
+    },
     "cses-bubble-sort-rounds-i": {
       "chunk": "additional-1",
       "format": "stdin",
@@ -890,6 +954,38 @@
           "key": "cses-chessboard-and-queens#6",
           "title": "Chessboard and Queens: one row per call, three marks",
           "hash": "cb766f61"
+        }
+      ]
+    },
+    "cses-christmas-party": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-christmas-party#1",
+          "title": "Approach 1: try all orders (only for small n)",
+          "hash": "2922cf8d"
+        },
+        {
+          "key": "cses-christmas-party#2",
+          "title": "Approach 2: one number per set of gifts (only for small n)",
+          "hash": "64fe50ec"
+        },
+        {
+          "key": "cses-christmas-party#3",
+          "title": "Approach 3: a rule with two smaller parties (recommended)",
+          "hash": "472fbb11"
+        },
+        {
+          "key": "cses-christmas-party#4",
+          "title": "Alternative: inclusion–exclusion",
+          "hash": "11aa7acf"
+        },
+        {
+          "key": "cses-christmas-party#5",
+          "title": "Christmas Party, compact",
+          "hash": "09184420"
         }
       ]
     },
@@ -1139,6 +1235,38 @@
         }
       ]
     },
+    "cses-collecting-numbers-distribution": {
+      "chunk": "counting",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-collecting-numbers-distribution#1",
+          "title": "Approach 1: list all arrays (only for small n)",
+          "hash": "936e040c"
+        },
+        {
+          "key": "cses-collecting-numbers-distribution#2",
+          "title": "Approach 2: put in the largest number, remember its place (only for small n)",
+          "hash": "d41b3494"
+        },
+        {
+          "key": "cses-collecting-numbers-distribution#3",
+          "title": "Approach 3: add a last place (recommended)",
+          "hash": "02431db1"
+        },
+        {
+          "key": "cses-collecting-numbers-distribution#4",
+          "title": "Alternative: a direct formula with planned rounds",
+          "hash": "174bc18c"
+        },
+        {
+          "key": "cses-collecting-numbers-distribution#5",
+          "title": "Collecting Numbers Distribution with one row",
+          "hash": "e178a0ab"
+        }
+      ]
+    },
     "cses-collecting-numbers-ii": {
       "chunk": "sorting-searching",
       "format": "stdin",
@@ -1363,6 +1491,33 @@
         }
       ]
     },
+    "cses-counting-bishops": {
+      "chunk": "counting",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-counting-bishops#1",
+          "title": "Approach 1: decide square by square (only for small inputs)",
+          "hash": "2fc5f576"
+        },
+        {
+          "key": "cses-counting-bishops#2",
+          "title": "Approach 2: one number per set of used diagonals (only for small inputs)",
+          "hash": "158272f3"
+        },
+        {
+          "key": "cses-counting-bishops#3",
+          "title": "Approach 3: one colour, short diagonals first (recommended)",
+          "hash": "8aa7d322"
+        },
+        {
+          "key": "cses-counting-bishops#4",
+          "title": "Counting Bishops, compact",
+          "hash": "8e3f090c"
+        }
+      ]
+    },
     "cses-counting-bits": {
       "chunk": "bitwise",
       "format": "stdin",
@@ -1459,6 +1614,38 @@
         }
       ]
     },
+    "cses-counting-grids": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-counting-grids#1",
+          "title": "Approach 1: list all grids (only for small n)",
+          "hash": "16deb6d1"
+        },
+        {
+          "key": "cses-counting-grids#2",
+          "title": "Approach 2: average over the turns, loops by walking (only for small n)",
+          "hash": "0e2ae032"
+        },
+        {
+          "key": "cses-counting-grids#3",
+          "title": "Approach 3: count the loops with a formula (recommended)",
+          "hash": "fcec9fb2"
+        },
+        {
+          "key": "cses-counting-grids#4",
+          "title": "Alternative: sort the grids by their number of positions",
+          "hash": "42d09be0"
+        },
+        {
+          "key": "cses-counting-grids#5",
+          "title": "Counting Grids with Burnside's lemma",
+          "hash": "75b8b331"
+        }
+      ]
+    },
     "cses-counting-lcm-arrays": {
       "chunk": "additional-1",
       "format": "stdin",
@@ -1488,6 +1675,43 @@
           "key": "cses-counting-lcm-arrays#5",
           "title": "Counting LCM Arrays with a matrix power per prime",
           "hash": "6e73028d"
+        }
+      ]
+    },
+    "cses-counting-necklaces": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-counting-necklaces#1",
+          "title": "Approach 1: list all rows (only for small n and m)",
+          "hash": "c9516aee"
+        },
+        {
+          "key": "cses-counting-necklaces#2",
+          "title": "Approach 2: average over rotations, loops by walking (only for small n)",
+          "hash": "e9d1a1ca"
+        },
+        {
+          "key": "cses-counting-necklaces#3",
+          "title": "Approach 3: the number of loops is a gcd (recommended)",
+          "hash": "589425ca"
+        },
+        {
+          "key": "cses-counting-necklaces#4",
+          "title": "Alternative: one term per divisor",
+          "hash": "3c4b7e0e"
+        },
+        {
+          "key": "cses-counting-necklaces#5",
+          "title": "Alternative: count rings by their shortest pattern",
+          "hash": "e9ea60cd"
+        },
+        {
+          "key": "cses-counting-necklaces#6",
+          "title": "Counting Necklaces with Burnside's lemma",
+          "hash": "71fa6ad8"
         }
       ]
     },
@@ -1587,6 +1811,70 @@
         }
       ]
     },
+    "cses-counting-permutations": {
+      "chunk": "counting",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-counting-permutations#1",
+          "title": "Approach 1: build every row (only for small n)",
+          "hash": "c97cfb15"
+        },
+        {
+          "key": "cses-counting-permutations#2",
+          "title": "Approach 2: a table over sets (only for small n)",
+          "hash": "ebd143db"
+        },
+        {
+          "key": "cses-counting-permutations#3",
+          "title": "Approach 3: insert the numbers by size (recommended)",
+          "hash": "f1dd47f1"
+        },
+        {
+          "key": "cses-counting-permutations#4",
+          "title": "Alternative: glued pieces with signs",
+          "hash": "6e37f501"
+        },
+        {
+          "key": "cses-counting-permutations#5",
+          "title": "Alternative: recurrence with four terms",
+          "hash": "d3e5e020"
+        },
+        {
+          "key": "cses-counting-permutations#6",
+          "title": "Counting Permutations by insertion",
+          "hash": "76995b03"
+        }
+      ]
+    },
+    "cses-counting-reorders": {
+      "chunk": "counting",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-counting-reorders#1",
+          "title": "Approach 1: place one letter after another (only for small inputs)",
+          "hash": "9b805ec5"
+        },
+        {
+          "key": "cses-counting-reorders#2",
+          "title": "Approach 2: insert letter by letter, count the bad gaps (only for small inputs)",
+          "hash": "8b4e8fff"
+        },
+        {
+          "key": "cses-counting-reorders#3",
+          "title": "Approach 3: glue blocks with a minus sign (recommended)",
+          "hash": "6a0263fa"
+        },
+        {
+          "key": "cses-counting-reorders#4",
+          "title": "Counting Reorders, compact",
+          "hash": "9a966ef6"
+        }
+      ]
+    },
     "cses-counting-rooms": {
       "chunk": "graph-algorithms",
       "format": "stdin",
@@ -1611,6 +1899,38 @@
           "key": "cses-counting-rooms#4",
           "title": "Counting Rooms, compact",
           "hash": "13d8def7"
+        }
+      ]
+    },
+    "cses-counting-sequences": {
+      "chunk": "counting",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-counting-sequences#1",
+          "title": "Approach 1: list all sequences (only for small n and k)",
+          "hash": "b5158502"
+        },
+        {
+          "key": "cses-counting-sequences#2",
+          "title": "Approach 2: count by the number of different values (only for small n * k)",
+          "hash": "1f1cb223"
+        },
+        {
+          "key": "cses-counting-sequences#3",
+          "title": "Approach 3: ban groups of numbers, add and subtract (recommended)",
+          "hash": "a5648ba7"
+        },
+        {
+          "key": "cses-counting-sequences#4",
+          "title": "Alternative: fast powers only for prime numbers",
+          "hash": "63414a6c"
+        },
+        {
+          "key": "cses-counting-sequences#5",
+          "title": "Counting Sequences by inclusion-exclusion",
+          "hash": "0efa2d56"
         }
       ]
     },
@@ -1798,6 +2118,38 @@
           "key": "cses-creating-strings#4",
           "title": "Creating Strings with letter counts",
           "hash": "0b6b92ac"
+        }
+      ]
+    },
+    "cses-creating-strings-ii": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-creating-strings-ii#1",
+          "title": "Approach 1: write down all strings (only for small answers)",
+          "hash": "6cba44a0"
+        },
+        {
+          "key": "cses-creating-strings-ii#2",
+          "title": "Approach 2: choose the places for each letter",
+          "hash": "9bcb8900"
+        },
+        {
+          "key": "cses-creating-strings-ii#3",
+          "title": "Approach 3: n! divided by the factorials of the counts (recommended)",
+          "hash": "69309349"
+        },
+        {
+          "key": "cses-creating-strings-ii#4",
+          "title": "Alternative: one letter at a time",
+          "hash": "da72cc00"
+        },
+        {
+          "key": "cses-creating-strings-ii#5",
+          "title": "Creating Strings II in one pass",
+          "hash": "6237f669"
         }
       ]
     },
@@ -2303,6 +2655,38 @@
         }
       ]
     },
+    "cses-distinct-values-splits": {
+      "chunk": "additional-1",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-distinct-values-splits#1",
+          "title": "Approach 1: try every first segment (only for small n)",
+          "hash": "5567e803"
+        },
+        {
+          "key": "cses-distinct-values-splits#2",
+          "title": "Approach 2: a table over the length (only for small n)",
+          "hash": "104027fb"
+        },
+        {
+          "key": "cses-distinct-values-splits#3",
+          "title": "Approach 3: prefix sums over a moving window (recommended)",
+          "hash": "0c426c79"
+        },
+        {
+          "key": "cses-distinct-values-splits#4",
+          "title": "Alternative: ranks and one running sum",
+          "hash": "d7818811"
+        },
+        {
+          "key": "cses-distinct-values-splits#5",
+          "title": "Distinct Values Splits with prefix sums",
+          "hash": "9b7c031e"
+        }
+      ]
+    },
     "cses-distinct-values-subarrays": {
       "chunk": "sorting-searching",
       "format": "stdin",
@@ -2396,6 +2780,75 @@
           "key": "cses-distinct-values-subsequences#4",
           "title": "Distinct Values Subsequences, sort and multiply",
           "hash": "e72877b4"
+        }
+      ]
+    },
+    "cses-distinct-values-sum": {
+      "chunk": "additional-1",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-distinct-values-sum#1",
+          "title": "Approach 1: a new set for every subarray (only for small n)",
+          "hash": "b5095903"
+        },
+        {
+          "key": "cses-distinct-values-sum#2",
+          "title": "Approach 2: one growing set per start (only for small n)",
+          "hash": "701da6d5"
+        },
+        {
+          "key": "cses-distinct-values-sum#3",
+          "title": "Approach 3: gaps between equal values, with sorting",
+          "hash": "2d57d2ec"
+        },
+        {
+          "key": "cses-distinct-values-sum#4",
+          "title": "Approach 4: let the first copy count (recommended)",
+          "hash": "8f6767b3"
+        },
+        {
+          "key": "cses-distinct-values-sum#5",
+          "title": "Alternative: one running number per right end",
+          "hash": "a4a8989a"
+        },
+        {
+          "key": "cses-distinct-values-sum#6",
+          "title": "Distinct Values Sum in one pass",
+          "hash": "39424e18"
+        }
+      ]
+    },
+    "cses-distributing-apples": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-distributing-apples#1",
+          "title": "Approach 1: try every number for each child (only for small inputs)",
+          "hash": "78985c1a"
+        },
+        {
+          "key": "cses-distributing-apples#2",
+          "title": "Approach 2: a table over children and apples (only for small inputs)",
+          "hash": "61ea21e6"
+        },
+        {
+          "key": "cses-distributing-apples#3",
+          "title": "Approach 3: stars and bars (recommended)",
+          "hash": "5fbd08d3"
+        },
+        {
+          "key": "cses-distributing-apples#4",
+          "title": "Alternative: factorial tables",
+          "hash": "90b1aa4c"
+        },
+        {
+          "key": "cses-distributing-apples#5",
+          "title": "Distributing Apples, compact",
+          "hash": "fa9a4719"
         }
       ]
     },
@@ -3438,6 +3891,33 @@
         }
       ]
     },
+    "cses-functional-graph-distribution": {
+      "chunk": "counting",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-functional-graph-distribution#1",
+          "title": "Approach 1: try all graphs (only for small inputs)",
+          "hash": "63c82fde"
+        },
+        {
+          "key": "cses-functional-graph-distribution#2",
+          "title": "Approach 2: take away the component of node 1 (only for small inputs)",
+          "hash": "0423f63a"
+        },
+        {
+          "key": "cses-functional-graph-distribution#3",
+          "title": "Approach 3: first all rings, then all other nodes (recommended)",
+          "hash": "d7529f32"
+        },
+        {
+          "key": "cses-functional-graph-distribution#4",
+          "title": "Functional Graph Distribution, compact",
+          "hash": "95a20500"
+        }
+      ]
+    },
     "cses-game-routes": {
       "chunk": "graph-algorithms",
       "format": "stdin",
@@ -3642,6 +4122,33 @@
         }
       ]
     },
+    "cses-grid-completion": {
+      "chunk": "counting",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-grid-completion#1",
+          "title": "Approach 1: fill the grid row by row (only for small inputs)",
+          "hash": "05215649"
+        },
+        {
+          "key": "cses-grid-completion#2",
+          "title": "Approach 2: three kinds of collisions, three loops",
+          "hash": "c0046bcb"
+        },
+        {
+          "key": "cses-grid-completion#3",
+          "title": "Approach 3: two separate sums (recommended)",
+          "hash": "6e4410a9"
+        },
+        {
+          "key": "cses-grid-completion#4",
+          "title": "Grid Completion, compact",
+          "hash": "92b987ab"
+        }
+      ]
+    },
     "cses-grid-path-description": {
       "chunk": "introductory",
       "format": "stdin",
@@ -3708,6 +4215,33 @@
           "key": "cses-grid-paths-i#5",
           "title": "Grid Paths I with a table",
           "hash": "a851627f"
+        }
+      ]
+    },
+    "cses-grid-paths-ii": {
+      "chunk": "counting",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-grid-paths-ii#1",
+          "title": "Approach 1: walk every path (only for small n)",
+          "hash": "32b96f4e"
+        },
+        {
+          "key": "cses-grid-paths-ii#2",
+          "title": "Approach 2: fill the grid row by row (only for small n)",
+          "hash": "56e0ed80"
+        },
+        {
+          "key": "cses-grid-paths-ii#3",
+          "title": "Approach 3: group the bad paths by their first trap (recommended)",
+          "hash": "cdeddb32"
+        },
+        {
+          "key": "cses-grid-paths-ii#4",
+          "title": "Grid Paths II, grouped by the first trap",
+          "hash": "540e3c7a"
         }
       ]
     },
@@ -5946,6 +6480,92 @@
         }
       ]
     },
+    "cses-permutation-inversions": {
+      "chunk": "counting",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-permutation-inversions#1",
+          "title": "Approach 1: list all orders (only for small n)",
+          "hash": "b0300ff6"
+        },
+        {
+          "key": "cses-permutation-inversions#2",
+          "title": "Approach 2: put in the largest number (only for small inputs)",
+          "hash": "5ec91f0f"
+        },
+        {
+          "key": "cses-permutation-inversions#3",
+          "title": "Approach 3: prefix sums in one row (recommended)",
+          "hash": "13a03dfc"
+        },
+        {
+          "key": "cses-permutation-inversions#4",
+          "title": "Alternative: count without limits, then correct",
+          "hash": "3b2eb333"
+        },
+        {
+          "key": "cses-permutation-inversions#5",
+          "title": "Permutation Inversions with prefix sums in one row",
+          "hash": "7c3ba695"
+        }
+      ]
+    },
+    "cses-permutation-order": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-permutation-order#1",
+          "title": "Approach 1: walk from line to line (only for small k)",
+          "hash": "21f1e07b"
+        },
+        {
+          "key": "cses-permutation-order#2",
+          "title": "Approach 2: jump over whole blocks",
+          "hash": "7e5838aa"
+        },
+        {
+          "key": "cses-permutation-order#3",
+          "title": "Approach 3: the digits of k − 1 (recommended)",
+          "hash": "7c2eb0bc"
+        },
+        {
+          "key": "cses-permutation-order#4",
+          "title": "Permutation Order with the digits of k − 1",
+          "hash": "44001699"
+        }
+      ]
+    },
+    "cses-permutation-rounds": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-permutation-rounds#1",
+          "title": "Approach 1: play the rounds (only for small answers)",
+          "hash": "60efb922"
+        },
+        {
+          "key": "cses-permutation-rounds#2",
+          "title": "Approach 2: cycle lengths and an exact least common multiple",
+          "hash": "9b2d3b15"
+        },
+        {
+          "key": "cses-permutation-rounds#3",
+          "title": "Approach 3: the largest power of each prime (recommended)",
+          "hash": "0c2a9986"
+        },
+        {
+          "key": "cses-permutation-rounds#4",
+          "title": "Permutation Rounds with prime powers",
+          "hash": "1c9a0016"
+        }
+      ]
+    },
     "cses-permutation-subsequence": {
       "chunk": "additional-1",
       "format": "stdin",
@@ -6470,6 +7090,38 @@
           "key": "cses-pyramid-array#5",
           "title": "Pyramid Array with a Fenwick tree",
           "hash": "1b9ad4f5"
+        }
+      ]
+    },
+    "cses-raab-game-ii": {
+      "chunk": "counting",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-raab-game-ii#1",
+          "title": "Approach 1: try all answers (only for small n)",
+          "hash": "90a27368"
+        },
+        {
+          "key": "cses-raab-game-ii#2",
+          "title": "Approach 2: give both players the next card, ties included (only for small n)",
+          "hash": "973ca4cd"
+        },
+        {
+          "key": "cses-raab-game-ii#3",
+          "title": "Approach 3: choose the ties first, one table for all questions (recommended)",
+          "hash": "00377cd5"
+        },
+        {
+          "key": "cses-raab-game-ii#4",
+          "title": "Alternative: one row, questions answered on the way",
+          "hash": "b443441d"
+        },
+        {
+          "key": "cses-raab-game-ii#5",
+          "title": "Raab Game II with one table",
+          "hash": "24df52a2"
         }
       ]
     },
@@ -9000,6 +9652,33 @@
         }
       ]
     },
+    "cses-tournament-graph-distribution": {
+      "chunk": "counting",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-tournament-graph-distribution#1",
+          "title": "Approach 1: try all tournaments (only for small inputs)",
+          "hash": "079cc6a6"
+        },
+        {
+          "key": "cses-tournament-graph-distribution#2",
+          "title": "Approach 2: list the sizes of the components (only for small inputs)",
+          "hash": "f6c649ad"
+        },
+        {
+          "key": "cses-tournament-graph-distribution#3",
+          "title": "Approach 3: a table over components and nodes (recommended)",
+          "hash": "701f5f98"
+        },
+        {
+          "key": "cses-tournament-graph-distribution#4",
+          "title": "Tournament Graph Distribution, compact",
+          "hash": "86611b3a"
+        }
+      ]
+    },
     "cses-tower-of-hanoi": {
       "chunk": "introductory",
       "format": "stdin",
@@ -9750,6 +10429,102 @@
           "key": "cses-writing-numbers#5",
           "title": "Writing Numbers: count ones, search the border",
           "hash": "0b672b69"
+        }
+      ]
+    },
+    "cses-xor-pyramid-diagonal": {
+      "chunk": "bitwise",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-xor-pyramid-diagonal#1",
+          "title": "Approach 1: build all rows (only for small n)",
+          "hash": "eadb96a7"
+        },
+        {
+          "key": "cses-xor-pyramid-diagonal#2",
+          "title": "Approach 2: walk through the submasks of each row",
+          "hash": "023d93d7"
+        },
+        {
+          "key": "cses-xor-pyramid-diagonal#3",
+          "title": "Approach 3: combine two halves",
+          "hash": "2c0b01e5"
+        },
+        {
+          "key": "cses-xor-pyramid-diagonal#4",
+          "title": "Approach 4: one bit after another, in place (recommended)",
+          "hash": "0b1bd83e"
+        },
+        {
+          "key": "cses-xor-pyramid-diagonal#5",
+          "title": "Xor Pyramid Diagonal, one bit after another",
+          "hash": "817be8aa"
+        }
+      ]
+    },
+    "cses-xor-pyramid-peak": {
+      "chunk": "bitwise",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-xor-pyramid-peak#1",
+          "title": "Approach 1: build the pyramid (only for small n)",
+          "hash": "411a3f17"
+        },
+        {
+          "key": "cses-xor-pyramid-peak#2",
+          "title": "Approach 2: Pascal's triangle, odd or even (only for small n)",
+          "hash": "5be17c4e"
+        },
+        {
+          "key": "cses-xor-pyramid-peak#3",
+          "title": "Approach 3: count the factors of two",
+          "hash": "484063dc"
+        },
+        {
+          "key": "cses-xor-pyramid-peak#4",
+          "title": "Approach 4: one bit test per number (recommended)",
+          "hash": "341591a7"
+        },
+        {
+          "key": "cses-xor-pyramid-peak#5",
+          "title": "Alternative: jumps over 1, 2, 4, … rows",
+          "hash": "04f51892"
+        },
+        {
+          "key": "cses-xor-pyramid-peak#6",
+          "title": "Xor Pyramid Peak in one loop",
+          "hash": "02ed51eb"
+        }
+      ]
+    },
+    "cses-xor-pyramid-row": {
+      "chunk": "bitwise",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-xor-pyramid-row#1",
+          "title": "Approach 1: go up row by row (only for small n)",
+          "hash": "a2613211"
+        },
+        {
+          "key": "cses-xor-pyramid-row#2",
+          "title": "Approach 2: compute each number from the bottom (only for small inputs)",
+          "hash": "b35a7c08"
+        },
+        {
+          "key": "cses-xor-pyramid-row#3",
+          "title": "Approach 3: jump over 1, 2, 4, … rows (recommended)",
+          "hash": "59ed0539"
+        },
+        {
+          "key": "cses-xor-pyramid-row#4",
+          "title": "Xor Pyramid Row with jumps",
+          "hash": "c579ece2"
         }
       ]
     },
