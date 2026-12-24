@@ -2,7 +2,7 @@
   "chunks": {
     "1d-dp": "bac555e4f05cde61",
     "2d-dp": "d7213d000981bfef",
-    "additional-1": "d3c77d3939096566",
+    "additional-1": "bc70179713c91aec",
     "additional-2": "c5f1431e9961c499",
     "advanced-graphs": "bed9e1bb7915d26a",
     "advanced-techniques": "63675873881e16c2",
@@ -10,7 +10,7 @@
     "backtracking": "6666d2018ea648e4",
     "binary-search": "8782821db2c11d5c",
     "bit-manipulation": "a637fe6bdfd4768f",
-    "bitwise": "5a370fee3b9a4f1f",
+    "bitwise": "f2cd4150165b2de8",
     "counting": "b31512d7c62c0bc5",
     "dynamic-programming": "c4b4e90c915d26ac",
     "geometry": "3aa8f09194e95e91",
@@ -234,6 +234,38 @@
           "key": "cses-all-palindromes#6",
           "title": "All Palindromes with Manacher's algorithm",
           "hash": "d4a3a27e"
+        }
+      ]
+    },
+    "cses-all-subarray-xors": {
+      "chunk": "bitwise",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-all-subarray-xors#1",
+          "title": "Approach 1: mark the value of every subarray (only for small n)",
+          "hash": "69e7b3ba"
+        },
+        {
+          "key": "cses-all-subarray-xors#2",
+          "title": "Approach 2: all pairs of different prefix values (only for small n)",
+          "hash": "f3e5a381"
+        },
+        {
+          "key": "cses-all-subarray-xors#3",
+          "title": "Approach 3: split by the highest bit, with two smaller problems",
+          "hash": "a41ba3aa"
+        },
+        {
+          "key": "cses-all-subarray-xors#4",
+          "title": "Approach 4: Walsh–Hadamard transform in place (recommended)",
+          "hash": "99b66587"
+        },
+        {
+          "key": "cses-all-subarray-xors#5",
+          "title": "All Subarray Xors with counts and a Walsh–Hadamard transform",
+          "hash": "4988a85c"
         }
       ]
     },
@@ -5112,6 +5144,43 @@
         }
       ]
     },
+    "cses-k-subset-xors": {
+      "chunk": "bitwise",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-k-subset-xors#1",
+          "title": "Approach 1: list all selections and sort (only for small n)",
+          "hash": "20a022de"
+        },
+        {
+          "key": "cses-k-subset-xors#2",
+          "title": "Approach 2: count the selections per value (only for small inputs)",
+          "hash": "4270c827"
+        },
+        {
+          "key": "cses-k-subset-xors#3",
+          "title": "Approach 3: use only the low basis numbers, then sort",
+          "hash": "c9ec4705"
+        },
+        {
+          "key": "cses-k-subset-xors#4",
+          "title": "Approach 4: reduce the basis, and the list stays sorted (recommended)",
+          "hash": "049c52f4"
+        },
+        {
+          "key": "cses-k-subset-xors#5",
+          "title": "Alternative: compute the value at a given place",
+          "hash": "276a8d96"
+        },
+        {
+          "key": "cses-k-subset-xors#6",
+          "title": "K Subset Xors with a basis that is always reduced",
+          "hash": "96a34d04"
+        }
+      ]
+    },
     "cses-knight-moves-grid": {
       "chunk": "introductory",
       "format": "stdin",
@@ -5749,6 +5818,70 @@
           "key": "cses-maximum-subarray-sum-ii#5",
           "title": "Maximum Subarray Sum II, monotonic deque",
           "hash": "3b2505db"
+        }
+      ]
+    },
+    "cses-maximum-xor-subarray": {
+      "chunk": "bitwise",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-maximum-xor-subarray#1",
+          "title": "Approach 1: each subarray from the beginning (only for small n)",
+          "hash": "2dfb0117"
+        },
+        {
+          "key": "cses-maximum-xor-subarray#2",
+          "title": "Approach 2: extend each start (only for small n)",
+          "hash": "10601e0d"
+        },
+        {
+          "key": "cses-maximum-xor-subarray#3",
+          "title": "Approach 3: prefix xors in a binary trie (recommended)",
+          "hash": "96ebf1c7"
+        },
+        {
+          "key": "cses-maximum-xor-subarray#4",
+          "title": "Alternative: guess the answer bit by bit with a set",
+          "hash": "f83d5126"
+        },
+        {
+          "key": "cses-maximum-xor-subarray#5",
+          "title": "Maximum Xor Subarray with a binary trie",
+          "hash": "46768a4a"
+        }
+      ]
+    },
+    "cses-maximum-xor-subset": {
+      "chunk": "bitwise",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-maximum-xor-subset#1",
+          "title": "Approach 1: take or skip each number (only for small n)",
+          "hash": "c0feec7a"
+        },
+        {
+          "key": "cses-maximum-xor-subset#2",
+          "title": "Approach 2: collect all possible values (only for small inputs)",
+          "hash": "c2141108"
+        },
+        {
+          "key": "cses-maximum-xor-subset#3",
+          "title": "Approach 3: a linear basis (recommended)",
+          "hash": "4660f2fa"
+        },
+        {
+          "key": "cses-maximum-xor-subset#4",
+          "title": "Alternative: elimination over the whole array",
+          "hash": "6d4be40c"
+        },
+        {
+          "key": "cses-maximum-xor-subset#5",
+          "title": "Maximum Xor Subset with a linear basis",
+          "hash": "aca24051"
         }
       ]
     },
@@ -6876,6 +7009,38 @@
           "key": "cses-nim-game-ii#4",
           "title": "Nim Game II with remainders",
           "hash": "76b45070"
+        }
+      ]
+    },
+    "cses-number-of-subset-xors": {
+      "chunk": "bitwise",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-number-of-subset-xors#1",
+          "title": "Approach 1: try all selections (only for small n)",
+          "hash": "612c15fd"
+        },
+        {
+          "key": "cses-number-of-subset-xors#2",
+          "title": "Approach 2: let the set grow (only for small results)",
+          "hash": "f0d697b5"
+        },
+        {
+          "key": "cses-number-of-subset-xors#3",
+          "title": "Approach 3: count the numbers in a linear basis (recommended)",
+          "hash": "1d91beca"
+        },
+        {
+          "key": "cses-number-of-subset-xors#4",
+          "title": "Alternative: a list and the minimum trick",
+          "hash": "841631b5"
+        },
+        {
+          "key": "cses-number-of-subset-xors#5",
+          "title": "Number of Subset Xors with a linear basis",
+          "hash": "6e5e5566"
         }
       ]
     },
@@ -9354,6 +9519,38 @@
           "key": "cses-split-into-two-paths#5",
           "title": "Split into Two Paths with one row",
           "hash": "2f91cec6"
+        }
+      ]
+    },
+    "cses-square-subsets": {
+      "chunk": "additional-1",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-square-subsets#1",
+          "title": "Approach 1: try all selections (only for small n)",
+          "hash": "3b3ce0a3"
+        },
+        {
+          "key": "cses-square-subsets#2",
+          "title": "Approach 2: a table over the small primes (only for small n)",
+          "hash": "386d1a56"
+        },
+        {
+          "key": "cses-square-subsets#3",
+          "title": "Approach 3: rows of bits and elimination",
+          "hash": "05d05456"
+        },
+        {
+          "key": "cses-square-subsets#4",
+          "title": "Approach 4: one partner per large prime, and a basis of 19 bits (recommended)",
+          "hash": "f5210476"
+        },
+        {
+          "key": "cses-square-subsets#5",
+          "title": "Square Subsets with partners and a 19-bit basis",
+          "hash": "e1d28a8d"
         }
       ]
     },
