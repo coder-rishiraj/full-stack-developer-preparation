@@ -2,10 +2,10 @@
   "chunks": {
     "1d-dp": "bac555e4f05cde61",
     "2d-dp": "d7213d000981bfef",
-    "additional-1": "bc70179713c91aec",
-    "additional-2": "c5f1431e9961c499",
+    "additional-1": "cad9cbb5bfd645b8",
+    "additional-2": "24886ad8a6f1b595",
     "advanced-graphs": "bed9e1bb7915d26a",
-    "advanced-techniques": "63675873881e16c2",
+    "advanced-techniques": "9c354fa8a8a46f06",
     "arrays-hashing": "3015921a60fe04a9",
     "backtracking": "6666d2018ea648e4",
     "binary-search": "8782821db2c11d5c",
@@ -4711,6 +4711,38 @@
         }
       ]
     },
+    "cses-houses-and-schools": {
+      "chunk": "advanced-techniques",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-houses-and-schools#1",
+          "title": "Approach 1: try all sets of houses (only for small inputs)",
+          "hash": "9afb0d0f"
+        },
+        {
+          "key": "cses-houses-and-schools#2",
+          "title": "Approach 2: groups of houses, layer by layer (only for small inputs)",
+          "hash": "8d55ed53"
+        },
+        {
+          "key": "cses-houses-and-schools#3",
+          "title": "Approach 3: divide and conquer over the cuts",
+          "hash": "2b961b33"
+        },
+        {
+          "key": "cses-houses-and-schools#4",
+          "title": "Approach 4: from school to school (recommended)",
+          "hash": "98f36529"
+        },
+        {
+          "key": "cses-houses-and-schools#5",
+          "title": "Houses and Schools from school to school",
+          "hash": "115865da"
+        }
+      ]
+    },
     "cses-increasing-array": {
       "chunk": "introductory",
       "format": "stdin",
@@ -5272,6 +5304,38 @@
         }
       ]
     },
+    "cses-knuth-division": {
+      "chunk": "advanced-techniques",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-knuth-division#1",
+          "title": "Approach 1: try every first cut (only for small inputs)",
+          "hash": "c309e9e6"
+        },
+        {
+          "key": "cses-knuth-division#2",
+          "title": "Approach 2: a table over all parts (only for small inputs)",
+          "hash": "3d3a873c"
+        },
+        {
+          "key": "cses-knuth-division#3",
+          "title": "Approach 3: Knuth's rule for the cuts (recommended)",
+          "hash": "2f42c414"
+        },
+        {
+          "key": "cses-knuth-division#4",
+          "title": "Alternative: join neighbours without a table",
+          "hash": "59849591"
+        },
+        {
+          "key": "cses-knuth-division#5",
+          "title": "Knuth Division with one row of cuts",
+          "hash": "746beb98"
+        }
+      ]
+    },
     "cses-labyrinth": {
       "chunk": "graph-algorithms",
       "format": "stdin",
@@ -5658,6 +5722,33 @@
           "key": "cses-mail-delivery#5",
           "title": "Mail Delivery with one stack",
           "hash": "f0354d24"
+        }
+      ]
+    },
+    "cses-maximum-average-subarrays": {
+      "chunk": "additional-1",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-maximum-average-subarrays#1",
+          "title": "Approach 1: try every beginning (only for small inputs)",
+          "hash": "8717cd68"
+        },
+        {
+          "key": "cses-maximum-average-subarrays#2",
+          "title": "Approach 2: a stack of blocks (recommended)",
+          "hash": "d0bf507a"
+        },
+        {
+          "key": "cses-maximum-average-subarrays#3",
+          "title": "Alternative: lower border of the prefix points, with binary search",
+          "hash": "01cd9b89"
+        },
+        {
+          "key": "cses-maximum-average-subarrays#4",
+          "title": "Maximum Average Subarrays with a stack of beginnings",
+          "hash": "5ca68adc"
         }
       ]
     },
@@ -6082,6 +6173,38 @@
         }
       ]
     },
+    "cses-minimum-cost-pairs": {
+      "chunk": "additional-2",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-minimum-cost-pairs#1",
+          "title": "Approach 1: try all pairings (only for small inputs)",
+          "hash": "be422f3e"
+        },
+        {
+          "key": "cses-minimum-cost-pairs#2",
+          "title": "Approach 2: sort, then a table over neighbours (only for small inputs)",
+          "hash": "923426ba"
+        },
+        {
+          "key": "cses-minimum-cost-pairs#3",
+          "title": "Approach 3: take the smallest gap, with an exchange (only for small inputs)",
+          "hash": "22f48749"
+        },
+        {
+          "key": "cses-minimum-cost-pairs#4",
+          "title": "Approach 4: heap and linked list (recommended)",
+          "hash": "f3b1dea4"
+        },
+        {
+          "key": "cses-minimum-cost-pairs#5",
+          "title": "Minimum Cost Pairs with heap and linked list",
+          "hash": "efc91248"
+        }
+      ]
+    },
     "cses-minimum-euclidean-distance": {
       "chunk": "geometry",
       "format": "stdin",
@@ -6254,6 +6377,70 @@
           "key": "cses-money-sums#5",
           "title": "Money Sums with a table",
           "hash": "06aa3a28"
+        }
+      ]
+    },
+    "cses-monster-game-i": {
+      "chunk": "advanced-techniques",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-monster-game-i#1",
+          "title": "Approach 1: kill or walk past, try both (only for small inputs)",
+          "hash": "59cb452e"
+        },
+        {
+          "key": "cses-monster-game-i#2",
+          "title": "Approach 2: a table over the last kill (only for small inputs)",
+          "hash": "a800b864"
+        },
+        {
+          "key": "cses-monster-game-i#3",
+          "title": "Approach 3: lower border of the lines, with binary search",
+          "hash": "c8b5ee7b"
+        },
+        {
+          "key": "cses-monster-game-i#4",
+          "title": "Approach 4: lower border with a moving pointer (recommended)",
+          "hash": "9f35a213"
+        },
+        {
+          "key": "cses-monster-game-i#5",
+          "title": "Monster Game I with a queue of lines",
+          "hash": "5aeff1ab"
+        }
+      ]
+    },
+    "cses-monster-game-ii": {
+      "chunk": "advanced-techniques",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-monster-game-ii#1",
+          "title": "Approach 1: kill or walk past, try both (only for small inputs)",
+          "hash": "59cb452e"
+        },
+        {
+          "key": "cses-monster-game-ii#2",
+          "title": "Approach 2: a table over the last kill (only for small inputs)",
+          "hash": "a800b864"
+        },
+        {
+          "key": "cses-monster-game-ii#3",
+          "title": "Approach 3: Li Chao tree (recommended)",
+          "hash": "7ea5858d"
+        },
+        {
+          "key": "cses-monster-game-ii#4",
+          "title": "Alternative: divide and conquer over the levels",
+          "hash": "c73bcf34"
+        },
+        {
+          "key": "cses-monster-game-ii#5",
+          "title": "Monster Game II with a recursive Li Chao tree",
+          "hash": "927ec062"
         }
       ]
     },
@@ -9960,6 +10147,43 @@
         }
       ]
     },
+    "cses-subarray-squares": {
+      "chunk": "advanced-techniques",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-subarray-squares#1",
+          "title": "Approach 1: try all cuts (only for small inputs)",
+          "hash": "45d9cad7"
+        },
+        {
+          "key": "cses-subarray-squares#2",
+          "title": "Approach 2: a table, layer by layer (only for small inputs)",
+          "hash": "60ce8a7d"
+        },
+        {
+          "key": "cses-subarray-squares#3",
+          "title": "Approach 3: divide and conquer over the cuts (recommended)",
+          "hash": "830d5e9f"
+        },
+        {
+          "key": "cses-subarray-squares#4",
+          "title": "Approach 4: cuts as lines, one queue per layer",
+          "hash": "5509d04a"
+        },
+        {
+          "key": "cses-subarray-squares#5",
+          "title": "Alternative: a price per piece instead of layers",
+          "hash": "f639ad29"
+        },
+        {
+          "key": "cses-subarray-squares#6",
+          "title": "Subarray Squares with divide and conquer",
+          "hash": "1d69eadd"
+        }
+      ]
+    },
     "cses-subarray-sum-constraints": {
       "chunk": "additional-1",
       "format": "stdin",
@@ -11210,6 +11434,38 @@
         }
       ]
     },
+    "cses-two-array-average": {
+      "chunk": "additional-1",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-two-array-average#1",
+          "title": "Approach 1: try every pair of sizes (only for small inputs)",
+          "hash": "7f56c17c"
+        },
+        {
+          "key": "cses-two-array-average#2",
+          "title": "Approach 2: guess the average with a binary search",
+          "hash": "73ac7aef"
+        },
+        {
+          "key": "cses-two-array-average#3",
+          "title": "Approach 3: take the found average as the next guess",
+          "hash": "c7d33de9"
+        },
+        {
+          "key": "cses-two-array-average#4",
+          "title": "Approach 4: blocks with falling averages (recommended)",
+          "hash": "7a2260fd"
+        },
+        {
+          "key": "cses-two-array-average#5",
+          "title": "Two Array Average with blocks",
+          "hash": "142a9413"
+        }
+      ]
+    },
     "cses-two-knights": {
       "chunk": "introductory",
       "format": "stdin",
@@ -11394,6 +11650,60 @@
           "key": "cses-visiting-cities#4",
           "title": "Visiting Cities with a sweep over the price line",
           "hash": "3e527d8a"
+        }
+      ]
+    },
+    "cses-water-containers-moves": {
+      "chunk": "additional-1",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-water-containers-moves#1",
+          "title": "Approach 1: try all lists of moves",
+          "hash": "0b32d9c1"
+        },
+        {
+          "key": "cses-water-containers-moves#2",
+          "title": "Approach 2: Dijkstra's algorithm on the states (recommended)",
+          "hash": "bb58c522"
+        },
+        {
+          "key": "cses-water-containers-moves#3",
+          "title": "Approach 3: only two walks are possible",
+          "hash": "7e724117"
+        },
+        {
+          "key": "cses-water-containers-moves#4",
+          "title": "Water Containers Moves with Dijkstra's algorithm",
+          "hash": "77518aff"
+        }
+      ]
+    },
+    "cses-water-containers-queries": {
+      "chunk": "additional-1",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-water-containers-queries#1",
+          "title": "Approach 1: visit all states (only for small inputs)",
+          "hash": "fad393fb"
+        },
+        {
+          "key": "cses-water-containers-queries#2",
+          "title": "Approach 2: pour B into A again and again (only for small inputs)",
+          "hash": "97eaf342"
+        },
+        {
+          "key": "cses-water-containers-queries#3",
+          "title": "Approach 3: the greatest common divisor (recommended)",
+          "hash": "49620570"
+        },
+        {
+          "key": "cses-water-containers-queries#4",
+          "title": "Water Containers Queries with the gcd",
+          "hash": "44524542"
         }
       ]
     },
