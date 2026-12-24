@@ -2,7 +2,7 @@
   "chunks": {
     "1d-dp": "bac555e4f05cde61",
     "2d-dp": "d7213d000981bfef",
-    "additional-1": "3543708854fb79b1",
+    "additional-1": "d3c77d3939096566",
     "additional-2": "c5f1431e9961c499",
     "advanced-graphs": "bed9e1bb7915d26a",
     "advanced-techniques": "63675873881e16c2",
@@ -13,6 +13,7 @@
     "bitwise": "5a370fee3b9a4f1f",
     "counting": "b31512d7c62c0bc5",
     "dynamic-programming": "c4b4e90c915d26ac",
+    "geometry": "3aa8f09194e95e91",
     "graph-algorithms": "e7e319caa7075e88",
     "graphs": "f3df7d715f0545e8",
     "greedy": "04a39972a307abe1",
@@ -169,6 +170,33 @@
           "key": "cses-all-letter-subgrid-count-ii#6",
           "title": "All Letter Subgrid Count II with a window in two parts",
           "hash": "65c86d46"
+        }
+      ]
+    },
+    "cses-all-manhattan-distances": {
+      "chunk": "geometry",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-all-manhattan-distances#1",
+          "title": "Approach 1: add up all pairs (only for small inputs)",
+          "hash": "18036d92"
+        },
+        {
+          "key": "cses-all-manhattan-distances#2",
+          "title": "Approach 2: sort each axis and keep a running sum (recommended)",
+          "hash": "f8fbfc7a"
+        },
+        {
+          "key": "cses-all-manhattan-distances#3",
+          "title": "Alternative: count how often each gap is crossed",
+          "hash": "f99839c0"
+        },
+        {
+          "key": "cses-all-manhattan-distances#4",
+          "title": "All Manhattan Distances with sorting and a running sum",
+          "hash": "1fdc7ed6"
         }
       ]
     },
@@ -361,6 +389,38 @@
           "key": "cses-apples-and-bananas#6",
           "title": "Apples and Bananas with two primes",
           "hash": "e6d1fc37"
+        }
+      ]
+    },
+    "cses-area-of-rectangles": {
+      "chunk": "geometry",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-area-of-rectangles#1",
+          "title": "Approach 1: paint unit squares (only for small coordinates)",
+          "hash": "0ee865f3"
+        },
+        {
+          "key": "cses-area-of-rectangles#2",
+          "title": "Approach 2: paint compressed fields (only for small numbers of rectangles)",
+          "hash": "31ac8de2"
+        },
+        {
+          "key": "cses-area-of-rectangles#3",
+          "title": "Approach 3: sweep with one counter per piece (only for small numbers of rectangles)",
+          "hash": "0e6e09c0"
+        },
+        {
+          "key": "cses-area-of-rectangles#4",
+          "title": "Approach 4: sweep with a segment tree of covered lengths (recommended)",
+          "hash": "fb82399e"
+        },
+        {
+          "key": "cses-area-of-rectangles#5",
+          "title": "Area of Rectangles with a tree over all units",
+          "hash": "a3523d02"
         }
       ]
     },
@@ -1478,6 +1538,38 @@
           "key": "cses-concert-tickets#5",
           "title": "Concert Tickets, TreeMap as a multiset",
           "hash": "b37fd531"
+        }
+      ]
+    },
+    "cses-convex-hull": {
+      "chunk": "geometry",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-convex-hull#1",
+          "title": "Approach 1: try all pairs of points (only for small inputs)",
+          "hash": "d783f1af"
+        },
+        {
+          "key": "cses-convex-hull#2",
+          "title": "Approach 2: wrap around the points (only for small numbers of corners)",
+          "hash": "d16d37e3"
+        },
+        {
+          "key": "cses-convex-hull#3",
+          "title": "Approach 3: monotone chain",
+          "hash": "dcc111e2"
+        },
+        {
+          "key": "cses-convex-hull#4",
+          "title": "Alternative: sort by angle (Graham scan)",
+          "hash": "46941807"
+        },
+        {
+          "key": "cses-convex-hull#5",
+          "title": "Convex Hull with the monotone chain",
+          "hash": "9a59ddda"
         }
       ]
     },
@@ -4742,6 +4834,38 @@
         }
       ]
     },
+    "cses-intersection-points": {
+      "chunk": "geometry",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-intersection-points#1",
+          "title": "Approach 1: test every pair (only for small inputs)",
+          "hash": "42e22f34"
+        },
+        {
+          "key": "cses-intersection-points#2",
+          "title": "Approach 2: sweep with a sorted set (only for small numbers of points)",
+          "hash": "c757e708"
+        },
+        {
+          "key": "cses-intersection-points#3",
+          "title": "Approach 3: sweep with a Fenwick tree (recommended)",
+          "hash": "f277fed7"
+        },
+        {
+          "key": "cses-intersection-points#4",
+          "title": "Alternative: sweep with blocks of counters",
+          "hash": "3d63778d"
+        },
+        {
+          "key": "cses-intersection-points#5",
+          "title": "Intersection Points in one sweep",
+          "hash": "1a009337"
+        }
+      ]
+    },
     "cses-inverse-suffix-array": {
       "chunk": "string-algorithms",
       "format": "stdin",
@@ -5133,6 +5257,166 @@
         }
       ]
     },
+    "cses-line-segment-intersection": {
+      "chunk": "geometry",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-line-segment-intersection#1",
+          "title": "Approach 1: the crossing point with double (wrong for large coordinates)",
+          "hash": "a245bdd5"
+        },
+        {
+          "key": "cses-line-segment-intersection#2",
+          "title": "Approach 2: numerator and denominator as whole numbers",
+          "hash": "e5f5845c"
+        },
+        {
+          "key": "cses-line-segment-intersection#3",
+          "title": "Approach 3: boxes and sides",
+          "hash": "efaf4659"
+        },
+        {
+          "key": "cses-line-segment-intersection#4",
+          "title": "Alternative: a crossing and touching separately",
+          "hash": "3a52929e"
+        },
+        {
+          "key": "cses-line-segment-intersection#5",
+          "title": "Line Segment Intersection with boxes and sides",
+          "hash": "3692e7c6"
+        }
+      ]
+    },
+    "cses-line-segments-trace-i": {
+      "chunk": "geometry",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-line-segments-trace-i#1",
+          "title": "Approach 1: try every segment at every place (only for small inputs)",
+          "hash": "0a61d96d"
+        },
+        {
+          "key": "cses-line-segments-trace-i#2",
+          "title": "Approach 2: search the middle first, then both halves",
+          "hash": "db58bf78"
+        },
+        {
+          "key": "cses-line-segments-trace-i#3",
+          "title": "Approach 3: upper envelope of sorted lines (recommended)",
+          "hash": "2840b670"
+        },
+        {
+          "key": "cses-line-segments-trace-i#4",
+          "title": "Alternative: Li Chao tree",
+          "hash": "fa27a214"
+        },
+        {
+          "key": "cses-line-segments-trace-i#5",
+          "title": "Line Segments Trace I with the upper envelope",
+          "hash": "4b35ec30"
+        }
+      ]
+    },
+    "cses-line-segments-trace-ii": {
+      "chunk": "geometry",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-line-segments-trace-ii#1",
+          "title": "Approach 1: write every segment into a table (only for small inputs)",
+          "hash": "c4c1a411"
+        },
+        {
+          "key": "cses-line-segments-trace-ii#2",
+          "title": "Approach 2: blocks with an envelope each",
+          "hash": "fdd21b1b"
+        },
+        {
+          "key": "cses-line-segments-trace-ii#3",
+          "title": "Approach 3: Li Chao tree with ranges (recommended)",
+          "hash": "609fdf40"
+        },
+        {
+          "key": "cses-line-segments-trace-ii#4",
+          "title": "Alternative: an envelope in every tree node",
+          "hash": "66cd5e30"
+        },
+        {
+          "key": "cses-line-segments-trace-ii#5",
+          "title": "Line Segments Trace II with a Li Chao tree and ranges",
+          "hash": "c977cba9"
+        }
+      ]
+    },
+    "cses-lines-and-queries-i": {
+      "chunk": "geometry",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-lines-and-queries-i#1",
+          "title": "Approach 1: try every line for each question (only for small inputs)",
+          "hash": "1626498a"
+        },
+        {
+          "key": "cses-lines-and-queries-i#2",
+          "title": "Approach 2: store the best height of every place (only for small inputs)",
+          "hash": "73fdfd44"
+        },
+        {
+          "key": "cses-lines-and-queries-i#3",
+          "title": "Approach 3: Li Chao tree (recommended)",
+          "hash": "a227ed02"
+        },
+        {
+          "key": "cses-lines-and-queries-i#4",
+          "title": "Alternative: the upper border in a sorted set",
+          "hash": "19b97ccc"
+        },
+        {
+          "key": "cses-lines-and-queries-i#5",
+          "title": "Lines and Queries I with a Li Chao tree",
+          "hash": "055dd739"
+        }
+      ]
+    },
+    "cses-lines-and-queries-ii": {
+      "chunk": "geometry",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-lines-and-queries-ii#1",
+          "title": "Approach 1: try every line for each question (only for small inputs)",
+          "hash": "81cf8d38"
+        },
+        {
+          "key": "cses-lines-and-queries-ii#2",
+          "title": "Approach 2: store the best height of every place (only for small inputs)",
+          "hash": "b6556720"
+        },
+        {
+          "key": "cses-lines-and-queries-ii#3",
+          "title": "Approach 3: lists of lines in a segment tree (only for small inputs)",
+          "hash": "2135836e"
+        },
+        {
+          "key": "cses-lines-and-queries-ii#4",
+          "title": "Approach 4: Li Chao tree with ranges (recommended)",
+          "hash": "0f6ad127"
+        },
+        {
+          "key": "cses-lines-and-queries-ii#5",
+          "title": "Lines and Queries II with a Li Chao tree and ranges",
+          "hash": "b2c0f277"
+        }
+      ]
+    },
     "cses-list-removals": {
       "chunk": "range-queries",
       "format": "stdin",
@@ -5369,6 +5653,33 @@
           "key": "cses-maximum-building-ii#5",
           "title": "Maximum Building II, one stack pass per row",
           "hash": "79554edc"
+        }
+      ]
+    },
+    "cses-maximum-manhattan-distances": {
+      "chunk": "geometry",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-maximum-manhattan-distances#1",
+          "title": "Approach 1: compare with all earlier points (only for small inputs)",
+          "hash": "6dba829e"
+        },
+        {
+          "key": "cses-maximum-manhattan-distances#2",
+          "title": "Approach 2: one best partner for each of the four directions",
+          "hash": "4227d8a8"
+        },
+        {
+          "key": "cses-maximum-manhattan-distances#3",
+          "title": "Approach 3: turn the plane, u = x + y and v = x - y (recommended)",
+          "hash": "4e43af5c"
+        },
+        {
+          "key": "cses-maximum-manhattan-distances#4",
+          "title": "Maximum Manhattan Distances with x + y and x - y",
+          "hash": "37afbe6d"
         }
       ]
     },
@@ -5635,6 +5946,38 @@
           "key": "cses-minimizing-coins#5",
           "title": "Minimizing Coins with a table",
           "hash": "829682aa"
+        }
+      ]
+    },
+    "cses-minimum-euclidean-distance": {
+      "chunk": "geometry",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-minimum-euclidean-distance#1",
+          "title": "Approach 1: compare all pairs (only for small inputs)",
+          "hash": "efd24576"
+        },
+        {
+          "key": "cses-minimum-euclidean-distance#2",
+          "title": "Approach 2: sort by x and stop early (only for small inputs)",
+          "hash": "7a884c19"
+        },
+        {
+          "key": "cses-minimum-euclidean-distance#3",
+          "title": "Approach 3: divide and conquer (recommended)",
+          "hash": "6870e4f4"
+        },
+        {
+          "key": "cses-minimum-euclidean-distance#4",
+          "title": "Alternative: sweep with a sorted set",
+          "hash": "83e3672d"
+        },
+        {
+          "key": "cses-minimum-euclidean-distance#5",
+          "title": "Minimum Euclidean Distance with divide and conquer",
+          "hash": "e80acd20"
         }
       ]
     },
@@ -6093,6 +6436,65 @@
           "key": "cses-multiplication-table#6",
           "title": "Multiplication Table, binary search on the value",
           "hash": "2411e122"
+        }
+      ]
+    },
+    "cses-nearest-campsites-i": {
+      "chunk": "additional-1",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-nearest-campsites-i#1",
+          "title": "Approach 1: compare with all reserved campsites (only for small inputs)",
+          "hash": "b2dfaa86"
+        },
+        {
+          "key": "cses-nearest-campsites-i#2",
+          "title": "Approach 2: look outwards and stop early (only for small inputs)",
+          "hash": "bb4ec72a"
+        },
+        {
+          "key": "cses-nearest-campsites-i#3",
+          "title": "Approach 3: four directions, sweep and Fenwick tree (recommended)",
+          "hash": "d775c1f3"
+        },
+        {
+          "key": "cses-nearest-campsites-i#4",
+          "title": "Nearest Campsites I with four sweeps",
+          "hash": "80fc0e83"
+        }
+      ]
+    },
+    "cses-nearest-campsites-ii": {
+      "chunk": "additional-1",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-nearest-campsites-ii#1",
+          "title": "Approach 1: compare with all reserved campsites (only for small inputs)",
+          "hash": "e1e09eec"
+        },
+        {
+          "key": "cses-nearest-campsites-ii#2",
+          "title": "Approach 2: cells and rings (only for small inputs)",
+          "hash": "ae3d789f"
+        },
+        {
+          "key": "cses-nearest-campsites-ii#3",
+          "title": "Approach 3: one sort, two sweeps, two trees (recommended)",
+          "hash": "28c9ac52"
+        },
+        {
+          "key": "cses-nearest-campsites-ii#4",
+          "title": "Alternative: k-d tree (only for small or evenly spread inputs)",
+          "hash": "59e78223"
+        },
+        {
+          "key": "cses-nearest-campsites-ii#5",
+          "title": "Nearest Campsites II with two sweeps",
+          "hash": "8e169119"
         }
       ]
     },
@@ -7085,6 +7487,65 @@
         }
       ]
     },
+    "cses-point-in-polygon": {
+      "chunk": "geometry",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-point-in-polygon#1",
+          "title": "Approach 1: add up the angles",
+          "hash": "0dceadef"
+        },
+        {
+          "key": "cses-point-in-polygon#2",
+          "title": "Approach 2: the crossing point as double (wrong for large coordinates)",
+          "hash": "d93707ab"
+        },
+        {
+          "key": "cses-point-in-polygon#3",
+          "title": "Approach 3: count crossings with sides",
+          "hash": "0db6c72d"
+        },
+        {
+          "key": "cses-point-in-polygon#4",
+          "title": "Alternative: count the rounds (winding number)",
+          "hash": "bf0be2b5"
+        },
+        {
+          "key": "cses-point-in-polygon#5",
+          "title": "Point in Polygon by counting crossings",
+          "hash": "90ff0ef4"
+        }
+      ]
+    },
+    "cses-point-location-test": {
+      "chunk": "geometry",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-point-location-test#1",
+          "title": "Approach 1: compare the slopes with double (wrong for large coordinates)",
+          "hash": "94812890"
+        },
+        {
+          "key": "cses-point-location-test#2",
+          "title": "Approach 2: multiply instead of dividing, with BigInteger",
+          "hash": "fb4f0f78"
+        },
+        {
+          "key": "cses-point-location-test#3",
+          "title": "Approach 3: the cross product",
+          "hash": "e7354f72"
+        },
+        {
+          "key": "cses-point-location-test#4",
+          "title": "Point Location Test with the cross product",
+          "hash": "3c6dc54f"
+        }
+      ]
+    },
     "cses-police-chase": {
       "chunk": "graph-algorithms",
       "format": "stdin",
@@ -7119,6 +7580,60 @@
           "key": "cses-police-chase#6",
           "title": "Police Chase with one flow",
           "hash": "f1ffc30a"
+        }
+      ]
+    },
+    "cses-polygon-area": {
+      "chunk": "geometry",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-polygon-area#1",
+          "title": "Approach 1: cut off one triangle at a time",
+          "hash": "f8e873b8"
+        },
+        {
+          "key": "cses-polygon-area#2",
+          "title": "Approach 2: areas under the edges, with a sign",
+          "hash": "045648de"
+        },
+        {
+          "key": "cses-polygon-area#3",
+          "title": "Approach 3: the shoelace formula",
+          "hash": "4903e8af"
+        },
+        {
+          "key": "cses-polygon-area#4",
+          "title": "Polygon Area with the shoelace formula",
+          "hash": "983c7a70"
+        }
+      ]
+    },
+    "cses-polygon-lattice-points": {
+      "chunk": "geometry",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-polygon-lattice-points#1",
+          "title": "Approach 1: test every point (only for small coordinates)",
+          "hash": "7785b244"
+        },
+        {
+          "key": "cses-polygon-lattice-points#2",
+          "title": "Approach 2: column by column (only for small coordinates)",
+          "hash": "fb6a9573"
+        },
+        {
+          "key": "cses-polygon-lattice-points#3",
+          "title": "Approach 3: Pick's theorem",
+          "hash": "d66486a1"
+        },
+        {
+          "key": "cses-polygon-lattice-points#4",
+          "title": "Polygon Lattice Points with Pick's theorem",
+          "hash": "64698b4e"
         }
       ]
     },
@@ -7990,6 +8505,38 @@
           "key": "cses-road-reparation#5",
           "title": "Road Reparation: the core",
           "hash": "b7a1754b"
+        }
+      ]
+    },
+    "cses-robot-path": {
+      "chunk": "geometry",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-robot-path#1",
+          "title": "Approach 1: walk step by step (only for small distances)",
+          "hash": "69a63824"
+        },
+        {
+          "key": "cses-robot-path#2",
+          "title": "Approach 2: compare all pairs of pieces (only for small numbers of commands)",
+          "hash": "81b0cac8"
+        },
+        {
+          "key": "cses-robot-path#3",
+          "title": "Approach 3: binary search with a sweep (recommended)",
+          "hash": "ed334d33"
+        },
+        {
+          "key": "cses-robot-path#4",
+          "title": "Alternative: a segment tree of sorted sets, piece by piece",
+          "hash": "69554f73"
+        },
+        {
+          "key": "cses-robot-path#5",
+          "title": "Robot Path with a binary search over sweeps",
+          "hash": "d25f2e27"
         }
       ]
     },
