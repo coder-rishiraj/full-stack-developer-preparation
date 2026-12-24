@@ -3,9 +3,9 @@
     "1d-dp": "bac555e4f05cde61",
     "2d-dp": "d7213d000981bfef",
     "additional-1": "674cd7ea19dd82eb",
-    "additional-2": "789a9efbbd59a809",
+    "additional-2": "c5f1431e9961c499",
     "advanced-graphs": "bed9e1bb7915d26a",
-    "advanced-techniques": "faff09a0b4c7732b",
+    "advanced-techniques": "63675873881e16c2",
     "arrays-hashing": "3015921a60fe04a9",
     "backtracking": "6666d2018ea648e4",
     "binary-search": "8782821db2c11d5c",
@@ -22,7 +22,7 @@
     "introductory": "2ed61fd399d90a17",
     "linked-list": "d0eeefec15ef279c",
     "math-geometry": "8bcbc79f279d5990",
-    "mathematics": "cfd853d623d2498d",
+    "mathematics": "3e079d429f77e843",
     "range-queries": "e24992be1380ff7e",
     "sliding-window": "9e1b00336f67863e",
     "sorting-searching": "c86a13dfe7bd9c3c",
@@ -305,6 +305,43 @@
         }
       ]
     },
+    "cses-apples-and-bananas": {
+      "chunk": "advanced-techniques",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-apples-and-bananas#1",
+          "title": "Approach 1: look at every pair (only for small inputs)",
+          "hash": "d5ffaf95"
+        },
+        {
+          "key": "cses-apples-and-bananas#2",
+          "title": "Approach 2: count per weight, multiply the lists directly (only for small inputs)",
+          "hash": "0035cbcd"
+        },
+        {
+          "key": "cses-apples-and-bananas#3",
+          "title": "Approach 3: three products of half size, Karatsuba (only for small inputs)",
+          "hash": "60c84a6e"
+        },
+        {
+          "key": "cses-apples-and-bananas#4",
+          "title": "Approach 4: number-theoretic transform with two primes (recommended)",
+          "hash": "fcf9db0d"
+        },
+        {
+          "key": "cses-apples-and-bananas#5",
+          "title": "Alternative: FFT with double and rounding",
+          "hash": "02a0b318"
+        },
+        {
+          "key": "cses-apples-and-bananas#6",
+          "title": "Apples and Bananas with two primes",
+          "hash": "e6d1fc37"
+        }
+      ]
+    },
     "cses-array-description": {
       "chunk": "dynamic-programming",
       "format": "stdin",
@@ -379,6 +416,38 @@
         }
       ]
     },
+    "cses-binomial-coefficients": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-binomial-coefficients#1",
+          "title": "Approach 1: Pascal's triangle (only for small a)",
+          "hash": "407ce37e"
+        },
+        {
+          "key": "cses-binomial-coefficients#2",
+          "title": "Approach 2: one product per question (only for small inputs)",
+          "hash": "461d84e6"
+        },
+        {
+          "key": "cses-binomial-coefficients#3",
+          "title": "Approach 3: table of factorials, one inverse per question",
+          "hash": "de6d1c30"
+        },
+        {
+          "key": "cses-binomial-coefficients#4",
+          "title": "Approach 4: factorials and their inverses (recommended)",
+          "hash": "358854f7"
+        },
+        {
+          "key": "cses-binomial-coefficients#5",
+          "title": "Binomial coefficients with fixed tables",
+          "hash": "f9d73494"
+        }
+      ]
+    },
     "cses-bit-inversions": {
       "chunk": "additional-1",
       "format": "stdin",
@@ -425,6 +494,38 @@
           "key": "cses-bit-strings#3",
           "title": "Bit Strings with fast exponentiation",
           "hash": "ae513df8"
+        }
+      ]
+    },
+    "cses-bit-substrings": {
+      "chunk": "additional-2",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-bit-substrings#1",
+          "title": "Approach 1: extend every substring (only for small inputs)",
+          "hash": "164bdebc"
+        },
+        {
+          "key": "cses-bit-substrings#2",
+          "title": "Approach 2: group the prefixes by their number of ones (only for small inputs or few ones)",
+          "hash": "3657119e"
+        },
+        {
+          "key": "cses-bit-substrings#3",
+          "title": "Approach 3: groups times reversed groups, number-theoretic transform with two primes (recommended)",
+          "hash": "80653980"
+        },
+        {
+          "key": "cses-bit-substrings#4",
+          "title": "Alternative: FFT with double and squared lengths",
+          "hash": "7c4888d2"
+        },
+        {
+          "key": "cses-bit-substrings#5",
+          "title": "Bit Substrings with prefix groups and two primes",
+          "hash": "a1c5fe7c"
         }
       ]
     },
@@ -2638,6 +2739,60 @@
         }
       ]
     },
+    "cses-exponentiation": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-exponentiation#1",
+          "title": "Approach 1: multiply b times (only for small exponents)",
+          "hash": "c1457809"
+        },
+        {
+          "key": "cses-exponentiation#2",
+          "title": "Approach 2: halve the exponent, with recursion",
+          "hash": "bedf80ba"
+        },
+        {
+          "key": "cses-exponentiation#3",
+          "title": "Approach 3: read the binary digits of the exponent (recommended)",
+          "hash": "4b46d40f"
+        },
+        {
+          "key": "cses-exponentiation#4",
+          "title": "Exponentiation with the binary digits of b",
+          "hash": "3858a516"
+        }
+      ]
+    },
+    "cses-exponentiation-ii": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-exponentiation-ii#1",
+          "title": "Approach 1: write down the exponent (only for small exponents)",
+          "hash": "45736732"
+        },
+        {
+          "key": "cses-exponentiation-ii#2",
+          "title": "Approach 2: raise to the power b, c times (only for small c)",
+          "hash": "10c5e497"
+        },
+        {
+          "key": "cses-exponentiation-ii#3",
+          "title": "Approach 3: reduce the exponent modulo p − 1 (recommended)",
+          "hash": "dfc36781"
+        },
+        {
+          "key": "cses-exponentiation-ii#4",
+          "title": "Exponentiation II with two moduli",
+          "hash": "1f65baa4"
+        }
+      ]
+    },
     "cses-factory-machines": {
       "chunk": "sorting-searching",
       "format": "stdin",
@@ -2699,6 +2854,38 @@
           "key": "cses-ferris-wheel#5",
           "title": "Ferris Wheel, heaviest with lightest",
           "hash": "93a112de"
+        }
+      ]
+    },
+    "cses-fibonacci-numbers": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-fibonacci-numbers#1",
+          "title": "Approach 1: recursion from the definition (only for small n)",
+          "hash": "440bcd84"
+        },
+        {
+          "key": "cses-fibonacci-numbers#2",
+          "title": "Approach 2: walk upwards with two variables (only for small n)",
+          "hash": "447f1501"
+        },
+        {
+          "key": "cses-fibonacci-numbers#3",
+          "title": "Approach 3: powers of a 2 × 2 matrix (recommended)",
+          "hash": "bd7d8170"
+        },
+        {
+          "key": "cses-fibonacci-numbers#4",
+          "title": "Alternative: fast doubling",
+          "hash": "5554c8c0"
+        },
+        {
+          "key": "cses-fibonacci-numbers#5",
+          "title": "Fibonacci numbers with matrix powers",
+          "hash": "5009a900"
         }
       ]
     },
@@ -3361,6 +3548,65 @@
           "key": "cses-graph-girth#4",
           "title": "Girth: a BFS from every node",
           "hash": "c4c720c2"
+        }
+      ]
+    },
+    "cses-graph-paths-i": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-graph-paths-i#1",
+          "title": "Approach 1: follow every path (only for small inputs)",
+          "hash": "09316800"
+        },
+        {
+          "key": "cses-graph-paths-i#2",
+          "title": "Approach 2: count edge by edge (only for small inputs)",
+          "hash": "251b434b"
+        },
+        {
+          "key": "cses-graph-paths-i#3",
+          "title": "Approach 3: powers of the adjacency matrix (recommended)",
+          "hash": "fcbe22b6"
+        },
+        {
+          "key": "cses-graph-paths-i#4",
+          "title": "Alternative: one row times the squares",
+          "hash": "9ad06b1d"
+        },
+        {
+          "key": "cses-graph-paths-i#5",
+          "title": "Graph Paths I with matrix powers",
+          "hash": "2bbbeeea"
+        }
+      ]
+    },
+    "cses-graph-paths-ii": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-graph-paths-ii#1",
+          "title": "Approach 1: follow every path (only for small inputs)",
+          "hash": "e4214e6a"
+        },
+        {
+          "key": "cses-graph-paths-ii#2",
+          "title": "Approach 2: one more edge per round (only for small inputs)",
+          "hash": "8f86ab9b"
+        },
+        {
+          "key": "cses-graph-paths-ii#3",
+          "title": "Approach 3: doubling with minimum and plus (recommended)",
+          "hash": "18101092"
+        },
+        {
+          "key": "cses-graph-paths-ii#4",
+          "title": "Graph Paths II with the (min, +) product",
+          "hash": "cd444d45"
         }
       ]
     },
@@ -5476,6 +5722,38 @@
         }
       ]
     },
+    "cses-one-bit-positions": {
+      "chunk": "advanced-techniques",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-one-bit-positions#1",
+          "title": "Approach 1: compare all pairs of ones (only for small inputs)",
+          "hash": "179a54eb"
+        },
+        {
+          "key": "cses-one-bit-positions#2",
+          "title": "Approach 2: shift the bits and count (close to the limit)",
+          "hash": "db8b528f"
+        },
+        {
+          "key": "cses-one-bit-positions#3",
+          "title": "Approach 3: string times reversed string with a number-theoretic transform (recommended)",
+          "hash": "7f612ef6"
+        },
+        {
+          "key": "cses-one-bit-positions#4",
+          "title": "Alternative: FFT with double and squared lengths",
+          "hash": "8fcb4dce"
+        },
+        {
+          "key": "cses-one-bit-positions#5",
+          "title": "One Bit Positions with one product",
+          "hash": "dc78584c"
+        }
+      ]
+    },
     "cses-palindrome-queries": {
       "chunk": "string-algorithms",
       "format": "stdin",
@@ -7120,6 +7398,38 @@
         }
       ]
     },
+    "cses-signal-processing": {
+      "chunk": "advanced-techniques",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-signal-processing#1",
+          "title": "Approach 1: slide the mask (only for small inputs)",
+          "hash": "7b1fecf4"
+        },
+        {
+          "key": "cses-signal-processing#2",
+          "title": "Approach 2: reversed mask and Karatsuba (only for small inputs)",
+          "hash": "9165cc7c"
+        },
+        {
+          "key": "cses-signal-processing#3",
+          "title": "Approach 3: reversed mask and one number-theoretic transform (recommended)",
+          "hash": "3e596b27"
+        },
+        {
+          "key": "cses-signal-processing#4",
+          "title": "Alternative: FFT with double and rounding",
+          "hash": "feace272"
+        },
+        {
+          "key": "cses-signal-processing#5",
+          "title": "Signal Processing with one number-theoretic transform",
+          "hash": "3d94e444"
+        }
+      ]
+    },
     "cses-sliding-window-advertisement": {
       "chunk": "sliding-window",
       "format": "stdin",
@@ -8655,6 +8965,38 @@
           "key": "cses-teleporters-path#5",
           "title": "Teleporters Path, filled from the back",
           "hash": "fe99806f"
+        }
+      ]
+    },
+    "cses-throwing-dice": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-throwing-dice#1",
+          "title": "Approach 1: try every last throw (only for small inputs)",
+          "hash": "7e24c52a"
+        },
+        {
+          "key": "cses-throwing-dice#2",
+          "title": "Approach 2: a loop with the last six counts (only for small inputs)",
+          "hash": "e6451262"
+        },
+        {
+          "key": "cses-throwing-dice#3",
+          "title": "Approach 3: powers of the step matrix (recommended)",
+          "hash": "8d53e255"
+        },
+        {
+          "key": "cses-throwing-dice#4",
+          "title": "Alternative: powers of x with the rule for x^6",
+          "hash": "01de4afd"
+        },
+        {
+          "key": "cses-throwing-dice#5",
+          "title": "Throwing Dice with matrix powers",
+          "hash": "3cda6170"
         }
       ]
     },
