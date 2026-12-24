@@ -247,7 +247,8 @@ export function sanitizeLastLocation(raw: unknown): LastLocation | undefined {
 }
 
 export const DEFAULT_DSA_FILTERS: DsaListFilters = {
-  grouped: true,
+  layout: 'roadmap',
+  showTopics: false,
   source: '',
   roadmapTopic: '',
   level: '',
@@ -271,6 +272,9 @@ export function sanitizeDsaListViews(raw: unknown): Record<string, DsaListView> 
     const filters = Object.fromEntries(
       Object.entries(DEFAULT_DSA_FILTERS).map(([k, d]) => [k, typeof given[k] === typeof d ? given[k] : d]),
     ) as DsaListFilters
+    // Saved before the Practice layout existed: `grouped` told Roadmap and List apart.
+    filters.layout = pick(filters.layout, ['roadmap', 'list', 'practice'] as const, 'roadmap')
+    if (given.layout === undefined && given.grouped === false) filters.layout = 'list'
     filters.source = pick(filters.source, ['', 'cses', 'neetcode250'] as const, '')
     views[topic] = {
       filters,

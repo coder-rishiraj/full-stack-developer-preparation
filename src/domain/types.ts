@@ -337,8 +337,13 @@ export type UserState = {
   dsaListViews: Record<string, DsaListView>
 }
 
+/** Roadmap: by topic. List: one table. Practice: mixed across topics, in rounds. */
+export type DsaLayout = 'roadmap' | 'list' | 'practice'
+
 export type DsaListFilters = {
-  grouped: boolean
+  layout: DsaLayout
+  /** Names each problem's topic in the Practice layout. */
+  showTopics: boolean
   source: '' | DsaProblem['source']
   roadmapTopic: string
   level: string

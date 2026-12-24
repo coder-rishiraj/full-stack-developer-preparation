@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { getLessonProblems, ROADMAP, ROADMAP_LEVELS, type RoadmapLevel } from '@/content/problems'
-import { hasProblemPage } from '@/content/problem-pages'
+import { WalkthroughLink } from '@/components/dsa/WalkthroughLink'
 import { DsaStatusBadge, DsaStatusIcon } from '@/components/ui/Badge'
 import type { DsaStatus } from '@/domain/types'
 import { useUserStore } from '@/stores/user-store'
@@ -28,7 +28,7 @@ export function LessonPractice({ topicId }: { topicId: string }) {
         Practice problems
       </h2>
       <p className="mt-1 text-sm text-[var(--text-muted)]">
-        From the DSA problems page, in roadmap order. Each opens the problem page with its statement link and your status.
+        From the DSA problems page, in roadmap order. Each opens the problem page so you can try it first; “walkthrough” goes straight to the solution.
       </p>
       <ol className="ui-card ui-rows mt-4 overflow-hidden">
         {problems.map((p, i) => {
@@ -41,9 +41,7 @@ export function LessonPractice({ topicId }: { topicId: string }) {
               <Link to={`/dsa/${p.id}`} className="font-medium text-[var(--heading)] hover:text-[var(--accent)]">
                 {p.name}
               </Link>
-              {hasProblemPage(p.id) && (
-                <span className="text-xs font-medium text-[var(--accent)]">walkthrough</span>
-              )}
+              <WalkthroughLink problem={p} />
               <span className="ml-auto flex items-center gap-3">
                 <span className="text-xs text-[var(--text-faint)]">{SOURCE_LABEL[p.source]}</span>
                 {entry && <span className={`whitespace-nowrap text-xs ${LEVEL_COLOR[entry.level]}`}>{LEVEL_LABEL[entry.level]}</span>}

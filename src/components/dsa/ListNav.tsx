@@ -1,18 +1,20 @@
 import { useEffect, useRef } from 'react'
 import { useActiveHeading } from '@/components/lesson/LessonRail'
-import type { RoadmapTopic } from '@/content/problems'
 
 /** Id of the element where a roadmap topic starts in the DSA list. */
 export function roadmapTopicAnchor(topicId: string): string {
   return `roadmap-${topicId}`
 }
 
-/** Jump list of the roadmap topics on the page; marks the one being read. */
-export function RoadmapTopicNav({ topics, title, onJump }: { topics: RoadmapTopic[]; title?: string; onJump?: () => void }) {
-  const active = useActiveHeading(topics.map((t) => roadmapTopicAnchor(t.id)))
+/** A place in the DSA list to jump to: a roadmap topic, or a practice round. */
+export type ListSection = { anchor: string; number?: number; title: string }
+
+/** Jump list of the sections on the page; marks the one being read. */
+export function ListNav({ sections, label, title, onJump }: { sections: ListSection[]; label: string; title?: string; onJump?: () => void }) {
+  const active = useActiveHeading(sections.map((s) => s.anchor))
   const navRef = useRef<HTMLElement>(null)
 
-  // Keep the marked topic visible inside the list's own scroll area, without moving the page.
+  // Keep the marked section visible inside the list's own scroll area, without moving the page.
   useEffect(() => {
     const box = navRef.current?.parentElement
     const link = navRef.current?.querySelector('[aria-current="true"]')
@@ -23,17 +25,16 @@ export function RoadmapTopicNav({ topics, title, onJump }: { topics: RoadmapTopi
     else if (l.bottom > b.bottom - 32) box.scrollTop += l.bottom - b.bottom + 32
   }, [active])
 
-  if (topics.length === 0) return null
+  if (sections.length === 0) return null
   return (
-    <nav ref={navRef} aria-label="Roadmap topics" className="cd-toc">
+    <nav ref={navRef} aria-label={label} className="cd-toc">
       {title && (
         <div className="ui-label mb-2">{title}</div>
       )}
-      {topics.map((t) => {
-        const id = roadmapTopicAnchor(t.id)
+      {sections.map(({ anchor: id, number, title: name }) => {
         return (
           <a
-            key={t.id}
+            key={id}
             href={`#${id}`}
             data-level={2}
             aria-current={active === id ? 'true' : undefined}
@@ -44,7 +45,8 @@ export function RoadmapTopicNav({ topics, title, onJump }: { topics: RoadmapTopi
               document.getElementById(id)?.scrollIntoView({ block: 'start' })
             }}
           >
-            <span className="tabular-nums">{t.order}.</span> {t.title}
+            {number !== undefined && <span className="tabular-nums">{number}. </span>}
+            {name}
           </a>
         )
       })}

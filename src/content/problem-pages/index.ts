@@ -70,6 +70,9 @@ export function parseProblemPage(source: string): ProblemPage {
 /** Heading of the self-practice section; everything after that section is a spoiler. */
 export const PRACTICE_SECTION = '2. Practice first'
 
+/** `/dsa/<id>#walkthrough` opens the page at the top with the walkthrough already revealed. */
+export const WALKTHROUGH_ANCHOR = 'walkthrough'
+
 /**
  * Index of the first block after the practice section, or -1 when the page has none.
  * The problem page hides blocks from here on until the reader reveals the walkthrough.

@@ -86,6 +86,41 @@ describe('DSA pages', () => {
     expect(button).toHaveAttribute('aria-pressed', 'true')
   })
 
+  it('opens in practice mode from the name, and revealed from the walkthrough link', async () => {
+    const view = render(
+      <MemoryRouter initialEntries={['/dsa']}>
+        <Routes>
+          <Route path="/dsa" element={<DsaExplorerPage />} />
+          <Route path="/dsa/:problemId" element={<DsaProblemPage />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+    const walkthrough = screen.getByLabelText('Walkthrough: Weird Algorithm') // a role query over 650 rows is slow
+    expect(walkthrough.parentElement!.closest('a')).toBeNull()
+    fireEvent.click(walkthrough)
+    expect(await screen.findByRole('heading', { name: /^13\. / })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Show the full walkthrough' })).toBeNull()
+    view.unmount()
+
+    const scrollTo = vi.fn()
+    Element.prototype.scrollTo = scrollTo // jsdom has none
+    render(
+      <MemoryRouter initialEntries={['/dsa/cses-weird-algorithm']}>
+        <Routes>
+          <Route path="/dsa/:problemId" element={<main id="main-scroll"><DsaProblemPage /></main>} />
+        </Routes>
+      </MemoryRouter>,
+    )
+    const show = await screen.findByRole('button', { name: 'Show the full walkthrough' })
+    expect(screen.queryByRole('heading', { name: /^13\. / })).toBeNull()
+
+    // The button sits at the end of the page; the walkthrough starts at the top.
+    scrollTo.mockClear()
+    fireEvent.click(show)
+    expect(screen.getByRole('heading', { name: /^13\. / })).toBeInTheDocument()
+    expect(scrollTo).toHaveBeenCalledWith({ top: 0 })
+  })
+
   it('names the active filters on the bar and clears them, keeping the search', () => {
     render(
       <MemoryRouter initialEntries={['/dsa']}>

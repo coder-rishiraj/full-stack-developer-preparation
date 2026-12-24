@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
-import type { DsaListFilters, DsaListView } from '@/domain/types'
+import type { DsaLayout, DsaListFilters, DsaListView } from '@/domain/types'
 import { useUserStore } from '@/stores/user-store'
 
 /** How long after the last scroll or filter change the view is saved. */
@@ -76,4 +76,55 @@ export function useDsaListView(topic: string, filters: DsaListFilters) {
     latestFilters.current = filters
     scheduleSave.current()
   }, [filters])
+}
+
+/** Height of the filter bar that stays on top of the list, matching the list's `scroll-mt`. */
+const BAR_HEIGHT = 72
+
+type Kept = { problemId: string; top: number; scrollTop: number }
+
+/**
+ * Keeps the reader's place when the layout changes. Call the returned function with the new layout
+ * right before switching. Roadmap and List share one order, so the first problem in view stays
+ * where it is. Practice has its own order, so it keeps its own place and starts at the top.
+ */
+export function useKeepProblemInView(layout: DsaLayout): (next: DsaLayout) => void {
+  const kept = useRef<Partial<Record<'roadmap' | 'practice', Kept>>>({})
+  const pending = useRef(false)
+  const orderOf = (l: DsaLayout) => (l === 'practice' ? 'practice' : 'roadmap')
+
+  useLayoutEffect(() => {
+    if (!pending.current) return
+    pending.current = false
+    const root = scrollRoot()
+    if (!root) return
+    const place = kept.current[orderOf(layout)]
+    const row = place && root.querySelector<HTMLElement>(`[data-problem-id="${CSS.escape(place.problemId)}"]`)
+    if (place && row) {
+      root.scrollTop += row.getBoundingClientRect().top - root.getBoundingClientRect().top - place.top
+      place.scrollTop = root.scrollTop
+      return
+    }
+    const list = root.querySelector<HTMLElement>('[data-dsa-list]')
+    if (list && list.getBoundingClientRect().top < root.getBoundingClientRect().top) list.scrollIntoView?.({ block: 'start' })
+  }, [layout])
+
+  return (next) => {
+    const root = scrollRoot()
+    if (!root) return
+    pending.current = true
+    const order = orderOf(layout)
+    const rows = [...root.querySelectorAll<HTMLElement>('[data-problem-id]')]
+    const last = kept.current[order]
+    // Switching back without scrolling keeps the same problem, so nothing drifts.
+    if (last && last.scrollTop === root.scrollTop && rows.some((r) => r.dataset.problemId === last.problemId)) return
+    const top = root.getBoundingClientRect().top
+    // At the very top, Roadmap and List both show their start: the page doesn't need to move.
+    if (!rows.length || (root.scrollTop <= 0 && orderOf(next) === order)) {
+      delete kept.current[order]
+      return
+    }
+    const row = rows.find((r) => r.getBoundingClientRect().top - top >= BAR_HEIGHT) ?? rows[rows.length - 1]
+    kept.current[order] = { problemId: row.dataset.problemId!, top: row.getBoundingClientRect().top - top, scrollTop: root.scrollTop }
+  }
 }

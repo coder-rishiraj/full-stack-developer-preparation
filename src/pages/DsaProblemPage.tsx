@@ -1,8 +1,8 @@
-import { useEffect, useState, type ReactNode } from 'react'
-import { Link, useLocation, useParams } from 'react-router-dom'
+import { useEffect, type ReactNode } from 'react'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { PROBLEMS_IN_ROADMAP_ORDER, ROADMAP_LEVELS, getProblem, getRoadmapEntry, getRoadmapTopic } from '@/content/problems'
 import { getTopicMeta } from '@/content/taxonomy'
-import { practiceGateIndex, type ProblemPage } from '@/content/problem-pages'
+import { WALKTHROUGH_ANCHOR, practiceGateIndex, type ProblemPage } from '@/content/problem-pages'
 import { DsaStatusBadge, PriorityBadge } from '@/components/ui/Badge'
 import { ProblemPractice } from '@/components/problem/ProblemPractice'
 import { Button, buttonClass } from '@/components/ui/Button'
@@ -28,9 +28,9 @@ const STATUSES: DsaStatus[] = [
 export function DsaProblemPage() {
   const { problemId } = useParams()
   const location = useLocation()
+  const navigate = useNavigate()
   const problem = getProblem(problemId ?? '')
   const { page, loading } = useProblemPage(problem?.id)
-  const [revealedFor, setRevealedFor] = useState<string | null>(null)
   const setProblemStatus = useUserStore((s) => s.setProblemStatus)
   const setNote = useUserStore((s) => s.setNote)
   const toggleBookmark = useUserStore((s) => s.toggleBookmark)
@@ -41,10 +41,11 @@ export function DsaProblemPage() {
   )
 
   // Start each problem at the top, or at the #anchor in the URL once the walkthrough renders.
+  // #walkthrough only reveals the page, so it starts at the top too.
   useEffect(() => {
     if (loading) return
     const hash = decodeURIComponent(location.hash.slice(1))
-    if (hash) {
+    if (hash && hash !== WALKTHROUGH_ANCHOR) {
       requestAnimationFrame(() => scrollToHeading(hash, false))
     } else {
       document.getElementById('main-scroll')?.scrollTo({ top: 0 })
@@ -65,7 +66,7 @@ export function DsaProblemPage() {
   // Practice mode: everything after the "Practice first" section stays hidden until the
   // reader asks for it. A link to a specific section (#anchor) opens it straight away.
   const gate = page ? practiceGateIndex(page.doc.blocks) : -1
-  const revealed = gate === -1 || revealedFor === problem.id || location.hash.length > 1
+  const revealed = gate === -1 || location.hash.length > 1
   const hidden = Boolean(page) && !revealed
 
   // Roadmap position. The topic and group name the technique, so they wait for the reveal.
@@ -256,7 +257,7 @@ export function DsaProblemPage() {
                 The approaches, code, pattern name and interview script stay out of sight until you ask for them.
               </p>
               <div className="mt-4">
-                <Button variant="primary" onClick={() => setRevealedFor(problem.id)}>
+                <Button variant="primary" onClick={() => navigate({ hash: WALKTHROUGH_ANCHOR }, { replace: true })}>
                   Show the full walkthrough
                 </Button>
               </div>

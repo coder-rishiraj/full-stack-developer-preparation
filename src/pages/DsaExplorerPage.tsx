@@ -2,62 +2,33 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { getTopicMeta } from '@/content/taxonomy'
 import { hasLesson } from '@/content/lessons'
-import { hasProblemPage } from '@/content/problem-pages'
 import {
   PROBLEMS,
   PROBLEMS_IN_ROADMAP_ORDER,
   ROADMAP,
-  ROADMAP_LEVELS,
   ROADMAP_TOPICS,
   filterProblems,
   getRoadmapTopic,
-  type RoadmapLevel,
   type RoadmapTier,
 } from '@/content/problems'
+import { practiceRounds } from '@/content/problems/practice-plan'
 import { DsaFilterBar } from '@/components/dsa/DsaFilterBar'
-import { RoadmapTopicNav, roadmapTopicAnchor } from '@/components/dsa/RoadmapTopicNav'
-import { DsaStatusBadge, DsaStatusIcon, PriorityBadge } from '@/components/ui/Badge'
+import { ListNav, roadmapTopicAnchor, type ListSection } from '@/components/dsa/ListNav'
+import { PracticeRounds, practiceRoundAnchor, type PracticeRound } from '@/components/dsa/PracticeRounds'
+import { LevelTag, ProblemRow } from '@/components/dsa/ProblemRow'
+import { WalkthroughLink } from '@/components/dsa/WalkthroughLink'
+import { DsaStatusBadge, PriorityBadge } from '@/components/ui/Badge'
 import { Icon } from '@/components/ui/Icon'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { ProgressBar } from '@/components/ui/Progress'
 import type { DsaListFilters, DsaProblem, DsaStatus } from '@/domain/types'
-import { useDsaListView } from '@/hooks/useDsaListView'
+import { useDsaListView, useKeepProblemInView } from '@/hooks/useDsaListView'
 import { DEFAULT_DSA_FILTERS } from '@/lib/import-export'
 import { useUserStore } from '@/stores/user-store'
 
 const SOLVED = new Set<DsaStatus>(['solved_independently', 'solved_with_hint', 'mastered'])
 
-const LEVEL_LABEL = Object.fromEntries(ROADMAP_LEVELS.map((l) => [l.id, l.label])) as Record<RoadmapLevel, string>
-const LEVEL_COLOR: Record<RoadmapLevel, string> = {
-  beginner: 'text-[var(--success)]',
-  easy: 'text-[var(--success)]',
-  medium: 'text-[var(--warning)]',
-  hard: 'text-[var(--danger)]',
-  'very-hard': 'text-[var(--danger)]',
-}
 const TIER_LABEL: Record<RoadmapTier, string> = { core: 'Core', challenge: 'Challenge' }
-
-/** Roadmap level with the score; the source's own difficulty goes in the tooltip. */
-function LevelTag({ problem }: { problem: DsaProblem }) {
-  const entry = ROADMAP[problem.id]
-  if (!entry) return <span className="text-xs text-[var(--text-faint)]">—</span>
-  const source = problem.difficulty === 'unknown' ? '' : `LeetCode ${problem.difficulty}; `
-  return (
-    <span className={`whitespace-nowrap text-[13px] ${LEVEL_COLOR[entry.level]}`} title={`${source}${entry.basis}`}>
-      {LEVEL_LABEL[entry.level]} <span className="tabular-nums text-[var(--text-faint)]">{entry.score.toFixed(1)}</span>
-    </span>
-  )
-}
-
-/** Marks problems that have a written interview walkthrough on their page. */
-function WalkthroughMark() {
-  return (
-    <span className="ml-2 inline-flex items-center gap-1 whitespace-nowrap align-middle text-xs font-medium text-[var(--accent)]">
-      <Icon name="book" size={13} />
-      walkthrough
-    </span>
-  )
-}
 
 function formatCategory(slug: string) {
   return slug.replace(/-/g, ' ')
@@ -77,9 +48,13 @@ function DsaExplorer({ topic }: { topic: string }) {
   const [filters, setFilters] = useState<DsaListFilters>(
     () => useUserStore.getState().dsaListViews[topic]?.filters ?? DEFAULT_DSA_FILTERS,
   )
-  const update = (patch: Partial<DsaListFilters>) => setFilters((f) => ({ ...f, ...patch }))
+  const keepProblemInView = useKeepProblemInView(filters.layout)
+  const update = (patch: Partial<DsaListFilters>) => {
+    if (patch.layout && patch.layout !== filters.layout) keepProblemInView(patch.layout)
+    setFilters((f) => ({ ...f, ...patch }))
+  }
   const {
-    grouped,
+    layout,
     source,
     roadmapTopic,
     level,
@@ -140,15 +115,51 @@ function DsaExplorer({ topic }: { topic: string }) {
     }
     return starts
   }, [filtered])
-  const shownTopics = useMemo(() => ROADMAP_TOPICS.filter((t) => topicStarts.has(t.id)), [topicStarts])
+
+  // Rounds depend on which kinds of problems are chosen, not on progress or the search: solving a
+  // problem must not move the others to another round.
+  const plan = useMemo(
+    () =>
+      layout === 'practice'
+        ? practiceRounds(
+            PROBLEMS_IN_ROADMAP_ORDER.filter((p) => {
+              const entry = ROADMAP[p.id]
+              return (
+                (!topic || p.primaryTopic === topic) &&
+                (!source || p.source === source) &&
+                (!roadmapTopic || entry?.topicId === roadmapTopic) &&
+                (!level || entry?.level === level) &&
+                (!coreOnly || entry?.tier === 'core')
+              )
+            }),
+          )
+        : [],
+    [layout, topic, source, roadmapTopic, level, coreOnly],
+  )
+  const rounds = useMemo<PracticeRound[]>(() => {
+    const shown = new Set(filtered.map((p) => p.id))
+    return plan
+      .map((problems, i) => ({ number: i + 1, problems, shown: problems.filter((p) => shown.has(p.id)) }))
+      .filter((r) => r.shown.length > 0)
+  }, [plan, filtered])
+
+  const sections = useMemo<ListSection[]>(
+    () =>
+      layout === 'practice'
+        ? rounds.map((r) => ({ anchor: practiceRoundAnchor(r.number), title: `Round ${r.number}` }))
+        : ROADMAP_TOPICS.filter((t) => topicStarts.has(t.id)).map((t) => ({ anchor: roadmapTopicAnchor(t.id), number: t.order, title: t.title })),
+    [layout, rounds, topicStarts],
+  )
 
   // The bar stays in view while scrolling, so a filter can change far down the list: show the new
-  // results from their start.
+  // results from their start. useKeepProblemInView handles a change of layout.
   const listRef = useRef<HTMLDivElement>(null)
   const shownFilters = useRef(filters)
   useEffect(() => {
-    if (shownFilters.current === filters) return
+    const before = shownFilters.current
+    if (before === filters) return
     shownFilters.current = filters
+    if (before.layout !== filters.layout || before.showTopics !== filters.showTopics) return
     const root = document.getElementById('main-scroll')
     const list = listRef.current
     if (root && list && list.getBoundingClientRect().top < root.getBoundingClientRect().top) list.scrollIntoView?.({ block: 'start' })
@@ -189,10 +200,18 @@ function DsaExplorer({ topic }: { topic: string }) {
         </div>
       )}
 
-      <DsaFilterBar filters={filters} onChange={update} count={filtered.length} topics={shownTopics} />
+      <DsaFilterBar filters={filters} onChange={update} count={filtered.length} sections={sections} />
 
-      <div ref={listRef} className="!mt-2 scroll-mt-[4.5rem]">
-      {grouped ? (
+      <div ref={listRef} data-dsa-list className="!mt-2 scroll-mt-[4.5rem]">
+      {layout === 'practice' ? (
+        <PracticeRounds
+          rounds={rounds}
+          statusOf={(id) => problemsState[id]?.status ?? 'not_attempted'}
+          isSolved={(id) => SOLVED.has(problemsState[id]?.status ?? 'not_attempted')}
+          showTopics={filters.showTopics}
+          onShowTopics={(showTopics) => update({ showTopics })}
+        />
+      ) : layout === 'roadmap' ? (
         <GroupedProblems problems={filtered} problemsState={problemsState} />
       ) : (
       <div className="ui-card cd-scroll overflow-x-auto">
@@ -223,7 +242,7 @@ function DsaExplorer({ topic }: { topic: string }) {
                     <Link className="font-medium text-[var(--heading)] hover:text-[var(--accent)]" to={`/dsa/${p.id}`}>
                       {p.name}
                     </Link>
-                    {hasProblemPage(p.id) && <WalkthroughMark />}
+                    <WalkthroughLink problem={p} className="ml-2" />
                   </td>
                   <td className="px-3 py-2 text-[var(--text-muted)]">{p.source === 'cses' ? 'CSES' : 'NeetCode'}</td>
                   <td className="px-3 py-2 text-[var(--text-muted)]">
@@ -255,10 +274,14 @@ function DsaExplorer({ topic }: { topic: string }) {
       )}
       </div>
     </div>
-      {shownTopics.length > 1 && (
-        <aside className="print-hidden hidden w-[var(--rail-width)] shrink-0 xl:block" data-screen-only aria-label="Topic navigation">
+      {sections.length > 1 && (
+        <aside className="print-hidden hidden w-[var(--rail-width)] shrink-0 xl:block" data-screen-only aria-label="Jump within the list">
           <div className="cd-scroll sticky top-6 max-h-[calc(100vh-6rem)] overflow-y-auto pb-8 pr-1">
-            <RoadmapTopicNav topics={shownTopics} title="Topics" />
+            <ListNav
+              sections={sections}
+              label={layout === 'practice' ? 'Practice rounds' : 'Roadmap topics'}
+              title={layout === 'practice' ? 'Rounds' : 'Topics'}
+            />
           </div>
         </aside>
       )}
@@ -371,31 +394,9 @@ function GroupedProblems({
                   <div key={group.name}>
                     <h3 className="ui-label px-4 pb-1 pt-4 md:px-5">{group.name}</h3>
                     <ul className="pb-1.5">
-                      {group.problems.map((p) => {
-                        const st = (problemsState[p.id]?.status ?? 'not_attempted') as DsaStatus
-                        return (
-                          <li key={p.id} data-problem-id={p.id} className="relative flex items-center gap-3 px-4 py-2 text-sm transition-colors hover:bg-[var(--bg-sunken)] md:px-5">
-                            <DsaStatusIcon status={st} />
-                            <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-0.5">
-                              {/* The link covers the whole row. */}
-                              <Link
-                                className="min-w-0 flex-1 basis-52 font-medium text-[var(--text)] after:absolute after:inset-0 hover:text-[var(--accent)]"
-                                to={`/dsa/${p.id}`}
-                              >
-                                {p.name}
-                                {hasProblemPage(p.id) && <WalkthroughMark />}
-                              </Link>
-                              <span className="flex items-center gap-x-4 max-sm:w-full">
-                                {st !== 'not_attempted' && <DsaStatusBadge status={st} />}
-                                <span className="text-[13px] text-[var(--text-faint)] sm:w-16">{p.source === 'cses' ? 'CSES' : 'NeetCode'}</span>
-                                <span className="relative sm:w-24">
-                                  <LevelTag problem={p} />
-                                </span>
-                              </span>
-                            </span>
-                          </li>
-                        )
-                      })}
+                      {group.problems.map((p) => (
+                        <ProblemRow key={p.id} problem={p} status={problemsState[p.id]?.status ?? 'not_attempted'} />
+                      ))}
                     </ul>
                   </div>
                 ))}

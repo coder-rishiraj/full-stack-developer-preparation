@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { RoadmapTopicNav } from '@/components/dsa/RoadmapTopicNav'
+import { ListNav, type ListSection } from '@/components/dsa/ListNav'
 import { Button, buttonClass } from '@/components/ui/Button'
 import { Icon } from '@/components/ui/Icon'
-import { ROADMAP_LEVELS, ROADMAP_TOPICS, getRoadmapTopic, type RoadmapTopic } from '@/content/problems'
-import type { DsaListFilters, DsaStatus } from '@/domain/types'
+import { ROADMAP_LEVELS, ROADMAP_TOPICS, getRoadmapTopic } from '@/content/problems'
+import type { DsaLayout, DsaListFilters, DsaStatus } from '@/domain/types'
 import { DEFAULT_DSA_FILTERS } from '@/lib/import-export'
 
 const STATUS_LABEL: Record<DsaStatus, string> = {
@@ -35,15 +35,20 @@ function activeLabels(f: DsaListFilters): string[] {
   ].filter((x): x is string => !!x)
 }
 
-function LayoutSwitch({ grouped, onChange, className = '' }: { grouped: boolean; onChange: (grouped: boolean) => void; className?: string }) {
+const LAYOUTS: { id: DsaLayout; label: string; hint: string }[] = [
+  { id: 'roadmap', label: 'Roadmap', hint: 'Topic by topic, easiest first' },
+  { id: 'list', label: 'List', hint: 'The roadmap order as one table' },
+  { id: 'practice', label: 'Practice', hint: 'Topics mixed: one problem from each, then again' },
+]
+
+function LayoutSwitch({ layout, onChange, className = '' }: { layout: DsaLayout; onChange: (layout: DsaLayout) => void; className?: string }) {
   return (
     <div className={`ui-seg shrink-0 ${className}`} role="group" aria-label="Layout">
-      <button type="button" aria-pressed={grouped} onClick={() => onChange(true)}>
-        Roadmap
-      </button>
-      <button type="button" aria-pressed={!grouped} onClick={() => onChange(false)}>
-        List
-      </button>
+      {LAYOUTS.map((l) => (
+        <button key={l.id} type="button" aria-pressed={layout === l.id} title={l.hint} onClick={() => onChange(l.id)}>
+          {l.label}
+        </button>
+      ))}
     </div>
   )
 }
@@ -53,18 +58,19 @@ export function DsaFilterBar({
   filters,
   onChange,
   count,
-  topics,
+  sections,
 }: {
   filters: DsaListFilters
   onChange: (patch: Partial<DsaListFilters>) => void
   /** Problems shown with these filters. */
   count: number
-  /** Topics on the page, for the jump list on screens without the topics rail. */
-  topics: RoadmapTopic[]
+  /** Topics or rounds on the page, for the jump list on screens without the rail. */
+  sections: ListSection[]
 }) {
   const [panel, setPanel] = useState<'filters' | 'topics' | null>(null)
   const ref = useRef<HTMLDivElement>(null)
   const active = activeLabels(filters)
+  const rounds = filters.layout === 'practice'
 
   useEffect(() => {
     if (!panel) return
@@ -85,7 +91,7 @@ export function DsaFilterBar({
   }, [panel])
 
   const toggle = (p: 'filters' | 'topics') => setPanel((open) => (open === p ? null : p))
-  const clear = () => onChange({ ...DEFAULT_DSA_FILTERS, grouped: filters.grouped, query: filters.query })
+  const clear = () => onChange({ ...DEFAULT_DSA_FILTERS, layout: filters.layout, showTopics: filters.showTopics, query: filters.query })
   const panelClass =
     'cd-scroll absolute right-0 top-full z-10 mt-1.5 max-h-[min(32rem,calc(100dvh-10rem))] w-full overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 shadow-[var(--shadow-float)]'
 
@@ -110,20 +116,20 @@ export function DsaFilterBar({
               onChange={(e) => onChange({ query: e.target.value })}
             />
           </div>
-          <span aria-live="polite" className="whitespace-nowrap px-2 text-[13px] tabular-nums text-[var(--text-faint)] @max-2xl:sr-only">
+          <span aria-live="polite" className="whitespace-nowrap px-2 text-[13px] tabular-nums text-[var(--text-faint)] @max-3xl:sr-only">
             {count} problems
           </span>
-          {topics.length > 1 && (
+          {sections.length > 1 && (
             <button
               type="button"
               aria-expanded={panel === 'topics'}
               aria-controls="dsa-topics"
-              aria-label="Jump to a topic"
+              aria-label={rounds ? 'Jump to a round' : 'Jump to a topic'}
               onClick={() => toggle('topics')}
               className={buttonClass({ variant: 'ghost' }, 'shrink-0 @max-lg:px-2.5 xl:hidden')}
             >
               <Icon name="list" size={17} />
-              <span className="@max-lg:hidden">Topics</span>
+              <span className="@max-lg:hidden">{rounds ? 'Rounds' : 'Topics'}</span>
             </button>
           )}
           <div className={`flex min-w-0 shrink-0 items-center rounded-lg ${active.length ? 'bg-[var(--accent-soft)] text-[var(--accent)]' : ''}`}>
@@ -162,12 +168,12 @@ export function DsaFilterBar({
               </button>
             )}
           </div>
-          <LayoutSwitch grouped={filters.grouped} onChange={(grouped) => onChange({ grouped })} className="@max-xl:hidden" />
+          <LayoutSwitch layout={filters.layout} onChange={(layout) => onChange({ layout })} className="@max-xl:hidden" />
         </div>
 
         {panel === 'topics' && (
           <div id="dsa-topics" className={`${panelClass} @md:w-80 xl:hidden`}>
-            <RoadmapTopicNav topics={topics} onJump={() => setPanel(null)} />
+            <ListNav sections={sections} label={rounds ? 'Practice rounds' : 'Roadmap topics'} onJump={() => setPanel(null)} />
           </div>
         )}
 
@@ -228,9 +234,9 @@ export function DsaFilterBar({
               ))}
             </div>
             <div className="flex items-center justify-between gap-3">
-              <LayoutSwitch grouped={filters.grouped} onChange={(grouped) => onChange({ grouped })} className="@xl:hidden" />
+              <LayoutSwitch layout={filters.layout} onChange={(layout) => onChange({ layout })} className="@xl:hidden" />
               <Button variant="primary" className="ml-auto" onClick={() => setPanel(null)}>
-                Show {count} problems
+                Show {count}<span className="@max-md:sr-only"> problems</span>
               </Button>
             </div>
           </div>
