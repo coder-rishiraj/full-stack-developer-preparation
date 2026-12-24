@@ -1,0 +1,15 @@
+{
+  "extraInputs": [
+    "coins = [2147483647]\namount = 5\n",
+    "coins = [1]\namount = 3\n",
+    "coins = [3, 7]\namount = 8\n",
+    "coins = [5, 1, 2]\namount = 18\n",
+    "coins = [4, 4, 5]\namount = 8\n"
+  ],
+  "largeInputs": [
+    "coins = [186, 419, 83, 408]\namount = 6249\n",
+    "coins = [1]\namount = 10000\n",
+    "coins = [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24]\namount = 9999\n",
+    "coins = [411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422]\namount = 9864\n"
+  ]
+}

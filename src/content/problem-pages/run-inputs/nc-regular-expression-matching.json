@@ -1,0 +1,16 @@
+{
+  "extraInputs": [
+    "s = \"ab\"\np = \"a*.*c\"\n",
+    "s = \"a\"\np = \"ab*c*\"\n",
+    "s = \"b\"\np = \"a*b\"\n",
+    "s = \"ab\"\np = \".*c\"\n",
+    "s = \"ab\"\np = \"a*\"\n",
+    "s = \"mississippi\"\np = \"mis*is*p*.\"\n",
+    "s = \"aaaaaaaaaaaaaaaaaaaa\"\np = \"a*a*a*a*a*a*a*a*a*a*\"\n",
+    "s = \"aaaaaaaaaaaa\"\np = \"a*a*a*a*a*a*b\"\n"
+  ],
+  "largeInputs": [
+    "s = \"aaaaaaaaaaaaaaaaaaaa\"\np = \"a*a*a*a*a*a*a*a*a*ab\"\n",
+    "s = \"aaaaaaaaaaaaaaaaaaaa\"\np = \"....................\"\n"
+  ]
+}

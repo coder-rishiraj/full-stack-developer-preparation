@@ -1,0 +1,12 @@
+{
+  "extraInputs": [
+    "s = \"abc\"\n",
+    "s = \"aaa\"\n",
+    "s = \"abcdefghijklmnop\"\n",
+    "s = \"abcdefghhgfedcba\"\n"
+  ],
+  "largeInputs": [
+    "s = \"aaaaaaaaaaaaa\"\n",
+    "s = \"abababababababab\"\n"
+  ]
+}

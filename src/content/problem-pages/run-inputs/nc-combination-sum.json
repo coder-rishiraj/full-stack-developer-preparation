@@ -1,0 +1,14 @@
+{
+  "extraInputs": [
+    "candidates = [2, 5, 7]\ntarget = 1\n",
+    "candidates = [2, 4, 6]\ntarget = 5\n",
+    "candidates = [40]\ntarget = 40\n",
+    "candidates = [2]\ntarget = 40\n",
+    "candidates = [8, 3, 5]\ntarget = 8\n",
+    "candidates = [6, 2, 3]\ntarget = 5\n"
+  ],
+  "largeInputs": [
+    "candidates = [2, 3, 4, 5, 34, 38, 39]\ntarget = 40\n",
+    "candidates = [2, 4, 6, 8, 10, 11, 12, 14, 16, 18, 20, 22, 24, 26, 27, 28, 30, 32, 34, 36, 38, 40]\ntarget = 39\n"
+  ]
+}

@@ -205,10 +205,17 @@ For a new page, add an entry to `src/content/problem-pages/run-samples.json`:
   default for void methods is the first array parameter); `k-prefix:<name>` prints `k` and the
   first k elements (Remove Element).
 - **method** names the method to call when `class Solution` has several public ones.
+
+Inputs that only the build uses go in a separate file, `run-inputs/<problem-id>.json`, because the
+app loads `run-samples.json` in the browser (a test keeps them apart):
+
 - **extraInputs** (optional): more inputs used only for the JVM comparison, such as the largest
   input or an overflow boundary. Every program runs them, slow ones too.
 - **largeInputs** (optional): like `extraInputs`, but skipped for a program whose code title
   contains `(only for small …)`. Use them for inputs a naive approach could not finish.
+
+Special cases:
+
 - A problem that needs judge-provided types (`GuessGame`, `MountainArray`, `ListNode` when it
   is not a plain parameter) or a special call gets `run/<id>.java`, with a `class Harness` whose
   `static void run(java.util.List<Object> in)` reads the values with `runner.In` and prints.

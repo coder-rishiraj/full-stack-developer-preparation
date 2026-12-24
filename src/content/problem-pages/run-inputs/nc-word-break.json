@@ -1,0 +1,17 @@
+{
+  "extraInputs": [
+    "s = \"a\"\nwordDict = [\"a\"]\n",
+    "s = \"a\"\nwordDict = [\"aa\"]\n",
+    "s = \"ab\"\nwordDict = [\"a\"]\n",
+    "s = \"aaaaaaa\"\nwordDict = [\"aaaa\", \"aaa\"]\n",
+    "s = \"xcat\"\nwordDict = [\"cat\"]\n",
+    "s = \"lee\"\nwordDict = [\"leet\"]\n",
+    "s = \"catsanddog\"\nwordDict = [\"cats\", \"dog\", \"sand\", \"and\", \"cat\"]\n",
+    "s = \"aaaaaaaaaaaaab\"\nwordDict = [\"a\", \"aa\", \"aaa\", \"aaaa\", \"aaaaa\", \"aaaaaa\", \"aaaaaaa\", \"aaaaaaaa\", \"aaaaaaaaa\", \"aaaaaaaaaa\", \"aaaaaaaaaaa\", \"aaaaaaaaaaaa\", \"aaaaaaaaaaaaa\", \"aaaaaaaaaaaaaa\", \"aaaaaaaaaaaaaaa\", \"aaaaaaaaaaaaaaaa\", \"aaaaaaaaaaaaaaaaa\", \"aaaaaaaaaaaaaaaaaa\", \"aaaaaaaaaaaaaaaaaaa\", \"aaaaaaaaaaaaaaaaaaaa\"]\n"
+  ],
+  "largeInputs": [
+    "s = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab\"\nwordDict = [\"a\", \"aa\", \"aaa\", \"aaaa\", \"aaaaa\", \"aaaaaa\", \"aaaaaaa\", \"aaaaaaaa\", \"aaaaaaaaa\", \"aaaaaaaaaa\", \"aaaaaaaaaaa\", \"aaaaaaaaaaaa\", \"aaaaaaaaaaaaa\", \"aaaaaaaaaaaaaa\", \"aaaaaaaaaaaaaaa\", \"aaaaaaaaaaaaaaaa\", \"aaaaaaaaaaaaaaaaa\", \"aaaaaaaaaaaaaaaaaa\", \"aaaaaaaaaaaaaaaaaaa\", \"aaaaaaaaaaaaaaaaaaaa\"]\n",
+    "s = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\nwordDict = [\"a\", \"aa\", \"aaa\", \"aaaa\", \"aaaaa\", \"aaaaaa\", \"aaaaaaa\", \"aaaaaaaa\", \"aaaaaaaaa\", \"aaaaaaaaaa\", \"aaaaaaaaaaa\", \"aaaaaaaaaaaa\", \"aaaaaaaaaaaaa\", \"aaaaaaaaaaaaaa\", \"aaaaaaaaaaaaaaa\", \"aaaaaaaaaaaaaaaa\", \"aaaaaaaaaaaaaaaaa\", \"aaaaaaaaaaaaaaaaaa\", \"aaaaaaaaaaaaaaaaaaa\", \"aaaaaaaaaaaaaaaaaaaa\"]\n",
+    "s = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\nwordDict = [\"a\"]\n"
+  ]
+}

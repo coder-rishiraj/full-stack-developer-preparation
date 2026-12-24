@@ -1,0 +1,18 @@
+{
+  "extraInputs": [
+    "s = \"a\"\nwordDict = [\"a\"]\n",
+    "s = \"a\"\nwordDict = [\"aa\"]\n",
+    "s = \"a\"\nwordDict = [\"b\"]\n",
+    "s = \"ab\"\nwordDict = [\"a\"]\n",
+    "s = \"ab\"\nwordDict = [\"b\"]\n",
+    "s = \"ab\"\nwordDict = [\"ab\", \"a\", \"b\"]\n",
+    "s = \"aaa\"\nwordDict = [\"a\", \"aa\"]\n",
+    "s = \"abcdefghijabcdefghij\"\nwordDict = [\"abcdefghij\"]\n",
+    "s = \"aaaaaaaab\"\nwordDict = [\"a\", \"aa\", \"aaa\", \"aaaa\", \"aaaaa\", \"aaaaaa\", \"aaaaaaa\", \"aaaaaaaa\", \"aaaaaaaaa\", \"aaaaaaaaaa\"]\n"
+  ],
+  "largeInputs": [
+    "s = \"aaaaaaaaaaaaaaaaaaab\"\nwordDict = [\"a\", \"aa\", \"aaa\", \"aaaa\", \"aaaaa\", \"aaaaaa\", \"aaaaaaa\", \"aaaaaaaa\", \"aaaaaaaaa\", \"aaaaaaaaaa\"]\n",
+    "s = \"aaaaaaaaaaaaaaaaa\"\nwordDict = [\"a\", \"aa\"]\n",
+    "s = \"aaaaaaaaaaaaaaaaaaaa\"\nwordDict = [\"a\"]\n"
+  ]
+}

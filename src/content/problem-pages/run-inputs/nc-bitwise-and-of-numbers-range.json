@@ -1,0 +1,15 @@
+{
+  "extraInputs": [
+    "left = 12\nright = 12\n",
+    "left = 7\nright = 8\n",
+    "left = 0\nright = 5\n",
+    "left = 2147483647\nright = 2147483647\n",
+    "left = 2147483645\nright = 2147483647\n",
+    "left = 0\nright = 2147483647\n",
+    "left = 1048576\nright = 1050000\n"
+  ],
+  "largeInputs": [
+    "left = 1073741824\nright = 2147483647\n",
+    "left = 2000000000\nright = 2000100000\n"
+  ]
+}

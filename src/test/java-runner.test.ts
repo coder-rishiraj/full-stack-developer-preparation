@@ -36,6 +36,11 @@ describe('in-browser Java runner', () => {
     expect(Object.keys(built).sort()).toEqual(Object.keys(config).sort())
   })
 
+  test('run-samples.json holds only what the app shows; build-only inputs are in run-inputs/<id>.json', () => {
+    const misplaced = Object.keys(config).filter((id) => 'extraInputs' in config[id] || 'largeInputs' in config[id])
+    expect(misplaced).toEqual([])
+  })
+
   for (const id of pageIds) {
     if (!built[id] || !config[id]) continue
 

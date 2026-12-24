@@ -1,0 +1,12 @@
+{
+  "extraInputs": [
+    "n = 4\nk = 1\n",
+    "n = 4\nk = 4\n",
+    "n = 10\nk = 5\n"
+  ],
+  "largeInputs": [
+    "n = 20\nk = 3\n",
+    "n = 20\nk = 17\n",
+    "n = 20\nk = 20\n"
+  ]
+}

@@ -340,7 +340,13 @@ function canonical(stdout, mode) {
 
 const jdkHome = requireTools()
 
+// run-samples.json is what the app loads. Inputs that only this check uses (extraInputs,
+// largeInputs) are in run-inputs/<id>.json, so that they never reach the browser.
 const config = JSON.parse(readFileSync(path.join(pageDir, 'run-samples.json'), 'utf8'))
+for (const id of Object.keys(config)) {
+  const inputs = path.join(pageDir, 'run-inputs', `${id}.json`)
+  if (existsSync(inputs)) Object.assign(config[id], JSON.parse(readFileSync(inputs, 'utf8')))
+}
 const category = categories()
 const manifestPath = path.join(outDir, 'manifest.json')
 const previous = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : { pages: {}, chunks: {} }

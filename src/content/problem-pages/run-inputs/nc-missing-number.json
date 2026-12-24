@@ -1,0 +1,8 @@
+{
+  "extraInputs": [
+    "nums = [0]\n",
+    "nums = [1]\n",
+    "nums = [1, 2]\n",
+    "nums = [2, 0]\n"
+  ]
+}

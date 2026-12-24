@@ -1,0 +1,16 @@
+{
+  "extraInputs": [
+    "s = \"a\"\n",
+    "s = \"zzzz\"\n",
+    "s = \"abc\"\n",
+    "s = \"abca\"\n",
+    "s = \"aba\"\n",
+    "s = \"ababcc\"\n",
+    "s = \"abcdefghijklmnopqrstuvwxyz\"\n"
+  ],
+  "largeInputs": [
+    "s = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"\n",
+    "s = \"abbbabaaabbbabaaabbacccbbbbbbbbbbbbcccccdcccddcdcddcdddddcedeedeedeededededddfefffffeeeefefefffeeffgfgggggfffggggffgggghghhhhghhhhghghgiiihihhihhhihiiihhhiiijiiiiiiijjjjiiijjjjjkkjjjjkkjjjjjkjjlllklkklllkllklkllklllllllmllmlllllmmmnnnmnnmmmnmmnmmmnmmonnooonnonnnnnnnonnnpppppppooooppppoppppppqpqqpqqqpppppqppqqrrqqrrrqrrrrqqqrrrsssrrssrrssrrsrrsssttttstsssstttsssststutuutuutututttuuutvvvuvuuuuvuvvvuvuuvvvvvvvwwwvvvwwvvvvwwwwwwxwxwwwxwwwwxxxxxxxxxxyyyxxyyxxxyyxyzyzyzzyzzzyzyzyzyyzzzzzzzzzzzzzzzzzzz\"\n",
+    "s = \"aaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbcccccccccccccccccccdddddddddddddddddddeeeeeeeeeeeeeeeeeeefffffffffffffffffffggggggggggggggggggghhhhhhhhhhhhhhhhhhhiiiiiiiiiiiiiiiiiiijjjjjjjjjjjjjjjjjjjkkkkkkkkkkkkkkkkkkklllllllllllllllllllmmmmmmmmmmmmmmmmmmmnnnnnnnnnnnnnnnnnnnooooooooooooooooooopppppppppppppppppppqqqqqqqqqqqqqqqqqqqrrrrrrrrrrrrrrrrrrrssssssssssssssssssstttttttttttttttttttuuuuuuuuuuuuuuuuuuuvvvvvvvvvvvvvvvvvvvwwwwwwwwwwwwwwwwwwwxxxxxxxxxxxxxxxxxxxyyyyyyyyyyyyyyyyyyyzzzzzzzzzzzzzzzzzzz\"\n"
+  ]
+}

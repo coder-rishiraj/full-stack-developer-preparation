@@ -1,0 +1,15 @@
+{
+  "extraInputs": [
+    "s1 = \"a\"\ns2 = \"ab\"\ns3 = \"aba\"\n",
+    "s1 = \"aab\"\ns2 = \"aac\"\ns3 = \"aaaabb\"\n",
+    "s1 = \"\"\ns2 = \"abc\"\ns3 = \"abc\"\n",
+    "s1 = \"abc\"\ns2 = \"\"\ns3 = \"acb\"\n",
+    "s1 = \"a\"\ns2 = \"b\"\ns3 = \"abc\"\n",
+    "s1 = \"a\"\ns2 = \"b\"\ns3 = \"bb\"\n",
+    "s1 = \"aaaaaaaabc\"\ns2 = \"aaaaaaaabc\"\ns3 = \"aaaaaaaaaaaaaaaabccb\"\n"
+  ],
+  "largeInputs": [
+    "s1 = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabc\"\ns2 = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabc\"\ns3 = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabccb\"\n",
+    "s1 = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\ns2 = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\ns3 = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n"
+  ]
+}

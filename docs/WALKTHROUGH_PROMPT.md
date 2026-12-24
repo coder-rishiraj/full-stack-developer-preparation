@@ -165,7 +165,7 @@ The reader may be meeting the technique for the first time. Write so they never 
   and `src/components/lesson/CodeRunner.tsx`, with tests in `src/test/practice-check.test.ts`.
   For LeetCode, use `check: "unordered"` or `"unordered-nested"` in `run-samples.json`.
 - Add each page to `src/content/problem-pages/run-samples.json` (guide §6, "Run panel"), with
-  `extraInputs` for boundary cases. The Run-panel build runs every program on the page, slow
+  `extraInputs` for boundary cases in `run-inputs/<id>.json`. The Run-panel build runs every program on the page, slow
   alternatives included, on every sample and extra input, so keep each extra input small enough
   for the slowest rung to finish in about a second. Bigger ones go in `largeInputs`, which skip any
   program whose code title contains `(only for small …)`; the largest belong in the tests file.
