@@ -142,3 +142,102 @@ test('linear-equations', () => {
     expect(judge(text([...rows, last]), '-1')).toBe(true)
   }
 })
+
+test('letter-pair-moves', () => {
+  const judge = (input: string, output: string) => CONSTRUCTION_CHECKS['letter-pair-moves'](input, output)?.ok
+  expect(judge('3\nAB..BA\n', '2\nABBA..\nA..ABB\n')).toBe(true)
+  expect(judge('3\nAB..BA\n', '1\nABBA..\n')).toBe(false)
+  expect(judge('3\nAB..BA\n', '2\nABAB..\nA..ABB\n')).toBe(false)
+  expect(judge('3\nAB..BA\n', '-1\n')).toBe(false)
+  expect(judge('3\nABAB..\n', '-1\n')).toBe(true)
+  expect(judge('2\nB..A\n', '-1\n')).toBe(true)
+  expect(judge('1\n..\n', '0\n')).toBe(true)
+  expect(judge('1\n..\n', '-1\n')).toBe(false)
+  expect(judge('4\nBABAAB..\n', '-1\n')).toBe(false)
+  // The checker relies on this: from n = 4 on, every start has a solution. Search backwards from all final positions.
+  for (const n of [4, 5, 6, 7]) {
+    const starts: string[] = []
+    const fill = (s: string, a: number, b: number) => {
+      if (!a && !b) for (let e = 0; e <= s.length; e++) starts.push(`${s.slice(0, e)}..${s.slice(e)}`)
+      if (a) fill(s + 'A', a - 1, b)
+      if (b) fill(s + 'B', a, b - 1)
+    }
+    fill('', n - 1, n - 1)
+    // Every move can be undone, so the positions that reach a final one are those reached from it.
+    const seen = new Set(starts.filter((s) => !/B.*A/.test(s)))
+    for (const s of seen) {
+      const e = s.indexOf('..')
+      for (let p = 0; p + 1 < s.length; p++) {
+        if (s[p] === '.' || s[p + 1] === '.') continue
+        const t = [...s]
+        ;[t[e], t[e + 1], t[p], t[p + 1]] = [s[p], s[p + 1], '.', '.']
+        seen.add(t.join(''))
+      }
+    }
+    expect(seen.size).toBe(starts.length)
+  }
+})
+
+test('water-moves', () => {
+  const judge = (input: string, output: string) => CONSTRUCTION_CHECKS['water-moves'](input, output)?.ok
+  const best = 'FILL A\nMOVE A B\nEMPTY B\nMOVE A B\nFILL A\nMOVE A B\n'
+  expect(judge('5 3 4\n', `6 19\n${best}`)).toBe(true)
+  expect(judge('5 3 4\n', `6 18\n${best}`)).toBe(false)
+  expect(judge('5 3 4\n', `8 29\nFILL A\nEMPTY A\n${best}`)).toBe(false)
+  expect(judge('5 3 4\n', `7 19\nEMPTY A\n${best}`)).toBe(false)
+  expect(judge('5 3 4\n', '-1\n')).toBe(false)
+  expect(judge('2 2 1\n', '-1\n')).toBe(true)
+  expect(judge('1 5 2\n', '-1\n')).toBe(true)
+  expect(judge('10 7 7\n', '2 14\nFILL B\nMOVE B A\n')).toBe(true)
+  // Exactly the amounts that are at most a and divisible by gcd(a, b) can be measured.
+  const gcd = (p: number, q: number): number => (q ? gcd(q, p % q) : p)
+  for (let a = 1; a <= 9; a++) for (let b = 1; b <= 9; b++) for (let x = 1; x <= 10; x++) expect(judge(`${a} ${b} ${x}`, '-1')).toBe(x > a || x % gcd(a, b) !== 0)
+})
+
+test('best-average', () => {
+  const judge = (input: string, output: string) => CONSTRUCTION_CHECKS['best-average'](input, output)?.ok
+  expect(judge('4\n1 5 5 2\n3 1 3 1\n', '3 1\n')).toBe(true)
+  expect(judge('4\n1 5 5 2\n3 1 3 1\n', '2 1\n')).toBe(false)
+  expect(judge('4\n1 5 5 2\n3 1 3 1\n', '0 1\n')).toBe(false)
+  let s = 5
+  const next = (k: number) => (s = (s * 48271) % 2147483647) % k
+  for (let round = 0; round < 400; round++) {
+    const n = 1 + next(6)
+    const top = round % 2 ? 9 : 1_000_000_000
+    const [x, y] = [0, 1].map(() => Array.from({ length: n }, () => 1 + next(top)))
+    const pairs = Array.from({ length: n * n }, (_, i) => [1 + Math.floor(i / n), 1 + (i % n)])
+    const sum = (list: number[], k: number) => list.slice(0, k).reduce((p, q) => p + q, 0)
+    const average = ([i, j]: number[]) => (sum(x, i) + sum(y, j)) / (i + j)
+    const most = Math.max(...pairs.map(average))
+    for (const pair of pairs) expect(judge(`${n}\n${x.join(' ')}\n${y.join(' ')}\n`, pair.join(' '))).toBe(most - average(pair) <= 1e-6 * Math.max(1, most))
+  }
+})
+
+test('convex-hull', () => {
+  const judge = (input: string, output: string) => CONSTRUCTION_CHECKS['convex-hull'](input, output)?.ok
+  const example = '6\n2 1\n2 5\n3 3\n4 3\n4 4\n6 3\n'
+  expect(judge(example, '4\n6 3\n4 4\n2 1\n2 5\n')).toBe(true)
+  expect(judge(example, '3\n6 3\n2 1\n2 5\n')).toBe(false)
+  expect(judge(example, '5\n6 3\n4 4\n2 1\n2 5\n3 3\n')).toBe(false)
+  expect(judge(example, '4\n6 3\n6 3\n2 1\n2 5\n')).toBe(false)
+  let s = 9
+  const next = (k: number) => (s = (s * 48271) % 2147483647) % k
+  for (let round = 0; round < 500; round++) {
+    // A point is on the border if some line through it and another point has no points on one side. Large coordinates test the exact arithmetic.
+    const shift = round % 2 ? 1_000_000_000 : 0
+    const all = new Map<string, [number, number]>()
+    for (let i = 0; i < 4 + next(8); i++) {
+      const p: [number, number] = [next(5) + (next(2) ? -shift : shift - 4), next(5) + (next(2) ? -shift : shift - 4)]
+      all.set(p.join(' '), p)
+    }
+    const points = [...all.values()]
+    const cross = (p: number[], q: number[], r: number[]) => (BigInt(q[0]) - BigInt(p[0])) * (BigInt(r[1]) - BigInt(p[1])) - (BigInt(q[1]) - BigInt(p[1])) * (BigInt(r[0]) - BigInt(p[0]))
+    if (points.length < 3 || points.every((r) => cross(points[0], points[1], r) === 0n)) continue
+    const border = points.filter((p) => points.some((q) => q !== p && points.every((r) => cross(p, q, r) >= 0n)))
+    const input = `${points.length}\n${points.map((p) => p.join(' ')).join('\n')}\n`
+    const text = (list: number[][]) => `${list.length}\n${list.map((p) => p.join(' ')).join('\n')}\n`
+    expect(judge(input, text([...border].reverse()))).toBe(true)
+    expect(judge(input, text(border.slice(1)))).toBe(false)
+    if (border.length < points.length) expect(judge(input, text(points))).toBe(false)
+  }
+})

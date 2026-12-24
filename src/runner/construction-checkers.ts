@@ -1,3 +1,4 @@
+import { ARRANGEMENT_CHECKS } from './arrangement-checkers'
 import type { Verdict } from './checkers'
 
 const tokens = (s: string) => s.split(/\s+/).filter(Boolean)
@@ -201,13 +202,186 @@ function linearEquations(input: string, output: string): Verdict {
   return good('Valid: the values satisfy every equation.')
 }
 
+/** The boxes after moving the pair of letters at p (and p + 1) into the two empty boxes. */
+const movePair = (s: string, p: number): string => {
+  const boxes = [...s]
+  const e = s.indexOf('..')
+  ;[boxes[e], boxes[e + 1], boxes[p], boxes[p + 1]] = [boxes[p], boxes[p + 1], '.', '.']
+  return boxes.join('')
+}
+const pairMoves = (s: string): string[] => {
+  const next: string[] = []
+  for (let p = 0; p + 1 < s.length; p++) if (s[p] !== '.' && s[p + 1] !== '.') next.push(movePair(s, p))
+  return next
+}
+const allABeforeB = (s: string) => !/B.*A/.test(s)
+
+/** Letter Pair Move Game: any list of at most 1000 moves after which every A is before every B. */
+function letterPairMoves(input: string, output: string): Verdict {
+  const [first, start] = tokens(input)
+  const n = Number(first)
+  if (!(n >= 1) || start?.length !== 2 * n || !/^[AB]*\.\.[AB]*$/.test(start) || start.split('A').length !== n || start.split('B').length !== n) return bad('This is not a valid input.')
+  const out = tokens(output)
+  if (!out.length) return bad('The output is empty. First print the number of turns.')
+  if (out.length === 1 && out[0] === '-1') {
+    // From n = 4 on, there is always a solution: the page for this problem constructs one. Below, search all positions.
+    const seen = new Set([start])
+    if (n <= 3) for (const s of seen) for (const t of pairMoves(s)) seen.add(t)
+    return n >= 4 || [...seen].some(allABeforeB) ? bad('This start has a solution, so -1 is wrong.') : good('Valid: this start has no solution.')
+  }
+  if (!/^\d+$/.test(out[0])) return bad('First print the number of turns, or only -1.')
+  const k = Number(out[0])
+  if (k > 1000) return bad(`${k} turns are too many: at most 1000 are allowed.`)
+  if (out.length !== k + 1) return bad(`For ${k} turns, ${k} lines must follow, but there are ${out.length - 1}.`)
+  let now = start
+  for (let i = 1; i <= k; i++) {
+    if (!pairMoves(now).includes(out[i])) return bad(`Turn ${i}: ${out[i]} can't be reached from ${now} by moving one pair of letters.`)
+    now = out[i]
+  }
+  if (!allABeforeB(now)) return bad(`At the end, the boxes are ${now}. There is still a B before an A.`)
+  return good(`Valid: after ${k} ${k === 1 ? 'turn' : 'turns'}, every A is before every B.`)
+}
+
+const WATER_MOVES = ['FILL A', 'FILL B', 'EMPTY A', 'EMPTY B', 'MOVE A B', 'MOVE B A'] as const
+type WaterMove = (typeof WATER_MOVES)[number]
+/** One move with the containers: the new contents and the amount of water that was moved. */
+function pour(a: number, b: number, [p, q]: readonly [number, number], move: WaterMove): [number, number, number] {
+  if (move === 'FILL A') return [a, q, a - p]
+  if (move === 'FILL B') return [p, b, b - q]
+  if (move === 'EMPTY A') return [0, q, p]
+  if (move === 'EMPTY B') return [p, 0, q]
+  const amount = move === 'MOVE A B' ? Math.min(p, b - q) : Math.min(q, a - p)
+  return move === 'MOVE A B' ? [p - amount, q + amount, amount] : [p + amount, q - amount, amount]
+}
+/** The smallest total amount of moved water after which A holds x units, or -1 (Dijkstra's algorithm). */
+function leastWater(a: number, b: number, x: number): number {
+  const best = new Map<number, number>([[0, 0]])
+  const open = new Set([0])
+  while (open.size) {
+    let at = -1
+    for (const s of open) if (at < 0 || best.get(s)! < best.get(at)!) at = s
+    open.delete(at)
+    const cost = best.get(at)!
+    const state = [Math.floor(at / (b + 1)), at % (b + 1)] as const
+    if (state[0] === x) return cost
+    for (const move of WATER_MOVES) {
+      const [p, q, amount] = pour(a, b, state, move)
+      const to = p * (b + 1) + q
+      if (amount > 0 && cost + amount < (best.get(to) ?? Infinity)) {
+        best.set(to, cost + amount)
+        open.add(to)
+      }
+    }
+  }
+  return -1
+}
+
+/** Water Containers Moves: any list of moves with the smallest total amount of moved water. */
+function waterMoves(input: string, output: string): Verdict {
+  const [a, b, x] = tokens(input).map(Number)
+  if (!(a >= 1 && b >= 1 && x >= 1)) return bad('This is not a valid input.')
+  const least = leastWater(a, b, x)
+  const lines = output.split('\n').map((l) => tokens(l).join(' ')).filter(Boolean)
+  if (!lines.length) return bad('The output is empty.')
+  if (lines.length === 1 && lines[0] === '-1') return least < 0 ? good('Valid: this amount can\'t be measured.') : bad('This amount can be measured, so -1 is wrong.')
+  if (!/^\d+ \d+$/.test(lines[0])) return bad('First print two numbers: the number of moves and the total amount of water moved.')
+  const [k, claimed] = lines[0].split(' ').map(Number)
+  if (lines.length !== k + 1) return bad(`For ${k} moves, ${k} lines must follow, but there are ${lines.length - 1}.`)
+  let state: [number, number] = [0, 0]
+  let total = 0
+  for (let i = 1; i <= k; i++) {
+    const move = WATER_MOVES.find((m) => m === lines[i])
+    if (!move) return bad(`Move ${i}: “${lines[i]}” is not one of the six moves.`)
+    const [p, q, amount] = pour(a, b, state, move)
+    if (!amount) return bad(`Move ${i}: ${move} moves no water, because A holds ${state[0]} and B holds ${state[1]}.`)
+    state = [p, q]
+    total += amount
+  }
+  if (state[0] !== x) return bad(`At the end, A holds ${state[0]} units, not ${x}.`)
+  if (total !== claimed) return bad(`The moves use ${total} units of water in total, but the first line says ${claimed}.`)
+  if (total > least) return bad(`These moves measure ${x}, but they move ${total} units of water. It is possible with ${least}.`)
+  return good(`Valid: A holds ${x} units at the end, and ${least} is the smallest total amount.`)
+}
+
+/** Two Array Average: any two prefixes whose average is within 10^-6 of the largest one. */
+function bestAverage(input: string, output: string): Verdict {
+  const [n, ...values] = tokens(input).map(Number)
+  if (!(n >= 1) || values.length !== 2 * n) return bad('This is not a valid input.')
+  const sums = [values.slice(0, n), values.slice(n)].map((list) => {
+    let sum = 0
+    return list.map((v) => (sum += v))
+  })
+  const out = tokens(output)
+  if (out.length !== 2 || out.some((t) => !/^\d+$/.test(t))) return bad('Print two whole numbers: the prefix sizes.')
+  const sizes = out.map(Number)
+  if (sizes.some((s) => s < 1 || s > n)) return bad(`Each prefix size must be from 1 to ${n}.`)
+  const average = ([i, j]: number[]) => (sums[0][i - 1] + sums[1][j - 1]) / (i + j)
+  // For a guess g, the best sizes make sum - g * size as large as possible. Their average is the next guess, until it stops growing.
+  let best = average([1, 1])
+  for (;;) {
+    const picked = sums.map((sum) => {
+      let at = 0
+      for (let i = 1; i < n; i++) if (sum[i] - best * (i + 1) > sum[at] - best * (at + 1)) at = i
+      return at + 1
+    })
+    const next = average(picked)
+    if (!(next > best)) break
+    best = next
+  }
+  const got = average(sizes)
+  if (best - got > 1e-6 * Math.max(1, best)) return bad(`The average for these prefixes is ${got}, but ${best} is possible.`)
+  return good(`Valid: the average is ${got}, the largest possible one.`)
+}
+
+/** Convex Hull: all points on the border of the hull, in any order. */
+function convexHull(input: string, output: string): Verdict {
+  const [n, ...c] = tokens(input).map(Number)
+  if (!(n >= 3) || c.length !== 2 * n) return bad('This is not a valid input.')
+  const out = tokens(output)
+  if (!out.length) return bad('The output is empty. First print the number of points.')
+  if (out.some((t) => !/^-?\d+$/.test(t))) return bad('The output may only contain whole numbers.')
+  const [k, ...given] = out.map(Number)
+  if (given.length !== 2 * k) return bad(`For ${k} points, ${2 * k} coordinates must follow, but there are ${given.length}.`)
+  const order = Array.from({ length: n }, (_, i) => i).sort((i, j) => c[2 * i] - c[2 * j] || c[2 * i + 1] - c[2 * j + 1])
+  // The side of r seen from p to q. Doubles are exact enough unless the result is close to 0.
+  const side = (p: number, q: number, r: number) => {
+    const [ax, ay, bx, by] = [c[2 * q] - c[2 * p], c[2 * q + 1] - c[2 * p + 1], c[2 * r] - c[2 * p], c[2 * r + 1] - c[2 * p + 1]]
+    const cross = ax * by - ay * bx
+    return Math.abs(cross) > 1e5 ? cross : Number(BigInt(ax) * BigInt(by) - BigInt(ay) * BigInt(bx))
+  }
+  const border = new Set<string>()
+  for (const sign of [1, -1]) {
+    const chain: number[] = []
+    for (const r of order) {
+      while (chain.length > 1 && sign * side(chain[chain.length - 2], chain[chain.length - 1], r) < 0) chain.pop()
+      chain.push(r)
+    }
+    for (const i of chain) border.add(`${c[2 * i]} ${c[2 * i + 1]}`)
+  }
+  const seen = new Set<string>()
+  for (let i = 0; i < k; i++) {
+    const point = `${given[2 * i]} ${given[2 * i + 1]}`
+    if (seen.has(point)) return bad(`The point ${point} is printed twice.`)
+    if (!border.has(point)) return bad(`The point ${point} does not lie on the convex hull.`)
+    seen.add(point)
+  }
+  const missing = [...border].find((p) => !seen.has(p))
+  if (missing) return bad(`The point ${missing} lies on the convex hull, but it is missing.`)
+  return good(`Valid: exactly the ${k} points on the convex hull. Any order is allowed.`)
+}
+
 export const CONSTRUCTION_CHECKS = {
+  ...ARRANGEMENT_CHECKS,
+  'best-average': bestAverage,
+  'convex-hull': convexHull,
   'four-squares': fourSquares,
+  'letter-pair-moves': letterPairMoves,
   'linear-equations': linearEquations,
   'longest-repeat': longestRepeat,
   'string-of-suffix-array': stringOfSuffixArray,
   'longest-palindrome-in-line': anyLongestPalindrome,
   'sorting-reversals': sortingReversals,
+  'water-moves': waterMoves,
 }
 export type ConstructionCheck = keyof typeof CONSTRUCTION_CHECKS
 export const isConstructionCheck = (kind: string): kind is ConstructionCheck => kind in CONSTRUCTION_CHECKS

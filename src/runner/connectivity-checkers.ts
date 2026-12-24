@@ -51,7 +51,7 @@ function outgoing(n: number, arrows: Pair[]) {
 }
 
 /** The strongly connected component (0, 1, ...) of each node 1..n. */
-function components(n: number, arrows: Pair[]): { of: Int32Array; count: number } {
+export function components(n: number, arrows: Pair[]): { of: Int32Array; count: number } {
   const forward = outgoing(n, arrows)
   const back = outgoing(n, arrows.map(([a, b]) => [b, a]))
   const seen = new Uint8Array(n + 1)

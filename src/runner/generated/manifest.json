@@ -2,7 +2,7 @@
   "chunks": {
     "1d-dp": "bac555e4f05cde61",
     "2d-dp": "d7213d000981bfef",
-    "additional-1": "5667e40c8e84e976",
+    "additional-1": "3543708854fb79b1",
     "additional-2": "c5f1431e9961c499",
     "advanced-graphs": "bed9e1bb7915d26a",
     "advanced-techniques": "63675873881e16c2",
@@ -22,7 +22,7 @@
     "introductory": "2ed61fd399d90a17",
     "linked-list": "d0eeefec15ef279c",
     "math-geometry": "8bcbc79f279d5990",
-    "mathematics": "0a23bb357c1b935b",
+    "mathematics": "637da6f69f42992f",
     "range-queries": "e24992be1380ff7e",
     "sliding-window": "9e1b00336f67863e",
     "sorting-searching": "c86a13dfe7bd9c3c",
@@ -238,6 +238,28 @@
           "key": "cses-and-subset-count#5",
           "title": "And Subset Count in four steps",
           "hash": "c8b351a5"
+        }
+      ]
+    },
+    "cses-another-game": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-another-game#1",
+          "title": "Approach 1: search all positions with memory (only for small heaps)",
+          "hash": "c2bccc3e"
+        },
+        {
+          "key": "cses-another-game#2",
+          "title": "Approach 2: look for an odd heap (recommended)",
+          "hash": "aef572f4"
+        },
+        {
+          "key": "cses-another-game#3",
+          "title": "Another Game with the last bit",
+          "hash": "0dcdfb90"
         }
       ]
     },
@@ -4368,6 +4390,38 @@
         }
       ]
     },
+    "cses-grundy-s-game": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-grundy-s-game#1",
+          "title": "Approach 1: play out every game (only for small heaps)",
+          "hash": "f8146930"
+        },
+        {
+          "key": "cses-grundy-s-game#2",
+          "title": "Approach 2: one Grundy number per heap size (only for small heaps)",
+          "hash": "964a135b"
+        },
+        {
+          "key": "cses-grundy-s-game#3",
+          "title": "Approach 3: small table, always first above it (recommended)",
+          "hash": "22761d69"
+        },
+        {
+          "key": "cses-grundy-s-game#4",
+          "title": "Alternative: look only at rare numbers (only for small heaps, or as a check that may take seconds)",
+          "hash": "82373b6b"
+        },
+        {
+          "key": "cses-grundy-s-game#5",
+          "title": "Grundy's Game with a small table",
+          "hash": "3a9f0d95"
+        }
+      ]
+    },
     "cses-hamiltonian-flights": {
       "chunk": "graph-algorithms",
       "format": "stdin",
@@ -5049,6 +5103,33 @@
           "key": "cses-labyrinth#4",
           "title": "Labyrinth, compact",
           "hash": "f5a40b73"
+        }
+      ]
+    },
+    "cses-letter-pair-move-game": {
+      "chunk": "additional-1",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-letter-pair-move-game#1",
+          "title": "Approach 1: search all rows (only for small n)",
+          "hash": "12aea641"
+        },
+        {
+          "key": "cses-letter-pair-move-game#2",
+          "title": "Approach 2: finish both ends, search the core",
+          "hash": "d235e521"
+        },
+        {
+          "key": "cses-letter-pair-move-game#3",
+          "title": "Approach 3: one B at the end, then all A from the left (recommended)",
+          "hash": "2cbd46f9"
+        },
+        {
+          "key": "cses-letter-pair-move-game#4",
+          "title": "Letter Pair Move Game: a guard at the end, then A by A",
+          "hash": "b37986ca"
         }
       ]
     },
@@ -6339,6 +6420,60 @@
           "key": "cses-next-prime#5",
           "title": "Next Prime with a sieve and trial division",
           "hash": "076aaa68"
+        }
+      ]
+    },
+    "cses-nim-game-i": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-nim-game-i#1",
+          "title": "Approach 1: search all positions with memory (only for small heaps)",
+          "hash": "f59eac7e"
+        },
+        {
+          "key": "cses-nim-game-i#2",
+          "title": "Approach 2: one Grundy number per heap size (only for small heaps)",
+          "hash": "39ffe9aa"
+        },
+        {
+          "key": "cses-nim-game-i#3",
+          "title": "Approach 3: XOR of the heap sizes (recommended)",
+          "hash": "ef8b9bb9"
+        },
+        {
+          "key": "cses-nim-game-i#4",
+          "title": "Nim Game I with XOR",
+          "hash": "1f159985"
+        }
+      ]
+    },
+    "cses-nim-game-ii": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-nim-game-ii#1",
+          "title": "Approach 1: search all positions with memory (only for small heaps)",
+          "hash": "33daa40e"
+        },
+        {
+          "key": "cses-nim-game-ii#2",
+          "title": "Approach 2: a table of Grundy numbers (only for small heaps)",
+          "hash": "91fde93b"
+        },
+        {
+          "key": "cses-nim-game-ii#3",
+          "title": "Approach 3: XOR of the remainders by 4 (recommended)",
+          "hash": "c7658b25"
+        },
+        {
+          "key": "cses-nim-game-ii#4",
+          "title": "Nim Game II with remainders",
+          "hash": "76b45070"
         }
       ]
     },
@@ -8707,6 +8842,33 @@
         }
       ]
     },
+    "cses-stair-game": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-stair-game#1",
+          "title": "Approach 1: try all moves (only for small games)",
+          "hash": "3cb8a9c0"
+        },
+        {
+          "key": "cses-stair-game#2",
+          "title": "Approach 2: remember each position (only for small games)",
+          "hash": "beb6b19c"
+        },
+        {
+          "key": "cses-stair-game#3",
+          "title": "Approach 3: XOR of the even stairs (recommended)",
+          "hash": "fbedd10b"
+        },
+        {
+          "key": "cses-stair-game#4",
+          "title": "Stair Game with the even stairs",
+          "hash": "810d49a0"
+        }
+      ]
+    },
     "cses-static-range-minimum-queries": {
       "chunk": "range-queries",
       "format": "stdin",
@@ -8795,6 +8957,38 @@
           "key": "cses-stick-divisions#5",
           "title": "Stick Divisions, min-heap",
           "hash": "3d04a5de"
+        }
+      ]
+    },
+    "cses-stick-game": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-stick-game#1",
+          "title": "Approach 1: try every move, recursively (only for small heaps)",
+          "hash": "a3cbf0f8"
+        },
+        {
+          "key": "cses-stick-game#2",
+          "title": "Approach 2: remember each answer",
+          "hash": "d13356a8"
+        },
+        {
+          "key": "cses-stick-game#3",
+          "title": "Approach 3: fill the table from small to large (recommended)",
+          "hash": "73850aba"
+        },
+        {
+          "key": "cses-stick-game#4",
+          "title": "Alternative: let each losing heap mark its winners",
+          "hash": "5f1806c7"
+        },
+        {
+          "key": "cses-stick-game#5",
+          "title": "Stick Game with a table",
+          "hash": "1f53c7da"
         }
       ]
     },
