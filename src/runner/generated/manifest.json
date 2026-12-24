@@ -22,7 +22,7 @@
     "introductory": "2ed61fd399d90a17",
     "linked-list": "d0eeefec15ef279c",
     "math-geometry": "8bcbc79f279d5990",
-    "mathematics": "51adc8e60332edde",
+    "mathematics": "0a23bb357c1b935b",
     "range-queries": "e24992be1380ff7e",
     "sliding-window": "9e1b00336f67863e",
     "sorting-searching": "c86a13dfe7bd9c3c",
@@ -917,6 +917,38 @@
           "key": "cses-bus-companies#4",
           "title": "Bus Companies with one heap entry per ticket",
           "hash": "ec5cf5a6"
+        }
+      ]
+    },
+    "cses-candy-lottery": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-candy-lottery#1",
+          "title": "Approach 1: list every result (only for small inputs)",
+          "hash": "dc0cacdd"
+        },
+        {
+          "key": "cses-candy-lottery#2",
+          "title": "Approach 2: add one child at a time",
+          "hash": "6845d69d"
+        },
+        {
+          "key": "cses-candy-lottery#3",
+          "title": "Approach 3: ask for at least x, for every x",
+          "hash": "1e72c3cf"
+        },
+        {
+          "key": "cses-candy-lottery#4",
+          "title": "Alternative: double with a check for ties",
+          "hash": "f66ab9d0"
+        },
+        {
+          "key": "cses-candy-lottery#5",
+          "title": "Candy Lottery with exact rounding",
+          "hash": "f295a68e"
         }
       ]
     },
@@ -2337,6 +2369,33 @@
           "key": "cses-dice-combinations#5",
           "title": "Dice Combinations with a table",
           "hash": "ac9c4933"
+        }
+      ]
+    },
+    "cses-dice-probability": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-dice-probability#1",
+          "title": "Approach 1: try every sequence (only for small n)",
+          "hash": "0530f30b"
+        },
+        {
+          "key": "cses-dice-probability#2",
+          "title": "Approach 2: count the sequences for each sum",
+          "hash": "c31d59de"
+        },
+        {
+          "key": "cses-dice-probability#3",
+          "title": "Approach 3: keep the probability of each sum",
+          "hash": "dcc27207"
+        },
+        {
+          "key": "cses-dice-probability#4",
+          "title": "Dice Probability with one table per throw",
+          "hash": "8e34922e"
         }
       ]
     },
@@ -4656,6 +4715,33 @@
         }
       ]
     },
+    "cses-inversion-probability": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-inversion-probability#1",
+          "title": "Approach 1: list every array (only for small inputs)",
+          "hash": "f8f9177c"
+        },
+        {
+          "key": "cses-inversion-probability#2",
+          "title": "Approach 2: go pair by pair",
+          "hash": "aba3d0d1"
+        },
+        {
+          "key": "cses-inversion-probability#3",
+          "title": "Approach 3: a formula per pair, and one counter per bottom",
+          "hash": "9037b80f"
+        },
+        {
+          "key": "cses-inversion-probability#4",
+          "title": "Inversion Probability with exact fractions",
+          "hash": "75cf7b3f"
+        }
+      ]
+    },
     "cses-investigation": {
       "chunk": "graph-algorithms",
       "format": "stdin",
@@ -5766,6 +5852,33 @@
           "key": "cses-movie-festival-queries#5",
           "title": "Movie Festival Queries, binary lifting",
           "hash": "94cc6512"
+        }
+      ]
+    },
+    "cses-moving-robots": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-moving-robots#1",
+          "title": "Approach 1: follow every path (only for small k)",
+          "hash": "6bca345b"
+        },
+        {
+          "key": "cses-moving-robots#2",
+          "title": "Approach 2: one board of probabilities per robot",
+          "hash": "a16dc21e"
+        },
+        {
+          "key": "cses-moving-robots#3",
+          "title": "Alternative: doubling the number of turns",
+          "hash": "048b72be"
+        },
+        {
+          "key": "cses-moving-robots#4",
+          "title": "Moving Robots with one board per robot",
+          "hash": "0d6c17f2"
         }
       ]
     },
