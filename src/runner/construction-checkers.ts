@@ -133,7 +133,77 @@ function stringOfSuffixArray(input: string, output: string): Verdict {
   return good('Valid: this string has exactly the given suffix array.')
 }
 
+/** Sum of Four Squares: for each number, any four non-negative integers whose squares add up to it. */
+function fourSquares(input: string, output: string): Verdict {
+  const [t, ...numbers] = tokens(input).map(Number)
+  if (!(t >= 1) || numbers.length !== t || numbers.some((n) => !(n >= 0))) return bad('This is not a valid input.')
+  const out = tokens(output)
+  if (out.some((x) => !/^\d{1,7}$/.test(x))) return bad('The output may only contain non-negative whole numbers.')
+  if (out.length !== 4 * t) return bad(`Expected ${4 * t} numbers, four for each test, but got ${out.length}.`)
+  for (let i = 0; i < t; i++) {
+    const four = out.slice(4 * i, 4 * i + 4).map(Number)
+    const sum = four.reduce((a, x) => a + x * x, 0)
+    if (sum !== numbers[i]) return bad(`Test ${i + 1}: ${four.map((x) => `${x}²`).join(' + ')} is ${sum}, not ${numbers[i]}.`)
+  }
+  return good('Valid: in each line, the four squares add up to the number.')
+}
+
+const P = 1_000_000_007
+/** a · b modulo P for 0 <= a, b < P. The quotient may be off by one, which the last lines repair. */
+function mulMod(a: number, b: number): number {
+  const r = (Math.imul(a, b) - Math.imul(Math.floor((a * b) / P), P)) | 0
+  return r < 0 ? r + P : r >= P ? r - P : r
+}
+function inverseMod(a: number): number {
+  let result = 1
+  for (let e = P - 2; e > 0; e = Math.floor(e / 2), a = mulMod(a, a)) if (e % 2) result = mulMod(result, a)
+  return result
+}
+
+/** Is there a solution modulo P? Each row holds the coefficients and then the right side. */
+function solvable(rows: Int32Array[], m: number): boolean {
+  let top = 0
+  for (let c = 0; c < m && top < rows.length; c++) {
+    const r = rows.findIndex((row, i) => i >= top && row[c] !== 0)
+    if (r < 0) continue
+    ;[rows[top], rows[r]] = [rows[r], rows[top]]
+    const from = rows[top]
+    const inverse = inverseMod(from[c])
+    for (let i = top + 1; i < rows.length; i++) {
+      const row = rows[i]
+      if (!row[c]) continue
+      const factor = P - mulMod(row[c], inverse)
+      for (let j = c; j <= m; j++) {
+        const sum = row[j] + mulMod(factor, from[j])
+        row[j] = sum >= P ? sum - P : sum
+      }
+    }
+    top++
+  }
+  return rows.slice(top).every((row) => row[m] === 0)
+}
+
+/** System of Linear Equations: any solution modulo 10^9 + 7, or -1 if there is none. */
+function linearEquations(input: string, output: string): Verdict {
+  const [n, m, ...values] = tokens(input).map(Number)
+  if (!(n >= 1 && m >= 1) || values.length !== n * (m + 1) || values.some((v) => !(v >= 0 && v < P))) return bad('This is not a valid input.')
+  const rows = Array.from({ length: n }, (_, i) => Int32Array.from(values.slice(i * (m + 1), (i + 1) * (m + 1))))
+  const out = tokens(output)
+  if (out.length === 1 && out[0] === '-1') return solvable(rows, m) ? bad('This system has a solution, so -1 is wrong.') : good('Valid: this system has no solution.')
+  if (out.some((x) => !/^\d{1,10}$/.test(x) || Number(x) >= P)) return bad('Each value must be a whole number from 0 to 10^9 + 6. If there is no solution, print only -1.')
+  if (out.length !== m) return bad(`Expected ${m} values, but got ${out.length}.`)
+  const x = out.map(Number)
+  for (let i = 0; i < n; i++) {
+    let sum = 0
+    for (let j = 0; j < m; j++) sum = (sum + mulMod(rows[i][j], x[j])) % P
+    if (sum !== rows[i][m]) return bad(`Equation ${i + 1}: the left side is ${sum}, but the right side is ${rows[i][m]}.`)
+  }
+  return good('Valid: the values satisfy every equation.')
+}
+
 export const CONSTRUCTION_CHECKS = {
+  'four-squares': fourSquares,
+  'linear-equations': linearEquations,
   'longest-repeat': longestRepeat,
   'string-of-suffix-array': stringOfSuffixArray,
   'longest-palindrome-in-line': anyLongestPalindrome,

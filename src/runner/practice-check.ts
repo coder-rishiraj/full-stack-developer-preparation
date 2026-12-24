@@ -107,6 +107,8 @@ export function verdict(tests: CsesTests | LeetCodeTests, input: string, output:
       'cses-longest-palindrome': 'longest-palindrome-in-line',
       'cses-repeating-substring': 'longest-repeat',
       'cses-inverse-suffix-array': 'string-of-suffix-array',
+      'cses-sum-of-four-squares': 'four-squares',
+      'cses-system-of-linear-equations': 'linear-equations',
     }
     if (checkers[tests.problemId]) {
       const kind = checkers[tests.problemId]

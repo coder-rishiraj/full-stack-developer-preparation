@@ -2,8 +2,8 @@
   "chunks": {
     "1d-dp": "bac555e4f05cde61",
     "2d-dp": "d7213d000981bfef",
-    "additional-1": "f09d49f9f8330fe2",
-    "additional-2": "6314c4fdc594d2e2",
+    "additional-1": "674cd7ea19dd82eb",
+    "additional-2": "789a9efbbd59a809",
     "advanced-graphs": "bed9e1bb7915d26a",
     "advanced-techniques": "faff09a0b4c7732b",
     "arrays-hashing": "3015921a60fe04a9",
@@ -22,7 +22,7 @@
     "introductory": "2ed61fd399d90a17",
     "linked-list": "d0eeefec15ef279c",
     "math-geometry": "8bcbc79f279d5990",
-    "mathematics": "8fd798b0f0ce7080",
+    "mathematics": "cfd853d623d2498d",
     "range-queries": "e24992be1380ff7e",
     "sliding-window": "9e1b00336f67863e",
     "sorting-searching": "c86a13dfe7bd9c3c",
@@ -1065,6 +1065,33 @@
         }
       ]
     },
+    "cses-common-divisors": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-common-divisors#1",
+          "title": "Approach 1: the gcd of every pair (only for small n)",
+          "hash": "d0e3dc52"
+        },
+        {
+          "key": "cses-common-divisors#2",
+          "title": "Approach 2: count the owners of each divisor",
+          "hash": "73989993"
+        },
+        {
+          "key": "cses-common-divisors#3",
+          "title": "Approach 3: for each candidate, walk over its multiples (recommended)",
+          "hash": "851d0ab6"
+        },
+        {
+          "key": "cses-common-divisors#4",
+          "title": "Common Divisors with walks over multiples",
+          "hash": "bbd769fb"
+        }
+      ]
+    },
     "cses-company-queries-i": {
       "chunk": "tree-algorithms",
       "format": "stdin",
@@ -1259,6 +1286,107 @@
           "key": "cses-counting-bits#4",
           "title": "Count ones by column",
           "hash": "5088edba"
+        }
+      ]
+    },
+    "cses-counting-coprime-pairs": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-counting-coprime-pairs#1",
+          "title": "Approach 1: the gcd of every pair (only for small lists)",
+          "hash": "ec4eac00"
+        },
+        {
+          "key": "cses-counting-coprime-pairs#2",
+          "title": "Approach 2: pairs with gcd exactly d, from large to small",
+          "hash": "d04b802d"
+        },
+        {
+          "key": "cses-counting-coprime-pairs#3",
+          "title": "Approach 3: one weight per divisor, the Möbius function (recommended)",
+          "hash": "427bf1b6"
+        },
+        {
+          "key": "cses-counting-coprime-pairs#4",
+          "title": "Alternative: per number, with its own prime factors",
+          "hash": "3ac6eea0"
+        },
+        {
+          "key": "cses-counting-coprime-pairs#5",
+          "title": "Counting Coprime Pairs with the Möbius function",
+          "hash": "3f2eb46a"
+        }
+      ]
+    },
+    "cses-counting-divisors": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-counting-divisors#1",
+          "title": "Approach 1: test every number up to x (only for small inputs)",
+          "hash": "fe1c6ad6"
+        },
+        {
+          "key": "cses-counting-divisors#2",
+          "title": "Approach 2: count divisors in pairs, up to the square root",
+          "hash": "a5e07687"
+        },
+        {
+          "key": "cses-counting-divisors#3",
+          "title": "Approach 3: split into primes, testing only primes",
+          "hash": "d4d92e51"
+        },
+        {
+          "key": "cses-counting-divisors#4",
+          "title": "Approach 4: a table of smallest prime factors (recommended)",
+          "hash": "e945911f"
+        },
+        {
+          "key": "cses-counting-divisors#5",
+          "title": "Alternative: let every d visit its multiples",
+          "hash": "fa2c545d"
+        },
+        {
+          "key": "cses-counting-divisors#6",
+          "title": "Counting Divisors with smallest prime factors",
+          "hash": "ecb93aeb"
+        }
+      ]
+    },
+    "cses-counting-lcm-arrays": {
+      "chunk": "additional-1",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-counting-lcm-arrays#1",
+          "title": "Approach 1: build every array (only for small inputs)",
+          "hash": "f4bd50f5"
+        },
+        {
+          "key": "cses-counting-lcm-arrays#2",
+          "title": "Approach 2: one counter per last number (only for small inputs)",
+          "hash": "6e2fb04e"
+        },
+        {
+          "key": "cses-counting-lcm-arrays#3",
+          "title": "Approach 3: two counters per prime (only for small n)",
+          "hash": "933ab213"
+        },
+        {
+          "key": "cses-counting-lcm-arrays#4",
+          "title": "Approach 4: matrix power per prime (recommended)",
+          "hash": "9a89629a"
+        },
+        {
+          "key": "cses-counting-lcm-arrays#5",
+          "title": "Counting LCM Arrays with a matrix power per prime",
+          "hash": "6e73028d"
         }
       ]
     },
@@ -2167,6 +2295,38 @@
           "key": "cses-distinct-values-subsequences#4",
           "title": "Distinct Values Subsequences, sort and multiply",
           "hash": "e72877b4"
+        }
+      ]
+    },
+    "cses-divisor-analysis": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-divisor-analysis#1",
+          "title": "Approach 1: list all divisors (only for small numbers of divisors)",
+          "hash": "0e29d326"
+        },
+        {
+          "key": "cses-divisor-analysis#2",
+          "title": "Approach 2: keep three numbers, add row by row (only for small exponents)",
+          "hash": "259157b9"
+        },
+        {
+          "key": "cses-divisor-analysis#3",
+          "title": "Approach 3: closed formulas for each prime (recommended)",
+          "hash": "2235dca1"
+        },
+        {
+          "key": "cses-divisor-analysis#4",
+          "title": "Alternative: the product as N to the power of half the count",
+          "hash": "770d979e"
+        },
+        {
+          "key": "cses-divisor-analysis#5",
+          "title": "Divisor Analysis, prime by prime",
+          "hash": "0619b2f3"
         }
       ]
     },
@@ -3115,6 +3275,38 @@
           "key": "cses-game-routes#4",
           "title": "Game Routes with Kahn's algorithm",
           "hash": "5c2c37b7"
+        }
+      ]
+    },
+    "cses-gcd-subsets": {
+      "chunk": "additional-2",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-gcd-subsets#1",
+          "title": "Approach 1: list all subsets (only for small arrays)",
+          "hash": "3db6bfb8"
+        },
+        {
+          "key": "cses-gcd-subsets#2",
+          "title": "Approach 2: one counter per gcd (only for small arrays)",
+          "hash": "3a41b1c3"
+        },
+        {
+          "key": "cses-gcd-subsets#3",
+          "title": "Approach 3: count multiples, from large k to small k (recommended)",
+          "hash": "38438a4b"
+        },
+        {
+          "key": "cses-gcd-subsets#4",
+          "title": "Alternative: one prime at a time",
+          "hash": "44ca915d"
+        },
+        {
+          "key": "cses-gcd-subsets#5",
+          "title": "GCD Subsets by counting multiples",
+          "hash": "698b2d5f"
         }
       ]
     },
@@ -5225,6 +5417,38 @@
         }
       ]
     },
+    "cses-next-prime": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-next-prime#1",
+          "title": "Approach 1: every smaller number as a divisor (only for small numbers)",
+          "hash": "4a27051e"
+        },
+        {
+          "key": "cses-next-prime#2",
+          "title": "Approach 2: divisors up to the square root",
+          "hash": "d8012fd0"
+        },
+        {
+          "key": "cses-next-prime#3",
+          "title": "Approach 3: only primes from a sieve (recommended)",
+          "hash": "05de7575"
+        },
+        {
+          "key": "cses-next-prime#4",
+          "title": "Alternative: Miller–Rabin with five fixed bases",
+          "hash": "c037385c"
+        },
+        {
+          "key": "cses-next-prime#5",
+          "title": "Next Prime with a sieve and trial division",
+          "hash": "076aaa68"
+        }
+      ]
+    },
     "cses-number-spiral": {
       "chunk": "introductory",
       "format": "stdin",
@@ -5845,6 +6069,33 @@
           "key": "cses-prefix-sum-queries#5",
           "title": "Prefix Sum Queries with a segment tree",
           "hash": "97674948"
+        }
+      ]
+    },
+    "cses-prime-multiples": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-prime-multiples#1",
+          "title": "Approach 1: test every number (only for small n)",
+          "hash": "540bebfb"
+        },
+        {
+          "key": "cses-prime-multiples#2",
+          "title": "Approach 2: add and subtract groups of primes",
+          "hash": "f4260e4c"
+        },
+        {
+          "key": "cses-prime-multiples#3",
+          "title": "Approach 3: count each number at its largest prime (recommended)",
+          "hash": "bd1abe1c"
+        },
+        {
+          "key": "cses-prime-multiples#4",
+          "title": "Prime Multiples, counted at the largest prime",
+          "hash": "e513a273"
         }
       ]
     },
@@ -8075,6 +8326,70 @@
         }
       ]
     },
+    "cses-sum-of-divisors": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-sum-of-divisors#1",
+          "title": "Approach 1: find the divisors of every number (only for small n)",
+          "hash": "640b10e6"
+        },
+        {
+          "key": "cses-sum-of-divisors#2",
+          "title": "Approach 2: ask each divisor how often it appears (only for small n)",
+          "hash": "91af219c"
+        },
+        {
+          "key": "cses-sum-of-divisors#3",
+          "title": "Approach 3: take equal quotients in one step (recommended)",
+          "hash": "e35b5b53"
+        },
+        {
+          "key": "cses-sum-of-divisors#4",
+          "title": "Alternative: one loop to √n over pairs",
+          "hash": "1a429e3c"
+        },
+        {
+          "key": "cses-sum-of-divisors#5",
+          "title": "Sum of Divisors with blocks of equal quotients",
+          "hash": "6c38300f"
+        }
+      ]
+    },
+    "cses-sum-of-four-squares": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-sum-of-four-squares#1",
+          "title": "Approach 1: try all choices of four numbers (only for small n)",
+          "hash": "9180691d"
+        },
+        {
+          "key": "cses-sum-of-four-squares#2",
+          "title": "Approach 2: three loops, and the last number from the root",
+          "hash": "39bc5c25"
+        },
+        {
+          "key": "cses-sum-of-four-squares#3",
+          "title": "Approach 3: a table of all sums of two squares (recommended)",
+          "hash": "e27358a3"
+        },
+        {
+          "key": "cses-sum-of-four-squares#4",
+          "title": "Alternative: take out the fours, then search three squares",
+          "hash": "b649b4ab"
+        },
+        {
+          "key": "cses-sum-of-four-squares#5",
+          "title": "Sum of Four Squares with a table of pairs",
+          "hash": "9125b570"
+        }
+      ]
+    },
     "cses-sum-of-four-values": {
       "chunk": "sorting-searching",
       "format": "stdin",
@@ -8217,6 +8532,38 @@
           "key": "cses-swap-round-sorting#4",
           "title": "Swap Round Sorting, mirror then read",
           "hash": "f3ee6cd3"
+        }
+      ]
+    },
+    "cses-system-of-linear-equations": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-system-of-linear-equations#1",
+          "title": "Approach 1: remove one unknown, write down a smaller system",
+          "hash": "0110e56e"
+        },
+        {
+          "key": "cses-system-of-linear-equations#2",
+          "title": "Approach 2: steps in one array, then back from the last unknown",
+          "hash": "001f4691"
+        },
+        {
+          "key": "cses-system-of-linear-equations#3",
+          "title": "Approach 3: clear the column in all rows (recommended)",
+          "hash": "2a368ec9"
+        },
+        {
+          "key": "cses-system-of-linear-equations#4",
+          "title": "Alternative: add the equations one at a time",
+          "hash": "a58eb80f"
+        },
+        {
+          "key": "cses-system-of-linear-equations#5",
+          "title": "System of Linear Equations with Gauss–Jordan elimination",
+          "hash": "0e93a78a"
         }
       ]
     },
@@ -8754,6 +9101,43 @@
         }
       ]
     },
+    "cses-triangle-number-sums": {
+      "chunk": "mathematics",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-triangle-number-sums#1",
+          "title": "Approach 1: triangle numbers as coins (only for small n)",
+          "hash": "81ce1119"
+        },
+        {
+          "key": "cses-triangle-number-sums#2",
+          "title": "Approach 2: search the partner in a sorted list",
+          "hash": "fe3660e3"
+        },
+        {
+          "key": "cses-triangle-number-sums#3",
+          "title": "Approach 3: two pointers from both ends (recommended)",
+          "hash": "9277b28e"
+        },
+        {
+          "key": "cses-triangle-number-sums#4",
+          "title": "Alternative: recognise triangle numbers with a root",
+          "hash": "a328316e"
+        },
+        {
+          "key": "cses-triangle-number-sums#5",
+          "title": "Alternative: look at the prime factors of 4n + 1",
+          "hash": "ea6ab0e2"
+        },
+        {
+          "key": "cses-triangle-number-sums#6",
+          "title": "Triangle Number Sums with two pointers",
+          "hash": "94b71635"
+        }
+      ]
+    },
     "cses-two-knights": {
       "chunk": "introductory",
       "format": "stdin",
@@ -8992,6 +9376,38 @@
           "key": "cses-word-combinations#5",
           "title": "Word Combinations, compact",
           "hash": "d74eb63e"
+        }
+      ]
+    },
+    "cses-writing-numbers": {
+      "chunk": "additional-1",
+      "format": "stdin",
+      "hint": "Standard input, exactly as the judge sends it.",
+      "programs": [
+        {
+          "key": "cses-writing-numbers#1",
+          "title": "Approach 1: type every number (only for small n)",
+          "hash": "7bbfdc78"
+        },
+        {
+          "key": "cses-writing-numbers#2",
+          "title": "Approach 2: count each key by formula, and search",
+          "hash": "a49caac8"
+        },
+        {
+          "key": "cses-writing-numbers#3",
+          "title": "Approach 3: only key 1 matters (recommended)",
+          "hash": "439b43eb"
+        },
+        {
+          "key": "cses-writing-numbers#4",
+          "title": "Alternative: skip whole blocks of numbers",
+          "hash": "ed1ffda2"
+        },
+        {
+          "key": "cses-writing-numbers#5",
+          "title": "Writing Numbers: count ones, search the border",
+          "hash": "0b672b69"
         }
       ]
     },

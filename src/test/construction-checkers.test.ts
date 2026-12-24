@@ -98,3 +98,47 @@ test('string-of-suffix-array', () => {
     for (const t of words) if (t.length === s.length && judge(input, t) !== (arrayOf(t) === arrayOf(s))) expect([s, t]).toBe('judged right')
   }
 })
+
+test('four-squares', () => {
+  const judge = (input: string, output: string) => CONSTRUCTION_CHECKS['four-squares'](input, output)?.ok
+  expect(judge('3\n5\n30\n0\n', '2 1 0 0\n1 2 3 4\n0 0 0 0\n')).toBe(true)
+  expect(judge('3\n5\n30\n0\n', '0 0 1 2\n5 2 1 0\n0 0 0 0\n')).toBe(true)
+  expect(judge('1\n5\n', '2 1 0 1\n')).toBe(false)
+  expect(judge('1\n5\n', '2 1 0\n')).toBe(false)
+  expect(judge('1\n5\n', '-2 1 0 0\n')).toBe(false)
+  expect(judge('1\n5\n', '')).toBe(false)
+})
+
+test('linear-equations', () => {
+  const judge = (input: string, output: string) => CONSTRUCTION_CHECKS['linear-equations'](input, output)?.ok
+  const example = '3 3\n2 0 1 7\n1 2 0 0\n1 3 1 2\n'
+  expect(judge(example, '2 1000000006 3\n')).toBe(true)
+  expect(judge(example, '2 -1 3\n')).toBe(false)
+  expect(judge(example, '2 1000000006 4\n')).toBe(false)
+  expect(judge(example, '2 1000000006\n')).toBe(false)
+  expect(judge(example, '-1\n')).toBe(false)
+  expect(judge('2 1\n1 1\n1 2\n', '-1\n')).toBe(true)
+  expect(judge('1 2\n0 0 5\n', '-1\n')).toBe(true)
+  expect(judge('1 2\n0 0 0\n', '123 1000000006\n')).toBe(true)
+  const P = 1_000_000_007n
+  let s = 11
+  const next = (k: number) => (s = (s * 48271) % 2147483647) % k
+  for (let round = 0; round < 2000; round++) {
+    // Build equations from a known solution. The last one is the sum of the others, so a changed right side makes a contradiction.
+    const n = 2 + next(4)
+    const m = 1 + next(4)
+    const big = () => (round % 2 ? 1_000_000_006 - next(5) : next(4))
+    const x = Array.from({ length: m }, big)
+    const rows = Array.from({ length: n - 1 }, () => {
+      const a = Array.from({ length: m }, big)
+      return [...a, Number(a.reduce((sum, v, j) => sum + BigInt(v) * BigInt(x[j]), 0n) % P)]
+    })
+    const last = rows[0].map((_, j) => Number(rows.reduce((sum, r) => sum + BigInt(r[j]), 0n) % P))
+    const text = (r: number[][]) => `${n} ${m}\n${r.map((v) => v.join(' ')).join('\n')}\n`
+    expect(judge(text([...rows, last]), x.join(' '))).toBe(true)
+    expect(judge(text([...rows, last]), '-1')).toBe(false)
+    last[m] = (last[m] + 1) % Number(P)
+    expect(judge(text([...rows, last]), x.join(' '))).toBe(false)
+    expect(judge(text([...rows, last]), '-1')).toBe(true)
+  }
+})
